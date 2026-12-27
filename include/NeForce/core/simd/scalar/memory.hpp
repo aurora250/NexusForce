@@ -27,6 +27,18 @@ template <>
 NEFORCE_ALWAYS_INLINE_INLINE vec128_t match_lanes<4>(vec128_t a, vec128_t b) noexcept {
     return scalar::cmpeq_i32(a, b);
 }
+
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+NEFORCE_NOINLINE inline void* memory_copy_bytes(void* const dest, const void* const src, const size_t count) noexcept {
+    auto* d = static_cast<byte_t*>(dest);
+    const auto* s = static_cast<const byte_t*>(src);
+    for (size_t i = 0; i < count; ++i) {
+        d[i] = s[i];
+    }
+    return dest;
+}
+#endif
+
 NEFORCE_END_INNER__
 /// @endcond
 
@@ -350,6 +362,15 @@ NEFORCE_NOINLINE NEFORCE_COLD inline void* memory_set_large(void* dest, const by
  * @return 目标指针，参数无效时返回 nullptr
  */
 NEFORCE_ALWAYS_INLINE_INLINE void* memory_copy(void* dest, const void* src, size_t count) noexcept {
+#if defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64)
+    if (dest == nullptr || src == nullptr) {
+        return nullptr;
+    }
+    if (count == 0) {
+        return dest;
+    }
+    return inner::memory_copy_bytes(dest, src, count);
+#else
     if (dest == nullptr || src == nullptr) {
         return nullptr;
     }
@@ -399,6 +420,7 @@ NEFORCE_ALWAYS_INLINE_INLINE void* memory_copy(void* dest, const void* src, size
         *d = *s;
     }
     return dest;
+#endif
 }
 
 /**

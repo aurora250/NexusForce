@@ -552,7 +552,7 @@ TEST(Http3PublicApiTest, HttpServerStopsHttp3FromRequestCallbackThenRestarts) {
     client_config.preferred = http_client::protocol_preference::http3;
     client_config.verify_ssl = false;
     client_config.fallback_to_http1 = false;
-    client_config.receive_timeout = milliseconds(1500);
+    client_config.receive_timeout = neforce::test::slow_timeout(milliseconds(1500));
     client.set_config(client_config);
     relax_http_client(client);
     const auto first_url = "https://127.0.0.1:" + to_string(server.http3_port().value());
@@ -1469,18 +1469,18 @@ TEST(Http3ServerBranchTest, MapsRequestFailuresToStatuses) {
     server.start();
     http3_client client(pair.client());
 
-    const auto invalid = client.request(make_h3_request("%"), milliseconds(1500));
+    const auto invalid = client.request(make_h3_request("%"), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(invalid.status, 400u);
     EXPECT_EQ(calls.load(), 0);
     const string long_path = "/" + string(9000, 'a');
-    const auto too_long = client.request(make_h3_request(long_path), milliseconds(1500));
+    const auto too_long = client.request(make_h3_request(long_path), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(too_long.status, 414u);
     EXPECT_EQ(calls.load(), 0);
-    const auto foreign = client.request(make_h3_request("/foreign"), milliseconds(1500));
+    const auto foreign = client.request(make_h3_request("/foreign"), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(foreign.status, 500u);
     EXPECT_EQ(errors.count.load(), 1);
     EXPECT_TRUE(errors.contains("unknown HTTP/3 request error"));
-    const auto ok = client.request(make_h3_request("/ok"), milliseconds(1500));
+    const auto ok = client.request(make_h3_request("/ok"), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(ok.status, 200u);
     EXPECT_EQ(ok.body, "ok");
     EXPECT_EQ(calls.load(), 1);
@@ -1648,7 +1648,7 @@ TEST(Http3ServerBranchTest, NegotiatesResponseHeadersAndTrailers) {
     server.start();
     http3_client client(pair.client());
 
-    const auto get = client.request(make_h3_request("/get"), milliseconds(1500));
+    const auto get = client.request(make_h3_request("/get"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(get.status, 200u);
     EXPECT_EQ(get.body, "abc");
     EXPECT_EQ(get.header("x-visible"), "yes");
@@ -1669,12 +1669,14 @@ TEST(Http3ServerBranchTest, NegotiatesResponseHeadersAndTrailers) {
     EXPECT_FALSE(get.trailers.contains(":bad"));
     EXPECT_FALSE(get.trailers.contains(""));
 
-    const auto filtered = client.request(make_h3_request("/filtered-trailers"), milliseconds(1500));
+    const auto filtered =
+            client.request(make_h3_request("/filtered-trailers"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(filtered.status, 200u);
     EXPECT_EQ(filtered.body, "abc");
     EXPECT_TRUE(filtered.trailers.empty());
 
-    const auto large = client.request(make_h3_request("/large-headers"), milliseconds(1500));
+    const auto large =
+            client.request(make_h3_request("/large-headers"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(large.status, 200u);
     EXPECT_EQ(large.header("x-h-1199"), header_value);
     EXPECT_TRUE(large.body.empty());
@@ -1750,62 +1752,71 @@ TEST(Http3ServerBranchTest, ServesResponseBodyModes) {
     server.start();
     http3_client client(pair.client());
 
-    const auto head = client.request(make_h3_request("/head", "HEAD"), milliseconds(1500));
+    const auto head = client.request(make_h3_request("/head", "HEAD"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(head.status, 200u);
     EXPECT_TRUE(head.body.empty());
     EXPECT_EQ(head.header("content-length"), "123");
 
-    const auto not_modified = client.request(make_h3_request("/not-modified"), milliseconds(1500));
+    const auto not_modified =
+            client.request(make_h3_request("/not-modified"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(not_modified.status, 304u);
     EXPECT_TRUE(not_modified.body.empty());
     EXPECT_EQ(not_modified.header("content-length"), "456");
 
-    const auto no_content = client.request(make_h3_request("/no-content"), milliseconds(1500));
+    const auto no_content =
+            client.request(make_h3_request("/no-content"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(no_content.status, 204u);
     EXPECT_TRUE(no_content.body.empty());
     EXPECT_TRUE(no_content.header("content-length").empty());
 
-    const auto reset_content = client.request(make_h3_request("/reset-content"), milliseconds(1500));
+    const auto reset_content =
+            client.request(make_h3_request("/reset-content"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(reset_content.status, 205u);
     EXPECT_TRUE(reset_content.body.empty());
     EXPECT_TRUE(reset_content.header("content-length").empty());
 
-    const auto suppressed = client.request(make_h3_request("/suppressed"), milliseconds(1500));
+    const auto suppressed =
+            client.request(make_h3_request("/suppressed"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(suppressed.status, 200u);
     EXPECT_EQ(suppressed.body, "suppressed");
     EXPECT_TRUE(suppressed.header("content-length").empty());
 
-    const auto redirect_200 = client.request(make_h3_request("/redirect-200"), milliseconds(1500));
+    const auto redirect_200 =
+            client.request(make_h3_request("/redirect-200"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(redirect_200.status, 302u);
     EXPECT_EQ(redirect_200.header("location"), "/get");
     EXPECT_TRUE(redirect_200.body.empty());
 
-    const auto redirect_302 = client.request(make_h3_request("/redirect-302"), milliseconds(1500));
+    const auto redirect_302 =
+            client.request(make_h3_request("/redirect-302"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(redirect_302.status, 302u);
     EXPECT_EQ(redirect_302.header("location"), "/get-2");
     EXPECT_TRUE(redirect_302.body.empty());
 
-    const auto redirect_404 = client.request(make_h3_request("/redirect-404"), milliseconds(1500));
+    const auto redirect_404 =
+            client.request(make_h3_request("/redirect-404"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(redirect_404.status, 302u);
     EXPECT_EQ(redirect_404.header("location"), "/get");
     EXPECT_TRUE(redirect_404.body.empty());
 
-    const auto stream = client.request(make_h3_request("/stream"), milliseconds(1500));
+    const auto stream = client.request(make_h3_request("/stream"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(stream.status, 200u);
     EXPECT_TRUE(stream.header("content-length").empty());
     EXPECT_EQ(stream.body, string(40 * 1024, 'a') + string(1024, 'b'));
     EXPECT_EQ(stream.trailer("x-stream"), "done");
 
-    const auto stream_empty = client.request(make_h3_request("/stream-empty"), milliseconds(1500));
+    const auto stream_empty =
+            client.request(make_h3_request("/stream-empty"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(stream_empty.status, 200u);
     EXPECT_TRUE(stream_empty.body.empty());
 
-    const auto trailer_only = client.request(make_h3_request("/trailer-only"), milliseconds(1500));
+    const auto trailer_only =
+            client.request(make_h3_request("/trailer-only"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(trailer_only.status, 200u);
     EXPECT_TRUE(trailer_only.body.empty());
     EXPECT_EQ(trailer_only.trailer("x-only"), "1");
 
-    const auto empty = client.request(make_h3_request("/empty"), milliseconds(1500));
+    const auto empty = client.request(make_h3_request("/empty"), neforce::test::slow_timeout(milliseconds(1500)));
     ASSERT_EQ(empty.status, 200u);
     EXPECT_TRUE(empty.body.empty());
 }
@@ -2010,10 +2021,11 @@ TEST(Http3ServerBranchTest, KeepsRedirectStatusBoundaryValues) {
     http3_server server(pair.server(), router);
     server.start();
     http3_client client(pair.client());
-    const auto choices = client.request(make_h3_request("/redirect-300"), milliseconds(1500));
+    const auto choices =
+            client.request(make_h3_request("/redirect-300"), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(choices.status, 300u);
     EXPECT_EQ(choices.header("location"), "/target");
-    const auto bad = client.request(make_h3_request("/redirect-400"), milliseconds(1500));
+    const auto bad = client.request(make_h3_request("/redirect-400"), neforce::test::slow_timeout(milliseconds(1500)));
     EXPECT_EQ(bad.status, 302u);
     EXPECT_EQ(bad.header("location"), "/target");
 }

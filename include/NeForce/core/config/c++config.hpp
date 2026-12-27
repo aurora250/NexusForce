@@ -340,7 +340,8 @@
             defined(__SSE4_1__) || defined(NEXUSFORCE_ENABLE_DOXYGEN)
 #        define NEFORCE_SIMD_SSE4_1 1 ///< SSE4.1 指令集可用
 #    endif
-#elif (defined(NEFORCE_ARCH_ARM) && (defined(__ARM_NEON) || defined(NEFORCE_ARCH_AARCH64))) || \
+#elif (defined(NEFORCE_ARCH_ARM) &&                                                                    \
+       (defined(__ARM_NEON) || (defined(NEFORCE_ARCH_AARCH64) && !defined(NEFORCE_COMPILER_MSVC)))) || \
         defined(NEXUSFORCE_ENABLE_DOXYGEN)
 #    define NEFORCE_SIMD_NEON 1 ///< ARM NEON 指令集可用
 #endif

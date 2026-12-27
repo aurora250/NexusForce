@@ -406,6 +406,8 @@ NEFORCE_NOINLINE NEFORCE_COLD inline void* memory_set_large(void* dest, const by
 NEFORCE_ALWAYS_INLINE_INLINE void* memory_copy(void* dest, const void* src, size_t count) noexcept {
 #    if defined(NEFORCE_SIMD_SVE)
     return sve::memory_copy(dest, src, count);
+#    elif defined(NEFORCE_COMPILER_MSVC) && defined(NEFORCE_ARCH_AARCH64) && !defined(NEFORCE_SIMD_NEON)
+    return scalar::memory_copy(dest, src, count);
 #    else
     if (dest == nullptr || src == nullptr) {
         return nullptr;

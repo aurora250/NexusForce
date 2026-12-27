@@ -902,6 +902,11 @@ namespace {
         return size == static_cast<int>(sizeof(out)) && out.pbi_pid == static_cast<uint32_t>(process_id);
     }
 
+    bool darwin_short_bsd_info(const native_id_type process_id, ::proc_bsdshortinfo& out) noexcept {
+        const int size = ::proc_pidinfo(static_cast<int>(process_id), PROC_PIDT_SHORTBSDINFO, 0, &out, sizeof(out));
+        return size == static_cast<int>(sizeof(out)) && out.pbsi_pid == static_cast<uint32_t>(process_id);
+    }
+
     bool darwin_task_info(const native_id_type process_id, ::proc_taskinfo& out) noexcept {
         const int size = ::proc_pidinfo(static_cast<int>(process_id), PROC_PIDTASKINFO, 0, &out, sizeof(out));
         return size == static_cast<int>(sizeof(out));
@@ -2605,6 +2610,10 @@ process::state process::get_state(native_id_type process_id) {
     ::proc_bsdinfo bsd{};
     if (darwin_bsd_info(process_id, bsd)) {
         return darwin_state_of(bsd.pbi_status);
+    }
+    ::proc_bsdshortinfo short_bsd{};
+    if (darwin_short_bsd_info(process_id, short_bsd)) {
+        return darwin_state_of(short_bsd.pbsi_status);
     }
     if (::kill(process_id, 0) != 0) {
         return state::exited;

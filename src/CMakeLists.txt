@@ -390,8 +390,8 @@ if(WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONT
             PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:Debug>:/Od>$<$<NOT:$<CONFIG:Debug>>:/O1>")
 endif()
 
-# Clang 19 的 SVE 自动向量化会错误编译 bigint/rsa 定长常数时间循环，关闭这两个文件的向量化；
-# GCC 同目标同样保守关闭。
+# Clang 19 的 SVE 目标会错误编译 bigint/rsa 定长常数时间循环，这两个文件固定使用 ARMv8.2 基线；
+# GCC 同目标同样保守处理。
 if(NOT APPLE AND
         ((CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU") OR
          CMAKE_CXX_COMPILER_ID STREQUAL "GNU") AND
@@ -400,7 +400,7 @@ if(NOT APPLE AND
     set_source_files_properties(
             ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/bigint.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/core/crypto/rsa.cpp
-            PROPERTIES COMPILE_OPTIONS "-fno-vectorize;-fno-slp-vectorize")
+            PROPERTIES COMPILE_OPTIONS "-march=armv8.2-a")
 endif()
 
 # 按模块拆分源文件

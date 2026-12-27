@@ -4172,7 +4172,7 @@ TEST(DnsDohResolver, Http1ContentLengthAndChunkedResponses) {
     reactor ctx;
     auto cfg = doh_config(server.port);
     if (running_on_valgrind()) {
-        cfg.timeout = milliseconds(5000);
+        cfg.timeout = milliseconds(15000);
     }
     dns_resolver resolver(cfg, ctx);
     resolver.set_max_udp_retries(0);
@@ -6464,13 +6464,13 @@ TEST(DnsStubResolver, AsyncQueriesWithManyPendingIdsSucceed) {
         return response;
     };
     server.hold_udp_responses_until = 512;
-    server.udp_response_pacing = milliseconds(0);
+    server.udp_response_pacing = running_on_valgrind() ? milliseconds(2) : milliseconds(0);
     server.idle_sleep = milliseconds(0);
     ASSERT_TRUE(server.start());
     reactor ctx;
     auto cfg = stub_config(server.port, milliseconds(6000));
     if (running_on_valgrind()) {
-        cfg.timeout = milliseconds(15000);
+        cfg.timeout = milliseconds(60000);
     }
     cfg.cache.enabled = false;
     cfg.use_hosts = false;
@@ -6490,13 +6490,13 @@ TEST(DnsStubResolver, AsyncQueriesWithManyPendingIdsSucceed) {
                          ::test::coroutine_body<dns_query_result>(
                                  resolver.async_query("q" + to_string(base + index), dns_record::A), state)));
         }
-        const auto wave_deadline = steady_clock::now() + seconds(3);
+        const auto wave_deadline = steady_clock::now() + seconds(running_on_valgrind() ? 30 : 3);
         while (server.udp_requests.load() < static_cast<int>(base + count) && steady_clock::now() < wave_deadline) {
             ctx.run_one(10);
         }
         ASSERT_EQ(server.udp_requests.load(), static_cast<int>(base + count));
     }
-    const auto deadline = steady_clock::now() + seconds(10);
+    const auto deadline = steady_clock::now() + seconds(running_on_valgrind() ? 120 : 10);
     bool all_done = false;
     while (steady_clock::now() < deadline) {
         all_done = true;
@@ -6513,15 +6513,16 @@ TEST(DnsStubResolver, AsyncQueriesWithManyPendingIdsSucceed) {
     }
     ASSERT_TRUE(all_done);
     const auto elapsed = time_cast<milliseconds>(steady_clock::now() - start);
-    for (const auto& state: states) {
+    for (size_t state_index = 0; state_index < states.size(); ++state_index) {
+        const auto& state = states[state_index];
         ASSERT_TRUE(state->outcome.has_value());
         const auto& outcome = *state->outcome;
-        ASSERT_TRUE(outcome);
+        ASSERT_TRUE(outcome) << "state " << state_index << ": " << outcome.error().message().data();
         ASSERT_EQ(outcome->answers.size(), 1u);
         EXPECT_EQ(outcome->answers[0].data, "192.0.2.153");
     }
     EXPECT_EQ(server.udp_requests.load(), 512);
-    EXPECT_LT(elapsed.count(), running_on_valgrind() ? 20000 : 5000);
+    EXPECT_LT(elapsed.count(), running_on_valgrind() ? 120000 : 5000);
 }
 
 TEST(DnsStubResolver, TwoByteUdpResponseIsRejectedAsProtocolError) {
