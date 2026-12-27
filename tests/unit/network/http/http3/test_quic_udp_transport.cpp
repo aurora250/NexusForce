@@ -1450,7 +1450,7 @@ TEST(QuicUdpReceiveLimitsTest, AcceptsDatagramsThroughAdvertisedPayloadLimit) {
 TEST(QuicUdpReceiveLimitsTest, ReassemblesOutOfOrderCryptoAtExactLimit) {
     using neforce::http::inner::quic_crypto_max_reassembly;
     neforce::http::inner::quic_crypto_reassembly reassembly;
-    const byte_vector prefix(quic_crypto_max_reassembly.bytes() - 2, 0x5a);
+    const byte_vector prefix(static_cast<size_t>(quic_crypto_max_reassembly.bytes() - 2), 0x5a);
     const byte_vector tail{0x5a, 0x7b, 0x9c};
     ASSERT_TRUE(reassembly.add(prefix.size() - 1, tail));
     EXPECT_TRUE(reassembly.contiguous().empty());

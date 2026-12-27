@@ -657,7 +657,10 @@
 
 ### 🐛 Bug Fixes
 
-- 修复 MSVC ARM64 标量回退路径的单精度浮点比较因 lane 读取被错误折叠为无偏移加载的问题，改为先将向量按字节复制到标量数组再比较。
+- 修复 MSVC ARM64 未定义 `__ARM_NEON` 导致 SIMD 指针测试落入标量结构体路径后 16 字节向量复制被错误折叠的问题。
+- 修复 macOS 上 `byte_vector` 填充构造因 `uint64_t` 与多个整数重载产生歧义导致单元测试无法编译的问题。
+- 修复 FreeBSD GCC 原生构建中静态 libpq 未传播 OpenSSL 链接依赖、导致 NexusRsvp 等目标链接失败的问题。
+- 修复 Clang 19 在 AArch64 SVE 目标下对 `bigint`/`rsa` 自动向量化导致 RSA 验签与签名自检偶发失败的问题，AArch64 SVE 下禁用这两个文件的自动向量化（GCC 同步保守处理）。
 - 修复 DNS 消息与响应解析器解码 RDATA 域名时未限制在 RDATA 边界内的问题，SVCB/HTTPS 目标名、SIG/RRSIG 签名名以及 CNAME/NS/PTR/MX/SRV/NAPTR 等名称缺少终止符且报文后续字节为 `0x00` 时会越界读取，Debug 触发断言、Release 可能段错误，现统一在未压缩路径拒绝越过 RDATA 边界的名称。
 - 修复 `dns_resolver` 解析 CAA 记录空值时对 RDATA 末尾元素取地址导致 Debug 触发 vector 越界断言的问题，改为基于 RDATA 数据指针构造空值。
 - 修复 `dns_resolver` 的 DoH HTTP/1 `Content-Length` 处理，非法数值不再泄漏 `typecast_exception`，`0` 按合法长度处理，声明长度超过实际可用字节时按不完整响应返回解析错误，异步读取在对端提前关闭时按响应结束处理并由响应解析统一判定。
