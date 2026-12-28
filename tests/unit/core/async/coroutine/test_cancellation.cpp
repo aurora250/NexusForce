@@ -247,6 +247,13 @@ TEST(CancellationState, BoundToAlreadyCancelledSource) {
     EXPECT_TRUE(called.load());
 }
 
+TEST(CancellationState, SourceCancelIsObserved) {
+    cancellation_state state;
+    state.source().cancel(error_code(static_cast<int>(errc::timed_out), generic_category()));
+    EXPECT_TRUE(state.is_cancelled());
+    EXPECT_EQ(state.reason(), errc::timed_out);
+}
+
 TEST(CancellationSlotTest, DefaultNotCancelled) {
     cancellation_slot slot;
     EXPECT_FALSE(slot.is_cancelled());

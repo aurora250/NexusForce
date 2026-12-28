@@ -1,5 +1,6 @@
 #include <NeForce/network/udp_socket.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
+#include "core/async/execution/reactor_wait.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 udp_socket::udp_socket() = default;
@@ -153,14 +154,14 @@ task<result<pair<size_t, ip_address>>> udp_socket::async_receive_from(memory_vie
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
     bool waited = false;
     while (true) {
         if (waited) {
-            const auto ready = co_await ctx->async_wait(native_handle(), io_event::readable, slot);
+            const auto ready = co_await inner::reactor_wait_awaiter{ctx, native_handle(), io_event::readable, slot};
             if (!ready) {
                 co_return unexpected(ready.error());
             }
@@ -203,14 +204,14 @@ task<result<size_t>> udp_socket::async_send_to(memory_view<const char> data, ip_
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
     bool waited = false;
     while (true) {
         if (waited) {
-            const auto ready = co_await ctx->async_wait(native_handle(), io_event::writable, slot);
+            const auto ready = co_await inner::reactor_wait_awaiter{ctx, native_handle(), io_event::writable, slot};
             if (!ready) {
                 co_return unexpected(ready.error());
             }

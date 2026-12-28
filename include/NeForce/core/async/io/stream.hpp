@@ -66,6 +66,26 @@ public:
     virtual task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot) = 0;
 
     /**
+     * @brief 尝试非阻塞读取一次
+     * @param buffer 接收缓冲区
+     * @return 读取字节数或错误码
+     */
+    virtual result<size_t> try_read_some(memory_view<char> buffer) {
+        static_cast<void>(buffer);
+        return unexpected(make_error_code(errc::operation_not_supported));
+    }
+
+    /**
+     * @brief 尝试非阻塞写入一次
+     * @param buffer 发送缓冲区
+     * @return 写入字节数或错误码
+     */
+    virtual result<size_t> try_write_some(memory_view<const char> buffer) {
+        static_cast<void>(buffer);
+        return unexpected(make_error_code(errc::operation_not_supported));
+    }
+
+    /**
      * @brief 零拷贝读入注册缓冲
      * @param buffer 注册缓冲区
      * @param slot 取消槽

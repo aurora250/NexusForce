@@ -81,7 +81,7 @@ task<result<tcp_socket>> tcp_acceptor::async_accept(cancellation_slot slot) {
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 

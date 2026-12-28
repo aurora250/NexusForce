@@ -18,6 +18,22 @@
 
 ### 🔧 Improvements
 
+- `task` 取消状态沿 await 链共享并按需创建，去掉每层 await 的取消节点与取消源分配，`cancellation_state` 的取消状态与原因同时考虑自身取消源。
+- `stream` 新增 `try_read_some` / `try_write_some` 同步快速路径，`tcp_socket` 实现非阻塞一次读写，async_read` / `async_write` 优先尝试快速路径，遇到 `would_block` 或未实现的流回退到异步路径。
+- `tcp_socket`、`udp_socket`、`smtp_socket` 与 `reactor::async_submit` 的等待直接复用 reactor 等待器，省去额外的协程帧。
+- `socket_base` 新增 `ensure_nonblocking()`，异步收发复用缓存的非阻塞状态，避免每次 I/O 重复查询。
+- `error_code` 默认构造不再立即解析 `system_category()`，在访问与比较时再解析，默认构造与显式系统类别错误码仍视为相等。
+- `async_scope::spawn` 将取消槽绑定到托管包装任务，使作用域取消可传播到子任务内部的等待操作。
+
 ### 🐛 Bug Fixes
+
+- 修复 `atomic_float_base` 的 volatile `load`/`exchange` 因原子内建函数目标缓冲区带 volatile 限定而编译失败。
+- 修复 `atomic_ref_base` 的通用、浮点、指针特化在比较交换中未传递 `expected`/`desired` 地址，以及整数特化复合赋值运算符缺少内存顺序参数而编译失败。
+- 修复 `atomic_ref_base` 通用、浮点、指针特化构造函数对齐断言将指针 `static_cast` 为整数而编译失败，改用 `reinterpret_cast`。
+- 修复 `atomic_base<T*>` volatile `fetch_add`/`fetch_sub` 丢弃 volatile 限定，以及 `atomic_fetch_*_any` 系列函数返回带 volatile 限定类型在 Clang C++20 下编译失败。
+- 修复 `atomic_timed_wait` 的基于值定时等待调用不存在的 `waiter_do_spin` 重载，实例化 `atomic_wait_address_until_v` 时编译失败。
+- 修复 `atomic_timed_wait` 向底层 futex 传入相对超时导致定时等待立即超时的问题，改为传入单调时钟绝对时间点。
+- 修复 `async_scope` 取消未传递到已托管子任务内部等待操作的问题。
+- 修复任务取消状态在根任务自身取消源触发后，`is_cancelled()` 返回 false 且 `reason()` 为空的问题。
 
 ### 📚 Documentation

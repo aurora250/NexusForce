@@ -573,3 +573,360 @@ TEST(OptionalTest, SwapHandlesEmptyLeftAndSelfAndOptionalRefValueThrows) {
     const optional<int&> const_empty_ref;
     EXPECT_THROW(const_empty_ref.value(), optional_exception);
 }
+
+TEST(OptionalTest, ValueConstructorsAndConversionsCoverReferenceAndMovePaths) {
+    const int constant_value = 1;
+    optional<int> copied_value(constant_value);
+    ASSERT_TRUE(copied_value);
+    EXPECT_EQ(*copied_value, 1);
+    optional<int> moved_from(2);
+    optional<int> moved_value(move(moved_from));
+    ASSERT_TRUE(moved_value);
+    EXPECT_EQ(*moved_value, 2);
+
+    optional<int> empty_source;
+    optional<int> empty_copy(empty_source);
+    EXPECT_FALSE(empty_copy);
+    optional<int> empty_move_source;
+    optional<int> empty_move(move(empty_move_source));
+    EXPECT_FALSE(empty_move);
+
+    optional<int> convert_source(3);
+    optional<long> converted_move(move(convert_source));
+    ASSERT_TRUE(converted_move);
+    EXPECT_EQ(*converted_move, 3L);
+    optional<int> convert_empty;
+    optional<long> converted_empty(move(convert_empty));
+    EXPECT_FALSE(converted_empty);
+
+    int referenced = 4;
+    optional<int&> reference(referenced);
+    optional<int> from_reference(reference);
+    ASSERT_TRUE(from_reference);
+    EXPECT_EQ(*from_reference, 4);
+    optional<int> from_empty_reference{optional<int&>()};
+    EXPECT_FALSE(from_empty_reference);
+
+    optional<int> assign_full(5);
+    assign_full = reference;
+    ASSERT_TRUE(assign_full);
+    EXPECT_EQ(*assign_full, 4);
+    optional<int> assign_empty;
+    assign_empty = reference;
+    ASSERT_TRUE(assign_empty);
+    EXPECT_EQ(*assign_empty, 4);
+    assign_full = optional<int&>();
+    EXPECT_FALSE(assign_full);
+}
+
+TEST(OptionalTest, ValueAndDereferenceQualifiersCoverConstAndRvalue) {
+    optional<int> value(1);
+    const optional<int>& const_value = value;
+    EXPECT_EQ(const_value.value(), 1);
+    EXPECT_EQ(value.value(), 1);
+    EXPECT_EQ(static_cast<const optional<int>&&>(const_value).value(), 1);
+    EXPECT_EQ(move(value).value(), 1);
+    EXPECT_EQ(*const_value, 1);
+    EXPECT_EQ(*value, 1);
+    const optional<int> const_rvalue(2);
+    EXPECT_EQ(static_cast<const optional<int>&&>(const_rvalue).value(), 2);
+    EXPECT_EQ(*static_cast<const optional<int>&&>(const_rvalue), 2);
+
+    optional<int> empty;
+    const optional<int>& const_empty = empty;
+    EXPECT_THROW(const_empty.value(), optional_exception);
+    EXPECT_THROW(empty.value(), optional_exception);
+    const optional<int> const_empty_rvalue;
+    EXPECT_THROW(static_cast<const optional<int>&&>(const_empty_rvalue).value(), optional_exception);
+}
+
+TEST(OptionalTest, MonadicQualifiersCoverConstAndRvalueBranches) {
+    const optional<int> const_value(2);
+    const optional<int> const_empty;
+    EXPECT_EQ(const_value.and_then([](const int& x) { return x * 2; }), 4);
+    EXPECT_EQ(const_empty.and_then([](const int& x) { return x * 2; }), 0);
+    const optional<int> const_move_value(3);
+    const optional<int> const_move_empty;
+    EXPECT_EQ(static_cast<const optional<int>&&>(const_move_value).and_then([](const int&& x) { return x * 2; }), 6);
+    EXPECT_EQ(static_cast<const optional<int>&&>(const_move_empty).and_then([](const int&& x) { return x * 2; }), 0);
+
+    auto const_transformed = const_value.transform([](const int& x) { return x + 1; });
+    ASSERT_TRUE(const_transformed);
+    EXPECT_EQ(*const_transformed, 3);
+    EXPECT_FALSE(const_empty.transform([](const int& x) { return x + 1; }).has_value());
+    auto const_move_transformed = static_cast<const optional<int>&&>(const_move_value).transform([](const int&& x) {
+        return x + 1;
+    });
+    ASSERT_TRUE(const_move_transformed);
+    EXPECT_EQ(*const_move_transformed, 4);
+    EXPECT_FALSE(static_cast<const optional<int>&&>(const_move_empty)
+                         .transform([](const int&& x) { return x + 1; })
+                         .has_value());
+}
+
+TEST(OptionalTest, ComparisonOperatorsCoverAllEmptyAndValueCombinations) {
+    optional<int> empty;
+    optional<int> empty_other;
+    optional<int> one(1);
+    optional<int> same_one(1);
+    optional<int> two(2);
+    EXPECT_TRUE(empty.equal_to(empty_other));
+    EXPECT_FALSE(empty.equal_to(one));
+    EXPECT_FALSE(one.equal_to(empty));
+    EXPECT_TRUE(one.equal_to(same_one));
+    EXPECT_FALSE(one.equal_to(two));
+    EXPECT_FALSE(empty.less_than(empty_other));
+    EXPECT_FALSE(empty.less_than(one));
+    EXPECT_FALSE(one.less_than(empty));
+    EXPECT_FALSE(one.less_than(one));
+    EXPECT_TRUE(one.less_than(two));
+    EXPECT_FALSE(two.less_than(one));
+
+    EXPECT_TRUE(empty == none);
+    EXPECT_FALSE(empty != none);
+    EXPECT_FALSE(empty > none);
+    EXPECT_FALSE(empty < none);
+    EXPECT_TRUE(empty >= none);
+    EXPECT_TRUE(empty <= none);
+    EXPECT_TRUE(none == empty);
+    EXPECT_FALSE(none != empty);
+    EXPECT_FALSE(none > empty);
+    EXPECT_FALSE(none < empty);
+    EXPECT_TRUE(none >= empty);
+    EXPECT_TRUE(none <= empty);
+    EXPECT_FALSE(one == none);
+    EXPECT_TRUE(one != none);
+    EXPECT_TRUE(one > none);
+    EXPECT_FALSE(one < none);
+    EXPECT_TRUE(one >= none);
+    EXPECT_FALSE(one <= none);
+    EXPECT_FALSE(none == one);
+    EXPECT_TRUE(none != one);
+    EXPECT_FALSE(none > one);
+    EXPECT_TRUE(none < one);
+    EXPECT_FALSE(none >= one);
+    EXPECT_TRUE(none <= one);
+}
+
+TEST(OptionalRefTest, QualifiersAndConvertingBindingsCoverAllBranches) {
+    int first = 1;
+    optional<int&> reference(first);
+    const optional<int&>& const_reference = reference;
+    EXPECT_EQ(const_reference.value(), 1);
+    EXPECT_EQ(reference.value(), 1);
+    EXPECT_EQ(*const_reference, 1);
+    EXPECT_EQ(*reference, 1);
+
+    optional<int&> empty;
+    const optional<int&>& const_empty = empty;
+    EXPECT_THROW(const_empty.value(), optional_exception);
+    EXPECT_THROW(empty.value(), optional_exception);
+
+    int fallback = 2;
+    EXPECT_EQ(empty.value_or(fallback), 2);
+    EXPECT_EQ(move(empty).value_or(fallback), 2);
+    EXPECT_EQ(reference.value_or(3), 1);
+    EXPECT_EQ(move(reference).value_or(3), 1);
+
+    EXPECT_TRUE(empty.or_else([&] { return optional<int&>(fallback); }).has_value());
+    auto const_fallback = reference.or_else([&] { return optional<int&>(fallback); });
+    ASSERT_TRUE(const_fallback.has_value());
+    EXPECT_EQ(const_fallback.value(), 1);
+    optional<int&> move_empty;
+    EXPECT_TRUE(move(move_empty).or_else([&] { return optional<int&>(fallback); }).has_value());
+    optional<int&> move_reference(first);
+    auto move_fallback = move(move_reference).or_else([&] { return optional<int&>(fallback); });
+    ASSERT_TRUE(move_fallback.has_value());
+    EXPECT_EQ(move_fallback.value(), 1);
+
+    EXPECT_EQ(const_reference.and_then([](int& x) { return x + 1; }), 2);
+    EXPECT_EQ(const_empty.and_then([](int& x) { return x + 1; }), 0);
+    EXPECT_EQ(static_cast<const optional<int&>&&>(const_reference).and_then([](auto&& x) { return x + 1; }), 2);
+    EXPECT_EQ(static_cast<const optional<int&>&&>(const_empty).and_then([](auto&& x) { return x + 1; }), 0);
+    optional<int&> move_and_reference(first);
+    optional<int&> move_and_empty;
+    EXPECT_EQ(move(move_and_reference).and_then([](auto&& x) { return x + 1; }), 2);
+    EXPECT_EQ(move(move_and_empty).and_then([](auto&& x) { return x + 1; }), 0);
+
+    auto const_transformed = const_reference.transform([](int& x) { return x + 1; });
+    ASSERT_TRUE(const_transformed);
+    EXPECT_EQ(*const_transformed, 2);
+    EXPECT_FALSE(const_empty.transform([](int& x) { return x + 1; }).has_value());
+    auto const_move_transformed = static_cast<const optional<int&>&&>(const_reference).transform([](auto&& x) {
+        return x + 1;
+    });
+    ASSERT_TRUE(const_move_transformed);
+    EXPECT_EQ(*const_move_transformed, 2);
+    EXPECT_FALSE(static_cast<const optional<int&>&&>(const_empty)
+                         .transform([](auto&& x) { return x + 1; })
+                         .has_value());
+    optional<int&> move_transform_reference(first);
+    optional<int&> move_transform_empty;
+    auto move_transformed = move(move_transform_reference).transform([](auto&& x) { return x + 1; });
+    ASSERT_TRUE(move_transformed);
+    EXPECT_EQ(*move_transformed, 2);
+    EXPECT_FALSE(move(move_transform_empty).transform([](auto&& x) { return x + 1; }).has_value());
+}
+
+TEST(OptionalRefTest, ConvertingReferenceTypesAndComparisonsCoverBothStates) {
+    struct optional_ref_base {
+        int value;
+    };
+    struct optional_ref_derived : optional_ref_base {
+        explicit optional_ref_derived(int input) :
+        optional_ref_base{input} {}
+    };
+    optional_ref_derived first(3);
+    optional<optional_ref_base&> implicit_base(first);
+    EXPECT_EQ(&implicit_base.value(), static_cast<optional_ref_base*>(&first));
+
+    optional<int&> empty;
+    optional<int&> empty_other;
+    int one_value = 1;
+    int same_value = 1;
+    int two_value = 2;
+    optional<int&> one(one_value);
+    optional<int&> same_one(same_value);
+    optional<int&> two(two_value);
+    EXPECT_TRUE(empty.equal_to(empty_other));
+    EXPECT_FALSE(empty.equal_to(one));
+    EXPECT_FALSE(one.equal_to(empty));
+    EXPECT_TRUE(one.equal_to(same_one));
+    EXPECT_FALSE(one.equal_to(two));
+    EXPECT_FALSE(empty.less_than(empty_other));
+    EXPECT_FALSE(empty.less_than(one));
+    EXPECT_FALSE(one.less_than(empty));
+    EXPECT_FALSE(one.less_than(one));
+    EXPECT_TRUE(one.less_than(two));
+    EXPECT_FALSE(two.less_than(one));
+    EXPECT_FALSE(one == two);
+    EXPECT_TRUE(one != two);
+    EXPECT_FALSE(one == empty);
+    EXPECT_TRUE(one != empty);
+    EXPECT_TRUE(empty == empty_other);
+    EXPECT_TRUE(one < two);
+    EXPECT_FALSE(one < empty);
+    EXPECT_FALSE(empty < one);
+    EXPECT_TRUE(empty == none);
+    EXPECT_FALSE(empty != none);
+    EXPECT_FALSE(empty > none);
+    EXPECT_FALSE(empty < none);
+    EXPECT_TRUE(empty >= none);
+    EXPECT_TRUE(empty <= none);
+    EXPECT_FALSE(none == one);
+    EXPECT_TRUE(none != one);
+    EXPECT_FALSE(none > one);
+    EXPECT_TRUE(none < one);
+    EXPECT_FALSE(none >= one);
+    EXPECT_TRUE(none <= one);
+}
+
+TEST(OptionalTest, AssignmentAndSwapCoverAllValueStateTransitions) {
+    optional<int> source(2);
+    optional<int> copy_target(1);
+    copy_target = source;
+    ASSERT_TRUE(copy_target);
+    EXPECT_EQ(*copy_target, 2);
+    optional<int> copy_nonempty(3);
+    copy_nonempty = optional<int>();
+    EXPECT_FALSE(copy_nonempty);
+    optional<int> copy_empty;
+    copy_empty = optional<int>();
+    EXPECT_FALSE(copy_empty);
+
+    optional<int> move_source(4);
+    optional<int> move_target(5);
+    move_target = move(move_source);
+    ASSERT_TRUE(move_target);
+    EXPECT_EQ(*move_target, 4);
+    EXPECT_FALSE(move_source.has_value());
+    optional<int> move_nonempty(6);
+    move_nonempty = move(optional<int>());
+    EXPECT_FALSE(move_nonempty);
+
+    optional<int> left_empty;
+    optional<int> right_empty;
+    left_empty.swap(right_empty);
+    EXPECT_FALSE(left_empty.has_value());
+    EXPECT_FALSE(right_empty.has_value());
+}
+
+TEST(OptionalRefTest, MoveAssignmentRebindsReference) {
+    int first = 1;
+    int second = 2;
+    optional<int&> target(first);
+    optional<int&> source(second);
+    target = move(source);
+    ASSERT_TRUE(target.has_value());
+    EXPECT_EQ(&target.value(), &second);
+}
+
+TEST(OptionalTest, AssignmentAndConstructionCoverRemainingSourceStates) {
+    optional<string> text("first");
+    text = "second";
+    ASSERT_TRUE(text);
+    EXPECT_EQ(*text, "second");
+
+    optional<int> empty_source;
+    optional<long> convert_target(1);
+    convert_target = empty_source;
+    EXPECT_FALSE(convert_target);
+
+    optional<int> copy_target(1);
+    copy_target = empty_source;
+    EXPECT_FALSE(copy_target);
+
+    optional<int&> empty_reference;
+    optional<int> empty_from_reference(empty_reference);
+    EXPECT_FALSE(empty_from_reference);
+    optional<int> from_reference_target(1);
+    from_reference_target = empty_reference;
+    EXPECT_FALSE(from_reference_target);
+}
+
+TEST(OptionalTest, ValueFailureExceptionCloneCoversExceptionFactoryPath) {
+    const optional<int> empty;
+    try {
+        (void) empty.value();
+        FAIL();
+    } catch (const exception& caught) {
+        auto* copy = caught.clone();
+        ASSERT_NE(copy, nullptr);
+        delete copy;
+    }
+}
+
+TEST(OptionalTest, EngagedValueAssignmentCoversThrowingConversionPath) {
+    struct optional_source {
+        bool throw_construct;
+        int value;
+    };
+    struct optional_target {
+        int value;
+        optional_target(const optional_source& source) :
+        value(source.value) {
+            if (source.throw_construct) {
+                throw value_exception("construct failed");
+            }
+        }
+        optional_target(const optional_target&) = default;
+        optional_target(optional_target&&) noexcept = default;
+        optional_target& operator=(const optional_target&) = default;
+        optional_target& operator=(optional_target&&) noexcept = default;
+        optional_target& operator=(const optional_source& source) {
+            value = source.value;
+            return *this;
+        }
+    };
+
+    optional_target initial(optional_source{false, 1});
+    optional<optional_target> target(initial);
+    optional_source normal{false, 2};
+    target = normal;
+    ASSERT_TRUE(target);
+    EXPECT_EQ(target->value, 2);
+    optional_source throwing{true, 3};
+    EXPECT_THROW(target = throwing, value_exception);
+    ASSERT_TRUE(target);
+    EXPECT_EQ(target->value, 2);
+}

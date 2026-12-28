@@ -86,9 +86,10 @@ public:
         if (!t.valid()) {
             return;
         }
-        t.set_cancellation_slot(source_.signal().slot());
+        task<void> wrapper = async_scope::scope_run<T>(_NEFORCE move(t), state_);
+        wrapper.set_cancellation_slot(source_.signal().slot());
         start_one(state_);
-        _NEFORCE detach(_NEFORCE spawn(executor_, async_scope::scope_run<T>(_NEFORCE move(t), state_)));
+        detach(_NEFORCE spawn(executor_, move(wrapper)));
     }
 
     /**

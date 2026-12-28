@@ -457,7 +457,7 @@ task<result<ftp_data_channel>> ftp_data_listener::async_accept(cancellation_slot
     if (!acceptor_.is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
     }
-    if (!acceptor_.is_nonblocking() && !acceptor_.set_nonblocking(true)) {
+    if (!acceptor_.ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
     auto sock = co_await acceptor_.async_accept(slot);

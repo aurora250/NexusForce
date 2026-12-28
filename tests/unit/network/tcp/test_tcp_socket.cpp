@@ -37,6 +37,16 @@ TEST_F(TcpSocketTest, OpenDefaultIsIpv4) {
     sock.close();
 }
 
+TEST_F(TcpSocketTest, EnsureNonblockingIsIdempotent) {
+    tcp_socket sock;
+    sock.open();
+    EXPECT_TRUE(sock.ensure_nonblocking());
+    EXPECT_TRUE(sock.is_nonblocking());
+    EXPECT_TRUE(sock.ensure_nonblocking());
+    EXPECT_TRUE(sock.is_nonblocking());
+    sock.close();
+}
+
 TEST_F(TcpSocketTest, ConnectWithInvalidEndpointThrows) {
     tcp_socket sock;
     sock.open(ip_family::inet4);

@@ -1,4 +1,5 @@
 #include <NeForce/core/async/coroutine/async_scope.hpp>
+#include <NeForce/core/async/coroutine/channel.hpp>
 #include <NeForce/core/async/coroutine/timer.hpp>
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/async/execution/thread_pool.hpp>
@@ -43,6 +44,21 @@ TEST(AsyncScope, CancelRecordsReason) {
     ASSERT_FALSE(joined.has_value());
     EXPECT_EQ(joined.error(), errc::operation_canceled);
     pool.stop();
+}
+
+TEST(AsyncScope, CancelReachesChildOperations) {
+    reactor ctx;
+    async_scope scope(ctx.get_executor());
+    channel<int> gate(1);
+    atomic<bool> cancelled{false};
+    scope.spawn(make_task([&]() -> task<void> {
+        const auto value = co_await gate.async_read();
+        cancelled.store(!value, memory_order_release);
+    }));
+    scope.cancel();
+    auto joined = sync_wait(scope.join());
+    ASSERT_FALSE(joined.has_value());
+    EXPECT_TRUE(cancelled.load(memory_order_acquire));
 }
 
 TEST(AsyncScope, EmptyScopeCanBeJoinedWithoutPendingWork) {

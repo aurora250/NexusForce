@@ -365,3 +365,20 @@ TEST(TupleStructuredBindings, Basic) {
     EXPECT_EQ(get<0>(t), 10);
 #endif
 }
+
+TEST(TupleMain, EqualTuplesAreNotLess) {
+    tuple<int, string> equal_a(1, "a");
+    tuple<int, string> equal_b(1, "a");
+    EXPECT_FALSE(equal_a.less_than(equal_b));
+    EXPECT_FALSE(equal_a < equal_b);
+}
+
+TEST(TupleMain, EqualityShortCircuitCoversBothElements) {
+    tuple<int, string> a(1, "a");
+    tuple<int, string> b(2, "a");
+    tuple<int, string> c(1, "b");
+    EXPECT_FALSE(a == b);
+    EXPECT_FALSE(a == c);
+    EXPECT_FALSE(a.equal_to(b));
+    EXPECT_FALSE(a.equal_to(c));
+}

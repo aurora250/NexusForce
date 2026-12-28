@@ -319,3 +319,34 @@ TEST(HexadecimalBytesTest, DecodeIntoVector) {
     EXPECT_EQ(out[0], 0x01);
     EXPECT_EQ(out[1], 0x02);
 }
+
+TEST(HexadecimalTest, ParseSingleDigitSignsAndPrefixCoverBoundaryBranches) {
+    EXPECT_EQ(hexadecimal("0").value(), 0);
+    EXPECT_EQ(hexadecimal("+0").value(), 0);
+    EXPECT_EQ(hexadecimal("-0").value(), 0);
+    EXPECT_EQ(hexadecimal("0xF").value(), 0xF);
+    EXPECT_EQ(hexadecimal("-0x10").value(), -0x10);
+    EXPECT_EQ(hexadecimal("7FFFFFFFFFFFFFFF").value(), numeric_traits<int64_t>::max());
+    hexadecimal bits(0);
+    EXPECT_THROW(bits.flip_bit(64), value_exception);
+    EXPECT_EQ(hexadecimal("+").value(), 0);
+    EXPECT_EQ(hexadecimal("-").value(), 0);
+}
+
+TEST(HexadecimalBytesTest, ViewAndRawAppendOverloadsCoverRemainingPaths) {
+    const byte_t raw[] = {0xAB, 0xCD};
+    const const_byte_view view(raw, 2);
+    EXPECT_EQ(to_hex(view), "abcd");
+    string output;
+    append_hex(output, raw, 2);
+    EXPECT_EQ(output, "abcd");
+}
+
+TEST(HexadecimalTest, OverflowErrorUsesRangeMessage) {
+    try {
+        (void) hexadecimal("FFFFFFFFFFFFFFFF");
+        FAIL();
+    } catch (const value_exception& error) {
+        EXPECT_NE(string(error.what()).find("out of range"), string::npos);
+    }
+}

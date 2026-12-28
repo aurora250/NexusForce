@@ -321,3 +321,64 @@ TEST(ByteSizeTest, IntegerComparisonsRespectBoundaries) {
     EXPECT_TRUE(four != 5);
     EXPECT_TRUE(5 != four);
 }
+
+TEST(ByteSizeTest, SizeBySizeArithmeticAndZeroFactorCoverGuardBranches) {
+    const byte_size value(12ULL);
+    EXPECT_EQ((value * byte_size(0ULL)).bytes(), 0ULL);
+    EXPECT_EQ((value * byte_size(2ULL)).bytes(), 24ULL);
+    EXPECT_EQ((value / byte_size(3ULL)).bytes(), 4ULL);
+    EXPECT_THROW((void) (value / byte_size(0ULL)), value_exception);
+    EXPECT_EQ(byte_size::parse("+10").bytes(), 10ULL);
+    EXPECT_EQ(byte_size::parse("0").bytes(), 0ULL);
+    EXPECT_THROW(ignore = byte_size::parse("."), value_exception);
+
+    const byte_size equal_a(100ULL);
+    const byte_size equal_b(100ULL);
+    EXPECT_EQ((equal_a - equal_b).bytes(), 0ULL);
+    byte_size compound(100ULL);
+    compound -= byte_size(100ULL);
+    EXPECT_EQ(compound.bytes(), 0ULL);
+    EXPECT_FALSE(equal_a < equal_b);
+    EXPECT_FALSE(equal_a.less_than(equal_b));
+    EXPECT_FALSE(100 > equal_a);
+    EXPECT_TRUE(101 > equal_a);
+
+    const uint64_t zero = 0;
+    EXPECT_EQ((byte_size(100ULL) * zero).bytes(), 0ULL);
+    const byte_size boundary(numeric_traits<uint64_t>::max() / 2);
+    EXPECT_EQ((boundary * 2ULL).bytes(), numeric_traits<uint64_t>::max() - 1);
+    EXPECT_EQ(byte_size(decimal_t(0.0L), byte_size::unit::B, true).bytes(), 0ULL);
+    EXPECT_EQ(byte_size(decimal_t(-0.0L), byte_size::unit::B, true).bytes(), 0ULL);
+}
+
+TEST(ByteSizeTest, ToStringCoversEveryBinaryAndDecimalUnit) {
+    const byte_size binary_value(1024ULL * 1024 * 1024 * 1024 * 1024 * 1024);
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::B, 0, true), "1152921504606846976 B");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::KB, 0, true), "1125899906842624 KiB");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::MB, 0, true), "1099511627776 MiB");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::GB, 0, true), "1073741824 GiB");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::TB, 0, true), "1048576 TiB");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::PB, 0, true), "1024 PiB");
+    EXPECT_EQ(binary_value.to_string(byte_size::unit::EB, 0, true), "1 EiB");
+
+    const byte_size decimal_value(1000000000000000000ULL);
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::KB, 0, false), "1000000000000000 kB");
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::MB, 0, false), "1000000000000 MB");
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::GB, 0, false), "1000000000 GB");
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::TB, 0, false), "1000000 TB");
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::PB, 0, false), "1000 PB");
+    EXPECT_EQ(decimal_value.to_string(byte_size::unit::EB, 0, false), "1 EB");
+}
+
+TEST(ByteSizeTest, OverflowAndInternalGuardsCoverRemainingPaths) {
+    const byte_size maximum(numeric_traits<uint64_t>::max());
+    EXPECT_THROW(ignore = maximum * byte_size(2ULL), value_exception);
+    EXPECT_EQ(byte_size(1000ULL).to_string(byte_size::unit::AUTO, 1, false), "1.0 kB");
+    EXPECT_THROW((void) inner::byte_size_get_multiplier(byte_size::unit::AUTO, true), value_exception);
+    EXPECT_EQ(inner::byte_size_unit_to_string(byte_size::unit::AUTO, true), string());
+}
+
+TEST(ByteSizeTest, SizeMultiplyBoundaryCoversExactOverflowBoundary) {
+    const byte_size boundary(numeric_traits<uint64_t>::max() / 2);
+    EXPECT_EQ((boundary * byte_size(2ULL)).bytes(), numeric_traits<uint64_t>::max() - 1);
+}

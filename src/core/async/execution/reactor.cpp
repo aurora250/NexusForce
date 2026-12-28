@@ -29,6 +29,7 @@
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <WinSock2.h>
 #endif
+#include "reactor_wait.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
 namespace {
@@ -1294,122 +1295,11 @@ namespace {
 #    endif
         return error;
     }
-
-    struct reactor_wait_state {
-        enum : int {
-            phase_pending = 0,
-            phase_suspended = 1,
-            phase_completed = 2,
-            phase_abandoned = 3
-        };
-
-        reactor* ctx{nullptr};
-        native_socket_type handle{0};
-        coroutine_handle<> continuation;
-        atomic<int> phase{phase_pending};
-        error_code error;
-        uint32_t events{0};
-
-        void complete(const error_code ec, const uint32_t ev) noexcept {
-            int expected = phase_pending;
-            if (phase.compare_exchange_strong(expected, phase_completed, memory_order_acq_rel)) {
-                error = ec;
-                events = ev;
-                return;
-            }
-            expected = phase_suspended;
-            if (phase.compare_exchange_strong(expected, phase_completed, memory_order_acq_rel)) {
-                error = ec;
-                events = ev;
-                if (continuation) {
-                    continuation.resume();
-                }
-            }
-        }
-
-        void abandon() noexcept {
-            int expected = phase_pending;
-            if (phase.compare_exchange_strong(expected, phase_abandoned, memory_order_acq_rel)) {
-                return;
-            }
-            expected = phase_suspended;
-            phase.compare_exchange_strong(expected, phase_abandoned, memory_order_acq_rel);
-        }
-    };
-
-    struct reactor_wait_awaiter {
-        reactor* ctx{nullptr};
-        native_socket_type handle{0};
-        io_event interest{io_event::readable};
-        cancellation_slot slot;
-        shared_ptr<reactor_wait_state> state;
-
-        NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
-
-        ~reactor_wait_awaiter() {
-            if (state) {
-                state->abandon();
-            }
-        }
-
-        template <typename Promise>
-        bool await_suspend(coroutine_handle<Promise> continuation) {
-            state = make_shared<reactor_wait_state>();
-            state->ctx = ctx;
-            state->handle = handle;
-            state->continuation = continuation;
-
-            const auto events = interest == io_event::readable ? epoll_event::in : epoll_event::out;
-            try {
-                ctx->add_fd(handle, events, [state = state](int, epoll_event ready, error_code ec) {
-                    state->complete(ec, static_cast<uint32_t>(ready));
-                });
-            } catch (const system_exception& e) {
-                state->phase.store(reactor_wait_state::phase_completed, memory_order_release);
-                state->error = e.code();
-                return false;
-            }
-
-            if (!slot.has_slot()) {
-                slot = continuation.promise().make_cancellation_slot();
-            }
-            if (slot.has_slot()) {
-                if (slot.is_cancelled()) {
-                    ctx->remove_fd(handle);
-                    state->phase.store(reactor_wait_state::phase_completed, memory_order_release);
-                    state->error = make_operation_aborted();
-                    return false;
-                }
-                slot.assign([state = state] {
-                    state->ctx->remove_fd(state->handle);
-                    state->complete(make_operation_aborted(), 0);
-                });
-            }
-
-            int expected = reactor_wait_state::phase_pending;
-            return state->phase.compare_exchange_strong(expected, reactor_wait_state::phase_suspended,
-                                                        memory_order_acq_rel);
-        }
-
-        result<io_event> await_resume() {
-            try {
-                ctx->remove_fd(handle);
-                // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (const exception&) {
-            }
-            static_cast<void>(state->phase.load(memory_order_acquire));
-            if (state->error) {
-                return unexpected(state->error);
-            }
-            return (state->events & static_cast<uint32_t>(epoll_event::in)) != 0 ? io_event::readable
-                                                                                 : io_event::writable;
-        }
-    };
 } // namespace
 
 task<result<io_event>> reactor::async_wait(const native_socket_type handle, const io_event interest,
                                            cancellation_slot slot) {
-    co_return co_await reactor_wait_awaiter{this, handle, interest, move(slot)};
+    co_return co_await inner::reactor_wait_awaiter{this, handle, interest, move(slot)};
 }
 
 task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot slot) {
@@ -1423,7 +1313,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
 #    endif
     switch (request.type) {
         case io_request::kind::read: {
-            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::readable, slot));
+            NEFORCE_CO_TRYV((co_await inner::reactor_wait_awaiter{this, request.handle, io_event::readable, slot}));
             const long read = socket_recv(request.handle, request.data, request.size);
             if (read < 0) {
                 co_return unexpected(socket_error());
@@ -1431,7 +1321,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
             co_return static_cast<size_t>(read);
         }
         case io_request::kind::write: {
-            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::writable, slot));
+            NEFORCE_CO_TRYV((co_await inner::reactor_wait_awaiter{this, request.handle, io_event::writable, slot}));
             const long written = socket_send(request.handle, request.data, request.size);
             if (written < 0) {
                 co_return unexpected(socket_error());
@@ -1439,7 +1329,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
             co_return static_cast<size_t>(written);
         }
         case io_request::kind::accept: {
-            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::readable, slot));
+            NEFORCE_CO_TRYV((co_await inner::reactor_wait_awaiter{this, request.handle, io_event::readable, slot}));
             const auto accepted = socket_accept(request.handle);
             if (accepted == invalid_socket) {
                 co_return unexpected(socket_error());
@@ -1457,7 +1347,7 @@ task<result<size_t>> reactor::async_submit(io_request request, cancellation_slot
             if (!connect_in_progress()) {
                 co_return unexpected(socket_error());
             }
-            NEFORCE_CO_TRYV(co_await async_wait(request.handle, io_event::writable, slot));
+            NEFORCE_CO_TRYV((co_await inner::reactor_wait_awaiter{this, request.handle, io_event::writable, slot}));
             const int pending = socket_pending_error(request.handle);
             if (pending != 0) {
                 co_return unexpected(error_code(pending, system_category()));

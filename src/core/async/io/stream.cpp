@@ -5,6 +5,17 @@ NEFORCE_BEGIN_NAMESPACE__
 task<result<size_t>> async_read(stream& s, memory_view<char> buffer, cancellation_slot slot) {
     size_t total = 0;
     while (total < buffer.size()) {
+        const auto attempt = s.try_read_some(memory_view<char>(buffer.data() + total, buffer.size() - total));
+        if (attempt) {
+            if (*attempt == 0) {
+                co_return total;
+            }
+            total += *attempt;
+            continue;
+        }
+        if (attempt.error() != errc::operation_would_block && attempt.error() != errc::operation_not_supported) {
+            co_return unexpected(attempt.error());
+        }
         const auto read =
                 co_await s.async_read_some(memory_view<char>(buffer.data() + total, buffer.size() - total), slot);
         if (!read) {
@@ -19,7 +30,7 @@ task<result<size_t>> async_read(stream& s, memory_view<char> buffer, cancellatio
 }
 
 task<result<size_t>> async_read(stream& s, memory_view<char> buffer) {
-    co_return co_await async_read(s, buffer, cancellation_slot{});
+    return async_read(s, buffer, cancellation_slot{});
 }
 
 task<result<size_t>> async_read(stream& s, mutable_buffers& bufs, cancellation_slot slot) {
@@ -38,9 +49,7 @@ task<result<size_t>> async_read(stream& s, mutable_buffers& bufs, cancellation_s
     co_return total;
 }
 
-task<result<size_t>> async_read(stream& s, mutable_buffers& bufs) {
-    co_return co_await async_read(s, bufs, cancellation_slot{});
-}
+task<result<size_t>> async_read(stream& s, mutable_buffers& bufs) { return async_read(s, bufs, cancellation_slot{}); }
 
 task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, const size_t n, cancellation_slot slot) {
     auto region = buf.prepare(n);
@@ -53,12 +62,23 @@ task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, const size_t n, 
 }
 
 task<result<size_t>> async_read(stream& s, dynamic_buffer& buf, const size_t n) {
-    co_return co_await async_read(s, buf, n, cancellation_slot{});
+    return async_read(s, buf, n, cancellation_slot{});
 }
 
 task<result<size_t>> async_write(stream& s, memory_view<const char> buffer, cancellation_slot slot) {
     size_t total = 0;
     while (total < buffer.size()) {
+        const auto attempt = s.try_write_some(memory_view<const char>(buffer.data() + total, buffer.size() - total));
+        if (attempt) {
+            if (*attempt == 0) {
+                co_return total;
+            }
+            total += *attempt;
+            continue;
+        }
+        if (attempt.error() != errc::operation_would_block && attempt.error() != errc::operation_not_supported) {
+            co_return unexpected(attempt.error());
+        }
         const auto written = co_await s.async_write_some(
                 memory_view<const char>(buffer.data() + total, buffer.size() - total), slot);
         if (!written) {
@@ -73,7 +93,7 @@ task<result<size_t>> async_write(stream& s, memory_view<const char> buffer, canc
 }
 
 task<result<size_t>> async_write(stream& s, memory_view<const char> buffer) {
-    co_return co_await async_write(s, buffer, cancellation_slot{});
+    return async_write(s, buffer, cancellation_slot{});
 }
 
 task<result<size_t>> async_write(stream& s, const_buffers& bufs, cancellation_slot slot) {
@@ -89,9 +109,7 @@ task<result<size_t>> async_write(stream& s, const_buffers& bufs, cancellation_sl
     co_return total;
 }
 
-task<result<size_t>> async_write(stream& s, const_buffers& bufs) {
-    co_return co_await async_write(s, bufs, cancellation_slot{});
-}
+task<result<size_t>> async_write(stream& s, const_buffers& bufs) { return async_write(s, bufs, cancellation_slot{}); }
 
 #endif
 NEFORCE_END_NAMESPACE__

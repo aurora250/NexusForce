@@ -56,6 +56,23 @@ TEST(TaskCancellation, AwaitedChildInheritsCancellation) {
     EXPECT_EQ(sync_wait(move(parent)), 3);
 }
 
+TEST(TaskCancellation, AwaitedChildChainPropagatesCancel) {
+    cancellation_source src;
+    channel<int> gate(1);
+    auto body = [&]() -> task<result<int>> {
+        auto child = [&]() -> task<result<int>> { co_return co_await gate.async_read(); };
+        auto grandchild = [&]() -> task<result<int>> { co_return co_await child(); };
+        co_return co_await grandchild();
+    };
+    auto parent = body();
+    parent.set_cancellation_slot(src.signal().slot());
+    auto running = spawn(any_executor(make_inline_executor()), move(parent));
+    src.cancel();
+    const auto outcome = sync_wait(move(running));
+    ASSERT_FALSE(outcome);
+    EXPECT_EQ(outcome.error(), errc::operation_canceled);
+}
+
 TEST(TaskT, GetResult) {
     auto t = task_answer();
     EXPECT_EQ(t.get(), 42);

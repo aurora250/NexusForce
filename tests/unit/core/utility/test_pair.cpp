@@ -320,3 +320,36 @@ TEST(PairTupleAlias, TupleElementT) {
     EXPECT_TRUE((is_same_v<tuple_element_t<0, pair<int, double>>, int>) );
     EXPECT_TRUE((is_same_v<tuple_element_t<1, pair<int, double>>, double>) );
 }
+
+TEST(PairComparison, EqualPairsAreNotLess) {
+    pair<int, int> equal_a(1, 2);
+    pair<int, int> equal_b(1, 2);
+    EXPECT_FALSE(equal_a.less_than(equal_b));
+    EXPECT_FALSE(equal_a < equal_b);
+}
+
+TEST(PairComparison, EqualityShortCircuitAndReverseOrderCoverRemainingBranches) {
+    pair<int, int> base(1, 2);
+    pair<int, int> first_different(2, 2);
+    pair<int, int> second_different(1, 3);
+    pair<int, int> same(1, 2);
+    EXPECT_FALSE(base.equal_to(first_different));
+    EXPECT_FALSE(base.equal_to(second_different));
+    EXPECT_TRUE(base.equal_to(same));
+    EXPECT_FALSE(first_different < base);
+    EXPECT_FALSE(first_different.less_than(base));
+}
+
+TEST(PairConstruction, ConstLvaluesAndCopiesCoverConstructors) {
+    const int first = 1;
+    const double second = 2.0;
+    pair<int, double> copied(first, second);
+    EXPECT_EQ(copied.first, 1);
+    EXPECT_DOUBLE_EQ(copied.second, 2.0);
+    pair<int, double> defaulted;
+    EXPECT_EQ(defaulted.first, 0);
+    EXPECT_DOUBLE_EQ(defaulted.second, 0.0);
+    pair<int, double> copied_pair(copied);
+    pair<int, double> moved_pair(move(copied_pair));
+    EXPECT_EQ(moved_pair.first, 1);
+}

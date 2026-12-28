@@ -722,7 +722,7 @@ task<result<icmp_packet>> icmp_socket::async_receive_impl(ip_address target, con
     if (timeout <= milliseconds(0)) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
     const reactor* ctx = co_await inner::current_reactor{};

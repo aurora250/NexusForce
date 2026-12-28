@@ -503,3 +503,70 @@ TEST(ColorTest, Swap) {
     EXPECT_EQ(a.A(), 8);
     EXPECT_EQ(b.A(), 4);
 }
+
+TEST(ColorTest, ANSIConversionCoversEveryColorFamilyAndGrayBoundary) {
+    EXPECT_EQ(color(200, 150, 150).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(150, 200, 150).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(150, 150, 200).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(200, 200, 100).to_ansi_basic(false), 33);
+    EXPECT_EQ(color(200, 100, 200).to_ansi_basic(false), 35);
+    EXPECT_EQ(color(100, 200, 200).to_ansi_basic(false), 36);
+    EXPECT_EQ(color(64).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(192).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(255).to_ansi_basic(false), 37);
+    EXPECT_EQ(color(200, 200, 100).to_ansi_basic(true), 43);
+    EXPECT_EQ(color(200, 100, 200).to_ansi_basic(true), 45);
+    EXPECT_EQ(color(100, 200, 200).to_ansi_basic(true), 46);
+
+    EXPECT_EQ(color(4).to_ansi_256(), 16);
+    EXPECT_EQ(color(8, 8, 8).to_ansi_256(), 232);
+    EXPECT_EQ(color(115, 0, 0).to_ansi_256(), 52);
+    EXPECT_EQ(color(250).to_ansi_256(), 231);
+    EXPECT_EQ(color(248).to_ansi_256(), 255);
+    EXPECT_EQ(color(220, 128, 200).to_ansi_basic(false), 31);
+    EXPECT_EQ(color(220, 200, 128).to_ansi_basic(false), 31);
+    EXPECT_EQ(color(128, 220, 200).to_ansi_basic(false), 32);
+    EXPECT_EQ(color(200, 220, 128).to_ansi_basic(false), 32);
+    EXPECT_EQ(color(128, 200, 220).to_ansi_basic(false), 34);
+    EXPECT_EQ(color(200, 128, 220).to_ansi_basic(false), 34);
+    EXPECT_FALSE(color(1, 2, 3, 4) < color(1, 2, 3, 4));
+    EXPECT_EQ(color(0, 0, 0, 0).from_premultiplied().A(), 0);
+    const color from(0, 0, 0, 255);
+    const color to(100, 200, 50, 100);
+    EXPECT_TRUE(color_equal(color::lerp(from, to, -1.0), from));
+}
+
+TEST(ColorTest, StringConstructorsAndParseWithoutHashCoverBothLengths) {
+    color from_string(string("112233"));
+    EXPECT_EQ(from_string.R(), 0x11);
+    EXPECT_EQ(from_string.G(), 0x22);
+    EXPECT_EQ(from_string.B(), 0x33);
+    EXPECT_EQ(from_string.A(), 255);
+    color from_c_string("11223344");
+    EXPECT_EQ(from_c_string.R(), 0x11);
+    EXPECT_EQ(from_c_string.A(), 0x44);
+    color from_view(string_view("55667788"));
+    EXPECT_EQ(from_view.R(), 0x55);
+    EXPECT_EQ(from_view.A(), 0x88);
+}
+
+TEST(ColorTest, EqualityAndAnsiGuardsCoverComponentShortCircuit) {
+    const color base(1, 2, 3, 4);
+    EXPECT_FALSE(base == color(2, 2, 3, 4));
+    EXPECT_FALSE(base == color(1, 3, 3, 4));
+    EXPECT_FALSE(base == color(1, 2, 4, 4));
+    EXPECT_EQ(color(0, 0, 1).to_ansi_256(), 16);
+    EXPECT_EQ(color(255, 255, 254).to_ansi_256(), 231);
+}
+
+TEST(ColorTest, ToAnsiBasicTieChannelsCoverRemainingClassificationBranches) {
+    color red_green(200, 200, 100);
+    EXPECT_EQ(red_green.to_ansi_basic(false), 33);
+    EXPECT_EQ(red_green.to_ansi_basic(true), 43);
+    color red_blue(200, 100, 200);
+    EXPECT_EQ(red_blue.to_ansi_basic(false), 35);
+    EXPECT_EQ(red_blue.to_ansi_basic(true), 45);
+    color green_blue(100, 200, 200);
+    EXPECT_EQ(green_blue.to_ansi_basic(false), 36);
+    EXPECT_EQ(green_blue.to_ansi_basic(true), 46);
+}

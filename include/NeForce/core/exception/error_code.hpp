@@ -25,8 +25,12 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 class error_code : public icommon<error_code> {
 private:
-    int value_{0};                                       ///< 错误码值
-    const error_category* category_{&system_category()}; ///< 错误类别指针
+    int value_{0};                            ///< 错误码值
+    const error_category* category_{nullptr}; ///< 错误类别指针，空指针表示 system_category()
+
+    NEFORCE_NODISCARD const error_category* resolved_category() const noexcept {
+        return category_ != nullptr ? category_ : &system_category();
+    }
 
 public:
     /**
@@ -70,7 +74,7 @@ public:
      */
     void clear() noexcept {
         value_ = 0;
-        category_ = &system_category();
+        category_ = nullptr;
     }
 
     /**
@@ -89,21 +93,21 @@ public:
      * @brief 获取错误类别
      * @return 错误类别引用
      */
-    NEFORCE_NODISCARD const error_category& category() const noexcept { return *category_; }
+    NEFORCE_NODISCARD const error_category& category() const noexcept { return *resolved_category(); }
 
     /**
      * @brief 获取对应的默认错误条件
      * @return 错误条件
      */
     NEFORCE_NODISCARD error_condition default_error_condition() const noexcept {
-        return category_->default_error_condition(value_);
+        return resolved_category()->default_error_condition(value_);
     }
 
     /**
      * @brief 获取错误描述信息
      * @return 错误描述字符串
      */
-    NEFORCE_NODISCARD string message() const { return category_->message(value_); }
+    NEFORCE_NODISCARD string message() const { return resolved_category()->message(value_); }
 
     /**
      * @brief 布尔转换
@@ -112,13 +116,15 @@ public:
     explicit operator bool() const noexcept { return value_ != 0; }
 
     NEFORCE_NODISCARD bool equal_to(const error_code& rhs) const noexcept {
-        return category_ == rhs.category_ && value_ == rhs.value_;
+        return resolved_category() == rhs.resolved_category() && value_ == rhs.value_;
     }
     NEFORCE_NODISCARD bool less_than(const error_code& rhs) const noexcept {
-        if (*category_ < *rhs.category_) {
+        const auto* lhs_category = resolved_category();
+        const auto* rhs_category = rhs.resolved_category();
+        if (*lhs_category < *rhs_category) {
             return true;
         }
-        if (*rhs.category_ < *category_) {
+        if (*rhs_category < *lhs_category) {
             return false;
         }
         return value_ < rhs.value_;
@@ -130,7 +136,7 @@ public:
      * @return 等价返回true
      */
     NEFORCE_NODISCARD bool operator==(const error_condition& cond) const noexcept {
-        return category_->equivalent(value_, cond) || cond.category().equivalent(*this, cond.value());
+        return resolved_category()->equivalent(value_, cond) || cond.category().equivalent(*this, cond.value());
     }
 
     /**
@@ -140,7 +146,7 @@ public:
      */
     NEFORCE_NODISCARD bool operator!=(const error_condition& cond) const noexcept { return !(*this == cond); }
 
-    NEFORCE_NODISCARD size_t to_hash() const noexcept { return hash_combine_all(category_, value_); }
+    NEFORCE_NODISCARD size_t to_hash() const noexcept { return hash_combine_all(resolved_category(), value_); }
 };
 
 inline bool operator==(const error_code& lhs, const errc rhs) noexcept { return lhs == make_error_condition(rhs); }

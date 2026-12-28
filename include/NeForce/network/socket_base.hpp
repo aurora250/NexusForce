@@ -226,6 +226,12 @@ public:
     NEFORCE_NODISCARD bool is_nonblocking() const noexcept;
 
     /**
+     * @brief 确保 socket 处于非阻塞模式
+     * @return 已处于非阻塞模式或设置成功返回 true
+     */
+    bool ensure_nonblocking() noexcept { return nonblocking_ || set_nonblocking(true); }
+
+    /**
      * @brief 设置非阻塞模式
      * @param enable 是否启用
      * @return 设置成功返回 true

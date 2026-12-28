@@ -5,6 +5,7 @@
 #include <NeForce/core/numeric/random/secret.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <NeForce/network/socket_base.hpp>
+#include "core/async/execution/reactor_wait.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
 #    include <winsock2.h>
 #else
@@ -466,7 +467,7 @@ task<result<size_t>> smtp_socket::async_send_raw(reactor& ctx, const memory_view
         if (!socket_exception::is_would_block(error)) {
             co_return unexpected(error_code(error, error_category::system()));
         }
-        const auto ready = co_await ctx.async_wait(fd_, io_event::writable, slot);
+        const auto ready = co_await neforce::inner::reactor_wait_awaiter{&ctx, fd_, io_event::writable, slot};
         if (!ready) {
             co_return unexpected(ready.error());
         }
@@ -489,7 +490,7 @@ task<result<size_t>> smtp_socket::async_recv_raw(reactor& ctx, const memory_view
         if (!socket_exception::is_would_block(error)) {
             co_return unexpected(error_code(error, error_category::system()));
         }
-        const auto ready = co_await ctx.async_wait(fd_, io_event::readable, slot);
+        const auto ready = co_await neforce::inner::reactor_wait_awaiter{&ctx, fd_, io_event::readable, slot};
         if (!ready) {
             co_return unexpected(ready.error());
         }

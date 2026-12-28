@@ -40,6 +40,15 @@ TEST(ErrorCodeTest, AssignAndClear) {
     EXPECT_EQ(&ec.category(), &system_category());
 }
 
+TEST(ErrorCodeTest, DefaultEqualsExplicitSystemCategory) {
+    const error_code implicit;
+    const error_code explicit_code(0, system_category());
+    EXPECT_EQ(implicit, explicit_code);
+    EXPECT_FALSE(implicit.less_than(explicit_code));
+    EXPECT_FALSE(explicit_code.less_than(implicit));
+    EXPECT_EQ(implicit.to_hash(), explicit_code.to_hash());
+}
+
 TEST(ErrorCodeTest, BoolConversion) {
     EXPECT_FALSE(error_code());
     EXPECT_TRUE(error_code(1, generic_category()));

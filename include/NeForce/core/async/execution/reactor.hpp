@@ -39,7 +39,10 @@ class registered_buffer;
  * @{
  */
 
-/// @brief epoll 事件标志
+/**
+ * @enum epoll_event
+ * @brief epoll 事件标志
+ */
 enum class epoll_event : uint32_t {
     none = 0,
     in = 0x001,      ///< 监控可读事件

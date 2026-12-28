@@ -78,12 +78,11 @@ bool __platform_wait_until_impl(const platform_wait_t* addr, const platform_wait
         return false;
     }
 
-    const auto dur = timeout - now;
-    const auto sec = _NEFORCE time_cast<seconds>(dur);
-    const auto ns = _NEFORCE time_cast<nanoseconds>(dur - sec);
+    const auto sec = timeout.to_sec();
+    const auto ns = _NEFORCE time_cast<nanoseconds>(timeout - sec);
 
-    return _NEFORCE futex_wait_until(const_cast<void*>(static_cast<const void*>(addr)), old, true, sec.count(),
-                                     ns.count(), true);
+    return _NEFORCE futex_wait_until(const_cast<void*>(static_cast<const void*>(addr)), old, true,
+                                     sec.since_epoch().count(), ns.count(), true);
 }
 
 template <typename Clock, typename Dur>
@@ -259,7 +258,7 @@ public:
     template <typename T, typename Func, typename Clock, typename Dur>
     bool waiter_do_wait_until_v(T old, Func func, const time_point<Clock, Dur>& timeout) noexcept {
         platform_wait_t value = 0;
-        if (base_type::waiter_do_spin(old, _NEFORCE move(func), value, timed_backoff_spin_policy(timeout))) {
+        if (base_type::waiter_do_spin_v(old, _NEFORCE move(func), value, timed_backoff_spin_policy(timeout))) {
             return true;
         }
         return base_type::waiter_.do_wait_until(base_type::addr_, value, timeout);

@@ -31,3 +31,32 @@ TEST(CorePackagesTest, FractionAndNegativeExponentArePreserved) {
     const auto formatted = float64(-8.0).to_string();
     EXPECT_DOUBLE_EQ(float64::parse(formatted.view()).value(), -8.0);
 }
+
+TEST(CorePackagesTest, BooleanAliasesNegationAndStaticFormattingCoverEveryBranch) {
+    EXPECT_TRUE(boolean::parse("true").value());
+    EXPECT_TRUE(boolean::parse("Y").value());
+    EXPECT_FALSE(boolean::parse("false").value());
+    EXPECT_FALSE(boolean::parse("no").value());
+    EXPECT_FALSE(boolean::parse("N").value());
+    EXPECT_FALSE(!boolean(true));
+    EXPECT_TRUE(!boolean(false));
+    EXPECT_EQ(boolean::to_string(true), "true");
+    EXPECT_EQ(boolean::to_string(false), "false");
+}
+
+TEST(CorePackagesTest, IntegerWrapperTypesAndWideValuesCoverAllInstantiations) {
+    EXPECT_EQ(integer8::parse("-128").value(), -128);
+    EXPECT_EQ(integer16::parse("-32768").value(), -32768);
+    EXPECT_EQ(integer64::parse("-9223372036854775807").value(), -9223372036854775807LL);
+    EXPECT_EQ(uinteger8::parse("255").value(), 255u);
+    EXPECT_EQ(uinteger16::parse("65535").value(), 65535u);
+    EXPECT_EQ(uinteger32::parse("4294967295").value(), 4294967295u);
+
+    const auto wide = integer128::parse("-123456789012345678901234567890");
+    EXPECT_EQ(wide.to_string(), "-123456789012345678901234567890");
+    const auto unsigned_wide = uinteger128::parse("340282366920938463463374607431768211455");
+    EXPECT_EQ(unsigned_wide.to_string(), "340282366920938463463374607431768211455");
+    EXPECT_EQ(integer128(string("-1")).to_string(), "-1");
+    EXPECT_EQ(uinteger128(string("1")).to_string(), "1");
+    EXPECT_FALSE(float64::to_string(1.5).empty());
+}

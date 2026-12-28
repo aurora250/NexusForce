@@ -190,6 +190,20 @@ public:
     task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot = {}) override;
 
     /**
+     * @brief 尝试非阻塞读取一次
+     * @param buffer 接收缓冲区
+     * @return 读取字节数，operation_would_block 表示需要等待可读
+     */
+    result<size_t> try_read_some(memory_view<char> buffer) override;
+
+    /**
+     * @brief 尝试非阻塞写入一次
+     * @param buffer 发送缓冲区
+     * @return 写入字节数，operation_would_block 表示需要等待可写
+     */
+    result<size_t> try_write_some(memory_view<const char> buffer) override;
+
+    /**
      * @brief 从注册缓冲槽读取
      * @param buffer 注册缓冲区
      * @param slot 取消槽

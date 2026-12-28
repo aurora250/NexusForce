@@ -185,3 +185,17 @@ TEST(UuidTest, CopyAndAssignment) {
     c = a;
     EXPECT_EQ(a.to_hash(), c.to_hash());
 }
+
+TEST(UuidTest, RejectsInvalidCharactersInCompactForm) {
+    EXPECT_THROW(uuid("00112233445566778899aabbccddeefg"), value_exception);
+}
+
+TEST(UuidTest, CompactByteFormAndEveryHyphenPositionAreValidated) {
+    const uuid compact("0123456789ABCDEF");
+    EXPECT_EQ(compact.bytes()[0], static_cast<byte_t>('0'));
+    EXPECT_EQ(compact.bytes()[15], static_cast<byte_t>('F'));
+    EXPECT_THROW(uuid("00112233x4455-6677-8899-aabbccddeeff"), value_exception);
+    EXPECT_THROW(uuid("00112233-4455x6677-8899-aabbccddeeff"), value_exception);
+    EXPECT_THROW(uuid("00112233-4455-6677x8899-aabbccddeeff"), value_exception);
+    EXPECT_THROW(uuid("00112233-4455-6677-8899xaabbccddeeff"), value_exception);
+}

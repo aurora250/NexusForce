@@ -1,4 +1,5 @@
 #include <NeForce/network/tcp/tcp_socket.hpp>
+#include "core/async/execution/reactor_wait.hpp"
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <cerrno>
 #    include <fcntl.h>
@@ -304,7 +305,7 @@ task<result<void>> tcp_socket::async_connect(ip_address endpoint, cancellation_s
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
@@ -336,7 +337,7 @@ task<result<size_t>> tcp_socket::async_read_some(memory_view<char> buffer, cance
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
@@ -352,7 +353,7 @@ task<result<size_t>> tcp_socket::async_read_some(memory_view<char> buffer, cance
     bool waited = false;
     while (true) {
         if (waited) {
-            const auto ready = co_await ctx->async_wait(native_handle(), io_event::readable, slot);
+            const auto ready = co_await inner::reactor_wait_awaiter{ctx, native_handle(), io_event::readable, slot};
             if (!ready) {
                 co_return unexpected(ready.error());
             }
@@ -386,7 +387,7 @@ task<result<size_t>> tcp_socket::async_write_some(memory_view<const char> buffer
     if (ctx == nullptr) {
         co_return unexpected(make_error_code(async_error::no_running_executor));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 
@@ -402,7 +403,7 @@ task<result<size_t>> tcp_socket::async_write_some(memory_view<const char> buffer
     bool waited = false;
     while (true) {
         if (waited) {
-            const auto ready = co_await ctx->async_wait(native_handle(), io_event::writable, slot);
+            const auto ready = co_await inner::reactor_wait_awaiter{ctx, native_handle(), io_event::writable, slot};
             if (!ready) {
                 co_return unexpected(ready.error());
             }
@@ -431,6 +432,62 @@ task<result<size_t>> tcp_socket::async_write_some(memory_view<const char> buffer
     }
 }
 
+result<size_t> tcp_socket::try_read_some(memory_view<char> buffer) {
+    if (!is_open()) {
+        return unexpected(make_error_code(errc::bad_file_descriptor));
+    }
+    if (buffer.empty()) {
+        return 0;
+    }
+    if (!ensure_nonblocking()) {
+        return unexpected(make_error_code(errc::invalid_argument));
+    }
+
+    const ssize_t received = ::recv(fd_, buffer.data(), static_cast<int>(buffer.size()), 0);
+    if (received >= 0) {
+        return static_cast<size_t>(received);
+    }
+
+    const int error = network_exception::last_error().value();
+    if (socket_exception::is_would_block(error)) {
+        return unexpected(make_error_code(errc::operation_would_block));
+    }
+    return unexpected(error_code(error, error_category::system()));
+}
+
+result<size_t> tcp_socket::try_write_some(memory_view<const char> buffer) {
+    if (!is_open()) {
+        return unexpected(make_error_code(errc::bad_file_descriptor));
+    }
+    if (buffer.empty()) {
+        return 0;
+    }
+    if (!ensure_nonblocking()) {
+        return unexpected(make_error_code(errc::invalid_argument));
+    }
+
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+    const int sent = ::send(static_cast<SOCKET>(fd_), buffer.data(), static_cast<int>(buffer.size()), 0);
+#    else
+    const ssize_t sent = ::send(fd_, buffer.data(), buffer.size(),
+#        ifdef NEFORCE_PLATFORM_LINUX
+                                MSG_NOSIGNAL
+#        else
+                                0
+#        endif
+    );
+#    endif
+    if (sent >= 0) {
+        return static_cast<size_t>(sent);
+    }
+
+    const int error = network_exception::last_error().value();
+    if (socket_exception::is_would_block(error)) {
+        return unexpected(make_error_code(errc::operation_would_block));
+    }
+    return unexpected(error_code(error, error_category::system()));
+}
+
 task<result<size_t>> tcp_socket::read_into(registered_buffer& buffer, cancellation_slot slot) {
     if (!is_open()) {
         co_return unexpected(make_error_code(errc::bad_file_descriptor));
@@ -449,7 +506,7 @@ task<result<size_t>> tcp_socket::read_into(registered_buffer& buffer, cancellati
     if (ctx->kind() != reactor::backend::completion || !ctx->has_registered_buffers()) {
         co_return co_await async_read_some(buffer.bytes(), move(slot));
     }
-    if (!is_nonblocking() && !set_nonblocking(true)) {
+    if (!ensure_nonblocking()) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
 

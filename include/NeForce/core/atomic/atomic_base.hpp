@@ -1152,7 +1152,7 @@ template <typename T>
 NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_load_any(const T* ptr, memory_order mo) noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
     alignas(T) byte_t buffer[sizeof(T)];
-    T* dest = reinterpret_cast<remove_volatile_t<T>*>(buffer);
+    auto* dest = reinterpret_cast<remove_volatile_t<T>*>(buffer);
     __atomic_load(ptr, dest, static_cast<int32_t>(mo));
     return *dest;
 #else
@@ -1181,7 +1181,7 @@ NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_exchange_any(T* ptr, re
                                                                       memory_order mo) noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
     alignas(T) byte_t buffer[sizeof(T)];
-    T* dest = reinterpret_cast<remove_volatile_t<T>*>(buffer);
+    auto* dest = reinterpret_cast<remove_volatile_t<T>*>(buffer);
     __atomic_exchange(ptr, _NEFORCE addressof(desired), dest, static_cast<int32_t>(mo));
     return *dest;
 #else
@@ -1202,7 +1202,7 @@ NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_exchange_any(T* ptr, re
  * @return 添加前的值
  */
 template <typename T>
-T atomic_fetch_add_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_fetch_add_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1220,7 +1220,7 @@ T atomic_fetch_add_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noex
  * @return 减去前的值
  */
 template <typename T>
-T atomic_fetch_sub_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_fetch_sub_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1238,7 +1238,7 @@ T atomic_fetch_sub_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noex
  * @return 添加后的值
  */
 template <typename T>
-T atomic_add_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_add_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1256,7 +1256,7 @@ T atomic_add_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noex
  * @return 减去后的值
  */
 template <typename T>
-T atomic_sub_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_sub_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -2354,8 +2354,8 @@ public:
     NEFORCE_ALWAYS_INLINE_INLINE value_type fetch_add(const ptrdiff_t dest,
                                                       const memory_order mo = memory_order_seq_cst) volatile noexcept {
         const auto byte_offset = static_cast<uintptr_t>(dest * static_cast<ptrdiff_t>(sizeof(T)));
-        uintptr_t old_val =
-                _NEFORCE atomic_fetch_add_any(reinterpret_cast<uintptr_t*>(_NEFORCE addressof(ptr_)), byte_offset, mo);
+        uintptr_t old_val = _NEFORCE atomic_fetch_add_any(
+                reinterpret_cast<uintptr_t*>(const_cast<value_type*>(_NEFORCE addressof(ptr_))), byte_offset, mo);
         return reinterpret_cast<value_type>(old_val);
     }
 
@@ -2379,8 +2379,8 @@ public:
     NEFORCE_ALWAYS_INLINE_INLINE value_type fetch_sub(const ptrdiff_t dest,
                                                       const memory_order mo = memory_order_seq_cst) volatile noexcept {
         const auto byte_offset = static_cast<uintptr_t>(dest * static_cast<ptrdiff_t>(sizeof(T)));
-        uintptr_t old_val =
-                _NEFORCE atomic_fetch_sub_any(reinterpret_cast<uintptr_t*>(_NEFORCE addressof(ptr_)), byte_offset, mo);
+        uintptr_t old_val = _NEFORCE atomic_fetch_sub_any(
+                reinterpret_cast<uintptr_t*>(const_cast<value_type*>(_NEFORCE addressof(ptr_))), byte_offset, mo);
         return reinterpret_cast<value_type>(old_val);
     }
 };
@@ -2680,7 +2680,7 @@ public:
      */
     explicit constexpr atomic_ref_base(T& value) :
     ptr_(_NEFORCE addressof(value)) {
-        NEFORCE_CONSTEXPR_ASSERT((static_cast<uintptr_t>(ptr_) % required_alignment) == 0);
+        NEFORCE_CONSTEXPR_ASSERT((reinterpret_cast<uintptr_t>(ptr_) % required_alignment) == 0);
     }
 
     atomic_ref_base(const atomic_ref_base&) noexcept = default;
@@ -2745,7 +2745,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_weak(T& expected, T desire, const memory_order success, const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), success,
+                                                failure);
     }
 
     /**
@@ -2758,7 +2759,8 @@ public:
      */
     bool compare_exchange_strong(T& expected, T desire, const memory_order success,
                                  const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire),
+                                                  success, failure);
     }
 
     /**
@@ -2769,7 +2771,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_weak(T& expected, T desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                cmpexch_failure_order(mo));
     }
 
     /**
@@ -2780,7 +2783,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_strong(T& expected, T desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                  cmpexch_failure_order(mo));
     }
 
     /**
@@ -3016,48 +3020,58 @@ public:
      * @brief 前置递增运算符
      * @return 递增后的值
      */
-    value_type operator++() noexcept { return _NEFORCE atomic_add_fetch(ptr_, value_type(1)); }
+    value_type operator++() noexcept { return _NEFORCE atomic_add_fetch(ptr_, value_type(1), memory_order_seq_cst); }
 
     /**
      * @brief 前置递减运算符
      * @return 递减后的值
      */
-    value_type operator--() noexcept { return _NEFORCE atomic_sub_fetch(ptr_, value_type(1)); }
+    value_type operator--() noexcept { return _NEFORCE atomic_sub_fetch(ptr_, value_type(1), memory_order_seq_cst); }
 
     /**
      * @brief 加法赋值运算符
      * @param value 要加的值
      * @return 加法后的值
      */
-    value_type operator+=(value_type value) noexcept { return _NEFORCE atomic_add_fetch(ptr_, value); }
+    value_type operator+=(value_type value) noexcept {
+        return _NEFORCE atomic_add_fetch(ptr_, value, memory_order_seq_cst);
+    }
 
     /**
      * @brief 减法赋值运算符
      * @param value 要减的值
      * @return 减法后的值
      */
-    value_type operator-=(value_type value) noexcept { return _NEFORCE atomic_sub_fetch(ptr_, value); }
+    value_type operator-=(value_type value) noexcept {
+        return _NEFORCE atomic_sub_fetch(ptr_, value, memory_order_seq_cst);
+    }
 
     /**
      * @brief 位与赋值运算符
      * @param value 要进行与操作的值
      * @return 与操作后的值
      */
-    value_type operator&=(value_type value) noexcept { return _NEFORCE atomic_and_fetch(ptr_, value); }
+    value_type operator&=(value_type value) noexcept {
+        return _NEFORCE atomic_and_fetch(ptr_, value, memory_order_seq_cst);
+    }
 
     /**
      * @brief 位或赋值运算符
      * @param value 要进行或操作的值
      * @return 或操作后的值
      */
-    value_type operator|=(value_type value) noexcept { return _NEFORCE atomic_or_fetch(ptr_, value); }
+    value_type operator|=(value_type value) noexcept {
+        return _NEFORCE atomic_or_fetch(ptr_, value, memory_order_seq_cst);
+    }
 
     /**
      * @brief 位异或赋值运算符
      * @param value 要进行异或操作的值
      * @return 异或操作后的值
      */
-    value_type operator^=(value_type value) noexcept { return _NEFORCE atomic_xor_fetch(ptr_, value); }
+    value_type operator^=(value_type value) noexcept {
+        return _NEFORCE atomic_xor_fetch(ptr_, value, memory_order_seq_cst);
+    }
 };
 
 /**
@@ -3088,7 +3102,7 @@ public:
      */
     explicit constexpr atomic_ref_base(Float& value) :
     ptr_(&value) {
-        NEFORCE_CONSTEXPR_ASSERT((static_cast<uintptr_t>(ptr_) % required_alignment) == 0);
+        NEFORCE_CONSTEXPR_ASSERT((reinterpret_cast<uintptr_t>(ptr_) % required_alignment) == 0);
     }
 
     /**
@@ -3153,7 +3167,8 @@ public:
      */
     bool compare_exchange_weak(Float& expected, Float desire, const memory_order success,
                                const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), success,
+                                                failure);
     }
 
     /**
@@ -3166,7 +3181,8 @@ public:
      */
     bool compare_exchange_strong(Float& expected, Float desire, const memory_order success,
                                  const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire),
+                                                  success, failure);
     }
 
     /**
@@ -3177,7 +3193,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_weak(Float& expected, Float desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                cmpexch_failure_order(mo));
     }
 
     /**
@@ -3188,7 +3205,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_strong(Float& expected, Float desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                  cmpexch_failure_order(mo));
     }
 
     /**
@@ -3287,7 +3305,7 @@ public:
      */
     explicit constexpr atomic_ref_base(T*& value) :
     ptr_(_NEFORCE addressof(value)) {
-        NEFORCE_CONSTEXPR_ASSERT((static_cast<uintptr_t>(ptr_) % required_alignment) == 0);
+        NEFORCE_CONSTEXPR_ASSERT((reinterpret_cast<uintptr_t>(ptr_) % required_alignment) == 0);
     }
 
     /**
@@ -3350,7 +3368,8 @@ public:
      */
     bool compare_exchange_weak(T*& expected, T* desire, const memory_order success,
                                const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), success,
+                                                failure);
     }
 
     /**
@@ -3363,7 +3382,8 @@ public:
      */
     bool compare_exchange_strong(T*& expected, T* desire, const memory_order success,
                                  const memory_order failure) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, success, failure);
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire),
+                                                  success, failure);
     }
 
     /**
@@ -3374,7 +3394,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_weak(T*& expected, T* desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_weak_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_weak_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                cmpexch_failure_order(mo));
     }
 
     /**
@@ -3385,7 +3406,8 @@ public:
      * @return 是否交换成功
      */
     bool compare_exchange_strong(T*& expected, T* desire, const memory_order mo = memory_order_seq_cst) noexcept {
-        return _NEFORCE atomic_cmpexch_strong_any(ptr_, expected, desire, mo, cmpexch_failure_order(mo));
+        return _NEFORCE atomic_cmpexch_strong_any(ptr_, _NEFORCE addressof(expected), _NEFORCE addressof(desire), mo,
+                                                  cmpexch_failure_order(mo));
     }
 
     /**

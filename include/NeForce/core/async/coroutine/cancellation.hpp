@@ -358,13 +358,13 @@ public:
      * @brief 检查是否已取消
      * @return 已取消返回 true
      */
-    NEFORCE_NODISCARD bool is_cancelled() const noexcept { return parent_.is_cancelled(); }
+    NEFORCE_NODISCARD bool is_cancelled() const noexcept { return parent_.is_cancelled() || source_.is_cancelled(); }
 
     /**
      * @brief 获取取消原因
      * @return 已取消时返回取消原因，否则返回空错误码
      */
-    NEFORCE_NODISCARD error_code reason() const { return parent_.reason(); }
+    NEFORCE_NODISCARD error_code reason() const { return parent_.is_cancelled() ? parent_.reason() : source_.reason(); }
 };
 
 /** @} */ // Cancellation

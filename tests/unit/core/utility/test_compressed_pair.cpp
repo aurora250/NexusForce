@@ -47,3 +47,33 @@ TEST(CoreCompressedPairTest, MoveTransfersUniquePayload) {
     ASSERT_TRUE(destination.value);
     EXPECT_EQ(*destination.value, -7);
 }
+
+TEST(CoreCompressedPairTest, LessThanCoversEqualValuesAndEqualBases) {
+    using empty_pair = compressed_pair<empty_base, int>;
+    empty_pair first(default_construct_tag{}, 5);
+    empty_pair same(default_construct_tag{}, 5);
+    empty_pair greater(default_construct_tag{}, 7);
+    EXPECT_FALSE(first.less_than(same));
+    EXPECT_TRUE(first.less_than(greater));
+
+    using stateful_pair = compressed_pair<int, int>;
+    stateful_pair a(exact_arg_construct_tag{}, 1, 2);
+    stateful_pair b(exact_arg_construct_tag{}, 1, 3);
+    stateful_pair c(exact_arg_construct_tag{}, 1, 2);
+    stateful_pair d(exact_arg_construct_tag{}, 1, 1);
+    EXPECT_TRUE(a.less_than(b));
+    EXPECT_FALSE(a.less_than(c));
+    EXPECT_FALSE(b.less_than(a));
+    EXPECT_FALSE(a.less_than(d));
+    EXPECT_TRUE(d.less_than(a));
+}
+
+TEST(CoreCompressedPairTest, EqualityAndOrderingCoverBaseDifferences) {
+    using stateful_pair = compressed_pair<int, int>;
+    stateful_pair value(exact_arg_construct_tag{}, 1, 2);
+    stateful_pair same_base(exact_arg_construct_tag{}, 1, 3);
+    stateful_pair other_base(exact_arg_construct_tag{}, 2, 2);
+    EXPECT_FALSE(value.equal_to(same_base));
+    EXPECT_FALSE(value.equal_to(other_base));
+    EXPECT_FALSE(other_base.less_than(value));
+}

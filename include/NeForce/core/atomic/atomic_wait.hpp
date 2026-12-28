@@ -53,15 +53,18 @@ template <typename Pred, typename Spin = default_spin_policy>
 bool atomic_spin(Pred& pred, Spin spin = Spin{}) noexcept {
     constexpr auto atomic_spin_count = 16;
     constexpr auto atomic_spin_count_relax = 12;
-    for (auto idx = 0; idx < atomic_spin_count; ++idx) {
+    for (auto idx = 0; idx < atomic_spin_count_relax; ++idx) {
         if (pred()) {
             return true;
         }
-        if (idx < atomic_spin_count_relax) {
-            this_thread::relax();
-        } else {
-            this_thread::yield();
+        this_thread::relax();
+    }
+
+    for (auto idx = atomic_spin_count_relax; idx < atomic_spin_count; ++idx) {
+        if (pred()) {
+            return true;
         }
+        this_thread::yield();
     }
 
     while (spin()) {

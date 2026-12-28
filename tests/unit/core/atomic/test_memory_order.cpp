@@ -11,4 +11,6 @@ TEST(AtomicMemoryOrderTest, FailureOrderingDropsReleaseSemantics) {
     }
     EXPECT_FALSE(is_valid_cmpexch_failure_order(memory_order_release));
     EXPECT_FALSE(is_valid_cmpexch_failure_order(memory_order_acq_rel));
+    EXPECT_EQ(cmpexch_failure_order(memory_order_acq_rel), memory_order_acquire);
+    EXPECT_EQ(cmpexch_failure_order(memory_order_release), memory_order_relaxed);
 }

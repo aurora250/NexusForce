@@ -14,6 +14,10 @@
 #include "NeForce/core/async/execution/any_executor.hpp"
 #include "NeForce/core/exception/system_exception.hpp"
 #include "NeForce/core/exception/exception_ptr.hpp"
+#include "NeForce/core/memory/shared_ptr.hpp"
+#include "NeForce/core/sync/futex.hpp"
+#include "NeForce/core/thread/this_thread.hpp"
+#include "NeForce/core/time/clocks.hpp"
 #include "NeForce/core/utility/optional.hpp"
 #include "NeForce/core/utility/expected.hpp"
 #include "NeForce/core/utility/tuple.hpp"
@@ -168,6 +172,7 @@ result<T> try_sync_wait(task<T> t, milliseconds timeout);
 
 /// @cond
 NEFORCE_BEGIN_INNER__
+
 struct task_state {
     atomic<bool> started_{false};
     atomic<bool> completed_{false};
@@ -176,14 +181,116 @@ struct task_state {
     bool finishing_{false};
     any_executor executor_;
     work_handle work_;
-    mutex m_;
-    condition_variable cv_;
+    atomic<platform_wait_t> lock_{0};
+    atomic<platform_wait_t> wait_word_{0};
     exception_ptr exception_;
     coroutine_handle<> continuation_;
     task_state* next_completion_{nullptr};
     coroutine_handle<> frame_{nullptr};
     bool destroy_on_completion_{false};
+
+    void lock() noexcept {
+        platform_wait_t expected = 0;
+        for (int round = 0; round < 128; ++round) {
+            if (lock_.compare_exchange_weak(expected, 1, memory_order_acquire, memory_order_relaxed)) {
+                return;
+            }
+            expected = 0;
+            this_thread::relax();
+        }
+        while (lock_.exchange(2, memory_order_acquire) != 0) {
+            futex_wait(&lock_, 2);
+        }
+    }
+
+    void unlock() noexcept {
+        if (lock_.exchange(0, memory_order_release) == 2) {
+            futex_notify(&lock_, true);
+        }
+    }
+
+    void complete_locked() noexcept {
+        completed_.store(true, memory_order_seq_cst);
+        if (has_waiter_.load(memory_order_seq_cst)) {
+            wait_word_.fetch_add(1, memory_order_seq_cst);
+            futex_notify(&wait_word_, true);
+        }
+    }
+
+    void wait_completed() noexcept {
+        for (;;) {
+            lock();
+            if (completed_.load(memory_order_acquire)) {
+                unlock();
+                return;
+            }
+            const auto word = wait_word_.load(memory_order_relaxed);
+            has_waiter_.store(true, memory_order_seq_cst);
+            unlock();
+            futex_wait(&wait_word_, word);
+        }
+    }
+
+    NEFORCE_NODISCARD bool wait_completed_until(const steady_clock::time_point deadline) noexcept {
+        for (;;) {
+            lock();
+            if (completed_.load(memory_order_acquire)) {
+                unlock();
+                return true;
+            }
+            const auto word = wait_word_.load(memory_order_relaxed);
+            has_waiter_.store(true, memory_order_seq_cst);
+            unlock();
+            if (steady_clock::now() >= deadline) {
+                return completed_.load(memory_order_acquire);
+            }
+            const auto target = deadline.since_epoch().count();
+            futex_wait_until(&wait_word_, word, true, target / 1000000000LL, target % 1000000000LL, true);
+        }
+    }
 };
+
+struct task_cancellation {
+    mutable shared_ptr<cancellation_state> state_;
+
+    NEFORCE_NODISCARD bool empty() const noexcept { return state_ == nullptr; }
+
+    NEFORCE_NODISCARD shared_ptr<cancellation_state>& ensure() const {
+        if (state_ == nullptr) {
+            state_ = make_shared<cancellation_state>();
+        }
+        return state_;
+    }
+
+    NEFORCE_NODISCARD cancellation_slot make_slot() const { return ensure()->signal().slot(); }
+
+    void bind(cancellation_slot slot) {
+        if (!slot.has_slot()) {
+            if (state_ != nullptr) {
+                state_->bind(cancellation_slot{});
+            }
+            return;
+        }
+        ensure()->bind(move(slot));
+    }
+
+    void adopt(const shared_ptr<cancellation_state>& state) noexcept { state_ = state; }
+
+    NEFORCE_NODISCARD cancellation_slot parent_slot() const noexcept {
+        return state_ != nullptr ? state_->slot() : cancellation_slot{};
+    }
+
+    NEFORCE_NODISCARD bool is_cancelled() const noexcept { return state_ != nullptr && state_->is_cancelled(); }
+
+    NEFORCE_NODISCARD error_code reason() const { return state_ != nullptr ? state_->reason() : error_code{}; }
+
+    void cancel(const error_code reason) {
+        if (state_ != nullptr) {
+            state_->source().cancel(reason);
+        }
+    }
+};
+
 
 inline task_state*& completion_queue() noexcept {
     thread_local task_state* head = nullptr;
@@ -221,11 +328,9 @@ inline completion_sink run_completion_sink() {
             {
                 // Publish after the finished frame is suspended; the owner may destroy it
                 // as soon as the lock is released, so nothing below may touch it again.
-                unique_lock<mutex> guard(state->m_);
-                state->completed_.store(true, memory_order_seq_cst);
-                if (state->has_waiter_.load(memory_order_seq_cst)) {
-                    state->cv_.notify_all();
-                }
+                state->lock();
+                state->complete_locked();
+                state->unlock();
             }
             if (destroy) {
                 frame.destroy();
@@ -262,29 +367,26 @@ struct task_final_awaiter {
         state.work_.reset();
         coroutine_handle<> continuation{nullptr};
         bool deferred = false;
-        {
-            unique_lock<mutex> guard(state.m_);
-            if (state.continuation_ != nullptr) {
-                state.completed_.store(true, memory_order_seq_cst);
-                if (state.has_waiter_.load(memory_order_seq_cst)) {
-                    state.cv_.notify_all();
-                }
-                continuation = state.continuation_;
-                state.continuation_ = nullptr;
-            } else {
-                state.finishing_ = true;
-                state.frame_ = handle;
-                state.destroy_on_completion_ = state.detached_.load(memory_order_seq_cst);
-                state.next_completion_ = completion_queue();
-                completion_queue() = &state;
-                deferred = true;
-            }
+        state.lock();
+        if (state.continuation_ != nullptr) {
+            state.complete_locked();
+            continuation = state.continuation_;
+            state.continuation_ = nullptr;
+        } else {
+            state.finishing_ = true;
+            state.frame_ = handle;
+            state.destroy_on_completion_ = state.detached_.load(memory_order_seq_cst);
+            state.next_completion_ = completion_queue();
+            completion_queue() = &state;
+            deferred = true;
         }
+        state.unlock();
         return deferred ? completion_sink_handle() : continuation;
     }
 
     void await_resume() noexcept {}
 };
+
 NEFORCE_END_INNER__
 /// @endcond
 
@@ -304,9 +406,9 @@ public:
     struct promise_type : coroutine_frame_alloc {
         using value_type = T; ///< 结果类型别名
 
-        inner::task_state state_;   ///< 共享状态
-        optional<T> result_;        ///< 结果值
-        cancellation_state cancel_; ///< 取消状态
+        inner::task_state state_;         ///< 共享状态
+        optional<T> result_;              ///< 结果值
+        inner::task_cancellation cancel_; ///< 取消状态
 
         task get_return_object() { return task{coroutine_handle<promise_type>::from_promise(*this)}; }
 
@@ -324,22 +426,28 @@ public:
 
         NEFORCE_NODISCARD error_code cancellation_reason() const { return cancel_.reason(); }
 
-        NEFORCE_NODISCARD cancellation_slot get_cancellation_slot() const noexcept { return cancel_.slot(); }
+        NEFORCE_NODISCARD cancellation_slot get_cancellation_slot() const noexcept { return cancel_.parent_slot(); }
 
         NEFORCE_NODISCARD any_executor get_executor() const noexcept { return state_.executor_; }
 
-        NEFORCE_NODISCARD cancellation_slot make_cancellation_slot() const { return cancel_.signal().slot(); }
+        NEFORCE_NODISCARD cancellation_slot make_cancellation_slot() const { return cancel_.make_slot(); }
 
         template <typename U>
         auto await_transform(task<U>& child) {
-            child.bind_cancellation(cancel_.signal().slot());
+            auto& parent_state = cancel_.ensure();
+            if (!child.adopt_cancellation(parent_state)) {
+                child.bind_cancellation(parent_state->signal().slot());
+            }
             child.inherit_executor(state_.executor_);
             return child.operator co_await();
         }
 
         template <typename U>
         auto await_transform(task<U>&& child) {
-            child.bind_cancellation(cancel_.signal().slot());
+            auto& parent_state = cancel_.ensure();
+            if (!child.adopt_cancellation(parent_state)) {
+                child.bind_cancellation(parent_state->signal().slot());
+            }
             child.inherit_executor(state_.executor_);
             return child.operator co_await();
         }
@@ -361,17 +469,19 @@ public:
 
         bool await_suspend(coroutine_handle<> continuation) noexcept {
             auto& state = handle_.promise().state_;
-            unique_lock<mutex> guard(state.m_);
+            state.lock();
             if (state.completed_.load(memory_order_seq_cst)) {
+                state.unlock();
                 return false;
             }
             if (state.finishing_) {
                 state.has_waiter_.store(true, memory_order_seq_cst);
-                state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
+                state.unlock();
+                state.wait_completed();
                 return false;
             }
-            state.has_waiter_.store(true, memory_order_seq_cst);
             state.continuation_ = continuation;
+            state.unlock();
             return true;
         }
 
@@ -477,6 +587,7 @@ public:
      */
     void resume() {
         if (handle_ && !done()) {
+            handle_.promise().cancel_.ensure();
             handle_.resume();
         }
     }
@@ -495,6 +606,7 @@ public:
         bool expected = false;
         static_cast<void>(
                 handle_.promise().state_.started_.compare_exchange_strong(expected, true, memory_order_acq_rel));
+        handle_.promise().cancel_.ensure();
         while (!done()) {
             handle_.resume();
         }
@@ -554,10 +666,23 @@ private:
             auto& state = handle.promise().state_;
             bool expected = false;
             if (state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
+                handle.promise().cancel_.ensure();
                 handle.resume();
             }
         }
         return awaiter{handle};
+    }
+
+    NEFORCE_NODISCARD bool adopt_cancellation(const shared_ptr<cancellation_state>& state) noexcept {
+        if (!handle_) {
+            return false;
+        }
+        auto& promise = handle_.promise();
+        if (promise.state_.started_.load(memory_order_acquire) || !promise.cancel_.empty()) {
+            return false;
+        }
+        promise.cancel_.adopt(state);
+        return true;
     }
 
     void bind_cancellation(cancellation_slot slot) {
@@ -589,12 +714,13 @@ private:
 
     T wait_result() {
         auto& state = handle_.promise().state_;
-        {
-            unique_lock<mutex> guard(state.m_);
-            if (!state.completed_.load(memory_order_seq_cst)) {
-                state.has_waiter_.store(true, memory_order_seq_cst);
-                state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
-            }
+        state.lock();
+        if (!state.completed_.load(memory_order_seq_cst)) {
+            state.has_waiter_.store(true, memory_order_seq_cst);
+            state.unlock();
+            state.wait_completed();
+        } else {
+            state.unlock();
         }
         return take_result();
     }
@@ -611,21 +737,24 @@ private:
         }
 
         bool cancel_now = false;
-        {
-            unique_lock<mutex> guard(state.m_);
-            if (!state.completed_.load(memory_order_seq_cst)) {
-                if (state.finishing_) {
-                    state.has_waiter_.store(true, memory_order_seq_cst);
-                    state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
-                } else {
-                    state.detached_.store(true, memory_order_release);
-                    cancel_now = cancel_started;
-                }
+        bool wait_completion = false;
+        state.lock();
+        if (!state.completed_.load(memory_order_seq_cst)) {
+            if (state.finishing_) {
+                state.has_waiter_.store(true, memory_order_seq_cst);
+                wait_completion = true;
+            } else {
+                state.detached_.store(true, memory_order_release);
+                cancel_now = cancel_started;
             }
+        }
+        state.unlock();
+        if (wait_completion) {
+            state.wait_completed();
         }
 
         if (cancel_now) {
-            handle.promise().cancel_.source().cancel(make_cancellation_error());
+            handle.promise().cancel_.cancel(make_cancellation_error());
             return;
         }
         if (!state.completed_.load(memory_order_seq_cst)) {
@@ -647,8 +776,8 @@ public:
     struct promise_type : coroutine_frame_alloc {
         using value_type = void; ///< 结果类型别名
 
-        inner::task_state state_;   ///< 共享状态
-        cancellation_state cancel_; ///< 取消状态
+        inner::task_state state_;         ///< 共享状态
+        inner::task_cancellation cancel_; ///< 取消状态
 
         task get_return_object() { return task{coroutine_handle<promise_type>::from_promise(*this)}; }
 
@@ -666,22 +795,28 @@ public:
 
         NEFORCE_NODISCARD error_code cancellation_reason() const { return cancel_.reason(); }
 
-        NEFORCE_NODISCARD cancellation_slot get_cancellation_slot() const noexcept { return cancel_.slot(); }
+        NEFORCE_NODISCARD cancellation_slot get_cancellation_slot() const noexcept { return cancel_.parent_slot(); }
 
         NEFORCE_NODISCARD any_executor get_executor() const noexcept { return state_.executor_; }
 
-        NEFORCE_NODISCARD cancellation_slot make_cancellation_slot() const { return cancel_.signal().slot(); }
+        NEFORCE_NODISCARD cancellation_slot make_cancellation_slot() const { return cancel_.make_slot(); }
 
         template <typename U>
         auto await_transform(task<U>& child) {
-            child.bind_cancellation(cancel_.signal().slot());
+            auto& parent_state = cancel_.ensure();
+            if (!child.adopt_cancellation(parent_state)) {
+                child.bind_cancellation(parent_state->signal().slot());
+            }
             child.inherit_executor(state_.executor_);
             return child.operator co_await();
         }
 
         template <typename U>
         auto await_transform(task<U>&& child) {
-            child.bind_cancellation(cancel_.signal().slot());
+            auto& parent_state = cancel_.ensure();
+            if (!child.adopt_cancellation(parent_state)) {
+                child.bind_cancellation(parent_state->signal().slot());
+            }
             child.inherit_executor(state_.executor_);
             return child.operator co_await();
         }
@@ -699,17 +834,19 @@ public:
 
         bool await_suspend(coroutine_handle<> continuation) noexcept {
             auto& state = handle_.promise().state_;
-            unique_lock<mutex> guard(state.m_);
+            state.lock();
             if (state.completed_.load(memory_order_seq_cst)) {
+                state.unlock();
                 return false;
             }
             if (state.finishing_) {
                 state.has_waiter_.store(true, memory_order_seq_cst);
-                state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
+                state.unlock();
+                state.wait_completed();
                 return false;
             }
-            state.has_waiter_.store(true, memory_order_seq_cst);
             state.continuation_ = continuation;
+            state.unlock();
             return true;
         }
 
@@ -798,6 +935,7 @@ public:
 
     void resume() {
         if (handle_ && !done()) {
+            handle_.promise().cancel_.ensure();
             handle_.resume();
         }
     }
@@ -813,6 +951,7 @@ public:
         bool expected = false;
         static_cast<void>(
                 handle_.promise().state_.started_.compare_exchange_strong(expected, true, memory_order_acq_rel));
+        handle_.promise().cancel_.ensure();
         while (!done()) {
             handle_.resume();
         }
@@ -864,10 +1003,23 @@ private:
             auto& state = handle.promise().state_;
             bool expected = false;
             if (state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
+                handle.promise().cancel_.ensure();
                 handle.resume();
             }
         }
         return awaiter{handle};
+    }
+
+    NEFORCE_NODISCARD bool adopt_cancellation(shared_ptr<cancellation_state> state) noexcept {
+        if (!handle_) {
+            return false;
+        }
+        auto& promise = handle_.promise();
+        if (promise.state_.started_.load(memory_order_acquire) || !promise.cancel_.empty()) {
+            return false;
+        }
+        promise.cancel_.adopt(_NEFORCE move(state));
+        return true;
     }
 
     void bind_cancellation(cancellation_slot slot) {
@@ -897,12 +1049,13 @@ private:
 
     void wait_result() {
         auto& state = handle_.promise().state_;
-        {
-            unique_lock<mutex> guard(state.m_);
-            if (!state.completed_.load(memory_order_seq_cst)) {
-                state.has_waiter_.store(true, memory_order_seq_cst);
-                state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
-            }
+        state.lock();
+        if (!state.completed_.load(memory_order_seq_cst)) {
+            state.has_waiter_.store(true, memory_order_seq_cst);
+            state.unlock();
+            state.wait_completed();
+        } else {
+            state.unlock();
         }
         take_result();
     }
@@ -920,21 +1073,24 @@ private:
         }
 
         bool cancel_now = false;
-        {
-            unique_lock<mutex> guard(state.m_);
-            if (!state.completed_.load(memory_order_seq_cst)) {
-                if (state.finishing_) {
-                    state.has_waiter_.store(true, memory_order_seq_cst);
-                    state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
-                } else {
-                    state.detached_.store(true, memory_order_release);
-                    cancel_now = cancel_started;
-                }
+        bool wait_completion = false;
+        state.lock();
+        if (!state.completed_.load(memory_order_seq_cst)) {
+            if (state.finishing_) {
+                state.has_waiter_.store(true, memory_order_seq_cst);
+                wait_completion = true;
+            } else {
+                state.detached_.store(true, memory_order_release);
+                cancel_now = cancel_started;
             }
+        }
+        state.unlock();
+        if (wait_completion) {
+            state.wait_completed();
         }
 
         if (cancel_now) {
-            handle.promise().cancel_.source().cancel(make_cancellation_error());
+            handle.promise().cancel_.cancel(make_cancellation_error());
             return;
         }
         if (!state.completed_.load(memory_order_seq_cst)) {
@@ -960,6 +1116,7 @@ task<T> spawn(any_executor ex, task<T> t) {
     if (!state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
         return t;
     }
+    t.handle_.promise().cancel_.ensure();
     t.handle_.resume();
     return t;
 }
@@ -1040,26 +1197,38 @@ result<T> try_sync_wait(task<T> t, milliseconds timeout) {
         }
     }
     auto& state = t.handle_.promise().state_;
-    {
-        unique_lock<mutex> guard(state.m_);
-        if (!state.completed_.load(memory_order_seq_cst)) {
-            state.has_waiter_.store(true, memory_order_seq_cst);
-            state.cv_.wait_for(guard, timeout, [&state] { return state.completed_.load(memory_order_seq_cst); });
+    state.lock();
+    if (!state.completed_.load(memory_order_seq_cst)) {
+        state.has_waiter_.store(true, memory_order_seq_cst);
+        state.unlock();
+        const bool finished = state.wait_completed_until(steady_clock::now() + timeout);
+        if (!finished) {
+            bool wait_completion = false;
+            bool timed_out = false;
+            state.lock();
             if (!state.completed_.load(memory_order_seq_cst)) {
                 if (state.finishing_) {
-                    state.cv_.wait(guard, [&state] { return state.completed_.load(memory_order_seq_cst); });
+                    wait_completion = true;
                 } else {
                     state.detached_.store(true, memory_order_release);
-                    guard.unlock_quiet();
-                    const auto handle = t.handle_;
-                    t.handle_ = nullptr;
-                    if (handle) {
-                        handle.promise().cancel_.source().cancel(make_cancellation_error());
-                    }
-                    return unexpected(errc::timed_out);
+                    timed_out = true;
                 }
             }
+            state.unlock();
+            if (wait_completion) {
+                state.wait_completed();
+            }
+            if (timed_out) {
+                const auto handle = t.handle_;
+                t.handle_ = nullptr;
+                if (handle) {
+                    handle.promise().cancel_.cancel(make_cancellation_error());
+                }
+                return unexpected(errc::timed_out);
+            }
         }
+    } else {
+        state.unlock();
     }
     if constexpr (is_void_v<T>) {
         t.take_result();
