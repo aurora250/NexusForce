@@ -34,3 +34,17 @@ TEST(CoreAlgorithmIteratorTest, ToPointerRetainsIdentityAndConstness) {
     EXPECT_EQ(to_pointer(position), values.data() + 1);
     EXPECT_EQ(to_pointer(values.data()), values.data());
 }
+
+TEST(CoreAlgorithmIteratorTest, BidirectionalAdvanceZeroIsNoOp) {
+    list<int> values = {1, 2, 3};
+    auto begin_position = values.begin();
+    auto middle_position = values.begin();
+    ++middle_position;
+    auto expected_middle = values.begin();
+    ++expected_middle;
+    advance(begin_position, 0);
+    advance(middle_position, 0);
+    EXPECT_EQ(begin_position, values.begin());
+    EXPECT_EQ(middle_position, expected_middle);
+    EXPECT_EQ(*middle_position, 2);
+}

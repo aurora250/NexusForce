@@ -1,10 +1,31 @@
 #include <NeForce/core/algorithm/shift.hpp>
 #include <NeForce/core/container/list.hpp>
-#include <NeForce/core/string/format.hpp>
+#include <NeForce/core/string/string.hpp>
 #include <gtest/gtest.h>
 #include <helper/algorithm.hpp>
 using namespace test;
 using namespace neforce;
+
+namespace {
+    string make_value_string(int value) {
+        string result("value-");
+        char digits[16];
+        int count = 0;
+        if (value == 0) {
+            result.push_back('0');
+            return result;
+        }
+        while (value > 0) {
+            digits[count++] = static_cast<char>('0' + value % 10);
+            value /= 10;
+        }
+        while (count > 0) {
+            result.push_back(digits[--count]);
+        }
+        return result;
+    }
+} // namespace
+
 
 TEST(RotateTest, BidirectionalList) {
     list<int> l{1, 3, 5, 2, 4, 6};
@@ -452,7 +473,7 @@ TEST(UniqueTest, MoveOnly) {
 TEST(CopyBackwardTest, NonTrivialStrings) {
     vector<string> values;
     for (int i = 0; i < 32; ++i) {
-        values.push_back(format("value-{}", i));
+        values.push_back(make_value_string(i));
     }
     const auto expected = values;
     copy_backward(values.begin(), values.begin() + 31, values.end());
@@ -466,9 +487,59 @@ TEST(CopyTest, NonTrivialStrings) {
     vector<string> source;
     vector<string> destination;
     for (int i = 0; i < 16; ++i) {
-        source.push_back(format("value-{}", i));
+        source.push_back(make_value_string(i));
     }
     destination.resize(source.size());
     copy(source.begin(), source.end(), destination.begin());
     EXPECT_EQ(source, destination);
+}
+
+TEST(MoveTest, ContiguousTrivialElementsUseBulkMovePath) {
+    vector<int> src{1, 2, 3, 4};
+    vector<int> dst(4, -1);
+    auto end = move(src.begin(), src.end(), dst.begin());
+    EXPECT_EQ(end, dst.end());
+    EXPECT_EQ(dst, (vector<int>{1, 2, 3, 4}));
+}
+
+TEST(RotateTest, BidirectionalBoundaryMidpoints) {
+    list<int> at_begin{1, 2};
+    rotate(at_begin.begin(), at_begin.begin(), at_begin.end());
+    EXPECT_EQ(at_begin, (list<int>{1, 2}));
+
+    list<int> at_end{1, 2};
+    rotate(at_end.begin(), at_end.end(), at_end.end());
+    EXPECT_EQ(at_end, (list<int>{1, 2}));
+
+    list<int> empty;
+    rotate(empty.begin(), empty.begin(), empty.end());
+    EXPECT_TRUE(empty.empty());
+}
+
+TEST(UniqueCopyTest, EmptyRangeReturnsResult) {
+    vector<int> empty;
+    vector<int> dst{42};
+    auto end = unique_copy(empty.begin(), empty.end(), dst.begin());
+    EXPECT_EQ(end, dst.begin());
+    EXPECT_EQ(dst.front(), 42);
+    auto pred_end = unique_copy(empty.begin(), empty.end(), dst.begin(), equal_to<>{});
+    EXPECT_EQ(pred_end, dst.begin());
+}
+
+TEST(ShiftTest, ZeroShiftLeavesMoveOnlyElementsUntouched) {
+    vector<move_only> left;
+    left.emplace_back(7);
+    left.emplace_back(8);
+    auto left_end = shift_left(left.begin(), left.end(), 0);
+    EXPECT_EQ(left_end, left.end());
+    EXPECT_EQ(left[0].value, 7);
+    EXPECT_EQ(left[1].value, 8);
+
+    vector<move_only> right;
+    right.emplace_back(9);
+    right.emplace_back(10);
+    auto right_first = shift_right(right.begin(), right.end(), 0);
+    EXPECT_EQ(right_first, right.begin());
+    EXPECT_EQ(right[0].value, 9);
+    EXPECT_EQ(right[1].value, 10);
 }

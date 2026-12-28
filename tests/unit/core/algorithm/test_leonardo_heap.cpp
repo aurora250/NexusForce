@@ -106,3 +106,52 @@ TEST(SmoothSortTest, MatchesStandardSortAroundLeonardoNumberBoundaries) {
         EXPECT_EQ(actual, expected);
     }
 }
+
+TEST(LeonardoHeapTest, HeapAndPartitionBoundaryOperations) {
+    vector<vector<int>> inputs = {
+            {2, 1},       {1, 2},          {3, 1, 2},
+            {2, 3, 1},    {1, 2, 3},       {4, 1, 3, 2},
+            {1, 3, 2, 4}, {5, 4, 3, 2, 1}, {10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+    };
+    for (const auto& input: inputs) {
+        for (int kind = 0; kind < 2; ++kind) {
+            vector<int> v = input;
+            if (kind == 0) {
+                make_heap(v.begin(), v.end());
+                for (int value: {100, 0, 15, 12}) {
+                    v.push_back(value);
+                    push_heap(v.begin(), v.end());
+                    EXPECT_TRUE(is_heap(v.begin(), v.end()));
+                }
+                while (v.size() > 1) {
+                    pop_heap(v.begin(), v.end());
+                    v.pop_back();
+                    EXPECT_TRUE(is_heap(v.begin(), v.end()));
+                }
+            } else {
+                make_heap(v.begin(), v.end(), greater<>{});
+                for (int value: {-100, 100, 3, 8}) {
+                    v.push_back(value);
+                    push_heap(v.begin(), v.end(), greater<>{});
+                    EXPECT_TRUE(is_heap(v.begin(), v.end(), greater<>{}));
+                }
+                while (v.size() > 1) {
+                    pop_heap(v.begin(), v.end(), greater<>{});
+                    v.pop_back();
+                    EXPECT_TRUE(is_heap(v.begin(), v.end(), greater<>{}));
+                }
+            }
+        }
+    }
+    for (const auto& input: inputs) {
+        if (input.empty()) {
+            continue;
+        }
+        vector<int> v = input;
+        auto pivot = lomuto_partition(v.begin(), v.end());
+        EXPECT_TRUE(pivot != v.end());
+        vector<int> reverse = input;
+        auto reverse_pivot = lomuto_partition(reverse.begin(), reverse.end(), greater<>{});
+        EXPECT_TRUE(reverse_pivot != reverse.end());
+    }
+}
