@@ -3727,8 +3727,14 @@ bool ssl_context::tls_connection::handshake12_client_flight(const x25519_private
     const x25519_public_key shared_array = x25519::exchange(client_private, peer_key);
     const byte_vector pre_master(shared_array.begin(), shared_array.end());
 
+    uint16_t client_certificate_scheme = 0;
+    auto client_certificate_algorithm = signature_algorithm::rsa_pkcs1_sha256;
     if (client_cert_requested_) {
         const bool has_certificate = !config_->certificate_chain.empty() && config_->certificate_key.is_valid();
+        if (has_certificate &&
+            !select_client_certificate_signature(client_certificate_scheme, client_certificate_algorithm)) {
+            return fail("no mutually supported client certificate signature algorithm");
+        }
         const byte_vector certificate_body =
                 make_certificate12(has_certificate ? config_->certificate_chain : vector<x509_cert>());
         if (!send_handshake(handshake_certificate, certificate_body.view(), false)) {
@@ -3747,15 +3753,11 @@ bool ssl_context::tls_connection::handshake12_client_flight(const x25519_private
     const byte_vector ems_session_hash = transcript_hash();
 
     if (client_certificate_sent_) {
-        uint16_t scheme_code = 0;
-        auto algorithm = signature_algorithm::rsa_pkcs1_sha256;
-        if (!select_client_certificate_signature(scheme_code, algorithm)) {
-            return fail("no mutually supported client certificate signature algorithm");
-        }
-        const byte_vector signature_bytes = config_->certificate_key.sign(algorithm, transcript_.view());
+        const byte_vector signature_bytes =
+                config_->certificate_key.sign(client_certificate_algorithm, transcript_.view());
         byte_vector certificate_verify;
         byte_writer certificate_verify_writer(certificate_verify);
-        certificate_verify_writer.write_be16(scheme_code);
+        certificate_verify_writer.write_be16(client_certificate_scheme);
         certificate_verify_writer.write_be16(static_cast<uint16_t>(signature_bytes.size()));
         certificate_verify_writer.write_bytes(signature_bytes);
         if (!send_handshake(handshake_certificate_verify, certificate_verify.view(), false)) {

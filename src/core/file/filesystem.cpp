@@ -277,9 +277,9 @@ bool filesystem::remove_all_in_directory(const path& p, const bool recursive) {
         } else if (entry->d_type == DT_UNKNOWN) {
             struct ::stat st{};
             // lstat: symbolic links are entries to unlink, never directories to descend into
-            if (::lstat(full.data(), &st) == 0 && S_ISDIR(st.st_mode) && !S_ISLNK(st.st_mode)) {
-                is_dir = true;
-            }
+            const bool lstat_ok = ::lstat(full.data(), &st) == 0;
+            is_dir = ((static_cast<int>(lstat_ok) & static_cast<int>(S_ISDIR(st.st_mode)) &
+                       static_cast<int>(!S_ISLNK(st.st_mode))) != 0);
         }
         // DT_LNK and any other type are unlinked as plain entries;
         // following a symlink here could delete the contents of the tree it points to.
@@ -413,7 +413,11 @@ bool filesystem::copy(const path& from, const path& to, const bool overwrite) {
             if (copied == 0) {
                 break;
             }
-            if (errno == EXDEV || errno == EINVAL || errno == ENOSYS || errno == EOPNOTSUPP || errno == EPERM) {
+            const int error = errno;
+            const bool unsupported = (static_cast<int>(error == EXDEV) | static_cast<int>(error == EINVAL) |
+                                      static_cast<int>(error == ENOSYS) | static_cast<int>(error == EOPNOTSUPP) |
+                                      static_cast<int>(error == EPERM)) != 0;
+            if (unsupported) {
                 use_range = false;
                 continue;
             }
@@ -512,9 +516,9 @@ bool filesystem::copy_directory(const path& src, const path& dest, const bool ov
             is_dir = true;
         } else if (entry->d_type == DT_UNKNOWN) {
             struct ::stat st{};
-            if (::lstat(sp.data(), &st) == 0 && S_ISDIR(st.st_mode) && !S_ISLNK(st.st_mode)) {
-                is_dir = true;
-            }
+            const bool lstat_ok = ::lstat(sp.data(), &st) == 0;
+            is_dir = ((static_cast<int>(lstat_ok) & static_cast<int>(S_ISDIR(st.st_mode)) &
+                       static_cast<int>(!S_ISLNK(st.st_mode))) != 0);
         }
 #    else
         struct ::stat st{};

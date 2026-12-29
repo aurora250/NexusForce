@@ -1,6 +1,8 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path_tree.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <unistd.h>
@@ -10,7 +12,7 @@ using namespace neforce;
 class PathTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_path_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_path_test_" + to_string(process::current_id()));
         if (!test_dir_.exists()) {
             filesystem::create_directories(test_dir_);
         }
@@ -583,10 +585,9 @@ TEST_F(PathTest, IsWithinHandlesParentsAndPrefixSiblings) {
     EXPECT_FALSE(nested.is_within(path{}));
 }
 
-#ifndef NEFORCE_PLATFORM_WINDOWS
-
 TEST_F(PathTest, CanonicalResolvesSymlinkEscapes) {
-    const path outside = path::temp_directory_path() / path("neforce_path_outside");
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path outside = path::temp_directory_path() / path("neforce_path_outside_" + to_string(process::current_id()));
     filesystem::create_directories(outside);
     filesystem::create_and_write(outside / path("secret.txt"), string{"secret"});
     const path link = get_test_path("escape");
@@ -595,6 +596,245 @@ TEST_F(PathTest, CanonicalResolvesSymlinkEscapes) {
     EXPECT_EQ(target.canonical(), (outside / path("secret.txt")).canonical());
     EXPECT_FALSE(target.weakly_canonical().is_within(test_dir_.weakly_canonical()));
     filesystem::remove_all(outside);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }
 
+TEST_F(PathTest, ParentPathEmpty) { EXPECT_TRUE(path{}.parent_path().empty()); }
+
+TEST_F(PathTest, FilenameEmpty) { EXPECT_TRUE(path{}.filename().empty()); }
+
+TEST_F(PathTest, StemEmpty) {
+    EXPECT_TRUE(path{}.stem().empty());
+    EXPECT_TRUE(path{"/"}.stem().empty());
+}
+
+TEST_F(PathTest, ExtensionTrailingDot) {
+    EXPECT_TRUE(path("file.").extension().empty());
+    EXPECT_TRUE(path("dir/file.").extension().empty());
+    EXPECT_TRUE(path::extension("file.").empty());
+    EXPECT_EQ(path("file.tar.").stem(), "file.tar");
+}
+
+TEST_F(PathTest, LexicallyNormalBackslashSeparators) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(path("a\\b\\..\\c").lexically_normal().str(), "a\\c");
+#else
+    EXPECT_EQ(path("a\\b\\..\\c").lexically_normal().str(), "a/c");
 #endif
+}
+
+TEST_F(PathTest, LexicallyNormalRepeatedSeparators) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(path("a//b///c").lexically_normal().str(), "a\\b\\c");
+#else
+    EXPECT_EQ(path("a//b///c").lexically_normal().str(), "a/b/c");
+#endif
+}
+
+TEST_F(PathTest, LexicallyNormalLeadingDoubleSeparator) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(path("//a").lexically_normal().str(), "\\a");
+#else
+    EXPECT_EQ(path("//a").lexically_normal().str(), "/a");
+#endif
+}
+
+TEST_F(PathTest, LexicallyNormalRepeatedParents) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(path("a/../../../b").lexically_normal().str(), "..\\..\\b");
+#else
+    EXPECT_EQ(path("a/../../../b").lexically_normal().str(), "../../b");
+#endif
+}
+
+TEST_F(PathTest, LexicallyNormalAbsoluteRootCollapses) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(path("/.").lexically_normal().str(), "\\");
+    EXPECT_EQ(path("/..").lexically_normal().str(), "\\");
+#else
+    EXPECT_EQ(path("/.").lexically_normal().str(), "/");
+    EXPECT_EQ(path("/..").lexically_normal().str(), "/");
+#endif
+}
+
+TEST_F(PathTest, AbsoluteEmpty) { EXPECT_TRUE(path{}.absolute().empty()); }
+
+TEST_F(PathTest, CanonicalEmpty) { EXPECT_TRUE(path{}.canonical().empty()); }
+
+TEST_F(PathTest, WeaklyCanonicalEmpty) { EXPECT_TRUE(path{}.weakly_canonical().empty()); }
+
+TEST_F(PathTest, IsWithinEmptyTarget) { EXPECT_FALSE(path{}.is_within(path::temp_directory_path())); }
+
+TEST_F(PathTest, RelativeTargetAboveDeeperBase) {
+    const path base = test_dir_ / path("rel_base") / path("rel_child");
+    const path target = test_dir_ / path("rel_target");
+    filesystem::create_directories(base);
+    filesystem::create_directories(target);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(target.relative(base).str(), "..\\..\\rel_target");
+#else
+    EXPECT_EQ(target.relative(base).str(), "../../rel_target");
+#endif
+}
+
+TEST_F(PathTest, CurrentExecutablePath) {
+    const path executable = path::current_executable_path();
+    EXPECT_FALSE(executable.empty());
+    EXPECT_TRUE(executable.is_absolute());
+    EXPECT_TRUE(executable.is_file());
+    EXPECT_FALSE(executable.filename().empty());
+}
+
+TEST_F(PathTest, OperatorSlashEqualsPathIntoEmpty) {
+    path p;
+    p /= path("fresh");
+    EXPECT_EQ(p.str(), "fresh");
+}
+
+TEST_F(PathTest, OperatorSlashEqualsPathCombinations) {
+    path p("home");
+    p /= path("user");
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(p.str(), "home\\user");
+#else
+    EXPECT_EQ(p.str(), "home/user");
+#endif
+
+    p = path("home");
+    p /= path("/user");
+    EXPECT_EQ(p.str(), "home/user");
+
+    p = path("/home/");
+    p /= path("/user");
+    EXPECT_EQ(p.str(), "/home/user");
+
+    p = path("home\\");
+    p /= path("user");
+    EXPECT_EQ(p.str(), "home\\user");
+
+    p = path("home");
+    p /= path("\\user");
+    EXPECT_EQ(p.str(), "home\\user");
+}
+
+TEST_F(PathTest, OperatorSlashEqualsStringViewIntoEmpty) {
+    path p;
+    p /= string_view("fresh");
+    EXPECT_EQ(p.str(), "fresh");
+}
+
+TEST_F(PathTest, OperatorSlashEqualsStringViewCombinations) {
+    path p("home");
+    p /= string_view("user");
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(p.str(), "home\\user");
+#else
+    EXPECT_EQ(p.str(), "home/user");
+#endif
+
+    p = path("home");
+    p /= string_view("/user");
+    EXPECT_EQ(p.str(), "home/user");
+
+    p = path("/home/");
+    p /= string_view("/user");
+    EXPECT_EQ(p.str(), "/home/user");
+
+    p = path("home\\");
+    p /= string_view("user");
+    EXPECT_EQ(p.str(), "home\\user");
+
+    p = path("home");
+    p /= string_view("\\user");
+    EXPECT_EQ(p.str(), "home\\user");
+}
+
+TEST_F(PathTest, DirectoryQueriesOnMissingPath) {
+    const path missing = get_test_path("missing_dir_for_children");
+    EXPECT_TRUE(missing.children().empty());
+    EXPECT_TRUE(missing.child_files().empty());
+    EXPECT_TRUE(missing.child_dirs().empty());
+}
+
+TEST_F(PathTest, DirectoryQueriesOnFile) {
+    const path file_path = get_test_path("file_for_children.txt");
+    filesystem::create_and_write(file_path, "data");
+    EXPECT_TRUE(file_path.children().empty());
+    EXPECT_TRUE(file_path.child_files().empty());
+    EXPECT_TRUE(file_path.child_dirs().empty());
+}
+
+TEST_F(PathTest, ComponentsWithRepeatedSeparatorsAndLongSegment) {
+    const auto parts = path{"/usr//local/bin/this_is_a_very_long_component_name"}.components();
+    ASSERT_EQ(parts.size(), 4u);
+    EXPECT_EQ(parts[0], string{"usr"});
+    EXPECT_EQ(parts[1], string{"local"});
+    EXPECT_EQ(parts[2], string{"bin"});
+    EXPECT_EQ(parts[3], string{"this_is_a_very_long_component_name"});
+}
+
+TEST_F(PathTest, ReleaseTransfersString) {
+    path p("release/me");
+    const string released = p.release();
+    EXPECT_EQ(released, "release/me");
+    EXPECT_TRUE(p.empty());
+    EXPECT_EQ(p.str(), "");
+}
+
+TEST_F(PathTest, ClearEmptiesPath) {
+    path p("clear/me");
+    p.clear();
+    EXPECT_TRUE(p.empty());
+    EXPECT_EQ(p.str(), "");
+}
+
+TEST_F(PathTest, SplitIteratorNullPath) {
+    const path::split_iterator it(static_cast<const string*>(nullptr));
+    EXPECT_EQ(it, path::split_iterator{});
+    EXPECT_EQ(it, path{}.end());
+}
+
+TEST_F(PathTest, SplitIteratorStartPositions) {
+    path p("abc");
+    EXPECT_EQ(path::split_iterator(&p.str(), 3), p.end());
+    EXPECT_EQ(path::split_iterator(&p.str(), 100), p.end());
+
+    path empty;
+    EXPECT_EQ(path::split_iterator(&empty.str(), 0), empty.end());
+}
+
+TEST_F(PathTest, SplitIteratorIncrementEnd) {
+    path p("a/b");
+    auto it = p.end();
+    auto& ref = ++it;
+    EXPECT_EQ(&ref, &it);
+    EXPECT_EQ(it, p.end());
+
+    auto old = it++;
+    EXPECT_EQ(old, p.end());
+    EXPECT_EQ(it, p.end());
+}
+
+TEST_F(PathTest, SplitIteratorEndVersusActive) {
+    path p("alpha/beta");
+    auto it = p.begin();
+    ++it;
+    EXPECT_FALSE(p.end() == it);
+    EXPECT_TRUE(p.end() != it);
+    EXPECT_FALSE(it == p.end());
+    EXPECT_TRUE(it != p.end());
+    EXPECT_EQ(*it, "beta");
+}
+
+TEST_F(PathTest, BeginEndTrailingSeparatorDoesNotYieldExtraComponent) {
+    path p("a/b/");
+    vector<string> parts;
+    for (auto it = p.begin(); it != p.end(); ++it) {
+        parts.push_back(*it);
+    }
+    ASSERT_EQ(parts.size(), 2u);
+    EXPECT_EQ(parts[0], "a");
+    EXPECT_EQ(parts[1], "b");
+}

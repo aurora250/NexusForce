@@ -6,27 +6,35 @@ using namespace neforce;
 
 TEST(TerminateTest, AbortTerminatesWithCode1) {
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    EXPECT_EXIT(neforce::abort(), ::testing::ExitedWithCode(3), ".*");
+    EXPECT_EXIT({ neforce::abort(); }, ::testing::ExitedWithCode(3), ".*");
 #else
-    EXPECT_EXIT(neforce::abort(), ::testing::KilledBySignal(SIGABRT), ".*");
+    EXPECT_EXIT({ neforce::abort(); }, ::testing::KilledBySignal(SIGABRT), ".*");
 #endif
 }
 
-TEST(TerminateTest, ExitWithStatus0) { EXPECT_EXIT(neforce::exit(0), ::testing::ExitedWithCode(0), ".*"); }
+TEST(TerminateTest, ExitWithStatus0) {
+    EXPECT_EXIT({ neforce::exit(0); }, ::testing::ExitedWithCode(0), ".*");
+}
 
-TEST(TerminateTest, ExitWithStatus42) { EXPECT_EXIT(neforce::exit(42), ::testing::ExitedWithCode(42), ".*"); }
+TEST(TerminateTest, ExitWithStatus42) {
+    EXPECT_EXIT({ neforce::exit(42); }, ::testing::ExitedWithCode(42), ".*");
+}
 
-TEST(TerminateTest, ImmediateExitStatus) { EXPECT_EXIT(immediate_exit(7), ::testing::ExitedWithCode(7), ".*"); }
+TEST(TerminateTest, ImmediateExitStatus) {
+    EXPECT_EXIT({ immediate_exit(7); }, ::testing::ExitedWithCode(7), ".*");
+}
 
-TEST(TerminateTest, QuickExitStatus) { EXPECT_EXIT(neforce::quick_exit(99), ::testing::ExitedWithCode(99), ".*"); }
+TEST(TerminateTest, QuickExitStatus) {
+    EXPECT_EXIT({ neforce::quick_exit(99); }, ::testing::ExitedWithCode(99), ".*");
+}
 
 TEST(TerminateTest, TerminateCallsHandlerAndAborts) {
     const auto previous = neforce::get_terminate();
     neforce::set_terminate([]() { eprint("custom_terminate"); });
 #ifdef NEFORCE_PLATFORM_WINDOWS
-    EXPECT_EXIT(neforce::terminate(), ::testing::ExitedWithCode(3), "custom_terminate");
+    EXPECT_EXIT({ neforce::terminate(); }, ::testing::ExitedWithCode(3), "custom_terminate");
 #else
-    EXPECT_EXIT(neforce::terminate(), ::testing::KilledBySignal(SIGABRT), "custom_terminate");
+    EXPECT_EXIT({ neforce::terminate(); }, ::testing::KilledBySignal(SIGABRT), "custom_terminate");
 #endif
     neforce::set_terminate(previous);
 }
@@ -91,7 +99,8 @@ TEST(TerminateTest, ExitHandlerRegistrationRejectsNullAndOverflow) {
                     neforce::immediate_exit(11);
                 }
                 for (int i = 0; i < 32; ++i) {
-                    if (neforce::set_exit([]() {}) != 0) {
+                    const auto handler = []() {};
+                    if (neforce::set_exit(handler) != 0) {
                         neforce::immediate_exit(12);
                     }
                 }
@@ -110,7 +119,8 @@ TEST(TerminateTest, QuickExitHandlerRegistrationRejectsNullAndOverflow) {
                     neforce::immediate_exit(11);
                 }
                 for (int i = 0; i < 32; ++i) {
-                    if (neforce::set_quick_exit([]() {}) != 0) {
+                    const auto handler = []() {};
+                    if (neforce::set_quick_exit(handler) != 0) {
                         neforce::immediate_exit(12);
                     }
                 }
@@ -120,6 +130,24 @@ TEST(TerminateTest, QuickExitHandlerRegistrationRejectsNullAndOverflow) {
                 neforce::quick_exit(6);
             },
             ::testing::ExitedWithCode(6), "");
+}
+
+TEST(TerminateTest, QuickExitRegistrationSeesReleasedSlotDuringDispatch) {
+    EXPECT_EXIT(
+            {
+                for (int i = 0; i < 32; ++i) {
+                    if (i == 30) {
+                        neforce::set_quick_exit([]() {
+                            const int code = neforce::set_quick_exit([]() {});
+                            neforce::immediate_exit(code == 0 ? 1 : 0);
+                        });
+                    } else {
+                        neforce::set_quick_exit([]() {});
+                    }
+                }
+                neforce::quick_exit(0);
+            },
+            ::testing::ExitedWithCode(0), "");
 }
 
 TEST(TerminateTest, ThrowingExitHandlerIsReportedAndExitStatusPreserved) {

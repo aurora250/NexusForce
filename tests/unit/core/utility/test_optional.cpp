@@ -654,9 +654,8 @@ TEST(OptionalTest, MonadicQualifiersCoverConstAndRvalueBranches) {
     ASSERT_TRUE(const_transformed);
     EXPECT_EQ(*const_transformed, 3);
     EXPECT_FALSE(const_empty.transform([](const int& x) { return x + 1; }).has_value());
-    auto const_move_transformed = static_cast<const optional<int>&&>(const_move_value).transform([](const int&& x) {
-        return x + 1;
-    });
+    auto const_move_transformed =
+            static_cast<const optional<int>&&>(const_move_value).transform([](const int&& x) { return x + 1; });
     ASSERT_TRUE(const_move_transformed);
     EXPECT_EQ(*const_move_transformed, 4);
     EXPECT_FALSE(static_cast<const optional<int>&&>(const_move_empty)
@@ -752,14 +751,12 @@ TEST(OptionalRefTest, QualifiersAndConvertingBindingsCoverAllBranches) {
     ASSERT_TRUE(const_transformed);
     EXPECT_EQ(*const_transformed, 2);
     EXPECT_FALSE(const_empty.transform([](int& x) { return x + 1; }).has_value());
-    auto const_move_transformed = static_cast<const optional<int&>&&>(const_reference).transform([](auto&& x) {
-        return x + 1;
-    });
+    auto const_move_transformed =
+            static_cast<const optional<int&>&&>(const_reference).transform([](auto&& x) { return x + 1; });
     ASSERT_TRUE(const_move_transformed);
     EXPECT_EQ(*const_move_transformed, 2);
-    EXPECT_FALSE(static_cast<const optional<int&>&&>(const_empty)
-                         .transform([](auto&& x) { return x + 1; })
-                         .has_value());
+    EXPECT_FALSE(
+            static_cast<const optional<int&>&&>(const_empty).transform([](auto&& x) { return x + 1; }).has_value());
     optional<int&> move_transform_reference(first);
     optional<int&> move_transform_empty;
     auto move_transformed = move(move_transform_reference).transform([](auto&& x) { return x + 1; });

@@ -122,9 +122,11 @@ bool file_info::size(size_type& out_size) const noexcept {
     if (::fstat(handle_, &st) == -1) {
         return false;
     }
+#    ifndef NEFORCE_PLATFORM_POSIX64
     if (compare_greater(st.st_size, numeric_traits<size_type>::max())) {
         return false;
     }
+#    endif
     out_size = static_cast<size_type>(st.st_size);
     return true;
 #endif

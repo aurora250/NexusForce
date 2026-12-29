@@ -1,4 +1,5 @@
 #include <NeForce/core/exception/system_exception.hpp>
+#include <NeForce/core/memory/unique_ptr.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -50,4 +51,28 @@ TEST(SystemExceptionTest, ThrowAndCatchPreservesCode) {
         return;
     }
     FAIL() << "system_exception was not thrown";
+}
+
+TEST(SystemExceptionTest, ClonePreservesConcreteTypeAndCode) {
+    const error_code ec = make_error_code(errc::io_error);
+    const system_exception base("base", ec);
+    unique_ptr<exception> base_clone(base.clone());
+    ASSERT_NE(base_clone, nullptr);
+    EXPECT_STREQ(base_clone->type(), "system_exception");
+    EXPECT_STREQ(base_clone->what(), "base");
+    const device_exception device("device", ec);
+    unique_ptr<exception> device_clone(device.clone());
+    ASSERT_NE(device_clone, nullptr);
+    EXPECT_STREQ(device_clone->type(), "device_exception");
+    const file_exception file("file", ec);
+    unique_ptr<exception> file_clone(file.clone());
+    ASSERT_NE(file_clone, nullptr);
+    EXPECT_STREQ(file_clone->type(), "file_exception");
+}
+
+TEST(SystemExceptionTest, ConstructFromBaseException) {
+    const value_exception source("base info");
+    const system_exception copied(static_cast<const exception&>(source));
+    EXPECT_STREQ(copied.what(), "base info");
+    EXPECT_STREQ(copied.type(), "system_exception");
 }

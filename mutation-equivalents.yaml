@@ -229,3 +229,66 @@ equivalents:
   - {file: "src/network/dns/dnssec.cpp", line: 1777, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "candidate==minimum_ttl 时赋值相同值，后续状态一致"}
   - {file: "src/network/dns/dnssec.cpp", line: 1786, column: 71, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "minimum_ttl==0 时三元两支都得到 0；负数时 >0 与 >=0 均为 false，结果同为 0"}
   - {file: "src/network/dns/dns_resolver.cpp", line: 122, column: 31, mutator: "cxx_le_to_lt", replacement: "<", reason: "is_localhost_name 的匹配目标 localhost/.localhost 不含字母 z；含 Z 的输入归一化后也含 z 而不匹配，只影响 Z 的折叠不改变结果"}
+  - {file: "src/core/exception/crash_dump.cpp", line: 136, column: 67, mutator: "cxx_lt_to_le", replacement: "<=", reason: "Linux 下 write_unsigned 仅经 append_unsigned(width=1) 调用，count>=1，padding<width 恒假，填充循环及其容量条件不可达"}
+  - {file: "src/core/exception/crash_dump.cpp", line: 164, column: 47, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "text_builder 仅在 run_dump 中以 g_summary 与 sizeof(g_summary) 构造，capacity 恒为 1024，capacity==0 路径不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 108, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "write_at 仅在 size>0 时调用 pwrite，pwrite 对非零长度不会返回 0，written==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 128, column: 57, mutator: "cxx_lt_to_le", replacement: "<=", reason: "size==sizeof(zeros) 时三元表达式两侧取值均为 sizeof(zeros)，其余取值也相同"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 160, column: 38, mutator: "cxx_ge_to_gt", replacement: ">", reason: "make_civil_time 仅接收 CLOCK_REALTIME 加本地时区偏移，时间远晚于公历 0000-03-01，shifted==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 189, column: 38, mutator: "cxx_lt_to_le", replacement: "<=", reason: "uint64 最多 20 位十进制，count<24 恒真，count==24 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 228, column: 24, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_native_dump 已保证 directory 非空，追加目录后 offset 恒大于 0，offset==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 284, column: 30, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "description_size==0 时 write_at(size=0) 直接返回 true，与跳过写入等价"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 332, column: 16, mutator: "cxx_lt_to_le", replacement: "<=", reason: "read_file 仅在核心文件 fd 成功后调用，fd 0 已被 stdin 或核心文件占用，返回 fd==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 336, column: 21, mutator: "cxx_lt_to_le", replacement: "<=", reason: "used==capacity 时以长度 0 调用 read 返回 0 并跳出，与循环退出等价"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 367, column: 34, mutator: "cxx_ge_to_gt", replacement: ">", reason: "parse_hex 仅解析 /proc/self/maps 的地址与偏移，内核始终输出小写十六进制，大写 A-F 分支不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 367, column: 54, mutator: "cxx_le_to_lt", replacement: "<", reason: "parse_hex 仅解析 /proc/self/maps 的地址与偏移，内核始终输出小写十六进制，大写 A-F 分支不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 406, column: 22, mutator: "cxx_ge_to_gt", replacement: ">", reason: "size==5 且前缀为 /dev/ 要求映射路径恰为目录 /dev/，内核不会映射目录，短于 5 不可能匹配前缀"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 407, column: 22, mutator: "cxx_ge_to_gt", replacement: ">", reason: "size==5 且前缀为 /sys/ 要求映射路径恰为目录 /sys/，内核不会映射目录，短于 5 不可能匹配前缀"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 425, column: 35, mutator: "cxx_lt_to_le", replacement: "<=", reason: "内核 maps 行在权限字段后至少包含空格、偏移、设备、inode 与路径，剩余长度不可能小于等于 4"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 442, column: 17, mutator: "cxx_le_to_lt", replacement: "<", reason: "/proc/self/maps 的每个映射区间 start<end，end==start 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 464, column: 23, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "path_size==0 时 path[0]==0 不满足路径以 / 开头，与跳过路径记录等价"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 491, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "read_file 读取非空 /proc/self/maps，成功返回 >0、失败返回 -1，count==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 585, column: 23, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "/proc/self/comm 至少包含进程名与换行，name_size==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 632, column: 57, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "file_count<=4096 且 path 缓冲上限 128KB，description_size 远小于 0xffffffff，相等边界不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 717, column: 32, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "Linux /proc/self/auxv 恒非空，auxv_count==0 不可达"}
+  - {file: "src/core/exception/crash_dump_elf.cpp", line: 739, column: 38, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "Linux /proc/self/auxv 恒非空，auxv_count==0 不可达"}
+  - {file: "src/core/file/file.cpp", line: 95, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_buffer_pos_==0 时 flush_write_buffer() 直接返回 true，条件结果一致"}
+  - {file: "src/core/file/file.cpp", line: 341, column: 38, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "size==data.size() 时三元两边都取 data.size()，结果相同"}
+  - {file: "src/core/file/file.cpp", line: 355, column: 43, mutator: "cxx_lt_to_le", replacement: "<=", reason: "read_buffer_pos_==read_buffer_size_ 时 logical_pos 与系统位置一致，seek 无效果"}
+  - {file: "src/core/file/file.cpp", line: 451, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bytes_read==size 时 resize(size) 不改变字符串"}
+  - {file: "src/core/file/file.cpp", line: 465, column: 14, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "size==阈值时缓冲读路径的 fill_read_buffer 同样先刷新写缓冲，读满后缓冲状态等价"}
+  - {file: "src/core/file/file.cpp", line: 466, column: 31, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_buffer_pos_==0 时 flush_write_buffer() 直接返回 true，条件结果一致"}
+  - {file: "src/core/file/file.cpp", line: 474, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "total_read==size 时额外一次 read(...,0) 返回 0 后立即 break"}
+  - {file: "src/core/file/file.cpp", line: 546, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "done==remaining 时额外一轮 want==0，read 返回 0 后 break"}
+  - {file: "src/core/file/file.cpp", line: 553, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "got==want 时 done 已达 remaining，额外 break 不改变循环结果"}
+  - {file: "src/core/file/file.cpp", line: 608, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "done==file_size 时额外一轮 want==0 并 break"}
+  - {file: "src/core/file/file.cpp", line: 616, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "got==want 时 done 已到 file_size，break 与否结果一致"}
+  - {file: "src/core/file/file.cpp", line: 668, column: 22, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "remaining==0 时 to_read==0，chunk 为空立即 break"}
+  - {file: "src/core/file/file.cpp", line: 669, column: 45, mutator: "cxx_lt_to_le", replacement: "<=", reason: "remaining==chunk_size 时三元两边相等"}
+  - {file: "src/core/file/file.cpp", line: 672, column: 21, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "to_read==direct_threshold 时两条读路径结果与缓冲状态均一致（后续 seek 清缓冲）"}
+  - {file: "src/core/file/file.cpp", line: 679, column: 31, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bytes_read==to_read 时额外 read(...,0) 返回 0 后 break"}
+  - {file: "src/core/file/file.cpp", line: 709, column: 28, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bytes_read==to_read 时 resize(to_read) 无变化"}
+  - {file: "src/core/file/file.cpp", line: 764, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_chunks 开始时已刷新写缓冲，remaining==阈值时缓冲路径恰好写满刷新，与直接写结果一致"}
+  - {file: "src/core/file/file.cpp", line: 850, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "file_sz-offset==ci.size 时下一轮循环本就不进入，提前 break 结果一致"}
+  - {file: "src/core/file/file.cpp", line: 876, column: 20, mutator: "cxx_lt_to_le", replacement: "<=", reason: "total_read==size 时 resize(size) 无变化"}
+  - {file: "src/core/file/file.cpp", line: 894, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "done==file_sz 时额外一轮 want==0 并 break"}
+  - {file: "src/core/file/file.cpp", line: 901, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "got==want 时 done 已到 file_sz，break 与否结果一致"}
+  - {file: "src/core/file/file.cpp", line: 922, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "done==sz 时额外一轮 want==0 并 break"}
+  - {file: "src/core/file/file.cpp", line: 929, column: 17, mutator: "cxx_lt_to_le", replacement: "<=", reason: "got==want 时 done 已到 sz，break 与否结果一致"}
+  - {file: "src/core/file/file.cpp", line: 1100, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_buffer_pos_==0 时 flush_write_buffer() 返回 true，行为一致"}
+  - {file: "src/core/file/file.cpp", line: 1125, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "file_sz 来自有符号 64 位文件大小，不超过 difference_type 最大值，相等边界不可达"}
+  - {file: "src/core/file/file.cpp", line: 1189, column: 34, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "read_buffer_size_==0 时 read_buffer_pos_ 也为 0，计算偏移为 0"}
+  - {file: "src/core/file/file.cpp", line: 1189, column: 58, mutator: "cxx_le_to_lt", replacement: "<", reason: "read_buffer_pos_==read_buffer_size_ 时已消费全部缓冲，调整量为 0"}
+  - {file: "src/core/file/file.cpp", line: 1335, column: 27, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "write_buffer_pos_==0 时进入分支不会修改任何状态"}
+  - {file: "src/core/file/file.cpp", line: 1342, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "size==current_pos 时首个条件 size>=current_pos 已成立，else-if 不会被求值"}
+  - {file: "src/core/file/file.cpp", line: 1390, column: 14, mutator: "cxx_lt_to_le", replacement: "<=", reason: "size==current_pos 时 seek 到当前位置无效果"}
+  - {file: "src/core/file/file_async.cpp", line: 53, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "pread/pwrite 返回 0 时新线程 errno 为 0，ec 为 falsy 的 error_code(0) 与默认 error_code 均走成功分支"}
+  - {file: "src/core/file/file_async.cpp", line: 66, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "pread/pwrite 返回 0 时新线程 errno 为 0，ec 为 falsy 的 error_code(0) 与默认 error_code 均走成功分支"}
+  - {file: "src/core/file/file_async.cpp", line: 68, column: 43, mutator: "cxx_lt_to_le", replacement: "<=", reason: "n==0 时三元两边都得到 0"}
+  - {file: "src/core/file/file_watcher.cpp", line: 556, column: 21, mutator: "cxx_le_to_lt", replacement: "<", reason: "inotify fd 由实现私有管理且阻塞轮询仅在有事件时读取，read 返回 0 的 EOF 不可达"}
+  - {file: "src/core/file/file_watcher.cpp", line: 596, column: 51, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "IN_CREATE/IN_MOVED_TO 且 IN_ISDIR 的 inotify 事件必带目录名，event->len==0 不可达"}
+  - {file: "src/core/file/filesystem.cpp", line: 183, column: 25, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "等长且前缀相同即两路径相同，d[s.size()] 为结尾 NUL 而非分隔符，结果仍为 false"}
+  - {file: "src/core/file/path.cpp", line: 167, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "next_sep==length 时 path_[length] 为结尾 NUL，不满足分隔符条件，substr 截断后结果一致"}
+  - {file: "src/core/file/path.cpp", line: 171, column: 22, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "next_sep==pos 时原逻辑不追加空段，后续标准化也会跳过空段"}
+  - {file: "src/core/file/path.cpp", line: 176, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "next_sep==length 时 pos 取 length 或 length+1 都使 while 结束，结果相同"}
+  - {file: "src/core/file/path_tree.cpp", line: 516, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "offset==p_str.size() 时 p_str[offset] 为结尾 NUL，循环同样结束"}
+  - {file: "src/core/file/temp_file.cpp", line: 73, column: 35, mutator: "cxx_lt_to_le", replacement: "<=", reason: "候选路径每次由纳秒、进程/线程 ID 与随机数生成，额外一次重试在不成功时无任何可观测副作用，全部失败仍抛出 system_exception"}

@@ -91,3 +91,69 @@ TEST(CoreFileInfoTest, InvalidHandleReportsDefaultFailures) {
     EXPECT_FALSE(invalid.set_all_times(target, target));
 #endif
 }
+
+TEST(CoreFileInfoTest, TimeSettersPreserveUnrelatedTimestamp) {
+    temp_file temporary;
+    auto& opened = temporary.file();
+    ASSERT_TRUE(opened.is_opened());
+    file_info info(opened.native_handle());
+    const datetime access_time(2020, 1, 2, 3, 4, 5);
+    const datetime write_time(2021, 2, 3, 4, 5, 6);
+    const datetime next_access_time(2022, 3, 4, 5, 6, 7);
+    const datetime next_write_time(2023, 4, 5, 6, 7, 8);
+    ASSERT_TRUE(info.set_last_access_time(access_time));
+    ASSERT_TRUE(info.set_last_write_time(write_time));
+    ASSERT_TRUE(info.set_last_access_time(next_access_time));
+    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(next_access_time).value());
+    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
+    ASSERT_TRUE(info.set_last_write_time(next_write_time));
+    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(next_access_time).value());
+    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(next_write_time).value());
+}
+
+TEST(CoreFileInfoTest, SetAllTimesAppliesBothTimestampsTogether) {
+    temp_file temporary;
+    auto& opened = temporary.file();
+    ASSERT_TRUE(opened.is_opened());
+    file_info info(opened.native_handle());
+    const datetime access_time(2019, 7, 8, 9, 10, 11);
+    const datetime write_time(2020, 8, 9, 10, 11, 12);
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    ASSERT_TRUE(info.set_all_times(access_time, access_time, write_time));
+#else
+    ASSERT_TRUE(info.set_all_times(access_time, write_time));
+#endif
+    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time).value());
+    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
+}
+
+TEST(CoreFileInfoTest, SizeByRefLeavesOutputAtZeroOnInvalidHandle) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    file_info invalid(nullptr);
+#else
+    file_info invalid(static_cast<file_info::native_handle_type>(-1));
+#endif
+    file_info::size_type size = 123;
+    EXPECT_FALSE(invalid.size(size));
+    EXPECT_EQ(size, 0u);
+    EXPECT_EQ(invalid.size64(), 0u);
+    EXPECT_EQ(invalid.attributes(), file_attri::others);
+}
+
+TEST(CoreFileInfoTest, SizeHandlesFileBeyondFourGiB) {
+    temp_file temporary;
+    auto& opened = temporary.file();
+    ASSERT_TRUE(opened.is_opened());
+    constexpr uint64_t big = (uint64_t{1} << 32) + 4096;
+    ASSERT_TRUE(opened.truncate(static_cast<file::difference_type>(big)));
+    file_info info(opened.native_handle());
+    file_info::size_type size = 123;
+#if defined(NEFORCE_ARCH_BITS_64) && !defined(NEFORCE_PLATFORM_WINDOWS)
+    EXPECT_TRUE(info.size(size));
+    EXPECT_EQ(size, static_cast<file_info::size_type>(big));
+#else
+    EXPECT_FALSE(info.size(size));
+    EXPECT_EQ(size, 0u);
+#endif
+    EXPECT_EQ(info.size64(), big);
+}

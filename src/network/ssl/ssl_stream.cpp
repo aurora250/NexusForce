@@ -419,6 +419,7 @@ task<result<size_t>> ssl_stream::async_read_some(memory_view<char> buffer, cance
     const ssize_t count =
             dtls_ ? dtls_->read(buffer.data(), buffer.size()) : connection_->read(buffer.data(), buffer.size());
     if (count < 0) {
+        last_error_ = dtls_ ? dtls_->last_error() : connection_->last_error();
         co_return unexpected(error_code(static_cast<int>(tls_errc::protocol_error), tls_category()));
     }
     co_return static_cast<size_t>(count);
@@ -434,6 +435,7 @@ task<result<size_t>> ssl_stream::async_write_some(memory_view<const char> buffer
     const ssize_t count =
             dtls_ ? dtls_->write(buffer.data(), buffer.size()) : connection_->write(buffer.data(), buffer.size());
     if (count < 0) {
+        last_error_ = dtls_ ? dtls_->last_error() : connection_->last_error();
         co_return unexpected(error_code(static_cast<int>(tls_errc::protocol_error), tls_category()));
     }
     co_return static_cast<size_t>(count);

@@ -907,6 +907,15 @@ namespace {
         return size == static_cast<int>(sizeof(out)) && out.pbsi_pid == static_cast<uint32_t>(process_id);
     }
 
+    bool darwin_kinfo(const native_id_type process_id, ::kinfo_proc& out) noexcept {
+        int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, static_cast<int>(process_id)};
+        ::size_t length = sizeof(out);
+        if (::sysctl(mib, 4, &out, &length, nullptr, 0) != 0 || length < sizeof(out)) {
+            return false;
+        }
+        return out.kp_proc.p_pid == static_cast<::pid_t>(process_id);
+    }
+
     bool darwin_task_info(const native_id_type process_id, ::proc_taskinfo& out) noexcept {
         const int size = ::proc_pidinfo(static_cast<int>(process_id), PROC_PIDTASKINFO, 0, &out, sizeof(out));
         return size == static_cast<int>(sizeof(out));
@@ -2614,6 +2623,10 @@ process::state process::get_state(native_id_type process_id) {
     ::proc_bsdshortinfo short_bsd{};
     if (darwin_short_bsd_info(process_id, short_bsd)) {
         return darwin_state_of(short_bsd.pbsi_status);
+    }
+    ::kinfo_proc kinfo{};
+    if (darwin_kinfo(process_id, kinfo)) {
+        return darwin_state_of(static_cast<uint32_t>(static_cast<unsigned char>(kinfo.kp_proc.p_stat)));
     }
     if (::kill(process_id, 0) != 0) {
         return state::exited;

@@ -1,9 +1,17 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path_tree.hpp>
+#include <NeForce/core/exception/errc.hpp>
+#include <NeForce/core/numeric/numeric_traits.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <unistd.h>
+#endif
+#ifdef NEFORCE_PLATFORM_LINUX
+#    include <sys/mman.h>
+#    include <sys/stat.h>
 #endif
 using namespace neforce;
 
@@ -20,7 +28,7 @@ namespace {
 class FileTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_file_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_file_test_" + to_string(process::current_id()));
         if (!test_dir_.exists()) {
             filesystem::create_directories(test_dir_);
         }
@@ -1108,3 +1116,873 @@ TEST_F(FileTest, ScanFollowsSymlinkCycleWithoutInfiniteRecursion) {
 }
 
 #endif
+
+TEST_F(FileTest, ReadOverloadsNotOpened) {
+    file f;
+    string out = "keep";
+    EXPECT_EQ(f.read(out, 4), 0u);
+    EXPECT_EQ(out, "keep");
+    EXPECT_EQ(f.read(out), 0u);
+    EXPECT_EQ(f.read(), string{});
+    EXPECT_TRUE(f.read(4).empty());
+    EXPECT_EQ(f.read_binary(out, 4), 0u);
+    EXPECT_EQ(out, "keep");
+    out = "keep";
+    EXPECT_EQ(f.read_binary(out), 0u);
+    EXPECT_TRUE(out.empty());
+    EXPECT_TRUE(f.read_binary().empty());
+    string line = "keep";
+    EXPECT_FALSE(f.read_line(line));
+    EXPECT_EQ(line, "keep");
+    EXPECT_TRUE(f.read_line().empty());
+    EXPECT_TRUE(f.read_lines().empty());
+    EXPECT_EQ(f.system_tell(), -1);
+    const char data[] = "x";
+    EXPECT_EQ(f.write(static_cast<const void*>(data), 1), 0u);
+    EXPECT_EQ(f.write(string("x")), 0u);
+}
+
+TEST_F(FileTest, ReadZeroSizes) {
+    const auto p = get_test_path("read_zero_sizes.bin");
+    filesystem::create_and_write(p, "abcdef");
+
+    file f(p);
+    string out = "keep";
+    EXPECT_EQ(f.read(out, 0), 0u);
+    EXPECT_EQ(out, "keep");
+    char buf[4] = {};
+    EXPECT_EQ(f.read(static_cast<void*>(buf), 0), 0u);
+    EXPECT_TRUE(f.read(0).empty());
+    out = "keep";
+    EXPECT_EQ(f.read_binary(out, 0), 0u);
+    EXPECT_TRUE(out.empty());
+    EXPECT_EQ(f.tell(), 0);
+}
+
+TEST_F(FileTest, ReadNullBufferReturnsZero) {
+    const auto p = get_test_path("read_null_buffer.bin");
+    filesystem::create_and_write(p, "data");
+
+    file f(p);
+    EXPECT_EQ(f.read(static_cast<void*>(nullptr), 4), 0u);
+}
+
+TEST_F(FileTest, ReadBinaryEmptyFile) {
+    const auto p = get_test_path("read_binary_empty.bin");
+    filesystem::create_and_write(p, "");
+
+    file f(p);
+    string out = "keep";
+    EXPECT_EQ(f.read_binary(out), 0u);
+    EXPECT_TRUE(out.empty());
+    EXPECT_TRUE(f.read_binary().empty());
+    EXPECT_EQ(f.read_binary(out, 4), 0u);
+    EXPECT_TRUE(out.empty());
+}
+
+TEST_F(FileTest, ReadBinaryRequestBeyondEnd) {
+    const auto p = get_test_path("read_binary_beyond.bin");
+    filesystem::create_and_write(p, "ab");
+
+    file f(p);
+    string out;
+    EXPECT_EQ(f.read_binary(out, 10), 2u);
+    EXPECT_EQ(out, "ab");
+}
+
+TEST_F(FileTest, ReadAutoSizedBeyondEndReportsInvalidSeek) {
+    const auto p = get_test_path("read_beyond.bin");
+    filesystem::create_and_write(p, "abc");
+
+    file f(p);
+    ASSERT_TRUE(f.seek(100, file_pointer::begin));
+    string out = "keep";
+    EXPECT_EQ(f.read(out), 0u);
+    EXPECT_EQ(out, "keep");
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_seek));
+}
+
+TEST_F(FileTest, ReadLinesCRLFAndEmptyLines) {
+    const auto p = get_test_path("readlines_crlf.txt");
+    filesystem::create_and_write(p, "a\r\n\nb\r\n\r\nc");
+
+    file f(p);
+    const auto lines = f.read_lines();
+    ASSERT_EQ(lines.size(), 5u);
+    EXPECT_EQ(lines[0], "a");
+    EXPECT_EQ(lines[1], "");
+    EXPECT_EQ(lines[2], "b");
+    EXPECT_EQ(lines[3], "");
+    EXPECT_EQ(lines[4], "c");
+}
+
+TEST_F(FileTest, ReadLineCarriageReturnAtEndOfFile) {
+    const auto p = get_test_path("readline_cr_eof.txt");
+    filesystem::create_and_write(p, "abc\r");
+
+    file f(p);
+    string line;
+    EXPECT_TRUE(f.read_line(line));
+    EXPECT_EQ(line, "abc");
+    EXPECT_FALSE(f.read_line(line));
+    EXPECT_TRUE(line.empty());
+}
+
+TEST_F(FileTest, ReadLineCarriageReturnWithoutLineFeed) {
+    const auto p = get_test_path("readline_cr_only.txt");
+    filesystem::create_and_write(p, "a\rb\nc");
+
+    file f(p);
+    string line;
+    EXPECT_TRUE(f.read_line(line));
+    EXPECT_EQ(line, "a");
+    EXPECT_TRUE(f.read_line(line));
+    EXPECT_EQ(line, "b");
+    EXPECT_TRUE(f.read_line(line));
+    EXPECT_EQ(line, "c");
+    EXPECT_FALSE(f.read_line(line));
+}
+
+TEST_F(FileTest, ReadLineStringAtEofReturnsEmpty) {
+    const auto p = get_test_path("readline_eof.txt");
+    filesystem::create_and_write(p, "only");
+
+    file f(p);
+    EXPECT_EQ(f.read_line(), "only");
+    EXPECT_EQ(f.read_line(), string{});
+}
+
+TEST_F(FileTest, LineIteratorNullFileAndUnopened) {
+    file::line_iterator null_iter(static_cast<const file*>(nullptr));
+    EXPECT_EQ(null_iter, file::line_iterator{});
+    ++null_iter;
+    EXPECT_EQ(null_iter, file::line_iterator{});
+
+    file closed;
+    auto it = closed.begin_lines();
+    ++it;
+    EXPECT_EQ(it, closed.end_lines());
+}
+
+TEST_F(FileTest, ReadChunksEmptyFile) {
+    const auto p = get_test_path("read_chunks_empty.txt");
+    filesystem::create_and_write(p, "");
+
+    file f(p);
+    EXPECT_TRUE(f.read_chunks(100).empty());
+}
+
+TEST_F(FileTest, ReadChunksHugeChunkSizeUsesDirectPath) {
+    const auto p = get_test_path("read_chunks_huge.txt");
+    filesystem::create_and_write(p, "0123456789");
+
+    file f(p);
+    const file::size_type huge = numeric_traits<file::size_type>::max() / 2 + 1;
+    const auto chunks = f.read_chunks(huge);
+    ASSERT_EQ(chunks.size(), 1u);
+    EXPECT_EQ(chunks[0], "0123456789");
+    EXPECT_EQ(f.tell(), 0);
+}
+
+TEST_F(FileTest, OpenReadAccessWithCreateAddsWriteAccess) {
+    const auto p = get_test_path("create_read_access.txt");
+    file f;
+    EXPECT_TRUE(f.open(p, false, file_access::read, file_shared::share_read_write, file_creation::open_force,
+                       file_attri::normal));
+    EXPECT_TRUE(f.is_opened());
+    EXPECT_TRUE(p.exists());
+}
+
+TEST_F(FileTest, OpenCreateWithReadOnlyAttributes) {
+    const auto p = get_test_path("attrs_readonly.txt");
+    file f;
+    EXPECT_TRUE(f.open(p, false, file_access::write, file_shared::share_read_write, file_creation::open_force,
+                       file_attri::readonly));
+    EXPECT_TRUE(f.is_opened());
+    EXPECT_TRUE(p.exists());
+}
+
+TEST_F(FileTest, OpenCreateWithOthersAttributes) {
+    const auto p = get_test_path("attrs_others.txt");
+    file f;
+    EXPECT_TRUE(f.open(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_force,
+                       file_attri::others));
+    EXPECT_TRUE(f.is_opened());
+    EXPECT_TRUE(p.exists());
+}
+
+TEST_F(FileTest, OpenAppendWithForcedCreateKeepsContent) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const auto p = get_test_path("append_force_create.txt");
+    filesystem::create_and_write(p, "first");
+
+    file f(p, true, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("second", 6), 6u);
+    f.close();
+
+    file check(p, false, file_access::read, file_shared::share_read);
+    EXPECT_EQ(check.read(), "firstsecond");
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteStringSizeGreaterThanData) {
+    const auto p = get_test_path("write_size_gt_data.txt");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write(string("hi"), 100), 2u);
+    f.close();
+
+    file check(p, false, file_access::read, file_shared::share_read);
+    EXPECT_EQ(check.read(), "hi");
+}
+
+TEST_F(FileTest, WriteLargeDirectPathSucceeds) {
+    const auto p = get_test_path("write_large_direct.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    const string data(40000, 'L');
+    EXPECT_EQ(f.write(data), 40000u);
+    f.close();
+
+    file check(p, false, file_access::read, file_shared::share_read);
+    EXPECT_EQ(check.size64(), 40000u);
+    EXPECT_EQ(check.read(), data);
+}
+
+TEST_F(FileTest, WriteLargeToReadOnlyFails) {
+    const auto p = get_test_path("write_large_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    const string data(40000, 'L');
+    EXPECT_EQ(f.write(data), 0u);
+    EXPECT_NE(f.last_error_code().value(), 0);
+}
+
+TEST_F(FileTest, WriteBufferFlushFailureOnBufferFull) {
+    const auto p = get_test_path("write_buffer_full_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    const string data(8192, 'B');
+    EXPECT_EQ(f.write(data), 8192u);
+    EXPECT_NE(f.last_error_code().value(), 0);
+}
+
+TEST_F(FileTest, ReadOnlyFlushFailurePaths) {
+    const auto p = get_test_path("read_only_flush.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("x", 1), 1u);
+    EXPECT_FALSE(f.flush());
+    EXPECT_EQ(f.write(string(40000, 'L')), 0u);
+    char buf[40000] = {};
+    EXPECT_EQ(f.read(static_cast<void*>(buf), 40000), 0u);
+    string out = "keep";
+    EXPECT_EQ(f.read(out, 4), 0u);
+    EXPECT_TRUE(out.empty());
+    EXPECT_FALSE(f.seek(0, file_pointer::begin));
+    EXPECT_NE(f.last_error_code().value(), 0);
+}
+
+TEST_F(FileTest, TruncateFlushesBufferedWriteWithinRange) {
+    const auto p = get_test_path("truncate_flush_range.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("0123456789", 10), 10u);
+    EXPECT_TRUE(f.truncate(15));
+    EXPECT_EQ(f.size64(), 15u);
+}
+
+TEST_F(FileTest, TruncateDropsBufferedWriteBeforeCurrentPosition) {
+    const auto p = get_test_path("truncate_drop_buffer.bin");
+    filesystem::create_and_write(p, "0123456789");
+
+    file f(p);
+    ASSERT_TRUE(f.seek(5, file_pointer::begin));
+    EXPECT_EQ(f.write("ABCDE", 5), 5u);
+    EXPECT_TRUE(f.truncate(7));
+    EXPECT_EQ(f.size64(), 7u);
+}
+
+TEST_F(FileTest, TruncateExtendsBeyondBufferedWrite) {
+    const auto p = get_test_path("truncate_extend_buffer.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("hello", 5), 5u);
+    EXPECT_TRUE(f.truncate(20));
+    EXPECT_EQ(f.size64(), 20u);
+}
+
+TEST_F(FileTest, TruncateReportsUnflushableBuffer) {
+    const auto p = get_test_path("truncate_unflushable.bin");
+    filesystem::create_and_write(p, "0123456789");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("x", 1), 1u);
+    EXPECT_FALSE(f.truncate(1));
+}
+
+TEST_F(FileTest, TruncateShrinksBelowCurrentPosition) {
+    const auto p = get_test_path("truncate_shrink.bin");
+    filesystem::create_and_write(p, string(20, 'a'));
+
+    file f(p);
+    ASSERT_TRUE(f.seek(15, file_pointer::begin));
+    EXPECT_TRUE(f.truncate(5));
+    EXPECT_EQ(f.size64(), 5u);
+    EXPECT_EQ(f.tell(), 5);
+}
+
+TEST_F(FileTest, TruncateReadOnlyFails) {
+    const auto p = get_test_path("truncate_ro.bin");
+    filesystem::create_and_write(p, "data");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_FALSE(f.truncate(2));
+    EXPECT_NE(f.last_error_code().value(), 0);
+}
+
+TEST_F(FileTest, SeekInvalidMethod) {
+    const auto p = get_test_path("seek_invalid_method.bin");
+    filesystem::create_and_write(p, "abc");
+
+    file f(p);
+    EXPECT_FALSE(f.seek(0, static_cast<file_pointer>(99)));
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_argument));
+}
+
+TEST_F(FileTest, SeekNegativePosition) {
+    const auto p = get_test_path("seek_negative.bin");
+    filesystem::create_and_write(p, "abc");
+
+    file f(p);
+    EXPECT_FALSE(f.seek(-1, file_pointer::begin));
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_seek));
+}
+
+TEST_F(FileTest, PrefetchCachedDataReturnsTrue) {
+    const auto p = get_test_path("prefetch_cached.bin");
+    filesystem::create_and_write(p, string(10000, 'p'));
+
+    file f(p);
+    EXPECT_TRUE(f.prefetch(64));
+    EXPECT_TRUE(f.prefetch(64));
+}
+
+TEST_F(FileTest, PrefetchSmallHint) {
+    const auto p = get_test_path("prefetch_small.bin");
+    filesystem::create_and_write(p, "some data");
+
+    file f(p);
+    EXPECT_TRUE(f.prefetch(64));
+}
+
+TEST_F(FileTest, PrefetchHugeHintReportsAdviceError) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto p = get_test_path("prefetch_huge.bin");
+    filesystem::create_and_write(p, "some data");
+
+    file f(p);
+    EXPECT_TRUE(f.prefetch(numeric_traits<file::size_type>::max()));
+    EXPECT_NE(f.last_error_code().value(), 0);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, ReadLargeWithBufferedDataUsesBufferedPath) {
+    const auto p = get_test_path("read_large_buffered.bin");
+    filesystem::create_and_write(p, string(50000, 'a'));
+
+    file f(p);
+    string head;
+    EXPECT_EQ(f.read(head, 10), 10u);
+    EXPECT_EQ(head, string(10, 'a'));
+    char buf[40000] = {};
+    EXPECT_EQ(f.read(static_cast<void*>(buf), 40000), 40000u);
+    EXPECT_EQ(buf[0], 'a');
+    EXPECT_EQ(buf[39999], 'a');
+}
+
+TEST_F(FileTest, DirectReadFlushesBufferedWrite) {
+    const auto p = get_test_path("direct_read_flush_write.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("abc", 3), 3u);
+    char buf[40000] = {};
+    EXPECT_EQ(f.read(static_cast<void*>(buf), 40000), 0u);
+    EXPECT_EQ(f.size64(), 3u);
+}
+
+TEST_F(FileTest, SeekFlushesBufferedWrite) {
+    const auto p = get_test_path("seek_flush_write.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("abc", 3), 3u);
+    EXPECT_TRUE(f.seek(0, file_pointer::begin));
+    string out;
+    EXPECT_EQ(f.read(out, 3), 3u);
+    EXPECT_EQ(out, "abc");
+}
+
+TEST_F(FileTest, ReadDirectoryPathsReportFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const auto dir = test_dir_ / path("read_dir");
+    filesystem::create_directories(dir);
+    file f(dir, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    if (f.size64() == 0) {
+        GTEST_SKIP();
+    }
+
+    char buf[16] = {};
+    EXPECT_EQ(f.read(static_cast<void*>(buf), 16), 0u);
+    string out;
+    EXPECT_EQ(f.read(out, 40000), 0u);
+    EXPECT_NE(f.last_error_code().value(), 0);
+    EXPECT_TRUE(out.empty());
+    EXPECT_TRUE(f.read().empty());
+    EXPECT_TRUE(f.read_binary().empty());
+    out = "keep";
+    EXPECT_EQ(f.read_binary(out), 0u);
+    EXPECT_TRUE(out.empty());
+    EXPECT_EQ(f.read_binary(out, 8), 0u);
+    EXPECT_TRUE(out.empty());
+    out = "keep";
+    EXPECT_EQ(f.read(out), 0u);
+    EXPECT_TRUE(out.empty());
+    string line;
+    EXPECT_FALSE(f.read_line(line));
+    const file::size_type huge = numeric_traits<file::size_type>::max() / 2 + 1;
+    EXPECT_TRUE(f.read_chunks(huge).empty());
+    EXPECT_FALSE(f.truncate(0));
+    EXPECT_NE(f.last_error_code().value(), 0);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FileTest, ReadSysfsShorterThanReportedSize) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const path candidates[] = {path("/sys/kernel/uevent_seqnum"), path("/sys/devices/system/cpu/online"),
+                               path("/sys/kernel/mm/transparent_hugepage/enabled")};
+    bool verified = false;
+    for (const auto& candidate: candidates) {
+        if (!candidate.exists()) {
+            continue;
+        }
+        file f(candidate, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+        if (!f.is_opened()) {
+            continue;
+        }
+        const uint64_t declared = f.size64();
+        if (declared == 0) {
+            continue;
+        }
+        const string content = f.read();
+        if (content.empty() || content.size() >= declared) {
+            continue;
+        }
+        EXPECT_TRUE(f.seek(0, file_pointer::begin));
+        string out;
+        EXPECT_EQ(f.read(out), content.size());
+        EXPECT_EQ(out, content);
+        EXPECT_TRUE(f.seek(0, file_pointer::begin));
+        string bin;
+        EXPECT_EQ(f.read_binary(bin), content.size());
+        EXPECT_EQ(bin, content);
+        EXPECT_TRUE(f.seek(0, file_pointer::begin));
+        EXPECT_EQ(f.read_binary(), content);
+        EXPECT_TRUE(f.seek(0, file_pointer::begin));
+        string limited;
+        EXPECT_EQ(f.read_binary(limited, declared), content.size());
+        EXPECT_EQ(limited, content);
+        const file::size_type huge = numeric_traits<file::size_type>::max() / 2 + 1;
+        const auto chunks = f.read_chunks(huge);
+        ASSERT_EQ(chunks.size(), 1u);
+        EXPECT_EQ(chunks[0], content);
+        verified = true;
+        break;
+    }
+    if (!verified) {
+        GTEST_SKIP();
+    }
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteChunksAppend) {
+    const auto p = get_test_path("write_chunks_append.txt");
+    filesystem::create_and_write(p, "abc");
+
+    file f(p, true);
+    vector<string> chunks;
+    chunks.push_back("def");
+    chunks.push_back("ghi");
+    EXPECT_TRUE(f.write_chunks(chunks));
+    f.close();
+
+    file check(p, false, file_access::read, file_shared::share_read);
+    EXPECT_EQ(check.read(), "abcdefghi");
+}
+
+TEST_F(FileTest, WriteChunksLargeChunk) {
+    const auto p = get_test_path("write_chunks_large.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    const string big(40000, 'q');
+    vector<string> chunks;
+    chunks.push_back(big);
+    EXPECT_TRUE(f.write_chunks(chunks));
+    f.close();
+
+    file check(p, false, file_access::read, file_shared::share_read);
+    EXPECT_EQ(check.size64(), 40000u);
+    EXPECT_EQ(check.read(), big);
+}
+
+TEST_F(FileTest, WriteChunksFlushDirtyBeforeWriteFails) {
+    const auto p = get_test_path("write_chunks_dirty_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_EQ(f.write("x", 1), 1u);
+    vector<string> chunks;
+    chunks.push_back("ab");
+    EXPECT_FALSE(f.write_chunks(chunks));
+}
+
+TEST_F(FileTest, WriteChunksFlushFailsBetweenChunks) {
+    const auto p = get_test_path("write_chunks_between_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    vector<string> chunks;
+    chunks.push_back("ab");
+    chunks.push_back(string(40000, 'z'));
+    EXPECT_FALSE(f.write_chunks(chunks));
+}
+
+TEST_F(FileTest, WriteChunksZeroWriteFromFullBuffer) {
+    const auto p = get_test_path("write_chunks_full_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    vector<string> chunks;
+    chunks.push_back(string(8192, 'z'));
+    chunks.push_back("x");
+    EXPECT_FALSE(f.write_chunks(chunks));
+}
+
+TEST_F(FileTest, WriteChunksReadOnlyFails) {
+    const auto p = get_test_path("write_chunks_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    vector<string> chunks;
+    chunks.push_back("ab");
+    EXPECT_FALSE(f.write_chunks(chunks));
+}
+
+TEST_F(FileTest, WriteChunksDirectWriteFails) {
+    const auto p = get_test_path("write_chunks_direct_ro.bin");
+    filesystem::create_and_write(p, "seed");
+
+    file f(p, false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    vector<string> chunks;
+    chunks.push_back(string(40000, 'z'));
+    EXPECT_FALSE(f.write_chunks(chunks));
+}
+
+TEST_F(FileTest, FifoOperationsReportSeekableErrors) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("ops_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    ASSERT_TRUE(f.open(fifo, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    EXPECT_EQ(f.tell(), -1);
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_seek));
+    EXPECT_EQ(f.system_tell(), -1);
+    EXPECT_FALSE(f.seek(0, file_pointer::begin));
+    EXPECT_FALSE(f.truncate(0));
+    string out = "keep";
+    EXPECT_EQ(f.read(out), 0u);
+    EXPECT_EQ(out, "keep");
+    EXPECT_TRUE(f.read().empty());
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteAfterBufferedReadOnFifoFails) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("rw_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    ASSERT_TRUE(f.open(fifo, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    ASSERT_EQ(static_cast<long>(::write(f.native_handle(), "hello", 5)), 5L);
+    string head;
+    EXPECT_EQ(f.read(head, 2), 2u);
+    EXPECT_EQ(head, "he");
+    EXPECT_EQ(f.write("x", 1), 0u);
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_seek));
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, PrefetchOnFifoSkipsAdvice) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("prefetch_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    ASSERT_TRUE(f.open(fifo, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    ASSERT_EQ(static_cast<long>(::write(f.native_handle(), "abcd", 4)), 4L);
+    EXPECT_TRUE(f.prefetch(16));
+    EXPECT_TRUE(f.prefetch(16));
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteChunksFifoPositionUnavailable) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("write_chunks_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    ASSERT_TRUE(f.open(fifo, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    vector<string> chunks;
+    chunks.push_back("ab");
+    EXPECT_FALSE(f.write_chunks(chunks));
+    EXPECT_EQ(f.last_error_code().value(), static_cast<int>(errc::invalid_seek));
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, OpenAppendOnFifoFails) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("append_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    EXPECT_FALSE(f.open(fifo, true, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    EXPECT_NE(f.last_error_code().value(), 0);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteChunksAppendFifoSeekFails) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto fifo = get_test_path("append_chunks_fifo");
+    ASSERT_EQ(::mkfifo(fifo.data(), 0600), 0);
+    file f;
+    ASSERT_FALSE(f.open(fifo, true, file_access::read_write, file_shared::share_read_write, file_creation::open_exist));
+    vector<string> chunks;
+    chunks.push_back("ab");
+    EXPECT_FALSE(f.write_chunks(chunks));
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, ReadMemoryPseudoFileStreamsFullChunks) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    constexpr size_t chunk = 65536;
+    void* region = ::mmap(nullptr, chunk * 2, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    ASSERT_NE(region, MAP_FAILED);
+    byte_t* bytes = static_cast<byte_t*>(region);
+    for (size_t i = 0; i < chunk; ++i) {
+        bytes[i] = static_cast<byte_t>('z');
+    }
+    ASSERT_EQ(::munmap(bytes + chunk, chunk), 0);
+
+    file f(path("/proc/self/mem"), false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    if (!f.is_opened()) {
+        ::munmap(bytes, chunk);
+        GTEST_SKIP();
+    }
+    const auto address = reinterpret_cast<file::difference_type>(bytes);
+    if (!f.seek(address, file_pointer::begin)) {
+        ::munmap(bytes, chunk);
+        GTEST_SKIP();
+    }
+    char probe = 0;
+    if (f.read(static_cast<void*>(&probe), 1) != 1 || probe != 'z') {
+        ::munmap(bytes, chunk);
+        GTEST_SKIP();
+    }
+    ASSERT_TRUE(f.seek(address, file_pointer::begin));
+    const string content = f.read();
+    ::munmap(bytes, chunk);
+    ASSERT_GE(content.size(), chunk);
+    EXPECT_EQ(content.substr(0, chunk), string(chunk, 'z'));
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, WriteChunksRestoresPositionAtStart) {
+    const auto p = get_test_path("write_chunks_position.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_force,
+           file_attri::normal);
+    ASSERT_TRUE(f.is_opened());
+    ASSERT_EQ(f.tell(), 0);
+
+    vector<string> chunks;
+    chunks.push_back("abc");
+    ASSERT_TRUE(f.write_chunks(chunks));
+    EXPECT_EQ(f.tell(), 0);
+
+    string out;
+    ASSERT_EQ(f.read(out), 3u);
+    EXPECT_EQ(out, "abc");
+}
+
+TEST_F(FileTest, BufferTierBoundaryAtHundredKeepsDefaultSize) {
+    const auto p = get_test_path("buffer_tier_hundred.bin");
+    constexpr file::size_type boundary = file::buffer_size * 100;
+    {
+        file setup(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+        ASSERT_TRUE(setup.is_opened());
+        ASSERT_TRUE(setup.truncate(static_cast<file::difference_type>(boundary)));
+    }
+
+    file reader(p);
+    ASSERT_TRUE(reader.is_opened());
+    string head;
+    ASSERT_EQ(reader.read(head, 100), 100u);
+
+    constexpr file::size_type changed_offset = 20000;
+    {
+        file writer(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist);
+        ASSERT_TRUE(writer.is_opened());
+        ASSERT_TRUE(writer.seek(static_cast<file::difference_type>(changed_offset), file_pointer::begin));
+        ASSERT_EQ(writer.write("Z", 1), 1u);
+        ASSERT_TRUE(writer.flush());
+    }
+
+    string middle;
+    ASSERT_EQ(reader.read(middle, changed_offset - 100), changed_offset - 100);
+    char probe = 0;
+    ASSERT_EQ(reader.read(static_cast<void*>(&probe), 1), 1u);
+    EXPECT_EQ(probe, 'Z');
+}
+
+TEST_F(FileTest, BufferTierBoundaryAtThousandQuadruplesBuffer) {
+    const auto p = get_test_path("buffer_tier_thousand.bin");
+    constexpr file::size_type boundary = file::buffer_size * 1000;
+    {
+        file setup(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+        ASSERT_TRUE(setup.is_opened());
+        ASSERT_TRUE(setup.truncate(static_cast<file::difference_type>(boundary)));
+    }
+
+    file reader(p);
+    ASSERT_TRUE(reader.is_opened());
+    string head;
+    ASSERT_EQ(reader.read(head, 100), 100u);
+
+    constexpr file::size_type changed_offset = 40000;
+    {
+        file writer(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist);
+        ASSERT_TRUE(writer.is_opened());
+        ASSERT_TRUE(writer.seek(static_cast<file::difference_type>(changed_offset), file_pointer::begin));
+        ASSERT_EQ(writer.write("Z", 1), 1u);
+        ASSERT_TRUE(writer.flush());
+    }
+
+    string middle;
+    ASSERT_EQ(reader.read(middle, changed_offset - 100), changed_offset - 100);
+    char probe = 0;
+    ASSERT_EQ(reader.read(static_cast<void*>(&probe), 1), 1u);
+    EXPECT_EQ(probe, 'Z');
+}
+
+TEST_F(FileTest, PrefetchHalfMaxHintDoesNotReportAdviceError) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto p = get_test_path("prefetch_half_max.bin");
+    filesystem::create_and_write(p, "some data");
+
+    file f(p);
+    EXPECT_TRUE(f.prefetch(numeric_traits<file::size_type>::max() / 2));
+    EXPECT_EQ(f.last_error_code().value(), 0);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FileTest, PrefetchEmptyFileReturnsFalse) {
+    const auto p = get_test_path("prefetch_empty.bin");
+    filesystem::create_and_write(p, string{});
+
+    file f(p);
+    EXPECT_FALSE(f.prefetch());
+}
+
+TEST_F(FileTest, WriteAfterPrefetchSeeksToLogicalZero) {
+    const auto p = get_test_path("write_after_prefetch.bin");
+    filesystem::create_and_write(p, "abcdefghij");
+
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.prefetch());
+    ASSERT_EQ(f.tell(), 0);
+    ASSERT_EQ(f.write("Z", 1), 1u);
+    ASSERT_TRUE(f.flush());
+
+    file reader(p);
+    EXPECT_EQ(reader.read(), "Zbcdefghij");
+}
+
+TEST_F(FileTest, WriteAtDirectThresholdBuffersTail) {
+    const auto p = get_test_path("write_threshold.bin");
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::create_force);
+    ASSERT_TRUE(f.is_opened());
+    ASSERT_EQ(f.write("ab", 2), 2u);
+
+    const string payload(file::buffer_size * 4, 'z');
+    ASSERT_EQ(f.write(payload.data(), payload.size()), payload.size());
+    EXPECT_EQ(filesystem::size(p), static_cast<uint64_t>(file::buffer_size * 4));
+}
+
+TEST_F(FileTest, TruncateToZeroSucceeds) {
+    const auto p = get_test_path("truncate_zero.bin");
+    filesystem::create_and_write(p, "content");
+
+    file f(p, false, file_access::read_write, file_shared::share_read_write, file_creation::open_exist);
+    ASSERT_TRUE(f.is_opened());
+    EXPECT_TRUE(f.truncate(0));
+    EXPECT_EQ(f.size64(), 0u);
+    EXPECT_EQ(f.tell(), 0);
+}
+
+TEST_F(FileTest, StreamingReadStopsAtLimitAndFullChunk) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    file f(path("/dev/zero"), false, file_access::read, file_shared::share_read_write, file_creation::open_exist);
+    if (!f.is_opened()) {
+        GTEST_SKIP();
+        return;
+    }
+    constexpr size_t stream_limit = static_cast<size_t>(64UL) * 1024UL * 1024UL;
+    const string content = f.read();
+    EXPECT_EQ(content.size(), stream_limit);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}

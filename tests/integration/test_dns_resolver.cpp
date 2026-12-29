@@ -2007,7 +2007,7 @@ TEST(DnsResolverIntegration, AsyncDotQueryCompletes) {
     dns_resolver client(cfg, ioc);
 
     const auto outcome = test::run(ioc, client.async_query("dotasync.example", dns_record::A), seconds(5));
-    ASSERT_TRUE(outcome);
+    ASSERT_TRUE(outcome) << outcome.error().value() << ": " << outcome.error().message().data();
     ASSERT_FALSE(outcome->answers.empty());
     EXPECT_EQ(outcome->answers[0].data, "9.9.9.6");
     server.stop();

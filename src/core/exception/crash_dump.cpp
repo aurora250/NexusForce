@@ -268,7 +268,7 @@ namespace {
     bool prepare_published_state(const crash_dump::options& options) {
         const path directory = options.directory.empty() ? path::current_path() : options.directory;
         const string_view directory_text = directory.view();
-        if (directory_text.size() + 1 >= sizeof(g_published.directory)) {
+        if (directory_text.size() + 1 > sizeof(g_published.directory)) {
             return false;
         }
         memory_copy(g_published.directory, directory_text.data(), directory_text.size());
@@ -829,8 +829,9 @@ crash_dump::result crash_dump::write(const crash_dump::options& options) noexcep
     }
 
     try {
+        const string directory_text = options.directory.empty() ? "." : options.directory.str();
         dump_setup setup{};
-        setup.directory = options.directory.empty() ? "." : options.directory.str().view().data();
+        setup.directory = directory_text.data();
         sanitize_prefix(options.file_prefix.view(), prefix_buffer, sizeof(prefix_buffer));
         setup.prefix = prefix_buffer;
         setup.include_memory = options.include_memory;

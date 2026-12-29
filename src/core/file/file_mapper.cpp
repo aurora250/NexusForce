@@ -45,12 +45,10 @@ namespace {
             mapping_handle = invalid_handle;
         }
 #else
-        if (granularity > 0) {
-            const size_t page_mask = static_cast<size_t>(granularity) - 1;
-            const uintptr_t base_addr = reinterpret_cast<uintptr_t>(ptr) - (static_cast<uintptr_t>(offset) & page_mask);
-            const size_t total = size + (static_cast<size_t>(offset) & page_mask);
-            ::munmap(reinterpret_cast<void*>(base_addr), total);
-        }
+        const size_t page_mask = static_cast<size_t>(granularity) - 1;
+        const uintptr_t base_addr = reinterpret_cast<uintptr_t>(ptr) - (static_cast<uintptr_t>(offset) & page_mask);
+        const size_t total = size + (static_cast<size_t>(offset) & page_mask);
+        ::munmap(reinterpret_cast<void*>(base_addr), total);
 #endif
         ptr = nullptr;
         size = 0;
@@ -179,10 +177,6 @@ bool file_mapper::map(const size_type offset, size_type size, const file_access 
     }
 
 #else
-    if (granularity <= 0) {
-        return false;
-    }
-
     if (size == 0) {
         struct ::stat st{};
         if (::fstat(file_handle_, &st) == -1) {
@@ -273,10 +267,6 @@ bool file_mapper::flush(const bool async) noexcept {
     return true;
 
 #else
-    if (granularity <= 0) {
-        return false;
-    }
-
     const size_t page_mask = static_cast<size_t>(granularity) - 1;
     const uintptr_t base_addr = reinterpret_cast<uintptr_t>(ptr_) - (static_cast<uintptr_t>(offset_) & page_mask);
     const size_t total = size_ + (static_cast<size_t>(offset_) & page_mask);
@@ -294,10 +284,6 @@ bool file_mapper::lock_pages(const bool lock_in_memory) const noexcept {
     return lock_in_memory ? ::VirtualLock(ptr_, size_) != 0 : ::VirtualUnlock(ptr_, size_) != 0;
 
 #else
-    if (granularity <= 0) {
-        return false;
-    }
-
     const size_t page_mask = static_cast<size_t>(granularity) - 1;
     const uintptr_t base_addr = reinterpret_cast<uintptr_t>(ptr_) - (static_cast<uintptr_t>(offset_) & page_mask);
     const size_t total = size_ + (static_cast<size_t>(offset_) & page_mask);

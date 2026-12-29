@@ -3,6 +3,18 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 
+namespace {
+    class mapping_error_category final : public error_category {
+    public:
+        const char* name() const noexcept override { return "mapping"; }
+        string message(const int32_t) const override { return "mapping error"; }
+        error_condition default_error_condition(const int32_t ev) const noexcept override {
+            return {ev == 5 ? 6 : ev, *this};
+        }
+    };
+} // namespace
+
+
 TEST(ErrorCodeTest, DefaultConstructsToSystemCategory) {
     const error_code ec;
     EXPECT_EQ(ec.value(), 0);
@@ -106,19 +118,56 @@ TEST(ErrorCodeTest, MessageIsNotEmpty) {
 
 TEST(ErrorCodeTest, LastErrorReturnsSystemCategory) { EXPECT_EQ(&last_error().category(), &system_category()); }
 
-#ifdef NEFORCE_PLATFORM_WINDOWS
-
 TEST(ErrorCodeTest, WindowsSocketCodeMapsToGenericCondition) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
     const error_code ec(10054, system_category());
     EXPECT_TRUE(ec == make_error_condition(errc::connection_reset));
+#else
+    GTEST_SKIP() << "skip in non-Windows platform";
+#endif
 }
 
-#else
-
 TEST(ErrorCodeTest, LastErrorCapturesErrnoOnLinux) {
+#ifdef NEFORCE_PLATFORM_POSIX
     errno = EACCES;
     EXPECT_EQ(last_error().value(), static_cast<int>(errc::permission_denied));
     errno = 0;
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }
 
-#endif
+TEST(ErrorCodeTest, ErrcComparisonOperators) {
+    const error_code exists = make_error_code(errc::file_exists);
+    const error_code io = make_error_code(errc::io_error);
+    EXPECT_TRUE(exists == errc::file_exists);
+    EXPECT_FALSE(exists != errc::file_exists);
+    EXPECT_FALSE(io == errc::file_exists);
+    EXPECT_TRUE(io != errc::file_exists);
+    EXPECT_TRUE(errc::file_exists == exists);
+    EXPECT_FALSE(errc::file_exists != exists);
+    EXPECT_FALSE(errc::file_exists == io);
+    EXPECT_TRUE(errc::file_exists != io);
+}
+
+TEST(ErrorCodeTest, LessThanCoversCategoryOrderingAndValues) {
+    mapping_error_category first;
+    mapping_error_category second;
+    const bool first_before_second = addressof(first) < addressof(second);
+    const error_code low(1, first);
+    const error_code high(2, first);
+    EXPECT_TRUE(low.less_than(high));
+    EXPECT_FALSE(high.less_than(low));
+    EXPECT_FALSE(low.less_than(low));
+    EXPECT_EQ(low.less_than(error_code(1, second)), first_before_second);
+    EXPECT_EQ(error_code(1, second).less_than(low), !first_before_second);
+}
+
+TEST(ErrorCodeTest, ConditionFallbackEquivalentPathIsUsed) {
+    mapping_error_category category;
+    const error_code code(5, category);
+    const error_condition mismatched(5, category);
+    EXPECT_FALSE(category.equivalent(5, mismatched));
+    EXPECT_TRUE(code == mismatched);
+    EXPECT_FALSE(code != mismatched);
+}

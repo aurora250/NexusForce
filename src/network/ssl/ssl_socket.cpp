@@ -229,6 +229,20 @@ task<result<size_t>> ssl_socket::async_write_some(memory_view<const char> buffer
     co_return co_await tcp_socket::async_write_some(buffer, move(slot));
 }
 
+result<size_t> ssl_socket::try_read_some(memory_view<char> buffer) {
+    if (ssl_ && ssl_->is_valid()) {
+        return unexpected(make_error_code(errc::operation_not_supported));
+    }
+    return tcp_socket::try_read_some(buffer);
+}
+
+result<size_t> ssl_socket::try_write_some(memory_view<const char> buffer) {
+    if (ssl_ && ssl_->is_valid()) {
+        return unexpected(make_error_code(errc::operation_not_supported));
+    }
+    return tcp_socket::try_write_some(buffer);
+}
+
 io_model ssl_socket::model() const noexcept { return io_model::readiness; }
 
 task<result<size_t>> ssl_socket::read_into(registered_buffer& buffer, cancellation_slot slot) {

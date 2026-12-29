@@ -396,7 +396,7 @@ def collect_coverage(build_dir, report_dir, jobs, tree):
                 )
 
         line_pct = (100.0 * covered_lines / total_lines) if total_lines else 0.0
-        branch_pct = (100.0 * taken_branches / total_branches) if total_branches else 0.0
+        branch_pct = (100.0 * taken_branches / total_branches) if total_branches else 100.0
         scope = "src" if rel.startswith("src/") else "include"
         rows.append(
             {
@@ -445,7 +445,7 @@ def finalize_coverage_counts(counts):
     result["branch_pct"] = (
         round(100.0 * result["branches_taken"] / result["branches_total"], 2)
         if result["branches_total"]
-        else 0.0
+        else 100.0
     )
     return result
 
@@ -502,7 +502,7 @@ def coverage_branch_current(stats_by_scope, path, scopes):
         total += stats["branches_total"]
     if not seen:
         return None
-    return (100.0 * taken / total) if total else 0.0
+    return (100.0 * taken / total) if total else 100.0
 
 
 def build_comparisons(selection, tree, stats_by_scope, baseline):

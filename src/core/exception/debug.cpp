@@ -15,8 +15,8 @@ bool is_debugger_present() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
         return ::IsDebuggerPresent() != 0;
 #else
-        file status_file(path{"/proc/self/status"});
-        if (!status_file.open()) {
+        file status_file(path{"/proc/self/status"}, false, file_access::read);
+        if (!status_file.is_opened()) {
             return false;
         }
 

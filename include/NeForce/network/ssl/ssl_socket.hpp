@@ -177,6 +177,20 @@ public:
     task<result<size_t>> async_write_some(memory_view<const char> buffer, cancellation_slot slot = {}) override;
 
     /**
+     * @brief 尝试非阻塞读取一次
+     * @param buffer 接收缓冲区
+     * @return SSL 层不提供绕过解密的尝试读取，返回 operation_not_supported
+     */
+    result<size_t> try_read_some(memory_view<char> buffer) override;
+
+    /**
+     * @brief 尝试非阻塞写入一次
+     * @param buffer 发送缓冲区
+     * @return SSL 层不提供绕过加密的尝试写入，返回 operation_not_supported
+     */
+    result<size_t> try_write_some(memory_view<const char> buffer) override;
+
+    /**
      * @brief 获取完成模型
      * @return SSL 数据走就绪模型，始终返回 readiness
      */

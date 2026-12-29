@@ -1,8 +1,24 @@
 #include <NeForce/core/exception/exception_ptr.hpp>
 #include <NeForce/core/exception/system_exception.hpp>
+#include <NeForce/core/exception/terminate.hpp>
 #include <NeForce/network/util/network_exception.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+#if defined(__GNUC__) && !defined(_MSC_VER)
+    extern "C" void __gcov_dump(void) __attribute__((weak));
+#endif
+
+    void flush_coverage() noexcept {
+#if defined(__GNUC__) && !defined(_MSC_VER)
+        if (__gcov_dump != nullptr) {
+            __gcov_dump();
+        }
+#endif
+    }
+} // namespace
+
 
 TEST(ExceptionPtrTest, DefaultConstructedIsNull) {
     exception_ptr ep;
@@ -253,4 +269,49 @@ TEST(ExceptionPtrTest, MultipleCopiesShareSame) {
     EXPECT_EQ(orig, a);
     EXPECT_EQ(a, b);
     EXPECT_EQ(b, c);
+}
+
+TEST(ExceptionPtrTest, RethrowNullWithFlushingTerminateHandler) {
+    const auto previous = get_terminate();
+    set_terminate([]() { flush_coverage(); });
+    EXPECT_DEATH(rethrow_exception(exception_ptr()), "");
+    set_terminate(previous);
+}
+
+TEST(ExceptionPtrTest, TypedWrapperCloneTypeAndRethrow) {
+    typed_exception_wrapper<value_exception> copied(value_exception("typed copy"));
+    typed_exception_wrapper<value_exception> moved(value_exception("typed move"));
+    EXPECT_EQ(copied.type(), typeid(value_exception));
+    EXPECT_EQ(moved.type(), typeid(value_exception));
+
+    unique_ptr<exception_wrapper> cloned = copied.clone();
+    ASSERT_NE(cloned, nullptr);
+    EXPECT_EQ(cloned->type(), typeid(value_exception));
+    bool caught = false;
+    try {
+        cloned->rethrow();
+    } catch (const value_exception& error) {
+        caught = true;
+        EXPECT_STREQ(error.what(), "typed copy");
+    }
+    EXPECT_TRUE(caught);
+}
+
+TEST(ExceptionPtrTest, OwnedWrapperTypeCloneAndRethrow) {
+    unique_ptr<exception> owned(new value_exception("owned copy"));
+    owned_exception_wrapper wrapper(move(owned));
+    EXPECT_EQ(wrapper.type(), typeid(value_exception));
+    EXPECT_STREQ(wrapper.owned_exception().what(), "owned copy");
+
+    unique_ptr<exception_wrapper> cloned = wrapper.clone();
+    ASSERT_NE(cloned, nullptr);
+    EXPECT_EQ(cloned->type(), typeid(value_exception));
+    bool caught = false;
+    try {
+        wrapper.rethrow();
+    } catch (const value_exception& error) {
+        caught = true;
+        EXPECT_STREQ(error.what(), "owned copy");
+    }
+    EXPECT_TRUE(caught);
 }

@@ -30,7 +30,7 @@ namespace {
     struct allocation_failing_large_type {
         int value;
         char padding[32];
-        
+
         explicit allocation_failing_large_type(int input = 0) :
         value(input),
         padding{} {}
@@ -50,9 +50,7 @@ namespace {
             }
             return ::operator new(bytes);
         }
-        static void operator delete(void* ptr) noexcept {
-            ::operator delete(ptr);
-        }
+        static void operator delete(void* ptr) noexcept { ::operator delete(ptr); }
     };
 } // namespace
 

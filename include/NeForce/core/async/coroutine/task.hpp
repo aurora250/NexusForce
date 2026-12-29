@@ -251,7 +251,9 @@ struct task_state {
 };
 
 struct task_cancellation {
-    mutable shared_ptr<cancellation_state> state_;
+    mutable shared_ptr<cancellation_state> state_{nullptr};
+
+    task_cancellation() noexcept = default;
 
     NEFORCE_NODISCARD bool empty() const noexcept { return state_ == nullptr; }
 
@@ -407,8 +409,10 @@ public:
         using value_type = T; ///< 结果类型别名
 
         inner::task_state state_;         ///< 共享状态
-        optional<T> result_;              ///< 结果值
+        optional<T> result_{};            ///< 结果值
         inner::task_cancellation cancel_; ///< 取消状态
+
+        promise_type() noexcept = default;
 
         task get_return_object() { return task{coroutine_handle<promise_type>::from_promise(*this)}; }
 

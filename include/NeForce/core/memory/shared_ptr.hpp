@@ -311,7 +311,7 @@ public:
      *
      * 创建空的共享指针，不管理任何对象。
      */
-    shared_ptr(nullptr_t np = nullptr) noexcept {}
+    shared_ptr(nullptr_t np = nullptr) noexcept { static_cast<void>(np); }
 
     /**
      * @brief 从原始指针构造函数
@@ -577,6 +577,7 @@ public:
      * @brief 获取原始指针
      * @return 管理的对象指针
      */
+    // NOLINTNEXTLINE(clang-analyzer-core.uninitialized.UndefReturn)
     NEFORCE_NODISCARD T* get() const noexcept { return ptr_; }
 
     /**

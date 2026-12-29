@@ -314,8 +314,9 @@ TEST(CoreExpectedTest, MonadicOperatorsCoverConstAndRvalueQualifiers) {
     EXPECT_EQ(move(moved_error).and_then([](int&& x) { return expected_int(x); }).error(), 5);
     const expected_int const_move_value(7);
     const expected_int const_move_error(unexpect, 8);
-    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_value)
-                       .and_then([](const int&& x) { return expected_int(x + 3); }),
+    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_value).and_then([](const int&& x) {
+        return expected_int(x + 3);
+    }),
               10);
     EXPECT_EQ(static_cast<const expected_int&&>(const_move_error)
                       .and_then([](const int&& x) { return expected_int(x); })
@@ -330,11 +331,13 @@ TEST(CoreExpectedTest, MonadicOperatorsCoverConstAndRvalueQualifiers) {
     EXPECT_EQ(*move(move_or_error).or_else([](int&& x) { return expected_int(x + 1); }), 11);
     const expected_int const_move_or_value(12);
     const expected_int const_move_or_error(unexpect, 13);
-    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_or_value)
-                       .or_else([](const int&& x) { return expected_int(x); }),
+    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_or_value).or_else([](const int&& x) {
+        return expected_int(x);
+    }),
               12);
-    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_or_error)
-                       .or_else([](const int&& x) { return expected_int(x + 1); }),
+    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_or_error).or_else([](const int&& x) {
+        return expected_int(x + 1);
+    }),
               14);
 
     EXPECT_EQ(*const_value.transform([](const int& x) { return x + 1; }), 3);
@@ -345,8 +348,9 @@ TEST(CoreExpectedTest, MonadicOperatorsCoverConstAndRvalueQualifiers) {
     EXPECT_EQ(move(move_transform_error).transform([](int&& x) { return x + 1; }).error(), 15);
     const expected_int const_move_transform_value(16);
     const expected_int const_move_transform_error(unexpect, 17);
-    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_transform_value)
-                       .transform([](const int&& x) { return x + 1; }),
+    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_transform_value).transform([](const int&& x) {
+        return x + 1;
+    }),
               17);
     EXPECT_EQ(static_cast<const expected_int&&>(const_move_transform_error)
                       .transform([](const int&& x) { return x + 1; })
@@ -361,8 +365,9 @@ TEST(CoreExpectedTest, MonadicOperatorsCoverConstAndRvalueQualifiers) {
     EXPECT_EQ(move(move_error_transform_error).transform_error([](int&& x) { return x + 1; }).error(), 20);
     const expected_int const_move_error_transform_value(21);
     const expected_int const_move_error_transform_error(unexpect, 22);
-    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_error_transform_value)
-                       .transform_error([](const int&& x) { return x + 1; }),
+    EXPECT_EQ(*static_cast<const expected_int&&>(const_move_error_transform_value).transform_error([](const int&& x) {
+        return x + 1;
+    }),
               21);
     EXPECT_EQ(static_cast<const expected_int&&>(const_move_error_transform_error)
                       .transform_error([](const int&& x) { return x + 1; })
@@ -471,31 +476,21 @@ TEST(CoreExpectedTest, VoidExpectedMonadicOperatorsCoverAllQualifiers) {
 
     const expected_void const_move_value;
     const expected_void const_move_error(unexpect, 8);
-    EXPECT_TRUE(static_cast<const expected_void&&>(const_move_value).and_then([] {
-        return expected_void();
+    EXPECT_TRUE(static_cast<const expected_void&&>(const_move_value).and_then([] { return expected_void(); }));
+    EXPECT_EQ(static_cast<const expected_void&&>(const_move_error).and_then([] { return expected_void(); }).error(), 8);
+    EXPECT_TRUE(static_cast<const expected_void&&>(const_move_value).or_else([](const int&& x) {
+        return expected_void(unexpect, x);
     }));
-    EXPECT_EQ(static_cast<const expected_void&&>(const_move_error)
-                      .and_then([] { return expected_void(); })
-                      .error(),
-              8);
-    EXPECT_TRUE(static_cast<const expected_void&&>(const_move_value)
-                        .or_else([](const int&& x) { return expected_void(unexpect, x); }));
     EXPECT_EQ(static_cast<const expected_void&&>(const_move_error)
                       .or_else([](const int&& x) { return expected_void(unexpect, x + 1); })
                       .error(),
               9);
-    auto const_moved_transformed = static_cast<const expected_void&&>(const_move_value).transform([] {
-        return 10;
-    });
+    auto const_moved_transformed = static_cast<const expected_void&&>(const_move_value).transform([] { return 10; });
     ASSERT_TRUE(const_moved_transformed);
     EXPECT_EQ(*const_moved_transformed, 10);
-    EXPECT_EQ(static_cast<const expected_void&&>(const_move_error)
-                      .transform([] { return 0; })
-                      .error(),
-              8);
-    EXPECT_TRUE(static_cast<const expected_void&&>(const_move_value).transform_error([](const int&& x) {
-        return x + 1;
-    }));
+    EXPECT_EQ(static_cast<const expected_void&&>(const_move_error).transform([] { return 0; }).error(), 8);
+    EXPECT_TRUE(
+            static_cast<const expected_void&&>(const_move_value).transform_error([](const int&& x) { return x + 1; }));
     EXPECT_EQ(static_cast<const expected_void&&>(const_move_error)
                       .transform_error([](const int&& x) { return x + 1; })
                       .error(),

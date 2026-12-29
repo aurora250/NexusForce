@@ -1,12 +1,38 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/environment.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
+#ifdef NEFORCE_PLATFORM_POSIX
+#    include <signal.h>
+#    include <sys/resource.h>
+#    include <sys/stat.h>
+#    include <unistd.h>
+#endif
 using namespace neforce;
+
+namespace {
+#ifdef NEFORCE_PLATFORM_LINUX
+    bool different_devices(const path& lhs, const path& rhs) {
+        struct ::stat lhs_stat{};
+        struct ::stat rhs_stat{};
+        return ::stat(lhs.str().data(), &lhs_stat) == 0 && ::stat(rhs.str().data(), &rhs_stat) == 0 &&
+               lhs_stat.st_dev != rhs_stat.st_dev;
+    }
+#endif
+
+    struct path_cleanup {
+        path target;
+        ~path_cleanup() { static_cast<void>(filesystem::remove_all(target)); }
+    };
+} // namespace
+
 
 class FilesystemTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_fs_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_fs_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -498,4 +524,512 @@ TEST_F(FilesystemTest, RemoveAllTwiceAndSpecialDirectories) {
     EXPECT_FALSE(filesystem::home_directory().empty());
     EXPECT_FALSE(filesystem::app_data_directory().empty());
     EXPECT_FALSE(filesystem::config_directory().empty());
+}
+
+TEST_F(FilesystemTest, CopyDirectoryPathWithinChecks) {
+    const auto src = get_test_path("cd_within");
+    ASSERT_TRUE(filesystem::create_directories(src / path("nested")));
+    ASSERT_TRUE(filesystem::create_and_write(src / path("top.txt"), "top"));
+
+    EXPECT_FALSE(filesystem::copy_directory(path(src.str() + "/"), src, true));
+    EXPECT_FALSE(filesystem::copy_directory(src, path(src.str() + "/"), true));
+    EXPECT_FALSE(filesystem::copy_directory(src, path(src.str() + "\\"), true));
+    EXPECT_FALSE(filesystem::copy_directory(src, path(src.str() + "\\nested_out"), true));
+    EXPECT_FALSE(filesystem::copy_directory(src, src / path("nested_out"), true));
+    EXPECT_FALSE(filesystem::copy_directory(src, path{}, true));
+
+#ifdef NEFORCE_PLATFORM_POSIX
+    const auto backslash_dir = get_test_path("cd_backslash\\");
+    ASSERT_TRUE(filesystem::create_directories(backslash_dir));
+    EXPECT_FALSE(filesystem::copy_directory(path(backslash_dir.str() + "/"), backslash_dir, true));
+#endif
+
+    const auto sibling = get_test_path("cd_within_out");
+    EXPECT_TRUE(filesystem::copy_directory(src, sibling, true));
+    EXPECT_TRUE((sibling / path("nested")).is_directory());
+    file sibling_top(sibling / path("top.txt"));
+    EXPECT_EQ(sibling_top.read(), "top");
+
+    const auto nested = src / path("nested");
+    EXPECT_TRUE(filesystem::copy_directory(nested, src, true));
+}
+
+TEST_F(FilesystemTest, CreateDirectoriesOnExistingFile) {
+    const auto file_path = get_test_path("create_dirs_existing_file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(file_path, "data"));
+
+    EXPECT_TRUE(filesystem::create_directories(file_path));
+    EXPECT_TRUE(file_path.is_file());
+    EXPECT_FALSE(file_path.is_directory());
+    file existing(file_path);
+    EXPECT_EQ(existing.read(), "data");
+}
+
+TEST_F(FilesystemTest, CopyDirectoryDestinationCreationFailures) {
+    const auto src = get_test_path("cd_create_src");
+    ASSERT_TRUE(filesystem::create_directories(src));
+    ASSERT_TRUE(filesystem::create_and_write(src / path("a.txt"), "a"));
+
+    const string long_name(300, 'a');
+    EXPECT_FALSE(filesystem::copy_directory(src, get_test_path(long_name), true));
+    EXPECT_FALSE(get_test_path(long_name).exists());
+
+    const auto blocker = get_test_path("cd_create_blocker.txt");
+    ASSERT_TRUE(filesystem::create_and_write(blocker, "x"));
+    EXPECT_FALSE(filesystem::copy_directory(src, blocker / path("child"), true));
+    EXPECT_FALSE((blocker / path("child")).exists());
+}
+
+TEST_F(FilesystemTest, CopyFileParentDirectoryCreationFailure) {
+    const auto src = get_test_path("copy_parent_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src, "data"));
+
+    const string long_name(300, 'a');
+    const auto dst = get_test_path(long_name) / path("out.txt");
+    EXPECT_FALSE(filesystem::copy(src, dst, true));
+    EXPECT_FALSE(dst.exists());
+}
+
+TEST_F(FilesystemTest, RelativePathsSkipParentCreation) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    ASSERT_TRUE(filesystem::create_directories(test_dir_));
+    const string original = environment::current_directory();
+    ASSERT_EQ(::chdir(test_dir_.str().data()), 0);
+
+    const bool written = filesystem::create_and_write(path("relative.txt"), "relative");
+    const bool copied = filesystem::copy(path("relative.txt"), path("relative_copy.txt"), true);
+    const bool appended = filesystem::create_and_write(path("relative.txt"), "!", true);
+
+    const int restored = ::chdir(original.data());
+    ASSERT_EQ(restored, 0);
+
+    EXPECT_TRUE(written);
+    EXPECT_TRUE(copied);
+    EXPECT_TRUE(appended);
+    file source(test_dir_ / path("relative.txt"));
+    file copied_file(test_dir_ / path("relative_copy.txt"));
+    EXPECT_EQ(source.read(), "relative!");
+    EXPECT_EQ(copied_file.read(), "relative");
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyRejectsNonRegularSource) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path dev_null("/dev/null");
+    if (!dev_null.exists()) {
+        GTEST_SKIP() << "/dev/null is not available";
+        return;
+    }
+
+    ASSERT_TRUE(filesystem::create_directories(test_dir_));
+    const auto link = get_test_path("dev_null_link");
+    ASSERT_EQ(::symlink("/dev/null", link.str().data()), 0);
+    const auto dst = get_test_path("dev_null_copy.txt");
+    EXPECT_FALSE(filesystem::copy(link, dst, true));
+    EXPECT_FALSE(dst.exists());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyToHardLinkAliasLeavesSourceIntact) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const auto src = get_test_path("hardlink_src.txt");
+    const auto alias = get_test_path("hardlink_alias.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src, "alias data"));
+    ASSERT_EQ(::link(src.str().data(), alias.str().data()), 0);
+
+    EXPECT_TRUE(filesystem::copy(src, alias, true));
+    file source(src);
+    file linked(alias);
+    EXPECT_EQ(source.read(), "alias data");
+    EXPECT_EQ(linked.read(), "alias data");
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyUnreadableSourceFails) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto src = get_test_path("unreadable_src.txt");
+    const auto dst = get_test_path("unreadable_dst.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src, "secret"));
+
+    ASSERT_EQ(::chmod(src.str().data(), 0000), 0);
+    const bool copied = filesystem::copy(src, dst, true);
+    ASSERT_EQ(::chmod(src.str().data(), 0644), 0);
+
+    EXPECT_FALSE(copied);
+    EXPECT_FALSE(dst.exists());
+    file source(src);
+    EXPECT_EQ(source.read(), "secret");
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, RemoveAllInDirectoryRejectsUnreadableDirectory) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto dir = get_test_path("rm_opendir_denied");
+    ASSERT_TRUE(filesystem::create_directories(dir));
+
+    ASSERT_EQ(::chmod(dir.str().data(), 0000), 0);
+    const bool removed = filesystem::remove_all_in_directory(dir, false);
+    ASSERT_EQ(::chmod(dir.str().data(), 0755), 0);
+
+    EXPECT_FALSE(removed);
+    EXPECT_TRUE(dir.is_directory());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, RemoveAllInDirectoryUnreadableChildReportsFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto dir = get_test_path("rm_perm_child");
+    const auto sub = dir / path("sub");
+    ASSERT_TRUE(filesystem::create_directories(sub));
+    ASSERT_TRUE(filesystem::create_and_write(sub / path("file.txt"), "x"));
+
+    ASSERT_EQ(::chmod(sub.str().data(), 0555), 0);
+    const bool removed = filesystem::remove_all_in_directory(dir, true);
+    ASSERT_EQ(::chmod(sub.str().data(), 0755), 0);
+
+    EXPECT_FALSE(removed);
+    EXPECT_TRUE(dir.is_directory());
+    EXPECT_TRUE(sub.is_directory());
+    EXPECT_TRUE((sub / path("file.txt")).exists());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, RemoveAllInDirectoryNonWritableParentReportsFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto dir = get_test_path("rm_perm_parent");
+    const auto sub = dir / path("sub");
+    ASSERT_TRUE(filesystem::create_directories(sub));
+
+    ASSERT_EQ(::chmod(dir.str().data(), 0555), 0);
+    const bool removed = filesystem::remove_all_in_directory(dir, true);
+    ASSERT_EQ(::chmod(dir.str().data(), 0755), 0);
+
+    EXPECT_FALSE(removed);
+    EXPECT_TRUE(sub.is_directory());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, RemoveAllReportsRemainingContentFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto dir = get_test_path("rm_all_perm");
+    const auto sub = dir / path("sub");
+    ASSERT_TRUE(filesystem::create_directories(sub));
+    ASSERT_TRUE(filesystem::create_and_write(sub / path("file.txt"), "x"));
+
+    ASSERT_EQ(::chmod(sub.str().data(), 0555), 0);
+    const bool removed = filesystem::remove_all(dir);
+    ASSERT_EQ(::chmod(sub.str().data(), 0755), 0);
+
+    EXPECT_FALSE(removed);
+    EXPECT_TRUE(dir.is_directory());
+    EXPECT_TRUE((sub / path("file.txt")).exists());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyDirectoryUnreadableEntriesReportFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto src = get_test_path("cd_perm_src");
+    const auto sub = src / path("sub");
+    ASSERT_TRUE(filesystem::create_directories(sub));
+    ASSERT_TRUE(filesystem::create_and_write(src / path("top.txt"), "top"));
+    ASSERT_TRUE(filesystem::create_and_write(sub / path("inner.txt"), "inner"));
+    const auto dst = get_test_path("cd_perm_dst");
+
+    ASSERT_EQ(::chmod(sub.str().data(), 0000), 0);
+    const bool copied = filesystem::copy_directory(src, dst, true);
+    ASSERT_EQ(::chmod(sub.str().data(), 0755), 0);
+
+    EXPECT_FALSE(copied);
+    EXPECT_TRUE(dst.is_directory());
+    file top(dst / path("top.txt"));
+    EXPECT_EQ(top.read(), "top");
+    EXPECT_FALSE((dst / path("sub") / path("inner.txt")).exists());
+
+    const auto blocked = get_test_path("cd_perm_blocked");
+    ASSERT_TRUE(filesystem::create_directories(blocked));
+    ASSERT_EQ(::chmod(blocked.str().data(), 0000), 0);
+    const bool blocked_copied = filesystem::copy_directory(blocked, get_test_path("cd_perm_blocked_dst"), true);
+    ASSERT_EQ(::chmod(blocked.str().data(), 0755), 0);
+    EXPECT_FALSE(blocked_copied);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, MoveOverNonEmptyUnreadableDirectoryFails) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto src_dir = get_test_path("mv_perm_src");
+    const auto dst_dir = get_test_path("mv_perm_dst");
+    ASSERT_TRUE(filesystem::create_directories(src_dir));
+    ASSERT_TRUE(filesystem::create_and_write(src_dir / path("a.txt"), "A"));
+    ASSERT_TRUE(filesystem::create_directories(dst_dir));
+    ASSERT_TRUE(filesystem::create_and_write(dst_dir / path("old.txt"), "OLD"));
+
+    ASSERT_EQ(::chmod(dst_dir.str().data(), 0555), 0);
+    const bool moved = filesystem::move(src_dir, dst_dir, true);
+    ASSERT_EQ(::chmod(dst_dir.str().data(), 0755), 0);
+
+    EXPECT_FALSE(moved);
+    EXPECT_TRUE(src_dir.is_directory());
+    EXPECT_TRUE((src_dir / path("a.txt")).exists());
+    EXPECT_TRUE(dst_dir.is_directory());
+    EXPECT_TRUE((dst_dir / path("old.txt")).exists());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CrossDeviceCopyAndMoveUseFallback) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const path shm_root("/dev/shm");
+    ASSERT_TRUE(filesystem::create_directories(test_dir_));
+    if (!shm_root.is_directory() || !different_devices(test_dir_, shm_root)) {
+        GTEST_SKIP() << "requires two distinct filesystems";
+        return;
+    }
+    string shm_name = "neforce_fs_cross_";
+    shm_name += to_string(static_cast<int>(::getpid()));
+    const path shm_dir = shm_root / path(shm_name);
+    path_cleanup cleanup{shm_dir};
+    ASSERT_TRUE(filesystem::create_directories(shm_dir));
+
+    const auto copy_src = get_test_path("cross_copy_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(copy_src, "cross-device payload"));
+    const auto copy_dst = shm_dir / path("cross_copy_dst.txt");
+    EXPECT_TRUE(filesystem::copy(copy_src, copy_dst, true));
+    file copied(copy_dst);
+    EXPECT_EQ(copied.read(), "cross-device payload");
+    EXPECT_EQ(filesystem::size(copy_dst), filesystem::size(copy_src));
+
+    const auto move_src = get_test_path("cross_move_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(move_src, "moved payload"));
+    const auto move_dst = shm_dir / path("cross_move_dst.txt");
+    EXPECT_TRUE(filesystem::move(move_src, move_dst, true));
+    EXPECT_FALSE(move_src.exists());
+    file moved(move_dst);
+    EXPECT_EQ(moved.read(), "moved payload");
+
+    const auto move_dir = get_test_path("cross_move_dir");
+    ASSERT_TRUE(filesystem::create_directories(move_dir / path("inner")));
+    ASSERT_TRUE(filesystem::create_and_write(move_dir / path("inner") / path("file.txt"), "inside"));
+    const auto move_dir_dst = shm_dir / path("cross_move_dir_dst");
+    EXPECT_TRUE(filesystem::move(move_dir, move_dir_dst, true));
+    EXPECT_FALSE(move_dir.exists());
+    file nested(move_dir_dst / path("inner") / path("file.txt"));
+    EXPECT_EQ(nested.read(), "inside");
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CrossDeviceMoveFailurePaths) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const path shm_root("/dev/shm");
+    ASSERT_TRUE(filesystem::create_directories(test_dir_));
+    if (!shm_root.is_directory() || !different_devices(test_dir_, shm_root)) {
+        GTEST_SKIP() << "requires two distinct filesystems";
+        return;
+    }
+    string shm_name = "neforce_fs_cross_";
+    shm_name += to_string(static_cast<int>(::getpid()));
+    const path shm_dir = shm_root / path(shm_name);
+    path_cleanup cleanup{shm_dir};
+    ASSERT_TRUE(filesystem::create_directories(shm_dir));
+
+    const path ro_dest = shm_dir / path("readonly_dst");
+    ASSERT_TRUE(filesystem::create_directories(ro_dest));
+    ASSERT_TRUE(filesystem::create_and_write(ro_dest / path("keep.txt"), "keep"));
+    const auto file_src = get_test_path("cross_blocked_file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(file_src, "blocked"));
+    const auto dir_src = get_test_path("cross_blocked_dir");
+    ASSERT_TRUE(filesystem::create_directories(dir_src));
+    ASSERT_TRUE(filesystem::create_and_write(dir_src / path("a.txt"), "a"));
+    ASSERT_EQ(::chmod(ro_dest.str().data(), 0555), 0);
+    const bool file_moved = filesystem::move(file_src, ro_dest / path("new_file.txt"), true);
+    const bool dir_moved = filesystem::move(dir_src, ro_dest / path("new_dir"), true);
+    ASSERT_EQ(::chmod(ro_dest.str().data(), 0755), 0);
+    EXPECT_FALSE(file_moved);
+    EXPECT_FALSE(dir_moved);
+    EXPECT_TRUE(file_src.exists());
+    EXPECT_TRUE(dir_src.exists());
+    EXPECT_FALSE((ro_dest / path("new_file.txt")).exists());
+    EXPECT_FALSE((ro_dest / path("new_dir")).exists());
+
+    const path ro_parent = get_test_path("cross_ro_source");
+    ASSERT_TRUE(filesystem::create_directories(ro_parent));
+    ASSERT_TRUE(filesystem::create_and_write(ro_parent / path("file.txt"), "keep"));
+    const path file_dst = shm_dir / path("ro_source_dst.txt");
+    ASSERT_EQ(::chmod(ro_parent.str().data(), 0555), 0);
+    const bool file_removal_failed = filesystem::move(ro_parent / path("file.txt"), file_dst, true);
+    ASSERT_EQ(::chmod(ro_parent.str().data(), 0755), 0);
+    EXPECT_FALSE(file_removal_failed);
+    EXPECT_TRUE((ro_parent / path("file.txt")).exists());
+    EXPECT_TRUE(file_dst.exists());
+    file copied_source(file_dst);
+    EXPECT_EQ(copied_source.read(), "keep");
+
+    const path ro_tree = get_test_path("cross_ro_tree");
+    ASSERT_TRUE(filesystem::create_directories(ro_tree));
+    ASSERT_TRUE(filesystem::create_and_write(ro_tree / path("inner.txt"), "inner"));
+    const path tree_dst = shm_dir / path("ro_tree_dst");
+    ASSERT_EQ(::chmod(ro_tree.str().data(), 0555), 0);
+    const bool tree_removal_failed = filesystem::move(ro_tree, tree_dst, true);
+    ASSERT_EQ(::chmod(ro_tree.str().data(), 0755), 0);
+    EXPECT_FALSE(tree_removal_failed);
+    EXPECT_TRUE((ro_tree / path("inner.txt")).exists());
+    EXPECT_TRUE((tree_dst / path("inner.txt")).exists());
+
+    const path ro_holder = get_test_path("cross_ro_holder");
+    const path empty_src = ro_holder / path("empty_src");
+    ASSERT_TRUE(filesystem::create_directories(empty_src));
+    const path empty_dst = shm_dir / path("empty_dst");
+    ASSERT_EQ(::chmod(ro_holder.str().data(), 0555), 0);
+    const bool directory_removal_failed = filesystem::move(empty_src, empty_dst, true);
+    ASSERT_EQ(::chmod(ro_holder.str().data(), 0755), 0);
+    EXPECT_FALSE(directory_removal_failed);
+    EXPECT_TRUE(empty_src.exists());
+    EXPECT_TRUE(empty_dst.is_directory());
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyToFullDeviceReportsWriteFailure) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const path full("/dev/full");
+    if (!full.exists()) {
+        GTEST_SKIP() << "/dev/full is not available";
+        return;
+    }
+    const auto src = get_test_path("full_src.txt");
+    ASSERT_TRUE(filesystem::create_and_write(src, "payload"));
+
+    EXPECT_FALSE(filesystem::copy(src, full, true));
+    file source(src);
+    EXPECT_EQ(source.read(), "payload");
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyRemovesNewDestinationWhenWriteFails) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const path proc_file("/proc/self/status");
+    if (!proc_file.is_file()) {
+        GTEST_SKIP() << "/proc/self/status is not available";
+        return;
+    }
+
+    struct ::sigaction ignore_action{};
+    ignore_action.sa_handler = SIG_IGN;
+    ::sigemptyset(&ignore_action.sa_mask);
+    struct ::sigaction previous_action{};
+    ASSERT_EQ(::sigaction(SIGXFSZ, &ignore_action, &previous_action), 0);
+
+    struct ::rlimit original{};
+    const int get_result = ::getrlimit(RLIMIT_FSIZE, &original);
+    struct ::rlimit limited{};
+    limited.rlim_cur = 0;
+    limited.rlim_max = original.rlim_max;
+    int limit_result = -1;
+    bool copied = true;
+    const auto dst = get_test_path("copy_rlimit_dst.txt");
+    if (get_result == 0 && ::setrlimit(RLIMIT_FSIZE, &limited) == 0) {
+        limit_result = 0;
+        copied = filesystem::copy(proc_file, dst, true);
+        limit_result = ::setrlimit(RLIMIT_FSIZE, &original);
+    }
+    const int restore_action = ::sigaction(SIGXFSZ, &previous_action, nullptr);
+
+    ASSERT_EQ(get_result, 0);
+    ASSERT_EQ(limit_result, 0);
+    ASSERT_EQ(restore_action, 0);
+    EXPECT_FALSE(copied);
+    EXPECT_FALSE(dst.exists());
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, RemoveAllInDirectoryFileInNonWritableParentFails) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    if (::geteuid() == 0) {
+        GTEST_SKIP() << "permission checks are bypassed for root";
+        return;
+    }
+    const auto dir = get_test_path("rm_file_perm");
+    ASSERT_TRUE(filesystem::create_directories(dir));
+    const auto file_in_dir = dir / path("file.txt");
+    ASSERT_TRUE(filesystem::create_and_write(file_in_dir, "x"));
+
+    ASSERT_EQ(::chmod(dir.str().data(), 0555), 0);
+    const bool removed = filesystem::remove_all_in_directory(dir, true);
+    ASSERT_EQ(::chmod(dir.str().data(), 0755), 0);
+
+    EXPECT_FALSE(removed);
+    EXPECT_TRUE(file_in_dir.exists());
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
+}
+
+TEST_F(FilesystemTest, CopyDirectorySourceWithTrailingBackslashName) {
+#ifdef NEFORCE_PLATFORM_LINUX
+    const auto src = get_test_path("trail\\");
+    const auto dst = get_test_path("trail_copy");
+    ASSERT_TRUE(filesystem::create_directories(src));
+
+    EXPECT_TRUE(filesystem::copy_directory(src, dst, true));
+    EXPECT_TRUE(dst.is_directory());
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }

@@ -1,12 +1,14 @@
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/filesystem.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
 class FileMapperTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_mapper_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_mapper_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -539,4 +541,110 @@ TEST_F(FileMapperTest, DoubleMap) {
     EXPECT_EQ(data2[0], '8');
 
     EXPECT_NE(data1, data2);
+}
+
+TEST_F(FileMapperTest, MapWithInvalidHandleFails) {
+#ifdef NEFORCE_PLATFORM_WINDOWS
+    file_mapper mapper(static_cast<file_mapper::native_handle_type>(INVALID_HANDLE_VALUE));
+#else
+    file_mapper mapper(static_cast<file_mapper::native_handle_type>(-1));
+#endif
+    EXPECT_FALSE(mapper.map(0, 0, file_access::read));
+    EXPECT_FALSE(mapper.map(0, 16, file_access::read));
+    EXPECT_FALSE(mapper.is_mapped());
+    EXPECT_EQ(mapper.data(), nullptr);
+    EXPECT_FALSE(mapper.flush(false));
+    EXPECT_FALSE(mapper.lock_pages(true));
+}
+
+TEST_F(FileMapperTest, MapWriteAccessOnReadOnlyHandleFails) {
+    auto p = get_path("map_readonly_write.bin");
+    create_file(p, string(64, 'R'));
+
+    file f(p, false, file_access::read, file_shared::share_read);
+    file_mapper mapper(f.native_handle());
+
+    EXPECT_FALSE(mapper.map(0, 64, file_access::write));
+    EXPECT_FALSE(mapper.is_mapped());
+    EXPECT_EQ(mapper.data(), nullptr);
+    EXPECT_EQ(mapper.size(), 0u);
+    EXPECT_EQ(mapper.offset(), 0u);
+}
+
+TEST_F(FileMapperTest, MapWriteOnlyAccessPersistsAfterFlush) {
+    auto p = get_path("map_write_only.bin");
+    create_file(p, string(64, 'A'));
+    const string expected(64, 'Z');
+
+    {
+        file f(p, false, file_access::read_write, file_shared::share_read);
+        ASSERT_TRUE(f.is_opened());
+        file_mapper mapper(f.native_handle());
+        ASSERT_TRUE(mapper.map(0, 64, file_access::write));
+        EXPECT_TRUE(mapper.is_mapped());
+        EXPECT_EQ(mapper.access(), file_access::write);
+        EXPECT_EQ(mapper.size(), 64u);
+        auto* data = static_cast<char*>(mapper.data());
+        ASSERT_NE(data, nullptr);
+        for (size_t i = 0; i < expected.size(); ++i) {
+            data[i] = expected[i];
+        }
+        ASSERT_TRUE(mapper.flush(false));
+        mapper.unmap();
+        EXPECT_FALSE(mapper.is_mapped());
+    }
+
+    file reader(p);
+    const string content = reader.read();
+    EXPECT_EQ(content.size(), 64u);
+    EXPECT_EQ(content, expected);
+}
+
+TEST_F(FileMapperTest, FlushWriteOnlyAsyncReturnsTrue) {
+    auto p = get_path("map_write_only_async.bin");
+    create_file(p, string(64, 'A'));
+
+    file f(p, false, file_access::read_write, file_shared::share_read);
+    ASSERT_TRUE(f.is_opened());
+    file_mapper mapper(f.native_handle());
+    ASSERT_TRUE(mapper.map(0, 64, file_access::write));
+
+    auto* data = static_cast<char*>(mapper.data());
+    ASSERT_NE(data, nullptr);
+    data[0] = 'X';
+    EXPECT_TRUE(mapper.flush(true));
+}
+
+TEST_F(FileMapperTest, RemapPastEndClearsMapping) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    auto p = get_path("remap_past_end.bin");
+    create_file(p, "0123456789");
+
+    file f(p, false, file_access::read, file_shared::share_read);
+    file_mapper mapper(f.native_handle());
+    ASSERT_TRUE(mapper.map(0, 5, file_access::read));
+    EXPECT_TRUE(mapper.is_mapped());
+
+    EXPECT_FALSE(mapper.remap(10, 0));
+    EXPECT_FALSE(mapper.is_mapped());
+    EXPECT_EQ(mapper.data(), nullptr);
+    EXPECT_EQ(mapper.size(), 0u);
+    EXPECT_EQ(mapper.offset(), 0u);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FileMapperTest, MapLastByteToEnd) {
+    auto p = get_path("map_last_byte.bin");
+    create_file(p, "0123456789");
+
+    file f(p, false, file_access::read, file_shared::share_read);
+    file_mapper mapper(f.native_handle());
+    ASSERT_TRUE(mapper.map(9, 0, file_access::read));
+    EXPECT_EQ(mapper.offset(), 9u);
+    EXPECT_EQ(mapper.size(), 1u);
+    auto* data = static_cast<const char*>(mapper.data());
+    ASSERT_NE(data, nullptr);
+    EXPECT_EQ(data[0], '9');
 }

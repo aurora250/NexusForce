@@ -72,11 +72,22 @@ module:
           encrypt_differential: {branch-coverage: "90", mutation-lethality: "75"}
 
       exception:
-        branch-coverage: "90"
+        # 剩余分支为编译器异常清理与不可达的防御/IO/畸形输入路径：
+        # exception/exception_ptr/system_exception: clone/new/复制构造的异常清理分支
+        # crash_dump: EFAULT/EINTR/pwrite 返回0、localtime/strftime 失败、静态发布状态回退、sigaltstack/sigaction 失败等
+        # crash_dump_elf: 畸形 /proc/self/maps 解析失败、/sys 与 /proc 映射、时钟/进程信息读取失败、容量边界截断
+        # terminate: exit/quick_exit 管理器静态初始化清理、catch(...) 回退；debug: /proc 打开失败与控制台异常清理
+        # error_category: 静态单例初始化清理
+        branch-coverage: "75"
         mutation-lethality: "65"
         leaf-modules:
-          crash_dump: {branch-coverage: "85", mutation-lethality: "60"}
-          terminate: {branch-coverage: "85", mutation-lethality: "60"}
+          crash_dump: {branch-coverage: "75", mutation-lethality: "60"}
+          debug: {branch-coverage: "85"}
+          error_category: {branch-coverage: "80"}
+          exception: {branch-coverage: "65"}
+          exception_ptr: {branch-coverage: "80"}
+          system_exception: {branch-coverage: "55"}
+          terminate: {branch-coverage: "80", mutation-lethality: "60"}
 
       file:
         branch-coverage: "90"

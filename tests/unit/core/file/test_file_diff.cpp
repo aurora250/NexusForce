@@ -1,12 +1,14 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/file.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
 class FileDiffTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_filediff_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_filediff_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -499,4 +501,187 @@ TEST_F(FileDiffTest, BinaryDiffLargeFileLimitDiffs) {
 
     auto diffs = file_diff::binary_diff(f1, f2, 50);
     EXPECT_EQ(diffs.size(), 50);
+}
+
+TEST_F(FileDiffTest, CompareBinaryBothFilesMissing) {
+    EXPECT_FALSE(file_diff::compare_binary(get_path("missing_a.bin"), get_path("missing_b.bin")));
+}
+
+TEST_F(FileDiffTest, CompareTextBothFilesMissing) {
+    EXPECT_FALSE(file_diff::compare_text(get_path("missing_a.txt"), get_path("missing_b.txt")));
+}
+
+TEST_F(FileDiffTest, BinaryDiffBothFilesMissing) {
+    EXPECT_TRUE(file_diff::binary_diff(get_path("missing_a.bin"), get_path("missing_b.bin")).empty());
+}
+
+TEST_F(FileDiffTest, CompareTextWhitespaceOnlyLines) {
+    auto f1 = get_path("blank_a.txt");
+    auto f2 = get_path("blank_b.txt");
+
+    create_file(f1, "   \n\t\n");
+    create_file(f2, " \n \n");
+
+    EXPECT_TRUE(file_diff::compare_text(f1, f2, false, true));
+}
+
+TEST_F(FileDiffTest, BinaryDiffLimitExactBoundary) {
+    auto f1 = get_path("exact_limit_a.bin");
+    auto f2 = get_path("exact_limit_b.bin");
+
+    {
+        file w1(f1, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w1.write("AAAAA", 5);
+    }
+    {
+        file w2(f2, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w2.write("BBBBB", 5);
+    }
+
+    auto limited = file_diff::binary_diff(f1, f2, 4);
+    ASSERT_EQ(limited.size(), 4u);
+    EXPECT_EQ(limited.back().offset, 3);
+
+    auto complete = file_diff::binary_diff(f1, f2, 5);
+    ASSERT_EQ(complete.size(), 5u);
+    EXPECT_EQ(complete.back().offset, 4);
+}
+
+TEST_F(FileDiffTest, BinaryDiffReserveCappedAt256) {
+    auto f1 = get_path("reserve_cap_a.bin");
+    auto f2 = get_path("reserve_cap_b.bin");
+
+    string data1(400, 'A');
+    string data2(400, 'B');
+    {
+        file w1(f1, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w1.write(data1);
+    }
+    {
+        file w2(f2, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w2.write(data2);
+    }
+
+    auto diffs = file_diff::binary_diff(f1, f2, 400);
+    ASSERT_EQ(diffs.size(), 400u);
+    EXPECT_EQ(diffs.front().offset, 0);
+    EXPECT_EQ(diffs.front().byte1, static_cast<byte_t>('A'));
+    EXPECT_EQ(diffs.front().byte2, static_cast<byte_t>('B'));
+    EXPECT_EQ(diffs.back().offset, 399);
+    EXPECT_FALSE(diffs.back().is_size_diff);
+}
+
+TEST_F(FileDiffTest, BinaryDiffSizeDifferenceWithZeroLimit) {
+    auto f1 = get_path("size_zero_limit_a.bin");
+    auto f2 = get_path("size_zero_limit_b.bin");
+
+    {
+        file w1(f1, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w1.write("abcdef", 6);
+    }
+    {
+        file w2(f2, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w2.write("abcd", 4);
+    }
+
+    EXPECT_TRUE(file_diff::binary_diff(f1, f2, 0).empty());
+}
+
+TEST_F(FileDiffTest, BinaryDiffStopsAtLimitAfterFirstDifference) {
+    auto f1 = get_path("size_limit_a.bin");
+    auto f2 = get_path("size_limit_b.bin");
+
+    {
+        file w1(f1, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w1.write("abcdef", 6);
+    }
+    {
+        file w2(f2, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w2.write("abXYef", 6);
+    }
+
+    auto diffs = file_diff::binary_diff(f1, f2, 1);
+    ASSERT_EQ(diffs.size(), 1u);
+    EXPECT_FALSE(diffs[0].is_size_diff);
+    EXPECT_EQ(diffs[0].offset, 2);
+    EXPECT_EQ(diffs[0].byte1, static_cast<byte_t>('c'));
+    EXPECT_EQ(diffs[0].byte2, static_cast<byte_t>('X'));
+}
+
+TEST_F(FileDiffTest, BinaryDiffSizeDifferenceWithSingleLimit) {
+    auto f1 = get_path("size_single_limit_a.bin");
+    auto f2 = get_path("size_single_limit_b.bin");
+
+    {
+        file w1(f1, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w1.write("abcdef", 6);
+    }
+    {
+        file w2(f2, false, file_access::write, file_shared::share_read, file_creation::open_force);
+        w2.write("abcd", 4);
+    }
+
+    auto diffs = file_diff::binary_diff(f1, f2, 1);
+    ASSERT_EQ(diffs.size(), 1u);
+    EXPECT_TRUE(diffs[0].is_size_diff);
+    EXPECT_EQ(diffs[0].offset, 4);
+    EXPECT_EQ(diffs[0].size_diff, 2);
+}
+
+TEST_F(FileDiffTest, CompareBinaryDirectoryReadFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    auto dir = get_path("compare_dir_bin");
+    filesystem::create_directories(dir);
+    file probe;
+    ASSERT_TRUE(probe.open(dir, false, file_access::read, file_shared::share_read));
+    const auto dir_size = probe.size64();
+    probe.close();
+    ASSERT_GT(dir_size, 0u);
+    auto regular = get_path("compare_dir_bin_peer.bin");
+    create_file(regular, string(static_cast<size_t>(dir_size), 'D'));
+
+    EXPECT_FALSE(file_diff::compare_binary(dir, dir));
+    EXPECT_FALSE(file_diff::compare_binary(dir, regular));
+    EXPECT_FALSE(file_diff::compare_binary(regular, dir));
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FileDiffTest, CompareTextDirectoryReadFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    auto dir = get_path("compare_dir_text");
+    filesystem::create_directories(dir);
+    file probe;
+    ASSERT_TRUE(probe.open(dir, false, file_access::read, file_shared::share_read));
+    const auto dir_size = probe.size64();
+    probe.close();
+    ASSERT_GT(dir_size, 0u);
+    auto regular = get_path("compare_dir_text_peer.txt");
+    create_file(regular, string(static_cast<size_t>(dir_size), 'T'));
+
+    EXPECT_FALSE(file_diff::compare_text(dir, regular));
+    EXPECT_FALSE(file_diff::compare_text(regular, dir));
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(FileDiffTest, BinaryDiffDirectoryReadFailure) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    auto dir = get_path("compare_dir_diff");
+    filesystem::create_directories(dir);
+    file probe;
+    ASSERT_TRUE(probe.open(dir, false, file_access::read, file_shared::share_read));
+    const auto dir_size = probe.size64();
+    probe.close();
+    ASSERT_GT(dir_size, 0u);
+    auto regular = get_path("compare_dir_diff_peer.bin");
+    create_file(regular, string(static_cast<size_t>(dir_size), 'B'));
+
+    EXPECT_TRUE(file_diff::binary_diff(dir, regular).empty());
+    EXPECT_TRUE(file_diff::binary_diff(regular, dir).empty());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }

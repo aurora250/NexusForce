@@ -11,6 +11,7 @@
 
 #include "NeForce/core/async/coroutine/task.hpp"
 #include "NeForce/core/async/execution/any_executor.hpp"
+#include "NeForce/core/async/execution/reactor.hpp"
 #include "NeForce/core/functional/function.hpp"
 #include "NeForce/core/memory/shared_ptr.hpp"
 #include "NeForce/core/utility/optional.hpp"
@@ -192,6 +193,35 @@ public:
     }
 };
 
+
+struct current_cancellation_slot {
+    cancellation_slot slot_;
+
+    NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
+
+    template <typename Promise>
+    bool await_suspend(coroutine_handle<Promise> handle) {
+        slot_ = handle.promise().make_cancellation_slot();
+        return false;
+    }
+
+    NEFORCE_NODISCARD cancellation_slot await_resume() { return _NEFORCE move(slot_); }
+};
+
+template <typename T, typename Starter>
+task<result<T>> callback_operation(cancellation_slot slot, Starter starter) {
+    reactor* ctx = co_await current_reactor{};
+    if (ctx == nullptr) {
+        co_return unexpected(make_error_code(async_error::no_running_executor));
+    }
+    if (!slot.has_slot()) {
+        slot = co_await current_cancellation_slot{};
+    }
+
+    callback_awaiter<T> wait;
+    starter(*ctx, slot, wait.handler());
+    co_return co_await wait;
+}
 
 template <typename T, typename Handler>
 task<void> callback_runner(task<result<T>> operation, Handler handler) {

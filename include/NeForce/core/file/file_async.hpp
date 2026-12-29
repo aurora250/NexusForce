@@ -47,10 +47,9 @@ private:
     void release_binding() noexcept;
     bool complete_state(state& state, void* ov, error_code ec, size_type bytes);
 
-    void do_async_read(reactor& ctx, string& buffer, size_type size, difference_type offset, cancellation_slot* slot,
+    void do_async_read(reactor& ctx, string& buffer, size_type size, difference_type offset, cancellation_slot& slot,
                        function<void(error_code, size_type)> handler);
-
-    void do_async_write(reactor& ctx, string data, size_type size, difference_type offset, cancellation_slot* slot,
+    void do_async_write(reactor& ctx, string data, size_type size, difference_type offset, cancellation_slot& slot,
                         function<void(error_code, size_type)> handler);
 
 public:

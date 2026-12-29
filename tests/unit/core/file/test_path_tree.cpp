@@ -1,12 +1,17 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path_tree.hpp>
+#include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
+#ifndef NEFORCE_PLATFORM_WINDOWS
+#    include <unistd.h>
+#endif
 using namespace neforce;
 
 class PathTreeTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_pathtree_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_pathtree_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -712,7 +717,7 @@ TEST_F(PathTreeTest, ToStringEmptyTreeCustomIndent) {
 class PathTreeNodeTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_node_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_node_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -936,4 +941,239 @@ TEST_F(PathTreeNodeTest, MoveAssignment) {
     EXPECT_EQ(n2->get_path(), path("/first"));
     EXPECT_EQ(n2->type(), path_tree::node_type::file);
     EXPECT_EQ(n2->depth(), 1);
+}
+
+TEST_F(PathTreeTest, ScanFileRoot) {
+    const path file_path = test_dir_ / path("file1.txt");
+    const path_tree tree = path_tree::scan(file_path, path_tree::scan_options{});
+    ASSERT_FALSE(tree.empty());
+    ASSERT_NE(tree.root(), nullptr);
+    EXPECT_TRUE(tree.root()->is_file());
+    EXPECT_FALSE(tree.root()->is_directory());
+    EXPECT_TRUE(tree.root()->is_leaf());
+    EXPECT_EQ(tree.size(), 1u);
+    EXPECT_EQ(tree.max_depth(), 0u);
+    ASSERT_EQ(tree.all_file_paths().size(), 1u);
+    EXPECT_EQ(tree.all_file_paths()[0], file_path.canonical());
+    EXPECT_TRUE(tree.all_dir_paths().empty());
+}
+
+TEST_F(PathTreeTest, ScanFilesOnlyAndDirsOnly) {
+    path_tree::scan_options opts;
+    opts.files_only = true;
+    opts.dirs_only = true;
+    const path_tree tree = path_tree::scan(test_dir_, opts);
+    ASSERT_FALSE(tree.empty());
+    EXPECT_EQ(tree.size(), 10u);
+    EXPECT_EQ(tree.max_depth(), 3u);
+    EXPECT_EQ(tree.all_file_paths().size(), 6u);
+    EXPECT_EQ(tree.all_dir_paths().size(), 4u);
+    EXPECT_EQ(tree.find_all("data.bin").size(), 2u);
+    EXPECT_NE(tree.find(test_dir_ / path("sub1") / path("nested")), nullptr);
+}
+
+TEST_F(PathTreeTest, ScanHandlesDirectoryRemovedByFilter) {
+    path_tree::scan_options opts;
+    opts.follow_symlinks = true;
+    bool removed = false;
+    opts.custom_filter = [&removed](const path_tree::node& n) {
+        if (!removed && n.is_directory() && n.get_path().filename() == "empty_dir") {
+            filesystem::remove_all(n.get_path());
+            removed = true;
+        }
+        return true;
+    };
+    const path_tree tree = path_tree::scan(test_dir_, opts);
+    ASSERT_TRUE(removed);
+    ASSERT_FALSE(tree.empty());
+    auto node = tree.root()->find_child("empty_dir");
+    ASSERT_NE(node, nullptr);
+    EXPECT_TRUE(node->is_directory());
+    EXPECT_TRUE(node->is_leaf());
+    EXPECT_EQ(tree.find_all("empty_dir").size(), 1u);
+}
+
+TEST_F(PathTreeTest, FindOnEmptyTree) {
+    path_tree tree;
+    EXPECT_TRUE(tree.find_all("file1.txt").empty());
+    EXPECT_TRUE(tree.find_if([](const path_tree::node&) { return true; }).empty());
+    EXPECT_TRUE(tree.find_by_extension("txt").empty());
+}
+
+TEST_F(PathTreeTest, InsertEmptyPathReturnsRoot) {
+    path_tree tree(test_dir_);
+    auto inserted = tree.insert(path{});
+    EXPECT_EQ(inserted, tree.root());
+    EXPECT_EQ(tree.size(), 1u);
+}
+
+TEST_F(PathTreeTest, InsertAbsolutePathUnderRoot) {
+    path_tree tree(test_dir_);
+    const path target = test_dir_ / path("absdir") / path("absfile.txt");
+    auto inserted = tree.insert(target, path_tree::node_type::file);
+    ASSERT_NE(inserted, nullptr);
+    EXPECT_EQ(inserted->get_path(), target);
+    EXPECT_TRUE(inserted->is_file());
+    auto dir = tree.find(test_dir_ / path("absdir"));
+    ASSERT_NE(dir, nullptr);
+    EXPECT_TRUE(dir->is_directory());
+    EXPECT_EQ(dir->child_count(), 1u);
+    EXPECT_EQ(tree.find(target), inserted);
+    EXPECT_EQ(tree.size(), 3u);
+}
+
+TEST_F(PathTreeTest, InsertAbsolutePathOutsideRoot) {
+    path_tree tree(test_dir_);
+    const path target = test_dir_ / path("otherroot") / path("child.txt");
+    auto inserted = tree.insert(path("/otherroot") / path("child.txt"), path_tree::node_type::file);
+    ASSERT_NE(inserted, nullptr);
+    EXPECT_EQ(inserted->get_path(), target);
+    EXPECT_TRUE(inserted->is_file());
+    EXPECT_EQ(tree.find(target), inserted);
+    EXPECT_EQ(tree.size(), 3u);
+}
+
+TEST_F(PathTreeTest, InsertShorterAbsolutePath) {
+    path_tree tree(test_dir_);
+    auto inserted = tree.insert(path("/a"), path_tree::node_type::directory);
+    ASSERT_NE(inserted, nullptr);
+    EXPECT_EQ(inserted->get_path(), test_dir_ / path("a"));
+    EXPECT_TRUE(inserted->is_directory());
+    EXPECT_EQ(tree.size(), 2u);
+}
+
+TEST_F(PathTreeTest, InsertRootPathReturnsRoot) {
+    path_tree tree(test_dir_);
+    EXPECT_EQ(tree.insert(test_dir_), tree.root());
+    EXPECT_EQ(tree.size(), 1u);
+
+    string trailing = test_dir_.str();
+    trailing += '/';
+    EXPECT_EQ(tree.insert(path(trailing)), tree.root());
+    EXPECT_EQ(tree.size(), 1u);
+}
+
+TEST_F(PathTreeTest, InsertRootWithBackslashSuffix) {
+    path_tree tree(test_dir_);
+    string text = test_dir_.str();
+    text += '\\';
+    text += "bschild.txt";
+    auto inserted = tree.insert(path(text), path_tree::node_type::file);
+    ASSERT_NE(inserted, nullptr);
+    EXPECT_EQ(inserted->get_path(), test_dir_ / path("bschild.txt"));
+    EXPECT_TRUE(inserted->is_file());
+}
+
+TEST_F(PathTreeTest, InsertSkipsDotComponent) {
+    path_tree tree(test_dir_);
+    const path target = test_dir_ / path("dotdir") / path("dotfile.txt");
+    auto inserted = tree.insert(path("dotdir/./dotfile.txt"), path_tree::node_type::file);
+    ASSERT_NE(inserted, nullptr);
+    EXPECT_EQ(inserted->get_path(), target);
+    EXPECT_TRUE(inserted->is_file());
+    EXPECT_EQ(tree.find(target), inserted);
+    EXPECT_EQ(tree.size(), 3u);
+}
+
+TEST_F(PathTreeTest, InsertExistingDirectoryReturnsExistingNode) {
+    path_tree tree = scan_default();
+    auto existing = tree.find(test_dir_ / path("sub1") / path("nested"));
+    ASSERT_NE(existing, nullptr);
+    EXPECT_TRUE(existing->is_directory());
+    EXPECT_EQ(tree.insert(test_dir_ / path("sub1") / path("nested"), path_tree::node_type::file), existing);
+    EXPECT_TRUE(existing->is_directory());
+    EXPECT_EQ(tree.size(), 10u);
+}
+
+TEST_F(PathTreeTest, PruneKeepsAcceptedEmptyDirectory) {
+    const path_tree tree = scan_default();
+    const path_tree pruned = tree.prune([](const path_tree::node& n) { return n.is_directory(); });
+    ASSERT_FALSE(pruned.empty());
+    EXPECT_NE(pruned.find(test_dir_ / path("empty_dir")), nullptr);
+    EXPECT_NE(pruned.find(test_dir_ / path("sub1")), nullptr);
+    EXPECT_NE(pruned.find(test_dir_ / path("sub1") / path("nested")), nullptr);
+    EXPECT_TRUE(pruned.all_file_paths().empty());
+    EXPECT_EQ(pruned.all_dir_paths().size(), 4u);
+}
+
+TEST_F(PathTreeTest, ScanSymlinkDirectoryWithoutFollow) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path link = test_dir_ / path("sub1_link");
+    ASSERT_EQ(::symlink("sub1", link.data()), 0);
+    const path_tree tree = scan_default();
+    auto node = tree.root()->find_child("sub1_link");
+    ASSERT_NE(node, nullptr);
+    EXPECT_EQ(node->type(), path_tree::node_type::symlink);
+    EXPECT_TRUE(node->is_file());
+    EXPECT_FALSE(node->is_directory());
+    EXPECT_TRUE(node->is_leaf());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(PathTreeTest, ScanSymlinkDirectoryWithFollow) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path link = test_dir_ / path("sub1_follow_link");
+    ASSERT_EQ(::symlink("sub1", link.data()), 0);
+    path_tree::scan_options opts;
+    opts.follow_symlinks = true;
+    const path_tree tree = path_tree::scan(test_dir_, opts);
+    auto node = tree.root()->find_child("sub1_follow_link");
+    ASSERT_NE(node, nullptr);
+    EXPECT_EQ(node->type(), path_tree::node_type::directory);
+    EXPECT_TRUE(node->is_directory());
+    auto child = node->find_child("file3.txt");
+    ASSERT_NE(child, nullptr);
+    EXPECT_TRUE(child->is_file());
+    EXPECT_EQ(tree.find_all("sub1_follow_link").size(), 1u);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(PathTreeTest, ScanSymlinkFileWithFollow) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path link = test_dir_ / path("file1_link.txt");
+    ASSERT_EQ(::symlink("file1.txt", link.data()), 0);
+    path_tree::scan_options opts;
+    opts.follow_symlinks = true;
+    const path_tree tree = path_tree::scan(test_dir_, opts);
+    auto node = tree.root()->find_child("file1_link.txt");
+    ASSERT_NE(node, nullptr);
+    EXPECT_EQ(node->type(), path_tree::node_type::symlink);
+    EXPECT_TRUE(node->is_file());
+    EXPECT_FALSE(node->is_directory());
+    EXPECT_TRUE(node->is_leaf());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(PathTreeTest, ScanFollowSymlinkCycleTerminates) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const path a = test_dir_ / path("cycle_a");
+    const path b = test_dir_ / path("cycle_b");
+    filesystem::create_directories(a);
+    filesystem::create_directories(b);
+    ASSERT_EQ(::symlink("../cycle_b", (a / path("to_b")).data()), 0);
+    ASSERT_EQ(::symlink("../cycle_a", (b / path("to_a")).data()), 0);
+    path_tree::scan_options opts;
+    opts.follow_symlinks = true;
+    const path_tree tree = path_tree::scan(test_dir_, opts);
+    EXPECT_GT(tree.size(), 0u);
+    EXPECT_LT(tree.size(), 100u);
+    EXPECT_NE(tree.root()->find_child("cycle_a"), nullptr);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(PathTreeTest, ToStringCustomIndentOnlyAppliesToChildren) {
+    auto tree = scan_default();
+    const string text = tree.to_string(">>");
+    const size_t first_line_end = text.find('\n');
+    ASSERT_NE(first_line_end, string::npos);
+    EXPECT_FALSE(text.starts_with(">>"));
+    EXPECT_NE(text.find("\n>>file1.txt"), string::npos);
 }

@@ -378,8 +378,8 @@ TEST(VariantTest, CopyMoveEmplaceAndComparisonCoverEveryVariantAlternativeSet) {
     EXPECT_EQ(in_place_string.get<1>(), "xx");
     variant<int, string> in_place_list(pass_size_construct_tag<1>{}, std::initializer_list<char>{'a', 'b'});
     EXPECT_EQ(in_place_list.get<1>(), "ab");
-    variant<int, double, string> in_place_full_list(
-            pass_size_construct_tag<2>{}, std::initializer_list<char>{'q', 'r'});
+    variant<int, double, string> in_place_full_list(pass_size_construct_tag<2>{},
+                                                    std::initializer_list<char>{'q', 'r'});
     EXPECT_EQ(in_place_full_list.get<2>(), "qr");
 
     variant<int, double> emplaced_double(1);

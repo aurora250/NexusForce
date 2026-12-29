@@ -460,8 +460,5 @@ TEST(ScopeConditionalTest, ConditionalThrowingFunctorCoversNormalAndExceptionalP
 
     bool success_throwing_called = false;
     conditional_throw success_throwing(false, true, &success_throwing_called);
-    EXPECT_NO_THROW({
-        auto guard = scope_success(success_throwing);
-    });
-
+    EXPECT_NO_THROW({ auto guard = scope_success(success_throwing); });
 }

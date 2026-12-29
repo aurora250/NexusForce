@@ -42,3 +42,35 @@ TEST(ErrorConditionTest, BoolConversion) {
 }
 
 TEST(ErrorConditionTest, MessageIsNotEmpty) { EXPECT_FALSE(make_error_condition(errc::io_error).message().empty()); }
+
+TEST(ErrorConditionTest, ErrcComparisonOperators) {
+    const error_condition exists(errc::file_exists);
+    const error_condition io(errc::io_error);
+    EXPECT_TRUE(exists == errc::file_exists);
+    EXPECT_FALSE(exists != errc::file_exists);
+    EXPECT_FALSE(io == errc::file_exists);
+    EXPECT_TRUE(io != errc::file_exists);
+    EXPECT_TRUE(errc::file_exists == exists);
+    EXPECT_FALSE(errc::file_exists != exists);
+    EXPECT_FALSE(errc::file_exists == io);
+    EXPECT_TRUE(errc::file_exists != io);
+}
+
+TEST(ErrorConditionTest, EqualityAndOrderingAcrossCategories) {
+    const error_condition generic_zero(0, generic_category());
+    const error_condition system_zero(0, system_category());
+    EXPECT_FALSE(generic_zero == system_zero);
+    EXPECT_TRUE(generic_zero != system_zero);
+    EXPECT_FALSE(generic_zero.equal_to(system_zero));
+
+    const bool generic_before_system = generic_category().less_than(system_category());
+    EXPECT_EQ(generic_zero.less_than(system_zero), generic_before_system);
+    EXPECT_EQ(system_zero.less_than(generic_zero), !generic_before_system);
+    EXPECT_FALSE(generic_zero.less_than(generic_zero));
+
+    const error_condition low(1, generic_category());
+    const error_condition high(2, generic_category());
+    EXPECT_TRUE(low.less_than(high));
+    EXPECT_FALSE(high.less_than(low));
+    EXPECT_FALSE(low.less_than(low));
+}

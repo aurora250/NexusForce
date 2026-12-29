@@ -32,7 +32,7 @@ string generic_error_category::message(const int32_t ev) const {
     char buf[256];
 #    ifdef _GNU_SOURCE
     const char* s = ::strerror_r(ev, buf, sizeof(buf));
-    return s != nullptr ? string(s) : "unknown error " + to_string(ev);
+    return string(s);
 #    else
     if (::strerror_r(ev, buf, sizeof(buf)) == 0) {
         return string(buf);
@@ -69,7 +69,7 @@ string system_error_category::message(const int32_t ev) const {
     char buf[256];
 #    ifdef _GNU_SOURCE
     const char* s = ::strerror_r(ev, buf, sizeof(buf));
-    return s != nullptr ? string(s) : "unknown error " + to_string(ev);
+    return string(s);
 #    else
     if (::strerror_r(ev, buf, sizeof(buf)) == 0) {
         return string(buf);

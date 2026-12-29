@@ -55,15 +55,10 @@ void temp_file::cleanup_all() {
 
     for (const auto& temp_path: to_delete) {
         if (temp_path.exists()) {
-            try {
-                if (temp_path.is_directory()) {
-                    filesystem::remove_all(temp_path);
-                } else {
-                    filesystem::remove(temp_path);
-                }
-                // NOLINTNEXTLINE(bugprone-empty-catch)
-            } catch (const exception& e) {
-                NEFORCE_REPORT_EXCEPTION(e);
+            if (temp_path.is_directory()) {
+                filesystem::remove_all(temp_path);
+            } else {
+                filesystem::remove(temp_path);
             }
         }
     }

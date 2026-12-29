@@ -131,10 +131,6 @@ bool file::fill_read_buffer() const {
 void file::set_last_error() const noexcept { last_error_code_ = last_error(); }
 
 void file::adjust_buffer_size() {
-    if (!opened_ || handle_ == invalid_handle) {
-        return;
-    }
-
     const uint64_t file_sz = size64();
 
     // Choose the working buffer tier. Never go below the default size:
@@ -319,7 +315,7 @@ void file::close() noexcept {
 }
 
 bool file::flush() noexcept {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return false;
     }
     if (!flush_write_buffer()) {
@@ -339,7 +335,7 @@ bool file::flush() noexcept {
 }
 
 file::size_type file::write(const string& data, const size_type size) {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return 0;
     }
     const size_type real_size = size > data.size() ? data.size() : size;
@@ -349,7 +345,7 @@ file::size_type file::write(const string& data, const size_type size) {
 file::size_type file::write(const string& data) { return write(data, data.size()); }
 
 file::size_type file::write(const void* data, const size_type size) {
-    if (!opened_ || handle_ == invalid_handle || data == nullptr) {
+    if (!opened_ || data == nullptr) {
         return 0;
     }
     if (size == 0) {
@@ -443,7 +439,7 @@ file::size_type file::write(const void* data, const size_type size) {
 }
 
 file::size_type file::read(string& out, const size_type size) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return 0;
     }
     if (size == 0) {
@@ -459,7 +455,7 @@ file::size_type file::read(string& out, const size_type size) const {
 }
 
 file::size_type file::read(void* buffer, const size_type size) const {
-    if (!opened_ || handle_ == invalid_handle || buffer == nullptr) {
+    if (!opened_ || buffer == nullptr) {
         return 0;
     }
     if (size == 0) {
@@ -530,7 +526,7 @@ file::size_type file::read(void* buffer, const size_type size) const {
 }
 
 file::size_type file::read(string& out) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return 0;
     }
     const difference_type pos = tell();
@@ -563,7 +559,7 @@ file::size_type file::read(string& out) const {
 }
 
 string file::read() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return {};
     }
 
@@ -630,7 +626,7 @@ string file::read() const {
 }
 
 string file::read(const size_type n) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return {};
     }
     if (n == 0) {
@@ -646,7 +642,7 @@ string file::read(const size_type n) const {
 
 vector<string> file::read_chunks(const size_type chunk_size) const {
     vector<string> chunks;
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return chunks;
     }
 
@@ -737,7 +733,7 @@ vector<string> file::read_chunks(const size_type chunk_size) const {
 }
 
 bool file::write_chunks(const vector<string>& chunks) {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return false;
     }
 
@@ -823,7 +819,7 @@ bool file::write_chunks(const vector<string>& chunks) {
 
 vector<file::chunk_info> file::chunks_info(size_type chunk_size) const {
     vector<chunk_info> info;
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         set_last_error();
         return info;
     }
@@ -868,7 +864,7 @@ file::size_type file::read_binary(void* out, const size_type size) const {
 }
 
 file::size_type file::read_binary(string& out, const size_type size) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return 0;
     }
     if (size == 0) {
@@ -884,7 +880,7 @@ file::size_type file::read_binary(string& out, const size_type size) const {
 }
 
 file::size_type file::read_binary(string& out) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         out.clear();
         return 0;
     }
@@ -911,7 +907,7 @@ file::size_type file::read_binary(string& out) const {
 }
 
 string file::read_binary() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return {};
     }
 
@@ -939,7 +935,7 @@ string file::read_binary() const {
 }
 
 bool file::read_line(string& line) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return false;
     }
 
@@ -988,7 +984,7 @@ string file::read_line() const {
 
 vector<string> file::read_lines() const {
     vector<string> lines;
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return lines;
     }
 
@@ -1018,7 +1014,7 @@ vector<string> file::read_lines() const {
 }
 
 file::size_type file::size() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return 0;
     }
@@ -1048,7 +1044,7 @@ file::size_type file::size() const {
 bool file::size(size_type& out_size) const {
     out_size = 0;
 
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return false;
     }
@@ -1058,7 +1054,7 @@ bool file::size(size_type& out_size) const {
 }
 
 uint64_t file::size64() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return 0;
     }
@@ -1089,7 +1085,7 @@ uint64_t file::size64() const {
 void file::clear_error() noexcept { last_error_code_.clear(); }
 
 bool file::seek(const difference_type distance, file_pointer method) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return false;
     }
 
@@ -1163,7 +1159,7 @@ bool file::seek(const difference_type distance, file_pointer method) const {
 }
 
 file::difference_type file::tell() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return -1;
     }
@@ -1199,7 +1195,7 @@ file::difference_type file::tell() const {
 }
 
 file::difference_type file::system_tell() const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         return -1;
     }
 
@@ -1221,7 +1217,7 @@ file::difference_type file::system_tell() const {
 }
 
 bool file::prefetch(const size_type hint_size) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return false;
     }
@@ -1319,7 +1315,7 @@ bool file::prefetch(const size_type hint_size) const {
 }
 
 bool file::truncate(const difference_type size) const {
-    if (!opened_ || handle_ == invalid_handle) {
+    if (!opened_) {
         last_error_code_ = errc::bad_file_descriptor;
         return false;
     }

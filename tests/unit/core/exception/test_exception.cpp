@@ -1,8 +1,29 @@
 #include <NeForce/core/exception/exception.hpp>
 #include <NeForce/core/memory/unique_ptr.hpp>
 #include <NeForce/core/string/string.hpp>
+#include <NeForce/core/system/stacktrace.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
+
+namespace {
+    template <typename Ex>
+    void verify_clone_and_rethrow(const char* type_name) {
+        const Ex original("clone probe");
+        unique_ptr<exception> cloned(original.clone());
+        ASSERT_NE(cloned, nullptr);
+        EXPECT_STREQ(cloned->type(), type_name);
+        EXPECT_STREQ(cloned->what(), "clone probe");
+        bool caught = false;
+        try {
+            cloned->rethrow();
+        } catch (const Ex& error) {
+            caught = true;
+            EXPECT_STREQ(error.what(), "clone probe");
+        }
+        EXPECT_TRUE(caught);
+    }
+} // namespace
+
 
 TEST(ExceptionTest, ThrowsExpectedType) {
     EXPECT_THROW(NEFORCE_THROW_EXCEPTION(value_exception("v")), value_exception);
@@ -120,4 +141,89 @@ TEST(ExceptionTest, UncaughtExceptionsTracksNestedThrows) {
         }
     }
     EXPECT_EQ(uncaught_exceptions(), 0);
+}
+
+TEST(ExceptionTest, DerivedExceptionsCloneAndRethrowDynamicTypes) {
+    verify_clone_and_rethrow<memory_exception>("memory_exception");
+    verify_clone_and_rethrow<thread_exception>("thread_exception");
+    verify_clone_and_rethrow<allocate_exception>("allocate_exception");
+    verify_clone_and_rethrow<iterator_exception>("iterator_exception");
+    verify_clone_and_rethrow<typecast_exception>("typecast_exception");
+    verify_clone_and_rethrow<value_exception>("value_exception");
+    verify_clone_and_rethrow<math_exception>("math_exception");
+    verify_clone_and_rethrow<thirdparty_exception>("thirdparty_exception");
+    verify_clone_and_rethrow<database_exception>("database_exception");
+}
+
+TEST(ExceptionTest, BaseExceptionCloneAndRethrow) {
+    const exception original("base clone");
+    unique_ptr<exception> cloned(original.clone());
+    ASSERT_NE(cloned, nullptr);
+    EXPECT_STREQ(cloned->type(), "exception");
+    EXPECT_STREQ(cloned->what(), "base clone");
+    bool caught = false;
+    try {
+        cloned->rethrow();
+    } catch (const exception& error) {
+        caught = true;
+        EXPECT_STREQ(error.what(), "base clone");
+    }
+    EXPECT_TRUE(caught);
+}
+
+TEST(ExceptionTest, TraceIsCopiedAndReleasedOnAssignment) {
+    const stacktrace trace = stacktrace::current();
+    value_exception source("traced");
+    source.set_trace(trace);
+    ASSERT_NE(source.trace(), nullptr);
+
+    const value_exception copied(source);
+    ASSERT_NE(copied.trace(), nullptr);
+    EXPECT_EQ(copied.trace()->to_string(), trace.to_string());
+
+    value_exception assigned("assigned");
+    assigned.set_trace(trace);
+    assigned = source;
+    ASSERT_NE(assigned.trace(), nullptr);
+    EXPECT_EQ(assigned.trace()->to_string(), trace.to_string());
+
+    assigned.set_trace(stacktrace(0, 0));
+    ASSERT_NE(assigned.trace(), nullptr);
+    assigned.clear_trace();
+    EXPECT_EQ(assigned.trace(), nullptr);
+    assigned.clear_trace();
+    EXPECT_EQ(assigned.trace(), nullptr);
+
+    const value_exception untraced("plain");
+    assigned.set_trace(trace);
+    assigned = untraced;
+    EXPECT_EQ(assigned.trace(), nullptr);
+}
+
+TEST(ExceptionTest, SelfAssignmentPreservesInfoAndTrace) {
+    exception copied("self copy");
+    copied.set_trace(stacktrace::current());
+    exception& copy_ref = copied;
+    copied = copy_ref;
+    EXPECT_STREQ(copied.what(), "self copy");
+    ASSERT_NE(copied.trace(), nullptr);
+
+    exception moved("self move");
+    moved.set_trace(stacktrace::current());
+    exception& move_ref = moved;
+    moved = move(move_ref);
+    EXPECT_STREQ(moved.what(), "self move");
+    ASSERT_NE(moved.trace(), nullptr);
+}
+
+TEST(ExceptionTest, MoveAssignmentTransfersTraceAndClearsSource) {
+    exception source("move source");
+    source.set_trace(stacktrace::current());
+    exception target("move target");
+    target.set_trace(stacktrace::current());
+    target = move(source);
+    EXPECT_STREQ(target.what(), "move source");
+    ASSERT_NE(target.trace(), nullptr);
+    EXPECT_STREQ(source.what(), "");
+    EXPECT_EQ(source.trace(), nullptr);
 }

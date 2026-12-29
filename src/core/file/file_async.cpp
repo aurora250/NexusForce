@@ -84,22 +84,6 @@ namespace {
         }
     }
 #endif
-
-#ifdef NEFORCE_STANDARD_20
-    struct current_cancellation_slot {
-        cancellation_slot slot_;
-
-        NEFORCE_NODISCARD bool await_ready() const noexcept { return false; }
-
-        template <typename Promise>
-        bool await_suspend(coroutine_handle<Promise> handle) {
-            slot_ = handle.promise().make_cancellation_slot();
-            return false;
-        }
-
-        NEFORCE_NODISCARD cancellation_slot await_resume() { return move(slot_); }
-    };
-#endif
 } // namespace
 
 
@@ -194,7 +178,7 @@ void file_async::release_binding() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ctx_->unregister_file_completion(reinterpret_cast<uintptr_t>(this));
 #elif defined(NEFORCE_PLATFORM_LINUX)
-    if (state_ != nullptr && state_->queue != nullptr) {
+    if (state_ != nullptr) {
         ctx_->remove_fd(state_->queue->native_handle());
     }
 #endif
@@ -234,10 +218,10 @@ void file_async::ensure_state(reactor& ctx) {
         }
     }
 
-    if (state_ != nullptr && state_->queue != nullptr) {
+    if (state_ != nullptr) {
         ctx_->add_fd(state_->queue->native_handle(), epoll_event::in,
                      [this](native_socket_type /*fd*/, epoll_event /*events*/, error_code /*ec*/) {
-                         if (state_ != nullptr && state_->queue != nullptr) {
+                         if (state_ != nullptr) {
                              state_->queue->drain();
                          }
                      });
@@ -246,10 +230,10 @@ void file_async::ensure_state(reactor& ctx) {
 }
 
 void file_async::do_async_read(reactor& ctx, string& buffer, const size_type size, const difference_type offset,
-                               cancellation_slot* slot, function<void(error_code, size_type)> handler) {
+                               cancellation_slot& slot, function<void(error_code, size_type)> handler) {
     ensure_state(ctx);
 
-    if (slot != nullptr && slot->is_cancelled()) {
+    if (slot.is_cancelled()) {
         buffer.resize(0);
         handler(make_operation_aborted(), 0);
         return;
@@ -319,23 +303,21 @@ void file_async::do_async_read(reactor& ctx, string& buffer, const size_type siz
         complete_state(*state_, &op->ov, ec, static_cast<size_type>(bytes));
     }
 
-    if (slot != nullptr) {
-        slot->assign([this, op]() {
-            if (state_ == nullptr) {
-                return;
-            }
-            lock<mutex> lk(state_->ops_mutex);
-            const auto it = state_->ops.find(&op->ov);
-            if (it == state_->ops.end()) {
-                return;
-            }
-            it->second->abort_requested = true;
-            ::CancelIoEx(handle_, &op->ov);
-        });
-    }
+    slot.assign([this, op]() {
+        if (state_ == nullptr) {
+            return;
+        }
+        lock<mutex> lk(state_->ops_mutex);
+        const auto it = state_->ops.find(&op->ov);
+        if (it == state_->ops.end()) {
+            return;
+        }
+        it->second->abort_requested = true;
+        ::CancelIoEx(handle_, &op->ov);
+    });
 #else
 #    ifdef NEFORCE_PLATFORM_LINUX
-    if (state_ != nullptr && state_->queue != nullptr) {
+    if (state_ != nullptr) {
         const uint64_t resolved_offset =
                 offset >= 0 ? static_cast<uint64_t>(offset) : static_cast<uint64_t>(::lseek(handle_, 0, SEEK_CUR));
         buffer.resize(size);
@@ -350,9 +332,7 @@ void file_async::do_async_read(reactor& ctx, string& buffer, const size_type siz
                                                   } else {
                                                       buffer.resize(n);
                                                   }
-                                                  if (ctx_ptr != nullptr) {
-                                                      ctx_ptr->work_finished();
-                                                  }
+                                                  ctx_ptr->work_finished();
                                                   (*handler_holder)(ec, static_cast<size_type>(n));
                                               });
         if (token == 0) {
@@ -365,13 +345,11 @@ void file_async::do_async_read(reactor& ctx, string& buffer, const size_type siz
         // Submitted: count as outstanding work; the completion reaper balances it.
         ctx.work_started();
 
-        if (slot != nullptr) {
-            slot->assign([this, token]() {
-                if (state_ != nullptr && state_->queue != nullptr) {
-                    state_->queue->cancel(token);
-                }
-            });
-        }
+        slot.assign([this, token]() {
+            if (state_ != nullptr) {
+                state_->queue->cancel(token);
+            }
+        });
         return;
     }
 #    endif
@@ -391,14 +369,14 @@ void file_async::do_async_read(reactor& ctx, string& buffer, const size_type siz
 }
 
 void file_async::do_async_write(reactor& ctx, string data, size_type size, const difference_type offset,
-                                cancellation_slot* slot, function<void(error_code, size_type)> handler) {
+                                cancellation_slot& slot, function<void(error_code, size_type)> handler) {
     ensure_state(ctx);
 
     if (size == numeric_traits<size_type>::max()) {
         size = static_cast<size_type>(data.size());
     }
 
-    if (slot != nullptr && slot->is_cancelled()) {
+    if (slot.is_cancelled()) {
         handler(make_operation_aborted(), 0);
         return;
     }
@@ -464,23 +442,21 @@ void file_async::do_async_write(reactor& ctx, string data, size_type size, const
         complete_state(*state_, &op->ov, ec, static_cast<size_type>(bytes));
     }
 
-    if (slot != nullptr) {
-        slot->assign([this, op]() {
-            if (state_ == nullptr) {
-                return;
-            }
-            lock<mutex> lk(state_->ops_mutex);
-            const auto it = state_->ops.find(&op->ov);
-            if (it == state_->ops.end()) {
-                return;
-            }
-            it->second->abort_requested = true;
-            ::CancelIoEx(handle_, &op->ov);
-        });
-    }
+    slot.assign([this, op]() {
+        if (state_ == nullptr) {
+            return;
+        }
+        lock<mutex> lk(state_->ops_mutex);
+        const auto it = state_->ops.find(&op->ov);
+        if (it == state_->ops.end()) {
+            return;
+        }
+        it->second->abort_requested = true;
+        ::CancelIoEx(handle_, &op->ov);
+    });
 #else
 #    ifdef NEFORCE_PLATFORM_LINUX
-    if (state_ != nullptr && state_->queue != nullptr) {
+    if (state_ != nullptr) {
         const uint64_t resolved_offset =
                 offset >= 0 ? static_cast<uint64_t>(offset) : static_cast<uint64_t>(::lseek(handle_, 0, SEEK_CUR));
         const auto write_data = make_shared<string>(move(data));
@@ -491,9 +467,7 @@ void file_async::do_async_write(reactor& ctx, string data, size_type size, const
         const auto token =
                 queue->submit_write(handle_, write_data->data(), size, resolved_offset,
                                     [ctx_ptr, write_data, handler_holder](const error_code ec, const size_t n) {
-                                        if (ctx_ptr != nullptr) {
-                                            ctx_ptr->work_finished();
-                                        }
+                                        ctx_ptr->work_finished();
                                         (*handler_holder)(ec, static_cast<size_type>(n));
                                     });
         if (token == 0) {
@@ -505,13 +479,11 @@ void file_async::do_async_write(reactor& ctx, string data, size_type size, const
         // Submitted: count as outstanding work; the completion reaper balances it.
         ctx.work_started();
 
-        if (slot != nullptr) {
-            slot->assign([this, token]() {
-                if (state_ != nullptr && state_->queue != nullptr) {
-                    state_->queue->cancel(token);
-                }
-            });
-        }
+        slot.assign([this, token]() {
+            if (state_ != nullptr) {
+                state_->queue->cancel(token);
+            }
+        });
         return;
     }
 #    endif
@@ -531,32 +503,20 @@ void file_async::do_async_write(reactor& ctx, string data, size_type size, const
 #ifdef NEFORCE_STANDARD_20
 task<result<file_async::size_type>> file_async::async_read(string& buffer, const size_type size,
                                                            const difference_type offset, cancellation_slot slot) {
-    reactor* ctx = co_await inner::current_reactor{};
-    if (ctx == nullptr) {
-        co_return unexpected(make_error_code(async_error::no_running_executor));
-    }
-    if (!slot.has_slot()) {
-        slot = co_await current_cancellation_slot{};
-    }
-
-    inner::callback_awaiter<size_type> wait;
-    do_async_read(*ctx, buffer, size, offset, &slot, wait.handler());
-    co_return co_await wait;
+    return inner::callback_operation<size_type>(
+            move(slot), [this, &buffer, size, offset](reactor& ctx, cancellation_slot& op_slot,
+                                                      function<void(error_code, size_type)> handler) {
+                do_async_read(ctx, buffer, size, offset, op_slot, move(handler));
+            });
 }
 
 task<result<file_async::size_type>> file_async::async_write(string data, const size_type size,
                                                             const difference_type offset, cancellation_slot slot) {
-    reactor* ctx = co_await inner::current_reactor{};
-    if (ctx == nullptr) {
-        co_return unexpected(make_error_code(async_error::no_running_executor));
-    }
-    if (!slot.has_slot()) {
-        slot = co_await current_cancellation_slot{};
-    }
-
-    inner::callback_awaiter<size_type> wait;
-    do_async_write(*ctx, move(data), size, offset, &slot, wait.handler());
-    co_return co_await wait;
+    return inner::callback_operation<size_type>(
+            move(slot), [this, data = move(data), size, offset](reactor& ctx, cancellation_slot& op_slot,
+                                                                function<void(error_code, size_type)> handler) mutable {
+                do_async_write(ctx, move(data), size, offset, op_slot, move(handler));
+            });
 }
 #endif
 

@@ -606,6 +606,20 @@ endif()
 nexusforce_compiler_options(NexusForceUnitTests)
 target_link_libraries(NexusForceUnitTests PRIVATE GTest::gtest)
 
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_FLAGS MATCHES "--coverage")
+    target_link_options(NexusForceUnitTests PRIVATE "-Wl,-u,__gcov_dump")
+    target_sources(NexusForceUnitTests PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/coverage_flush.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/crash_dump.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/crash_dump_elf.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/debug.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/error_category.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/error_code.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/exception.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/exception_ptr.cpp
+            ${PROJECT_SOURCE_DIR}/src/core/exception/terminate.cpp)
+endif()
+
 if(NEXUSFORCE_ENABLE_POSTGRESQL)
     find_package(PostgreSQL QUIET)
     if(TARGET PostgreSQL::PostgreSQL)
@@ -679,4 +693,3 @@ nexusforce_reflect_scan(
     HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/core/reflect/nexusrsvp_test_data
 )
 set_target_properties(NexusForceUnitTests PROPERTIES FOLDER "tests")
-

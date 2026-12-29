@@ -1,12 +1,13 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/temp_file.hpp>
+#include <NeForce/core/system/process.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
 class TempFileTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        test_dir_ = path::temp_directory_path() / path("neforce_tempfile_test");
+        test_dir_ = path::temp_directory_path() / path("neforce_tempfile_test_" + to_string(process::current_id()));
         if (test_dir_.exists()) {
             filesystem::remove_all(test_dir_);
         }
@@ -598,6 +599,10 @@ TEST_F(TempFileTest, NoOrphanedTempFilesLeftInTempDirectory) {
 TEST_F(TempFileTest, ExistingPathMissingThrows) {
     const path missing = test_dir_ / path("does_not_exist.tmp");
     EXPECT_THROW(temp_file invalid(missing), system_exception);
+}
+
+TEST_F(TempFileTest, ConstructorThrowsWhenAllAttemptsFail) {
+    EXPECT_THROW(temp_file failed("never_created", ".tmp", file_creation::open_exist), system_exception);
 }
 
 TEST_F(TempFileTest, CleanupAllRemovesRegisteredDirectories) {

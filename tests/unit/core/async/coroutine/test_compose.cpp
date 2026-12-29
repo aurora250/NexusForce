@@ -1,5 +1,6 @@
 #include <NeForce/core/async/coroutine/compose.hpp>
 #include <NeForce/core/async/execution/thread_pool.hpp>
+#include <NeForce/core/atomic/atomic.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -32,23 +33,24 @@ TEST(WhenAll, ThreeTasks) {
 TEST(ComposeWhenAll, RunsConcurrently) {
     thread_pool pool;
     pool.start(2);
-    auto body = []() -> task<int> {
-        auto children = co_await when_all(
-                []() -> task<int> {
-                    co_await sleep_for(milliseconds(40));
-                    co_return 1;
-                }(),
-                []() -> task<int> {
-                    co_await sleep_for(milliseconds(40));
-                    co_return 2;
-                }());
+    atomic<bool> overlapped{false};
+    atomic<int> active{0};
+    auto body = [&]() -> task<int> {
+        const auto child = [&](const int value) -> task<int> {
+            const int current = active.fetch_add(1) + 1;
+            if (current >= 2) {
+                overlapped.store(true);
+            }
+            co_await sleep_for(milliseconds(40));
+            active.fetch_sub(1);
+            co_return value;
+        };
+        auto children = co_await when_all(child(1), child(2));
         co_return _NEFORCE get<0>(children) + _NEFORCE get<1>(children);
     };
     auto hot = spawn(any_executor(pool.get_executor()), body());
-    const auto begin = steady_clock::now();
     EXPECT_EQ(sync_wait(_NEFORCE move(hot)), 3);
-    const auto elapsed = time_cast<milliseconds>(steady_clock::now() - begin).count();
-    EXPECT_LT(elapsed, 110);
+    EXPECT_TRUE(overlapped.load());
     pool.stop();
 }
 

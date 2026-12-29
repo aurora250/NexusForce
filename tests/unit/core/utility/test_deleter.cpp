@@ -29,6 +29,4 @@ TEST(DefaultDeleterTest, ArrayDeleteDestroysEveryElement) {
     EXPECT_EQ(tracked::destructions_, 4);
 }
 
-TEST(DefaultDeleterTest, ArrayDeleteAcceptsNull) {
-    default_deleter<tracked[]>{}(static_cast<tracked*>(nullptr));
-}
+TEST(DefaultDeleterTest, ArrayDeleteAcceptsNull) { default_deleter<tracked[]>{}(static_cast<tracked*>(nullptr)); }

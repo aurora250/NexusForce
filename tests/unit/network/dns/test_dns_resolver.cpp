@@ -815,7 +815,8 @@ namespace {
                     accepts.fetch_add(1);
                     ssl_socket socket(move(*client));
                     try {
-                        socket.init_server_ssl(context, milliseconds(2000));
+                        socket.init_server_ssl(context,
+                                               running_on_valgrind() ? milliseconds(15000) : milliseconds(2000));
                         if (tls_http) {
                             if (tls_http2) {
                                 serve_h2(socket);
@@ -842,8 +843,8 @@ namespace {
             bool preface_seen = false;
             close_after_response.store(false);
             try {
-                socket.set_receive_timeout(milliseconds(3000));
-                socket.set_send_timeout(milliseconds(2000));
+                socket.set_receive_timeout(running_on_valgrind() ? milliseconds(15000) : milliseconds(3000));
+                socket.set_send_timeout(running_on_valgrind() ? milliseconds(10000) : milliseconds(2000));
                 while (!stop.load()) {
                     char chunk[4096];
                     const ssize_t received = socket.receive(memory_view<char>(chunk, sizeof(chunk)));
@@ -954,7 +955,7 @@ namespace {
 
         void serve_http(ssl_socket& socket) {
             try {
-                socket.set_receive_timeout(milliseconds(2000));
+                socket.set_receive_timeout(running_on_valgrind() ? milliseconds(10000) : milliseconds(2000));
                 string request;
                 char buffer[4096];
                 bool ready = false;
@@ -4758,7 +4759,7 @@ TEST(DnsDotResolver, AsyncQueriesReuseTlsConnection) {
     reactor ctx;
     dns_resolver resolver(cfg, ctx, false);
     const auto first = ::test::run(ctx, resolver.async_query("async-dot-one.example", dns_record::A), seconds(4));
-    ASSERT_TRUE(first);
+    ASSERT_TRUE(first) << first.error().value() << ": " << first.error().message().data();
     ASSERT_EQ(first->answers.size(), 1u);
     EXPECT_EQ(first->answers[0].data, "192.0.2.85");
     const auto second = ::test::run(ctx, resolver.async_query("async-dot-two.example", dns_record::A), seconds(4));
