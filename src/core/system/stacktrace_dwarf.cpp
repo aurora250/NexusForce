@@ -2675,7 +2675,11 @@ namespace {
                                      path{file_name});
                 break;
             }
-            directory = directory.parent_path();
+            const path parent = directory.parent_path();
+            if (parent.str() == directory.str()) {
+                break;
+            }
+            directory = parent;
         }
         for (const path& candidate: candidates) {
             if (!candidate.exists()) {

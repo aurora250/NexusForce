@@ -282,10 +282,10 @@ int ssl_context::dtls_connection::wait_datagram(byte_vector& datagram, const mil
         ::fd_set read_set;
         FD_ZERO(&read_set);
         FD_SET(fd_, &read_set);
-        ::timeval timeout{};
-        timeout.tv_sec = static_cast<long>(remaining.count() / 1000);
-        timeout.tv_usec = static_cast<long>((remaining.count() % 1000) * 1000);
-        const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &timeout);
+        ::timeval select_timeout{};
+        select_timeout.tv_sec = static_cast<long>(remaining.count() / 1000);
+        select_timeout.tv_usec = static_cast<long>((remaining.count() % 1000) * 1000);
+        const int ready = ::select(fd_ + 1, &read_set, nullptr, nullptr, &select_timeout);
         if (ready == 0) {
             return 0;
         }

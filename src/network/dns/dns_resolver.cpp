@@ -1087,7 +1087,7 @@ namespace {
                 uint16_t last = 0;
                 for (size_t i = 0; i < length; i += 2) {
                     const auto required = read_network_be<uint16_t>(data, offset + i);
-                    if (required <= last || required == 0) {
+                    if (required <= last) {
                         NEFORCE_THROW_EXCEPTION(dns_exception::parse_error("Invalid SVCB mandatory key list"));
                     }
                     last = required;

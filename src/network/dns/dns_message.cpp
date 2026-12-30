@@ -306,7 +306,7 @@ namespace {
                 uint16_t last = 0;
                 for (size_t i = 0; i < length; i += 2) {
                     const uint16_t required = endian::read_be16(data + offset + i);
-                    if (required <= last || required == 0) {
+                    if (required <= last) {
                         fail_parse("Invalid SVCB mandatory key list");
                     }
                     last = required;

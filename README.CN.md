@@ -81,10 +81,10 @@ v1.0.0 开始承诺：**次版本号更新保持 API 兼容，主版本号更新
 | 12 | Linux    | GCC    | LoongArch | `loongarch64-unknown-linux-gnu` | Tier 1   |
 | 13 | macOS    | Clang  | ARM64     | `arm64-apple-darwin25.5`        | Tier 1   |
 | 14 | macOS    | Clang  | x86_64    | `x86_64-apple-darwin25.5`       | Tier 1   |
-| 15 | FreeBSD  | Clang  | x86_64    | `x86_64-unknown-freebsd`        | Tier 1   |
-| 16 | FreeBSD  | Clang  | ARM64     | `aarch64-unknown-freebsd`       | Tier 1   |
-| 17 | FreeBSD  | GCC    | x86_64    | `x86_64-unknown-freebsd`        | Tier 1   |
-| 18 | FreeBSD  | GCC    | ARM64     | `aarch64-unknown-freebsd`       | Tier 1   |
+| 15 | FreeBSD  | Clang  | x86_64    | `x86_64-unknown-freebsd`        | Tier 2   |
+| 16 | FreeBSD  | Clang  | ARM64     | `aarch64-unknown-freebsd`       | Tier 2   |
+| 17 | FreeBSD  | GCC    | x86_64    | `x86_64-unknown-freebsd`        | Tier 2   |
+| 18 | FreeBSD  | GCC    | ARM64     | `aarch64-unknown-freebsd`       | Tier 2   |
 
 > ¹ Windows 上 Clang 指 **ClangCL**。
 > 
