@@ -94,23 +94,21 @@ struct NEFORCE_API base32 {
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const const_byte_view data) { return base32::encode(data); }
+NEFORCE_API string base32_encode(const_byte_view data);
 
 /**
  * @brief 标准 Base32 编码便捷函数（字节向量版本）
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const byte_vector& data) { return base32::encode(data.view()); }
+NEFORCE_API string base32_encode(const byte_vector& data);
 
 /**
  * @brief 标准 Base32 编码便捷函数（字符串版本）
  * @param data 要编码的字符串
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const string& data) {
-    return base32::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
-}
+NEFORCE_API string base32_encode(const string& data);
 
 /**
  * @brief 标准 Base32 解码便捷函数
@@ -118,17 +116,14 @@ NEFORCE_ALWAYS_INLINE_INLINE string base32_encode(const string& data) {
  * @return 解码后的字符串
  * @throws value_exception 当输入非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_decode(const string_view data) {
-    const byte_vector decoded = base32::decode(data);
-    return string{reinterpret_cast<const char*>(decoded.data()), decoded.size()};
-}
+NEFORCE_API string base32_decode(string_view data);
 
 /**
  * @brief base32hex 编码便捷函数
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base32_hex_encode(const const_byte_view data) { return base32::encode_hex(data); }
+NEFORCE_API string base32_hex_encode(const_byte_view data);
 
 /**
  * @brief base32hex 解码便捷函数
@@ -136,7 +131,7 @@ NEFORCE_ALWAYS_INLINE_INLINE string base32_hex_encode(const const_byte_view data
  * @return 解码后的二进制数据
  * @throws value_exception 当输入非法时抛出
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector base32_hex_decode(const string_view data) { return base32::decode_hex(data); }
+NEFORCE_API byte_vector base32_hex_decode(string_view data);
 
 /** @} */ // Base32
 

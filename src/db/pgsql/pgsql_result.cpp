@@ -92,9 +92,9 @@ vector<char> pgsql_tb_result::get_blob(const size_type index) const {
 
 uint64_t pgsql_tb_result::get_bit(const size_type index) const { return to_uint64(get(index).data(), nullptr, 2); }
 
-date pgsql_tb_result::get_date(const size_type index) const { return date::parse(get(index)); }
+dates pgsql_tb_result::get_date(const size_type index) const { return dates::parse(get(index)); }
 
-time pgsql_tb_result::get_time(const size_type index) const { return time::parse(get(index)); }
+times pgsql_tb_result::get_time(const size_type index) const { return times::parse(get(index)); }
 
 datetime pgsql_tb_result::get_datetime(const size_type index) const { return datetime::parse(get(index)); }
 

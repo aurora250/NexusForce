@@ -352,9 +352,10 @@ HTTP/HTTPS/WS/WSS/gRPC 性能测试详见 [HTTP/HTTPS 性能测试记录](benchm
 
 ### ⏰ 时间处理 (Time)
 - **`steady_clock` / `system_clock`** - 多种时钟源高精度时钟
+- **`hardware_counter` / `tsc_counter`** - 校准后的硬件计数器
 - **`duration`** - 时间跨度计算
 - **`date` / `time` / `datetime` / `timestamp`** - 日历操作
-- **`scoped_click`** - 代码块执行时间测量
+- **`scoped_timer`** - 基于单调时钟、无异常的作用域执行时间测量
 
 ### 🛠️ 工具库 (Utility)
 - **字面类型包装类** - 字面类型的高级封装

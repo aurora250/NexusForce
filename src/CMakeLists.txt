@@ -188,6 +188,8 @@ set(CPP_SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/core/thread/thread_exit_register.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/clocks.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/time/datetime.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/time/hardware_counter.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/core/time/tsc.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/typeinfo/check_type.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/utility/any.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/core/utility/hexadecimal.cpp

@@ -46,8 +46,7 @@ namespace {
     }
 
 #ifdef NEFORCE_SIMD_SSSE3
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t base64_shuffle_lookup(const simd::vec128_t idx,
-                                                                      const string_view alphabet) {
+    simd::vec128_t base64_shuffle_lookup(const simd::vec128_t idx, const string_view alphabet) {
         // pshufb only uses the low 4 bits of each index byte, so split the
         // 6-bit indices into four 16-char ranges and select per range.
         const simd::vec128_t a0 = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(alphabet.data()));
@@ -69,14 +68,14 @@ namespace {
         return ::_mm_or_si128(::_mm_andnot_si128(m3, result), ::_mm_and_si128(m3, r3));
     }
 
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t load_12_bytes(const byte_t* src) {
+    simd::vec128_t load_12_bytes(const byte_t* src) {
         uint32_t tail = 0;
         memory_copy(&tail, src + 8, sizeof(tail));
         return ::_mm_unpacklo_epi64(::_mm_loadl_epi64(reinterpret_cast<const simd::vec128_t*>(src)),
                                     ::_mm_cvtsi32_si128(static_cast<int>(tail)));
     }
 
-    NEFORCE_ALWAYS_INLINE_INLINE void base64_encode_12bytes(const byte_t* src, char* dst, const string_view alphabet) {
+    void base64_encode_12bytes(const byte_t* src, char* dst, const string_view alphabet) {
         simd::vec128_t v = load_12_bytes(src);
 
         const simd::vec128_t be_mask = ::_mm_set_epi8(-1, 9, 10, 11, -1, 6, 7, 8, -1, 3, 4, 5, -1, 0, 1, 2);
@@ -94,8 +93,7 @@ namespace {
         ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(dst), result);
     }
 
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t base64_map_to_index(const simd::vec128_t v, const char plus_char,
-                                                                    const char slash_char) {
+    simd::vec128_t base64_map_to_index(const simd::vec128_t v, const char plus_char, const char slash_char) {
         simd::vec128_t values = ::_mm_sub_epi8(v, ::_mm_set1_epi8('A'));
 
         const simd::vec128_t is_lower = ::_mm_cmpgt_epi8(v, ::_mm_set1_epi8('a' - 1));
@@ -118,8 +116,7 @@ namespace {
         return values;
     }
 
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t base64_valid_mask(const simd::vec128_t v, const char plus_char,
-                                                                  const char slash_char) {
+    simd::vec128_t base64_valid_mask(const simd::vec128_t v, const char plus_char, const char slash_char) {
         // '=' is deliberately excluded: the SIMD region only covers data chars
         // before padding_start, where '=' is invalid.
         const simd::vec128_t upper_lo = ::_mm_cmpgt_epi8(v, ::_mm_set1_epi8('A' - 1));
@@ -137,8 +134,7 @@ namespace {
                               is_slash);
     }
 
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t base64_decode_16chars(const char* src, byte_t* dst,
-                                                                      const char plus_char, const char slash_char) {
+    simd::vec128_t base64_decode_16chars(const char* src, byte_t* dst, const char plus_char, const char slash_char) {
         const simd::vec128_t v = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(src));
         const simd::vec128_t val = base64_map_to_index(v, plus_char, slash_char);
         const simd::vec128_t valid = base64_valid_mask(v, plus_char, slash_char);
@@ -243,8 +239,7 @@ byte_vector base64::decode(const string_view data) {
         if (::_mm_movemask_epi8(valid) != 0xFFFF) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base64 character"));
         }
-        const size_t out_len = (i + 16 <= padding_start) ? 12 : (padding_start - i) * 3 / 4;
-        result.insert(result.end(), buf, buf + out_len);
+        result.insert(result.end(), buf, buf + 12);
     }
 
     if (i < padding_start) {
@@ -295,12 +290,6 @@ byte_vector base64::decode(const string_view data) {
     }
 
 #endif
-
-    for (size_t padding = padding_start; padding < cleaned.size(); ++padding) {
-        if (cleaned[padding] != '=') {
-            NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base64 padding"));
-        }
-    }
 
     return result;
 }
@@ -390,8 +379,7 @@ byte_vector base64::decode_url(const string_view data) {
         if (::_mm_movemask_epi8(valid) != 0xFFFF) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base64URL character"));
         }
-        const size_t out_len = (i + 16 <= padding_start) ? 12 : (padding_start - i) * 3 / 4;
-        result.insert(result.end(), buf, buf + out_len);
+        result.insert(result.end(), buf, buf + 12);
     }
 
     if (i < padding_start) {
@@ -441,13 +429,51 @@ byte_vector base64::decode_url(const string_view data) {
     }
 #endif
 
-    for (size_t padding = padding_start; padding < cleaned.size(); ++padding) {
-        if (cleaned[padding] != '=') {
-            NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base64URL padding"));
-        }
-    }
-
     return result;
+}
+
+string base64_encode(const const_byte_view data) {
+    if (data.empty()) {
+        return {};
+    }
+    return base64::encode(data);
+}
+
+string base64_encode(const byte_vector& data) {
+    if (data.empty()) {
+        return {};
+    }
+    return base64::encode(data.view());
+}
+
+string base64_encode(const string& data) {
+    if (data.empty()) {
+        return {};
+    }
+    return base64::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
+}
+
+string base64_decode(const string_view data) {
+    if (data.empty()) {
+        return {};
+    }
+    const byte_vector d = base64::decode(data);
+    return string{reinterpret_cast<const char*>(d.data()), d.size()};
+}
+
+byte_vector base64_decode(const byte_vector& data) {
+    if (data.empty()) {
+        return {};
+    }
+    const string_view view{reinterpret_cast<const char*>(data.data()), data.size()};
+    return base64::decode(view);
+}
+
+string base64_decode(const string& data) {
+    if (data.empty()) {
+        return "";
+    }
+    return base64_decode(data.view());
 }
 
 NEFORCE_END_NAMESPACE__

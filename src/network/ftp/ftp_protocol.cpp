@@ -27,15 +27,15 @@ namespace {
 
 bool is_valid_reply_code(const int code) noexcept { return code >= 100 && code <= 599; }
 
-bool is_positive_preliminary(const int code) noexcept { return code >= 100 && code < 200; }
+bool is_positive_preliminary(const int code) noexcept { return code / 100 == 1; }
 
-bool is_positive_completion(const int code) noexcept { return code >= 200 && code < 300; }
+bool is_positive_completion(const int code) noexcept { return code / 100 == 2; }
 
-bool is_intermediate(const int code) noexcept { return code >= 300 && code < 400; }
+bool is_intermediate(const int code) noexcept { return code / 100 == 3; }
 
-bool is_transient_negative(const int code) noexcept { return code >= 400 && code < 500; }
+bool is_transient_negative(const int code) noexcept { return code / 100 == 4; }
 
-bool is_permanent_negative(const int code) noexcept { return code >= 500 && code < 600; }
+bool is_permanent_negative(const int code) noexcept { return code / 100 == 5; }
 
 ftp_response_parser::ftp_response_parser(const size_t max_lines) noexcept :
 max_lines_(max_lines == 0 ? 1 : max_lines) {}
@@ -118,7 +118,7 @@ ftp_command ftp_command::parse(const string_view line) {
 
     const size_t space = line.find(' ');
     const string_view name = space == string_view::npos ? line : line.view(0, space);
-    if (name.empty() || name.size() > 4) {
+    if (name.size() > 4) {
         NEFORCE_THROW_EXCEPTION(ftp_exception("Invalid FTP command verb length"));
     }
     for (size_t i = 0; i < name.size(); ++i) {

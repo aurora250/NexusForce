@@ -427,13 +427,13 @@ namespace {
 
 
 datetime toml_datetime::get_value() const noexcept {
-    const auto year = static_cast<date::date_type>(raw_ & ((1ULL << toml_value::datetime_year_bits) - 1));
-    const auto month = static_cast<date::date_type>((raw_ >> toml_value::datetime_month_shift) & 0x0FULL);
-    const auto day = static_cast<date::date_type>((raw_ >> toml_value::datetime_day_shift) & 0x1FULL);
-    const auto hour = static_cast<time::time_type>((raw_ >> toml_value::datetime_hour_shift) & 0x1FULL);
-    const auto minute = static_cast<time::time_type>((raw_ >> toml_value::datetime_minute_shift) & 0x3FULL);
-    const auto second = static_cast<time::time_type>((raw_ >> toml_value::datetime_second_shift) & 0x3FULL);
-    const auto offset =
+    const years year(raw_ & ((1ULL << toml_value::datetime_year_bits) - 1));
+    const months month((raw_ >> toml_value::datetime_month_shift) & 0x0FULL);
+    const days day((raw_ >> toml_value::datetime_day_shift) & 0x1FULL);
+    const hours hour((raw_ >> toml_value::datetime_hour_shift) & 0x1FULL);
+    const minutes minute((raw_ >> toml_value::datetime_minute_shift) & 0x3FULL);
+    const seconds second((raw_ >> toml_value::datetime_second_shift) & 0x3FULL);
+    const seconds offset =
             static_cast<int64_t>((raw_ >> toml_value::datetime_offset_shift) & toml_value::datetime_offset_mask) -
             toml_value::datetime_offset_bias;
     switch (type_) {
@@ -442,9 +442,9 @@ datetime toml_datetime::get_value() const noexcept {
         case LocalDateTime:
             return datetime(year, month, day, hour, minute, second);
         case LocalDate:
-            return datetime(date(year, month, day));
+            return datetime(dates(year, month, day));
         case LocalTime:
-            return datetime(time(hour, minute, second));
+            return datetime(times(hour, minute, second));
         default:
             unreachable();
     }
@@ -524,13 +524,13 @@ toml_value toml_document::make_datetime_value(const string_view text, const toml
             break;
         }
         case toml_local_date: {
-            date part{};
+            dates part{};
             part.try_parse(text);
             value = part;
             break;
         }
         case toml_local_time: {
-            time part{};
+            times part{};
             part.try_parse(text);
             value = part;
             break;

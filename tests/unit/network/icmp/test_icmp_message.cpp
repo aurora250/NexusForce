@@ -353,8 +353,10 @@ TEST(IcmpMessageTest, TypeValidationMatrix) {
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::address_mask_reply), 0, 8).is_valid());
     EXPECT_TRUE(build_check(static_cast<uint8_t>(icmp_type::address_mask_reply), 0, 12).is_valid());
 
+    EXPECT_TRUE(build_check(static_cast<uint8_t>(icmp_type::destination_unreachable), 15, 36).is_valid());
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::destination_unreachable), 16, 36).is_valid());
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::time_exceeded), 2, 36).is_valid());
+    EXPECT_TRUE(build_check(static_cast<uint8_t>(icmp_type::parameter_problem), 2, 36).is_valid());
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::parameter_problem), 3, 36).is_valid());
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::redirect), 4, 40).is_valid());
     EXPECT_FALSE(build_check(static_cast<uint8_t>(icmp_type::redirect), 0, 39).is_valid());
@@ -561,4 +563,142 @@ TEST(IcmpPacketTest, ParseValidationBranches) {
     bad_checksum[10] ^= 0xFF;
     const auto bad_ip_packet = parse(bad_checksum);
     EXPECT_FALSE(bad_ip_packet.valid_ip_checksum);
+}
+
+TEST(IcmpMessageTest, OriginalDatagramBoundsAndErrorAccessors) {
+    const byte_t payload[] = {1, 2, 3};
+    const auto echo = icmp_message::make_echo_request(1, 2, memory_view<const byte_t>(payload, 3));
+    EXPECT_TRUE(echo.original_datagram().empty());
+    EXPECT_FALSE(echo.payload().empty());
+    EXPECT_NE(echo.checksum(), 0);
+    const auto minimal = icmp_message::make_echo_request(1, 2);
+    EXPECT_TRUE(minimal.payload().empty());
+
+    const auto build = [](const icmp_type type, const size_t size) {
+        byte_vector raw(size, byte_t{0});
+        raw[0] = static_cast<byte_t>(type);
+        auto message = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
+        message.update_checksum();
+        return message;
+    };
+
+    const auto destination = build(icmp_type::destination_unreachable, 8);
+    const auto destination_data = destination.destination_unreachable();
+    ASSERT_TRUE(destination_data.has_value());
+    EXPECT_TRUE(destination_data->original_datagram.empty());
+
+    const auto redirect = build(icmp_type::redirect, 8);
+    const auto redirect_data = redirect.redirect();
+    ASSERT_TRUE(redirect_data.has_value());
+    EXPECT_TRUE(redirect_data->original_datagram.empty());
+
+    const auto time_exceeded = build(icmp_type::time_exceeded, 8);
+    const auto time_data = time_exceeded.time_exceeded();
+    ASSERT_TRUE(time_data.has_value());
+    EXPECT_TRUE(time_data->original_datagram.empty());
+
+    const auto parameter = build(icmp_type::parameter_problem, 8);
+    const auto parameter_data = parameter.parameter_problem();
+    ASSERT_TRUE(parameter_data.has_value());
+    EXPECT_TRUE(parameter_data->original_datagram.empty());
+
+    EXPECT_FALSE(build(icmp_type::timestamp, 8).timestamp().has_value());
+    EXPECT_FALSE(build(icmp_type::address_mask_request, 8).address_mask().has_value());
+
+    byte_vector oversized(36, byte_t{0});
+    oversized[0] = static_cast<byte_t>(icmp_type::time_exceeded);
+    oversized[5] = 255;
+    auto oversized_message = icmp_message::parse(memory_view<const byte_t>(oversized.data(), oversized.size()));
+    oversized_message.update_checksum();
+    EXPECT_TRUE(oversized_message.original_datagram().empty());
+}
+
+TEST(IcmpMessageTest, ExactPayloadAndDeclaredLengthBoundaries) {
+    byte_vector payload(65507, byte_t{0xA5});
+    const auto message =
+            icmp_message::make_echo_request(1, 2, memory_view<const byte_t>(payload.data(), payload.size()));
+    EXPECT_TRUE(message.is_valid());
+    EXPECT_EQ(message.raw().size(), 65515U);
+    const auto echo = message.echo();
+    ASSERT_TRUE(echo.has_value());
+    EXPECT_EQ(echo->data.size(), 65507U);
+
+    const auto minimal = icmp_message::make_echo_request(1, 2);
+    EXPECT_NE(minimal.checksum(), 0);
+
+    byte_vector raw(36, byte_t{0});
+    raw[0] = static_cast<byte_t>(icmp_type::time_exceeded);
+    raw[5] = 7;
+    auto declared = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
+    declared.update_checksum();
+    EXPECT_EQ(declared.original_datagram().size(), 28U);
+}
+
+TEST(IcmpMessageTest, ExtensionLayoutBoundaryMatrix) {
+    const auto build = [](byte_vector raw) {
+        auto message = icmp_message::parse(memory_view<const byte_t>(raw.data(), raw.size()));
+        message.update_checksum();
+        return message;
+    };
+    const auto base = [](const size_t size) {
+        byte_vector raw(size, byte_t{0});
+        raw[0] = static_cast<byte_t>(icmp_type::time_exceeded);
+        raw[5] = 6;
+        raw[32] = 0x20;
+        return raw;
+    };
+
+    {
+        auto raw = base(38);
+        EXPECT_FALSE(build(move(raw)).is_valid());
+    }
+    {
+        auto raw = base(40);
+        endian::write_be16(raw.data() + 36, 3);
+        EXPECT_FALSE(build(move(raw)).is_valid());
+    }
+    {
+        auto raw = base(40);
+        endian::write_be16(raw.data() + 36, 5);
+        EXPECT_FALSE(build(move(raw)).is_valid());
+    }
+    {
+        auto raw = base(40);
+        endian::write_be16(raw.data() + 36, 8);
+        EXPECT_FALSE(build(move(raw)).is_valid());
+    }
+    {
+        auto raw = base(40);
+        endian::write_be16(raw.data() + 36, 4);
+        raw[38] = 1;
+        raw[39] = 2;
+        const auto message = build(move(raw));
+        EXPECT_TRUE(message.is_valid());
+        const auto extension = message.extension();
+        ASSERT_TRUE(extension.has_value());
+        ASSERT_EQ(extension->objects.size(), 1U);
+        EXPECT_TRUE(extension->objects[0].payload.empty());
+    }
+    {
+        auto raw = base(36);
+        raw[32] = 0x21;
+        const auto message = build(move(raw));
+        EXPECT_FALSE(message.is_valid());
+        EXPECT_FALSE(message.extension().has_value());
+    }
+    {
+        auto raw = base(36);
+        raw[32] = 0x30;
+        const auto message = build(move(raw));
+        EXPECT_FALSE(message.is_valid());
+        EXPECT_FALSE(message.extension().has_value());
+    }
+    {
+        auto raw = base(36);
+        endian::write_be16(raw.data() + 34, 0xFFFF);
+        const auto message = build(move(raw));
+        const auto extension = message.extension();
+        ASSERT_TRUE(extension.has_value());
+        EXPECT_FALSE(extension->valid_checksum);
+    }
 }

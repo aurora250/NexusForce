@@ -36,7 +36,7 @@ random_mt::result_type random_mt::generate_word() noexcept {
     return y;
 }
 
-random_mt::random_mt() noexcept { set_seed(static_cast<seed_type>(timestamp::now().value())); }
+random_mt::random_mt() noexcept { set_seed(static_cast<seed_type>(timestamp::now().to_uint64())); }
 
 void random_mt::set_seed(const seed_type seed) noexcept {
     state_[0] = seed;

@@ -3,6 +3,6 @@
 NEFORCE_BEGIN_NAMESPACE__
 
 random_lcd::random_lcd() noexcept :
-seed_(static_cast<seed_type>(timestamp::now().value())) {}
+seed_(static_cast<seed_type>(timestamp::now().to_uint64())) {}
 
 NEFORCE_END_NAMESPACE__

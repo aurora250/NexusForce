@@ -386,11 +386,11 @@ namespace {
         try {
             const datetime target = datetime::parse_RFC1123(value);
             // HTTP-date is always GMT; datetime::now() carries the local offset, so compare in UTC.
-            const auto remaining = static_cast<int64_t>(target - datetime::now().to_UTC());
-            if (remaining <= 0) {
+            const auto remaining = target - datetime::now().to_UTC();
+            if (remaining <= seconds::zero()) {
                 return milliseconds(0);
             }
-            return milliseconds(remaining * 1000);
+            return time_cast<milliseconds>(remaining);
         } catch (...) {
             return milliseconds(0);
         }

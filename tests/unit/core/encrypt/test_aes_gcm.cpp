@@ -570,3 +570,26 @@ TEST(AesGcmValidation, RejectsPlaintextBeyondSp80038dLimit) {
                  value_exception);
     EXPECT_THROW(static_cast<void>(cipher.decrypt(huge, nonce.view(), const_byte_view(), tag.view())), value_exception);
 }
+
+TEST(AesGcmValidation, RejectsInvalidKeySizeEnum) {
+    const byte_vector key = pattern(16, 0x4a);
+    EXPECT_THROW(static_cast<void>(aes_gcm(static_cast<aes_key_size>(99), key.view())), value_exception);
+}
+
+TEST(AesGcmMove, MovesFromEmptyAndHandlesSelfAssignment) {
+    const byte_vector key = pattern(16, 0x4b);
+    aes_gcm empty;
+    aes_gcm moved_empty(static_cast<aes_gcm&&>(empty));
+    EXPECT_FALSE(moved_empty.is_valid());
+
+    aes_gcm original(aes_key_size::bits_128, key.view());
+    aes_gcm& self = original;
+    original = static_cast<aes_gcm&&>(self);
+    EXPECT_TRUE(original.is_valid());
+    EXPECT_EQ(original.key_size(), 16u);
+
+    aes_gcm target(aes_key_size::bits_128, key.view());
+    target = static_cast<aes_gcm&&>(moved_empty);
+    EXPECT_FALSE(target.is_valid());
+    EXPECT_EQ(target.key_size(), 0u);
+}

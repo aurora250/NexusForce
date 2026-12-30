@@ -87,37 +87,37 @@ struct NEFORCE_API ftp_response {
      * @brief 是否为成功回复（2xx/3xx）
      * @return 2xx/3xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_success() const noexcept { return code >= 200 && code < 400; }
+    NEFORCE_NODISCARD bool is_success() const noexcept { return code / 100 == 2 || code / 100 == 3; }
 
     /**
      * @brief 是否为肯定预备回复（1xx）
      * @return 1xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_positive_preliminary() const noexcept { return code >= 100 && code < 200; }
+    NEFORCE_NODISCARD bool is_positive_preliminary() const noexcept { return code / 100 == 1; }
 
     /**
      * @brief 是否为肯定完成回复（2xx）
      * @return 2xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_positive_completion() const noexcept { return code >= 200 && code < 300; }
+    NEFORCE_NODISCARD bool is_positive_completion() const noexcept { return code / 100 == 2; }
 
     /**
      * @brief 是否为中间回复（3xx）
      * @return 3xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_intermediate() const noexcept { return code >= 300 && code < 400; }
+    NEFORCE_NODISCARD bool is_intermediate() const noexcept { return code / 100 == 3; }
 
     /**
      * @brief 是否为暂时否定回复（4xx）
      * @return 4xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_transient_negative() const noexcept { return code >= 400 && code < 500; }
+    NEFORCE_NODISCARD bool is_transient_negative() const noexcept { return code / 100 == 4; }
 
     /**
      * @brief 是否为永久否定回复（5xx）
      * @return 5xx 返回 true
      */
-    NEFORCE_NODISCARD bool is_permanent_negative() const noexcept { return code >= 500 && code < 600; }
+    NEFORCE_NODISCARD bool is_permanent_negative() const noexcept { return code / 100 == 5; }
 };
 
 /**

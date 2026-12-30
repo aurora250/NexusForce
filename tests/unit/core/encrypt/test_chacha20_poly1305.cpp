@@ -341,3 +341,22 @@ TEST_F(ChaCha20Poly1305Test, DecryptWrongAadLength) {
             },
             value_exception);
 }
+
+TEST_F(ChaCha20Poly1305Test, DecryptInvalidKeyAndNonceSizesThrow) {
+    const byte_t plaintext[] = {0x01, 0x02, 0x03};
+    const byte_t bad_key[] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a,
+                              0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+                              0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
+    const byte_t bad_nonce[] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    byte_t tag[16];
+    const byte_vector ciphertext =
+            chacha20_poly1305::encrypt(const_byte_view{plaintext, 3}, key_32.view(), nonce_12.view(), {}, tag);
+
+    EXPECT_THROW(static_cast<void>(chacha20_poly1305::decrypt(ciphertext.view(), const_byte_view{bad_key, 31},
+                                                              nonce_12.view(), {}, const_byte_view{tag, 16})),
+                 value_exception);
+    EXPECT_THROW(
+            static_cast<void>(chacha20_poly1305::decrypt(ciphertext.view(), key_32.view(),
+                                                         const_byte_view{bad_nonce, 8}, {}, const_byte_view{tag, 16})),
+            value_exception);
+}

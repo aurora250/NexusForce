@@ -2,6 +2,7 @@
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/core/time/duration.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -447,7 +448,9 @@ TEST(CoreAtomicTest, ReferenceAtomicOperationsAndWait) {
 TEST(CoreAtomicTest, FloatingAtomicSpecializationsAndContention) {
     exercise_float_specialization<float>();
     exercise_float_specialization<double>();
-    exercise_float_specialization<long double>();
+    if (!test::running_on_valgrind()) {
+        exercise_float_specialization<long double>();
+    }
 }
 
 TEST(CoreAtomicTest, SwapRelaxedExchangesValues) {

@@ -17,3 +17,12 @@ TEST(FnvHashTest, IntegerUsesLeastSignificantByteFirst) {
     EXPECT_EQ(fnv_hash_integer(uint32_t{0x228000FF}), fnv_hash64(bytes, 4));
     EXPECT_EQ(fnv_hash_integer(int16_t{-1}), fnv_hash_integer(uint16_t{0xFFFF}));
 }
+
+TEST(FnvHashTest, StringVariantUsesDeclaredLength) {
+    constexpr char text[] = "foobarX";
+    constexpr byte_t bytes[] = {'f', 'o', 'o', 'b', 'a', 'r'};
+    EXPECT_EQ(fnv_hash_string32(text, 6), fnv_hash32(bytes, 6));
+    EXPECT_EQ(fnv_hash_string64(text, 6), fnv_hash64(bytes, 6));
+    EXPECT_NE(fnv_hash_string32(text, 6), fnv_hash_string32(text, 7));
+    EXPECT_NE(fnv_hash_string64(text, 6), fnv_hash_string64(text, 7));
+}

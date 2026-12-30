@@ -436,13 +436,14 @@ private:
     }
 
     NEFORCE_NODISCARD static uint64_t pack_datetime(const datetime& value) noexcept {
-        const auto year = static_cast<uint64_t>(value.year()) & ((1ULL << datetime_year_bits) - 1);
-        const auto month = static_cast<uint64_t>(value.month()) & 0x0FULL;
-        const auto day = static_cast<uint64_t>(value.day()) & 0x1FULL;
-        const auto hour = static_cast<uint64_t>(value.hours()) & 0x1FULL;
-        const auto minute = static_cast<uint64_t>(value.minutes()) & 0x3FULL;
-        const auto second = static_cast<uint64_t>(value.seconds()) & 0x3FULL;
-        const auto offset = static_cast<uint64_t>(value.offset_seconds() + datetime_offset_bias) & datetime_offset_mask;
+        const auto year = static_cast<uint64_t>(value.year().count()) & ((1ULL << datetime_year_bits) - 1);
+        const auto month = static_cast<uint64_t>(value.month().count()) & 0x0FULL;
+        const auto day = static_cast<uint64_t>(value.day().count()) & 0x1FULL;
+        const auto hour = static_cast<uint64_t>(value.hour().count()) & 0x1FULL;
+        const auto minute = static_cast<uint64_t>(value.minute().count()) & 0x3FULL;
+        const auto second = static_cast<uint64_t>(value.second().count()) & 0x3FULL;
+        const auto offset =
+                static_cast<uint64_t>(value.offset_second().count() + datetime_offset_bias) & datetime_offset_mask;
         return year | (month << datetime_month_shift) | (day << datetime_day_shift) | (hour << datetime_hour_shift) |
                (minute << datetime_minute_shift) | (second << datetime_second_shift) |
                (offset << datetime_offset_shift);

@@ -444,3 +444,18 @@ TEST(Base64Test, DecodeRejectsPaddingInMiddleAndNonCanonicalTrailingBits) {
     EXPECT_THROW(base64::decode("A"), value_exception);
     EXPECT_THROW(base64::decode_url("A"), value_exception);
 }
+
+TEST(Base64Test, DecodeUrlIgnoresEveryWhitespaceCharacter) {
+    const byte_vector expected{static_cast<byte_t>('M'), static_cast<byte_t>('a')};
+    const string encoded("T W E =\n \r\n\t \v\f");
+    EXPECT_EQ(base64::decode_url(encoded.view()), expected);
+}
+
+TEST(Base64Test, RejectsInvalidByteAtMoreSimdPositions) {
+    for (size_t offset = 0; offset < 32; ++offset) {
+        string encoded("QUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJD");
+        encoded[offset] = '!';
+        EXPECT_THROW(base64::decode(encoded.view()), value_exception) << offset;
+        EXPECT_THROW(base64::decode_url(encoded.view()), value_exception) << offset;
+    }
+}

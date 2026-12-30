@@ -218,6 +218,8 @@ TEST(FtpProtocol, CommandParsingEdges) {
     EXPECT_TRUE(empty_argument.argument.empty());
     EXPECT_EQ(empty_argument.to_string(), "NOOP\r\n");
 
+    const auto four = ftp_command::parse("ABCD");
+    EXPECT_EQ(four.name, "ABCD");
     const auto single = ftp_command::parse("A");
     EXPECT_EQ(single.name, "A");
     EXPECT_TRUE(single.is("a"));
@@ -237,6 +239,10 @@ TEST(FtpProtocol, CommandParsingEdges) {
 }
 
 TEST(FtpProtocol, Utf8ValidationEdges) {
+    EXPECT_FALSE(is_valid_utf8("\xC0\x80"));
+    EXPECT_FALSE(is_valid_utf8("\xE0\x80\x80"));
+    EXPECT_FALSE(is_valid_utf8("\xF0\x80\x80\x80"));
+    EXPECT_FALSE(is_valid_utf8("\xF4\x90\x80\x80"));
     EXPECT_TRUE(is_valid_utf8(""));
     EXPECT_TRUE(is_valid_utf8("\x7F"));
     EXPECT_FALSE(is_valid_utf8("\xBF"));

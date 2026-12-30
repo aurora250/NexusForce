@@ -52,12 +52,12 @@ constexpr ssl_verify operator~(ssl_verify value) noexcept {
  */
 enum class ssl_option : uint64_t {
     none = 0,
-    NO_SSLv2 = 0x0,                                                     ///< 禁用 SSLv2
-    NO_SSLv3 = static_cast<uint64_t>(1) << static_cast<uint64_t>(25),   ///< 禁用 SSLv3
-    NO_TLSv1 = static_cast<uint64_t>(1) << static_cast<uint64_t>(26),   ///< 禁用 TLSv1.0
-    NO_TLSv1_1 = static_cast<uint64_t>(1) << static_cast<uint64_t>(28), ///< 禁用 TLSv1.1
-    NO_TLSv1_2 = static_cast<uint64_t>(1) << static_cast<uint64_t>(27), ///< 禁用 TLSv1.2
-    NO_TLSv1_3 = static_cast<uint64_t>(1) << static_cast<uint64_t>(29)  ///< 禁用 TLSv1.3
+    no_ssl_2 = 0x01ULL,   ///< 从当前版本范围中禁用 SSL 2，已被生产弃用
+    no_ssl_3 = 0x02ULL,   ///< 从当前版本范围中禁用 SSL 3，已被生产弃用
+    no_tls_1 = 0x04ULL,   ///< 从当前版本范围中禁用 TLS 1.0，已被生产弃用
+    no_tls_1_1 = 0x08ULL, ///< 从当前版本范围中禁用 TLS 1.2，已被生产弃用
+    no_tls_1_2 = 0x10ULL, ///< 从当前版本范围中禁用 TLS 1.2
+    no_tls_1_3 = 0x20ULL  ///< 从当前版本范围中禁用 TLS 1.3
 };
 
 constexpr ssl_option operator|(ssl_option lhs, ssl_option rhs) noexcept {
@@ -228,7 +228,7 @@ public:
      * @brief 设置 SSL 选项
      * @param options SSL 标志位组合
      * @throws ssl_exception SSL 上下文为空时抛出
-     * @throws value_exception 同时禁用 TLS 1.2 与 1.3 或包含未知选项位时抛出
+     * @throws value_exception 包含未知选项位或选项会禁用当前版本范围中的全部协议时抛出
      */
     void set_options(ssl_option options);
 

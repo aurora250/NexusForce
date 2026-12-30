@@ -330,10 +330,6 @@ optional<ftp_data_channel> ftp_data_listener::accept(const milliseconds timeout)
     if (!acceptor_.is_open()) {
         return {};
     }
-    if (!acceptor_.is_nonblocking()) {
-        acceptor_.set_nonblocking(true);
-    }
-
     const auto deadline = steady_clock::now() + timeout;
     while (true) {
         auto sock = acceptor_.accept_nonblock();

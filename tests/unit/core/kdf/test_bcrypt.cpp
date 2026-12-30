@@ -78,3 +78,64 @@ TEST(BcryptTest, VerifyRejectsCostAboveDefaultLimitWithoutHashing) {
     EXPECT_FALSE(bcrypt::verify(string_view{"password"}, synthetic.view()));
     EXPECT_FALSE(bcrypt::verify(string_view{"password"}, synthetic.view(), 16));
 }
+
+TEST(BcryptTest, RejectsMalformedHashPrefixVariantAndCost) {
+    const string valid = "$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    const auto reject = [](const string& hash) {
+        EXPECT_FALSE(bcrypt::is_valid_hash(hash.view()));
+        EXPECT_FALSE(bcrypt::verify(string_view{"password"}, hash.view()));
+    };
+
+    for (const size_t index:
+         {static_cast<size_t>(0), static_cast<size_t>(1), static_cast<size_t>(3), static_cast<size_t>(6)}) {
+        string malformed = valid;
+        malformed[index] = '!';
+        reject(malformed);
+    }
+
+    {
+        string malformed = valid;
+        malformed[2] = 'c';
+        reject(malformed);
+    }
+    for (const size_t index: {static_cast<size_t>(4), static_cast<size_t>(5)}) {
+        for (const char value: {':', '/'}) {
+            string malformed = valid;
+            malformed[index] = value;
+            reject(malformed);
+        }
+    }
+    for (const string& cost: {string("03"), string("32")}) {
+        string malformed = valid;
+        malformed[4] = cost[0];
+        malformed[5] = cost[1];
+        reject(malformed);
+    }
+}
+
+TEST(BcryptTest, RejectsInvalidSaltAlphabetCharacters) {
+    const string valid = "$2b$04$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    const size_t positions[] = {10, 11, 12, 13, 14, 15, 16, 17, 18, 19};
+    const char invalid[] = {'~', ':', '!', '~', ':', '!', '~', ':', '!', '~'};
+    for (size_t i = 0; i < sizeof(positions) / sizeof(positions[0]); ++i) {
+        string malformed = valid;
+        malformed[positions[i]] = invalid[i];
+        EXPECT_FALSE(bcrypt::is_valid_hash(malformed.view())) << positions[i];
+        EXPECT_FALSE(bcrypt::verify(string_view{"password"}, malformed.view())) << positions[i];
+    }
+}
+
+TEST(BcryptTest, AcceptsCostBoundaryValues) {
+    const string_view cost19 = "$2b$19$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    const string_view cost29 = "$2b$29$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    const string_view cost31 = "$2b$31$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq";
+    EXPECT_TRUE(bcrypt::is_valid_hash(cost19));
+    EXPECT_TRUE(bcrypt::is_valid_hash(cost29));
+    EXPECT_TRUE(bcrypt::is_valid_hash(cost31));
+}
+
+TEST(BcryptTest, VerifyAcceptsMaxCostBoundaries) {
+    const string_view hash = "$2b$04$abcdefghijklmnopqrstuuCi15uRb1eH7NAlJ/TgeJertyknQpYn2";
+    EXPECT_TRUE(bcrypt::verify(string_view{"abc"}, hash, 4));
+    EXPECT_TRUE(bcrypt::verify(string_view{"abc"}, hash, 31));
+}

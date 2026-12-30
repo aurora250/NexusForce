@@ -383,11 +383,13 @@ add_executable(NexusForceUnitTests
         core/thread/test_thread_exit_notifier.cpp
         core/thread/test_thread_exit_register.cpp
         core/thread/test_thread_tracker.cpp
-        core/time/test_click.cpp
         core/time/test_clocks.cpp
         core/time/test_datetime.cpp
         core/time/test_duration.cpp
+        core/time/test_hardware_counter.cpp
+        core/time/test_scoped_timer.cpp
         core/time/test_time_point.cpp
+        core/time/test_tsc.cpp
         core/typeinfo/test_check_type.cpp
         core/typeinfo/test_concepts.cpp
         core/typeinfo/test_type_traits.cpp
@@ -435,6 +437,7 @@ add_executable(NexusForceUnitTests
         network/dns/test_dns_update.cpp
         network/dns/test_dns_zone_transfer.cpp
         network/dns/test_dnssec.cpp
+        network/ftp/test_ftp_async.cpp
         network/ftp/test_ftp_data_channel.cpp
         network/ftp/test_ftp_list_parser.cpp
         network/ftp/test_ftp_protocol.cpp

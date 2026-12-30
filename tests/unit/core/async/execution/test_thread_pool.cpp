@@ -490,8 +490,8 @@ TEST(ThreadPool, TaskInfoTracksCompletion) {
     ASSERT_TRUE(res.task_info != nullptr);
     EXPECT_TRUE(res.task_info->is_finished());
     EXPECT_EQ(res.task_info->status.load(), task_info::status::completed);
-    EXPECT_GT(res.task_info->submit_time.value(), 0);
-    EXPECT_GT(res.task_info->finish_time.value(), 0);
+    EXPECT_GT(res.task_info->submit_time.to_int64(), 0);
+    EXPECT_GT(res.task_info->finish_time.to_int64(), 0);
     EXPECT_EQ(res.task_info->id, 0u);
     pool.stop();
 }

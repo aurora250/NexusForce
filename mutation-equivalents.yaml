@@ -292,3 +292,72 @@ equivalents:
   - {file: "src/core/file/path.cpp", line: 176, column: 25, mutator: "cxx_lt_to_le", replacement: "<=", reason: "next_sep==length 时 pos 取 length 或 length+1 都使 while 结束，结果相同"}
   - {file: "src/core/file/path_tree.cpp", line: 516, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "offset==p_str.size() 时 p_str[offset] 为结尾 NUL，循环同样结束"}
   - {file: "src/core/file/temp_file.cpp", line: 73, column: 35, mutator: "cxx_lt_to_le", replacement: "<=", reason: "候选路径每次由纳秒、进程/线程 ID 与随机数生成，额外一次重试在不成功时无任何可观测副作用，全部失败仍抛出 system_exception"}
+  - {file: "src/core/hash/wyhash.cpp", line: 41, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "see1/see2 仅在分组循环内部更新，循环结束后不参与最终混合，分组次数不影响返回值"}
+  - {file: "src/core/hash/wyhash.cpp", line: 46, column: 29, mutator: "cxx_le_to_lt", replacement: "<", reason: "see1/see2 仅在分组循环内部更新，循环结束后不参与最终混合，循环边界不影响返回值"}
+  - {file: "src/core/hash/wyhash.cpp", line: 48, column: 23, mutator: "cxx_le_to_lt", replacement: "<", reason: "see1/see2 仅在分组循环内部更新，循环结束后不参与最终混合，循环边界不影响返回值"}
+  - {file: "src/core/hash/shake256.cpp", line: 96, column: 54, mutator: "cxx_lt_to_le", replacement: "<=", reason: "output_length-written 恰为 SHAKE256_RATE 时三元两边同为 SHAKE256_RATE"}
+  - {file: "src/core/hash/shake256.cpp", line: 101, column: 21, mutator: "cxx_lt_to_le", replacement: "<=", reason: "written==output_length 时多执行一次 keccak_f1600 不产生输出，状态不再被读取"}
+  - {file: "src/core/hash/blake3.cpp", line: 74, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "round==6 为最后一轮，之后对消息字的置换不参与压缩输出"}
+  - {file: "src/core/hash/blake3.cpp", line: 255, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "round==6 为最后一轮，之后对消息字的置换不参与压缩输出"}
+  - {file: "src/core/hash/blake3.cpp", line: 112, column: 49, mutator: "cxx_lt_to_le", replacement: "<=", reason: "offset==length 时额外写入仅在结果缓冲区末尾之后，返回长度与内容不变"}
+  - {file: "src/core/hash/blake3.cpp", line: 113, column: 52, mutator: "cxx_lt_to_le", replacement: "<=", reason: "offset==length 时额外写入仅在结果缓冲区末尾之后，返回长度与内容不变"}
+  - {file: "src/core/hash/blake3.cpp", line: 47, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部辅助数组末尾之后，后续只使用前 16 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 50, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部辅助数组末尾之后，后续只使用前 16 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 68, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部辅助数组末尾之后，后续只使用前 16 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 122, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只清零局部块数组末尾之后，后续只使用前 16 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 133, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部链接值数组末尾之后，后续只使用前 8 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 145, column: 34, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部链接值数组末尾之后，后续只使用前 8 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 153, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环写入输出结构的相邻字段，该字段随后被 blake3_load_block 整体清零重写"}
+  - {file: "src/core/hash/blake3.cpp", line: 260, column: 38, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部消息数组末尾之后，后续只使用前 16 个元素"}
+  - {file: "src/core/hash/blake3.cpp", line: 316, column: 40, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环只写入局部 lane 数组末尾之后，后续只使用前 8 个 lane"}
+  - {file: "src/core/hash/blake3.cpp", line: 351, column: 26, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰有 8 个完整块时退回逐块路径，得到的 CV 序列与批次路径相同"}
+  - {file: "src/core/hash/blake3.cpp", line: 369, column: 45, mutator: "cxx_lt_to_le", replacement: "<=", reason: "remaining 恰等于 BLAKE3_CHUNK_SIZE 时三元两边同为 BLAKE3_CHUNK_SIZE"}
+  - {file: "src/core/hash/blake2.cpp", line: 178, column: 34, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环把数据写到 128 字节缓冲区末尾之后，压缩只读取前 128 字节"}
+  - {file: "src/core/hash/blake2.cpp", line: 206, column: 34, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环把数据写到 64 字节缓冲区末尾之后，压缩只读取前 64 字节"}
+  - {file: "src/core/hash/blake2.cpp", line: 228, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环在 128 字节缓冲区末尾之后写 0，压缩只读取前 128 字节"}
+  - {file: "src/core/hash/blake2.cpp", line: 245, column: 46, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次循环在 64 字节缓冲区末尾之后写 0，压缩只读取前 64 字节"}
+  - {file: "src/core/hash/blake2.cpp", line: 235, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "外层 i 到达 8 时输出已满或内层严格边界立即阻止写入，额外一次外层判断不改变结果"}
+  - {file: "src/core/hash/blake2.cpp", line: 235, column: 51, mutator: "cxx_lt_to_le", replacement: "<=", reason: "输出已等于 digest_size 时内层仍使用严格小于，额外一次外层判断不进入内层"}
+  - {file: "src/core/hash/blake2.cpp", line: 252, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "外层 i 到达 8 时输出已满或内层严格边界立即阻止写入，额外一次外层判断不改变结果"}
+  - {file: "src/core/hash/blake2.cpp", line: 252, column: 51, mutator: "cxx_lt_to_le", replacement: "<=", reason: "输出已等于 digest_size 时内层仍使用严格小于，额外一次外层判断不进入内层"}
+  - {file: "src/core/encoding/base32.cpp", line: 43, column: 22, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰好剩余 5 字节时走尾部分支，与完整分组分支产生相同输出"}
+  - {file: "src/core/encoding/base32.cpp", line: 113, column: 22, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰好剩余 8 字符时走尾部分支，与完整分组分支产生相同输出"}
+  - {file: "src/core/encoding/base32.cpp", line: 128, column: 15, mutator: "cxx_lt_to_le", replacement: "<=", reason: "i==core_size 时尾部 count 为 0、byte_count 为 0，不追加任何字节"}
+  - {file: "src/core/encoding/base64.cpp", line: 182, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰好剩余 12 字节时走标量三字节循环，与 SIMD 路径产生相同编码"}
+  - {file: "src/core/encoding/base64.cpp", line: 312, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰好剩余 12 字节时走标量三字节循环，与 SIMD 路径产生相同编码"}
+  - {file: "src/core/encoding/base64.cpp", line: 230, column: 28, mutator: "cxx_ge_to_gt", replacement: ">", reason: "cleaned.size() 必为 4 的倍数，大小恰为 2 的分支不可达"}
+  - {file: "src/core/encoding/base64.cpp", line: 370, column: 28, mutator: "cxx_ge_to_gt", replacement: ">", reason: "补齐后 cleaned.size() 必为 4 的倍数，大小恰为 2 的分支不可达"}
+  - {file: "src/core/encoding/base64.cpp", line: 249, column: 11, mutator: "cxx_lt_to_le", replacement: "<=", reason: "i==padding_start 时 rem 为 0，额外插入 0 字节且字符校验掩码为 0"}
+  - {file: "src/core/encoding/base64.cpp", line: 389, column: 11, mutator: "cxx_lt_to_le", replacement: "<=", reason: "i==padding_start 时 rem 为 0，额外插入 0 字节且字符校验掩码为 0"}
+  - {file: "src/core/encoding/base64.cpp", line: 252, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次写入 padded[rem]，随后的 'A' 填充循环从 rem 开始会将其覆盖"}
+  - {file: "src/core/encoding/base64.cpp", line: 392, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次写入 padded[rem]，随后的 'A' 填充循环从 rem 开始会将其覆盖"}
+  - {file: "src/core/encoding/base64.cpp", line: 255, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次写入 padded 末尾之后，后续只读取 padded[0..15]"}
+  - {file: "src/core/encoding/base64.cpp", line: 395, column: 32, mutator: "cxx_lt_to_le", replacement: "<=", reason: "额外一次写入 padded 末尾之后，后续只读取 padded[0..15]"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 523, column: 23, mutator: "cxx_le_to_lt", replacement: "<", reason: "xor_buf 恰好剩余 16 字节时由标量尾循环处理，结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 789, column: 20, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GHASH 128 字节批量路径与 64 字节路径的块顺序和多项式结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 794, column: 20, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GHASH 64 字节批量路径与逐块路径的块顺序和多项式结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 827, column: 20, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GHASH 恰好剩余 16 字节时尾部补零路径对同一块做相同异或与乘 H"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1156, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "ECB 恰好剩余 64 字节时由单块路径处理，密文相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1180, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "CBC 恰好剩余 64 字节时由单块路径处理，密文相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1321, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "CBC 解密恰好剩余 64 字节时由单块路径处理，明文相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1436, column: 21, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GCM 恰好 128 字节时走慢路径的 CTR/GHASH 结果与 8 块快路径相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1443, column: 31, mutator: "cxx_le_to_lt", replacement: "<", reason: "GCM 恰好剩余 128 字节时由 64 字节循环处理，认证结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1456, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "GCM 恰好剩余 64 字节时由 16 字节循环处理，认证结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1463, column: 14, mutator: "cxx_lt_to_le", replacement: "<=", reason: "GCM 完整块耗尽后额外一次循环 block_len 为 0，不写密文且 GHASH 输入长度 0"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1539, column: 21, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GCM 解密恰好 128 字节时走慢路径的 CTR/GHASH 结果与 8 块快路径相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1546, column: 31, mutator: "cxx_le_to_lt", replacement: "<", reason: "GCM 解密恰好剩余 128 字节时由 64 字节循环处理，认证结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1559, column: 19, mutator: "cxx_le_to_lt", replacement: "<", reason: "GCM 解密恰好剩余 64 字节时由 16 字节循环处理，认证结果相同"}
+  - {file: "src/core/encrypt/aes256.cpp", line: 1566, column: 14, mutator: "cxx_lt_to_le", replacement: "<=", reason: "GCM 解密完整块耗尽后额外一次循环 block_len 为 0，不写明文且 GHASH 输入长度 0"}
+  - {file: "src/core/encrypt/aes_gcm.cpp", line: 54, column: 27, mutator: "cxx_lt_to_le", replacement: "<=", reason: "GF 乘法循环 8 次后乘数 b 已移为 0，额外一次迭代对结果贡献为 0"}
+  - {file: "src/core/encrypt/aes_gcm.cpp", line: 232, column: 58, mutator: "cxx_lt_to_le", replacement: "<=", reason: "剩余长度恰为 16 时三元两边都得到 16"}
+  - {file: "src/core/encrypt/aes_gcm.cpp", line: 353, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "GHASH 恰好剩余 16 字节时补零尾部路径对同一块做相同异或与乘 H"}
+  - {file: "src/core/encrypt/chacha20_poly1305.cpp", line: 139, column: 40, mutator: "cxx_lt_to_le", replacement: "<=", reason: "offset==len 时 chunk 为 0，不写输出且块计数器不再被读取"}
+  - {file: "src/core/encrypt/chacha20_poly1305.cpp", line: 145, column: 48, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "剩余长度恰为 64 时三元两边都得到 64"}
+  - {file: "src/core/encrypt/chacha20_poly1305.cpp", line: 148, column: 27, mutator: "cxx_le_to_lt", replacement: "<", reason: "恰好剩余 16 字节时由标量尾循环处理，异或结果相同"}
+  - {file: "src/core/encrypt/chacha20_poly1305.cpp", line: 201, column: 56, mutator: "cxx_ge_to_gt", replacement: ">", reason: "剩余长度恰为 16 时三元两边都得到 16"}
+  - {file: "src/core/kdf/bcrypt.cpp", line: 329, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bcrypt_base64_encode 仅以 16/23 字节调用，均非 3 的倍数，循环总在 break 处结束，条件为假的分支不可达"}
+  - {file: "src/core/kdf/bcrypt.cpp", line: 367, column: 29, mutator: "cxx_ge_to_gt", replacement: ">", reason: "bcrypt_base64_decode 固定解码 22 字符到 16 字节，最后一位写出后剩余 bit 不足 8，written==output_length 不会再进入该判断"}
+  - {file: "src/core/time/hardware_counter_engine.hpp", line: 28, column: 23, mutator: "cxx_le_to_lt", replacement: "<", reason: "ticks_end==ticks_start 时差值为 0，后续最小频率校验必然拒绝，和 <= 分支都返回 false"}
+  - {file: "src/core/time/hardware_counter_engine.hpp", line: 50, column: 58, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅影响相等样本在插入排序中的相对顺序，排序后的样本多重集不变，中位数与一致性计数不变"}
+  - {file: "src/core/time/hardware_counter_engine.hpp", line: 60, column: 56, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "样本恰等于中位数时差值两支都为 0，一致性判断结果不变"}
+  - {file: "src/core/time/hardware_counter_engine.hpp", line: 86, column: 31, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "总纳秒数恰等于 int64 最大值时原分支与饱和分支都返回该最大值"}

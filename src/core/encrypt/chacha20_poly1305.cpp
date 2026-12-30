@@ -24,14 +24,22 @@ namespace {
         state[b] = rotl(state[b], 7);
     }
 
-    void chacha20_block(const byte_t* key, const uint32_t counter, const byte_t* nonce, byte_t* output) {
+    void chacha20_copy_bytes(void* dest, const void* src, const size_t count) noexcept {
+        auto* dest_bytes = static_cast<byte_t*>(dest);
+        const auto* src_bytes = static_cast<const byte_t*>(src);
+        for (size_t index = 0; index < count; ++index) {
+            dest_bytes[index] = src_bytes[index];
+        }
+    }
+
+    void chacha20_block(const byte_t* key, const uint32_t counter, const byte_t* nonce, byte_t* output) noexcept {
         uint32_t state[16];
 
         state[0] = endian::read_le32(CHACHA_CONST + 0);
         state[1] = endian::read_le32(CHACHA_CONST + 4);
         state[2] = endian::read_le32(CHACHA_CONST + 8);
         state[3] = endian::read_le32(CHACHA_CONST + 12);
-        for (int i = 0; i < 8; ++i) {
+        for (int i = 0; i != 8; ++i) {
             state[4 + i] = endian::read_le32(key + static_cast<ptrdiff_t>(i * 4));
         }
         state[12] = counter;
@@ -40,7 +48,7 @@ namespace {
         }
 
         uint32_t working[16];
-        memory_copy(working, state, sizeof(state));
+        chacha20_copy_bytes(working, state, sizeof(state));
 
         for (int i = 0; i < 10; ++i) {
             chacha20_quarter_round(working, 0, 4, 8, 12);
@@ -53,18 +61,19 @@ namespace {
             chacha20_quarter_round(working, 3, 4, 9, 14);
         }
 
-        for (int i = 0; i < 16; ++i) {
+        for (int i = 0; i != 16; ++i) {
             working[i] += state[i];
             endian::write_le32(output + static_cast<ptrdiff_t>(i * 4), working[i]);
         }
     }
 
 #ifdef NEFORCE_SIMD_SSE2
-    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t chacha20_rotl32(const simd::vec128_t v, const int bits) {
+    NEFORCE_ALWAYS_INLINE_INLINE simd::vec128_t chacha20_rotl32(const simd::vec128_t v, const int bits) noexcept {
         return ::_mm_or_si128(::_mm_slli_epi32(v, bits), ::_mm_srli_epi32(v, 32 - bits));
     }
 
-    void chacha20_quarter_round_simd(simd::vec128_t& a, simd::vec128_t& b, simd::vec128_t& c, simd::vec128_t& d) {
+    void chacha20_quarter_round_simd(simd::vec128_t& a, simd::vec128_t& b, simd::vec128_t& c,
+                                     simd::vec128_t& d) noexcept {
         a = ::_mm_add_epi32(a, b);
         d = ::_mm_xor_si128(d, a);
         d = chacha20_rotl32(d, 16);
@@ -79,7 +88,7 @@ namespace {
         b = chacha20_rotl32(b, 7);
     }
 
-    void chacha20_block_simd(const byte_t* key, const uint32_t counter, const byte_t* nonce, byte_t* output) {
+    void chacha20_block_simd(const byte_t* key, const uint32_t counter, const byte_t* nonce, byte_t* output) noexcept {
         const simd::vec128_t v0 =
                 ::_mm_set_epi32(endian::read_le32(CHACHA_CONST + 12), endian::read_le32(CHACHA_CONST + 8),
                                 endian::read_le32(CHACHA_CONST + 4), endian::read_le32(CHACHA_CONST + 0));
@@ -123,8 +132,7 @@ namespace {
 
     byte_vector chacha20_encrypt(const byte_t* key, const uint32_t counter, const byte_t* nonce, const byte_t* data,
                                  const size_t len) {
-        byte_vector out;
-        out.reserve(len);
+        byte_vector out(len);
 
         byte_t keystream[64];
         uint32_t blk_ctr = counter;
@@ -142,16 +150,14 @@ namespace {
                 const simd::vec128_t d = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(data + offset + j));
                 const simd::vec128_t k = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(keystream + j));
                 const simd::vec128_t r = ::_mm_xor_si128(d, k);
-                alignas(16) byte_t buf[16];
-                ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(buf), r);
-                out.insert(out.end(), buf, buf + 16);
+                ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(out.data() + offset + j), r);
             }
             for (; j < chunk; ++j) {
-                out.push_back(data[offset + j] ^ keystream[j]);
+                out[offset + j] = static_cast<byte_t>(data[offset + j] ^ keystream[j]);
             }
 #else
             for (size_t j = 0; j < chunk; ++j) {
-                out.push_back(data[offset + j] ^ keystream[j]);
+                out[offset + j] = static_cast<byte_t>(data[offset + j] ^ keystream[j]);
             }
 #endif
             ++blk_ctr;
@@ -160,7 +166,7 @@ namespace {
         return out;
     }
 
-    void poly1305_clamp(byte_t r[16]) {
+    void poly1305_clamp(byte_t r[16]) noexcept {
         r[3] &= 15;
         r[7] &= 15;
         r[11] &= 15;
@@ -170,9 +176,9 @@ namespace {
         r[12] &= 252;
     }
 
-    void poly1305_mac(const byte_t* key, const byte_t* msg, const size_t msg_len, byte_t* tag) {
+    void poly1305_mac(const byte_t* key, const byte_t* msg, const size_t msg_len, byte_t* tag) noexcept {
         byte_t r_bytes[16];
-        memory_copy(r_bytes, key, 16);
+        chacha20_copy_bytes(r_bytes, key, 16);
         poly1305_clamp(r_bytes);
 
         const uint64_t r0 = endian::read_le32(r_bytes + 0) & 0x03ffffffU;
@@ -195,7 +201,7 @@ namespace {
         while (offset < msg_len) {
             const size_t block_len = (msg_len - offset >= 16) ? 16 : msg_len - offset;
             byte_t block[17] = {0};
-            memory_copy(block, msg + offset, block_len);
+            chacha20_copy_bytes(block, msg + offset, block_len);
             block[block_len] = 0x01;
 
             const uint64_t b0 = endian::read_le32(block + 0) & 0x03ffffffU;
@@ -237,7 +243,7 @@ namespace {
             offset += block_len;
         }
 
-        for (int pass = 0; pass < 2; ++pass) {
+        for (int pass = 0; pass != 2; ++pass) {
             uint64_t c = h1 >> 26;
             h1 &= 0x03ffffffU;
             h2 += c;

@@ -1,4 +1,6 @@
 #include <NeForce/core/locale/locale.hpp>
+#include <NeForce/core/numeric/numeric_traits.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/utility/packages.hpp>
 #include <gtest/gtest.h>
@@ -1091,6 +1093,471 @@ TEST_F(LocaleTest, MovedFromLocaleFallbackPaths) {
     expected_mixed.push_back(0x4E16);
     expected_mixed.push_back(static_cast<char32_t>(0xFFFD));
     EXPECT_EQ(source.to_ucs4(string("\xE4\xB8\x96\xC3", 4)), expected_mixed);
+#    endif
+}
+
+TEST_F(LocaleTest, FormatNumber_IntegerFormattingIgnoresEarlierFractionDigits) {
+    const locale loc("en-US");
+
+    EXPECT_EQ(loc.format_number(1234.5, 2), "1,234.50");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(1234567)), "1,234,567");
+    EXPECT_EQ(loc.format_number(1234.5, -1), "1,234.5");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(0)), "0");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(-42)), "-42");
+}
+
+TEST_F(LocaleTest, FormatDatetime_PreEpochDateKeepsFields) {
+    const locale loc("en-US");
+    const datetime early(1900, 1, 1, 0, 0, 0);
+
+    EXPECT_EQ(loc.format_datetime(early, "yyyy-MM-dd HH:mm:ss"), "1900-01-01 00:00:00");
+    EXPECT_EQ(loc.format_datetime(early, "G"), "AD");
+    EXPECT_EQ(loc.format_datetime(early, "yy"), "00");
+    EXPECT_EQ(loc.format_datetime(early, "MMM"), "Jan");
+    EXPECT_EQ(loc.format_datetime(early, "E"), "Mon");
+}
+
+TEST_F(LocaleTest, FormatDatetime_OffsetUsesOwnFields) {
+    const locale loc("en-US");
+    const datetime east = datetime::parse_RFC3339("2024-06-15T12:30:00+02:00");
+    EXPECT_EQ(loc.format_datetime(east, "yyyy-MM-dd HH:mm:ss"), "2024-06-15 12:30:00");
+    EXPECT_TRUE(loc.format_datetime(east, locale::date_style::medium, locale::time_style::medium)
+                        .contains("Jun 15, 2024, 12:30:00"));
+
+    const datetime west(2024, 1, 1, 8, 0, 0, -18000);
+    EXPECT_EQ(loc.format_datetime(west, "yyyy-MM-dd HH:mm:ss"), "2024-01-01 08:00:00");
+
+    const datetime far_east(2024, 1, 1, 0, 0, 0, 46800);
+    EXPECT_EQ(loc.format_datetime(far_east, "yyyy-MM-dd HH:mm:ss"), "2024-01-01 00:00:00");
+
+    const datetime west_half(2024, 1, 1, 0, 0, 0, -19800);
+    EXPECT_EQ(loc.format_datetime(west_half, "yyyy-MM-dd HH:mm:ss"), "2024-01-01 00:00:00");
+}
+
+TEST_F(LocaleTest, Monetary_CurrencyPlacement) {
+    const locale en("en-US");
+    const auto en_info = en.monetary();
+    EXPECT_TRUE(en_info.p_cs_precedes);
+    EXPECT_TRUE(en_info.n_cs_precedes);
+    EXPECT_EQ(en_info.p_sep_by_space, 0);
+    EXPECT_EQ(en_info.n_sep_by_space, 0);
+
+    const locale de("de-DE");
+    const auto de_info = de.monetary();
+    EXPECT_FALSE(de_info.p_cs_precedes);
+    EXPECT_FALSE(de_info.n_cs_precedes);
+    EXPECT_EQ(de_info.p_sep_by_space, 1);
+    EXPECT_EQ(de_info.n_sep_by_space, 1);
+
+    const locale zh("zh-CN");
+    const auto zh_info = zh.monetary();
+    EXPECT_TRUE(zh_info.p_cs_precedes);
+    EXPECT_EQ(zh_info.p_sep_by_space, 0);
+
+    const locale ru("ru-RU");
+    const auto ru_info = ru.monetary();
+    EXPECT_FALSE(ru_info.p_cs_precedes);
+    EXPECT_EQ(ru_info.p_sep_by_space, 1);
+
+#    ifdef NEFORCE_SUPPORT_ICU
+    const locale eo("eo");
+    const auto eo_info = eo.monetary();
+    EXPECT_FALSE(eo_info.p_cs_precedes);
+    EXPECT_EQ(eo_info.p_sep_by_space, 1);
+#    endif
+}
+
+TEST_F(LocaleTest, SystemLocale_ReadsEnvironmentVariables) {
+#    ifndef NEFORCE_PLATFORM_WINDOWS
+    const string saved_all = environment::get("LC_ALL");
+    const string saved_ctype = environment::get("LC_CTYPE");
+    const string saved_lang = environment::get("LANG");
+
+    environment::set("LC_ALL", "C");
+    environment::set("LC_CTYPE", "de_DE.UTF-8");
+    environment::set("LANG", "C");
+    EXPECT_EQ(locale::system().name(), "de-DE");
+
+    environment::set("LC_CTYPE", "POSIX");
+    environment::set("LANG", "fr_FR.UTF-8");
+    EXPECT_EQ(locale::system().name(), "fr-FR");
+
+    environment::unset("LC_ALL");
+    environment::unset("LC_CTYPE");
+    environment::unset("LANG");
+    EXPECT_EQ(locale::system().name(), locale::classic().name());
+#        ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_EQ(locale::system().name(), "en-US-POSIX");
+#        endif
+
+    if (!saved_all.empty()) {
+        environment::set("LC_ALL", saved_all);
+    }
+    if (!saved_ctype.empty()) {
+        environment::set("LC_CTYPE", saved_ctype);
+    }
+    if (!saved_lang.empty()) {
+        environment::set("LANG", saved_lang);
+    }
+#    else
+    GTEST_SKIP() << "skip in platform that does not read the locale environment";
+#    endif
+}
+
+TEST_F(LocaleTest, CaseMapping_UnmappedCodepointsAndAsciiBoundaries) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_EQ(locale::to_upper(U'a'), U'A');
+    EXPECT_EQ(locale::to_upper(U'z'), U'Z');
+    EXPECT_EQ(locale::to_upper(U'A'), U'A');
+    EXPECT_EQ(locale::to_upper(U'Z'), U'Z');
+    EXPECT_EQ(locale::to_lower(U'a'), U'a');
+    EXPECT_EQ(locale::to_lower(U'z'), U'z');
+    EXPECT_EQ(locale::to_lower(U'A'), U'a');
+    EXPECT_EQ(locale::to_lower(U'Z'), U'z');
+    EXPECT_EQ(locale::to_upper(U'`'), U'`');
+    EXPECT_EQ(locale::to_lower(U'{'), U'{');
+    EXPECT_EQ(locale::to_upper(U'中'), U'中');
+    EXPECT_EQ(locale::to_lower(U'中'), U'中');
+    EXPECT_EQ(locale::to_titlecase(U'中'), U'中');
+    EXPECT_EQ(locale::to_upper(U'~'), U'~');
+    EXPECT_EQ(locale::to_lower(U'@'), U'@');
+    EXPECT_EQ(locale::to_upper(U'{'), U'{');
+    EXPECT_EQ(locale::to_lower(U'['), U'[');
+    EXPECT_EQ(locale::to_upper(U'\x00DF'), U'\x00DF');
+    EXPECT_EQ(locale::to_upper(U'\x01F0'), U'\x01F0');
+    EXPECT_EQ(locale::to_titlecase(U'\x01C6'), U'\x01C5');
+    EXPECT_EQ(locale::to_titlecase(U'\x01C5'), U'\x01C5');
+    EXPECT_EQ(locale::to_titlecase(U'\x01C4'), U'\x01C5');
+    EXPECT_EQ(locale::to_titlecase(U'\x01C9'), U'\x01C8');
+    EXPECT_EQ(locale::to_titlecase(U'a'), U'A');
+    EXPECT_EQ(locale::to_titlecase(U'A'), U'A');
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, FormatDatetime_PatternLetters) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const datetime fixed(2024, 6, 15, 7, 8, 9, 7200);
+    const locale loc("en-US");
+
+    EXPECT_EQ(loc.format_datetime(fixed, "G"), "AD");
+    EXPECT_EQ(loc.format_datetime(fixed, "y"), "2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "yy"), "24");
+    EXPECT_EQ(loc.format_datetime(fixed, "yyy"), "2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "yyyy"), "2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "u"), "2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "M"), "6");
+    EXPECT_EQ(loc.format_datetime(fixed, "MM"), "06");
+    EXPECT_EQ(loc.format_datetime(fixed, "MMM"), "Jun");
+    EXPECT_EQ(loc.format_datetime(fixed, "MMMM"), "June");
+    EXPECT_EQ(loc.format_datetime(fixed, "MMMMM"), "J");
+    EXPECT_EQ(loc.format_datetime(fixed, "L"), "6");
+    EXPECT_EQ(loc.format_datetime(fixed, "Q"), "2");
+    EXPECT_EQ(loc.format_datetime(fixed, "QQ"), "02");
+    EXPECT_EQ(loc.format_datetime(fixed, "QQQ"), "Q2");
+    EXPECT_EQ(loc.format_datetime(fixed, "q"), "2");
+    EXPECT_EQ(loc.format_datetime(fixed, "d"), "15");
+    EXPECT_EQ(loc.format_datetime(fixed, "dd"), "15");
+    EXPECT_EQ(loc.format_datetime(fixed, "D"), "167");
+    EXPECT_EQ(loc.format_datetime(fixed, "DDD"), "167");
+    EXPECT_EQ(loc.format_datetime(fixed, "F"), "3");
+    EXPECT_EQ(loc.format_datetime(fixed, "E"), "Sat");
+    EXPECT_EQ(loc.format_datetime(fixed, "EEE"), "Sat");
+    EXPECT_EQ(loc.format_datetime(fixed, "EEEE"), "Saturday");
+    EXPECT_EQ(loc.format_datetime(fixed, "EEEEE"), "S");
+    EXPECT_EQ(loc.format_datetime(fixed, "e"), "Sat");
+    EXPECT_EQ(loc.format_datetime(fixed, "c"), "Sat");
+    EXPECT_EQ(loc.format_datetime(fixed, "a"), "AM");
+    EXPECT_EQ(loc.format_datetime(fixed, "b"), "AM");
+    EXPECT_EQ(loc.format_datetime(fixed, "B"), "AM");
+    EXPECT_EQ(loc.format_datetime(fixed, "h"), "7");
+    EXPECT_EQ(loc.format_datetime(fixed, "hh"), "07");
+    EXPECT_EQ(loc.format_datetime(fixed, "H"), "7");
+    EXPECT_EQ(loc.format_datetime(fixed, "HH"), "07");
+    EXPECT_EQ(loc.format_datetime(fixed, "K"), "7");
+    EXPECT_EQ(loc.format_datetime(fixed, "k"), "7");
+    EXPECT_EQ(loc.format_datetime(fixed, "m"), "8");
+    EXPECT_EQ(loc.format_datetime(fixed, "mm"), "08");
+    EXPECT_EQ(loc.format_datetime(fixed, "s"), "9");
+    EXPECT_EQ(loc.format_datetime(fixed, "ss"), "09");
+    EXPECT_EQ(loc.format_datetime(fixed, "S"), "0");
+    EXPECT_EQ(loc.format_datetime(fixed, "SSS"), "000");
+    EXPECT_EQ(loc.format_datetime(fixed, "w"), "24");
+    EXPECT_EQ(loc.format_datetime(fixed, "WW"), "24");
+    EXPECT_EQ(loc.format_datetime(fixed, "z"), "GMT+02:00");
+    EXPECT_EQ(loc.format_datetime(fixed, "Z"), "GMT+0200");
+    EXPECT_EQ(loc.format_datetime(fixed, "X"), "GMT+0200");
+    EXPECT_EQ(loc.format_datetime(fixed, "x"), "GMT+0200");
+    EXPECT_EQ(loc.format_datetime(fixed, "O"), "GMT+02:00");
+    EXPECT_EQ(loc.format_datetime(fixed, "v"), "GMT+02:00");
+    EXPECT_EQ(loc.format_datetime(fixed, "V"), "GMT+02:00");
+    EXPECT_EQ(loc.format_datetime(fixed, "Y"), "Y");
+    EXPECT_EQ(loc.format_datetime(fixed, "gg"), "gg");
+    EXPECT_EQ(loc.format_datetime(fixed, "j"), "j");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, FormatDatetime_ZeroFieldsAndEraBoundaries) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const locale loc("en-US");
+    const datetime midnight = datetime::parse("2024-06-15 00:00:00");
+    EXPECT_EQ(loc.format_datetime(midnight, "H"), "0");
+    EXPECT_EQ(loc.format_datetime(midnight, "m"), "0");
+    EXPECT_EQ(loc.format_datetime(midnight, "s"), "0");
+
+    const datetime noon = datetime::parse("2024-06-15 12:00:00");
+    EXPECT_EQ(loc.format_datetime(noon, "a"), "PM");
+    EXPECT_EQ(loc.format_datetime(noon, "h"), "12");
+    EXPECT_EQ(loc.format_datetime(noon, "K"), "0");
+    EXPECT_EQ(loc.format_datetime(noon, "k"), "12");
+
+    const datetime earliest(1900, 1, 1, 0, 0, 0);
+    EXPECT_EQ(loc.format_datetime(earliest, "G"), "AD");
+    EXPECT_EQ(loc.format_datetime(earliest, "y"), "1900");
+    EXPECT_EQ(loc.format_datetime(earliest, "yy"), "00");
+    EXPECT_EQ(loc.format_datetime(earliest, "yyy"), "1900");
+    EXPECT_EQ(loc.format_datetime(earliest, "yyyy"), "1900");
+    EXPECT_EQ(loc.format_datetime(earliest, "M"), "1");
+    EXPECT_EQ(loc.format_datetime(earliest, "MM"), "01");
+    EXPECT_EQ(loc.format_datetime(earliest, "MMM"), "Jan");
+    EXPECT_EQ(loc.format_datetime(earliest, "MMMM"), "January");
+    EXPECT_EQ(loc.format_datetime(earliest, "MMMMM"), "J");
+    EXPECT_EQ(loc.format_datetime(earliest, "E"), "Mon");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, FormatDatetime_OffsetBoundaries) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const locale loc("en-US");
+    const datetime epoch = datetime::epoch();
+    EXPECT_EQ(loc.format_datetime(epoch, "Z"), "Z");
+    EXPECT_EQ(loc.format_datetime(epoch, "X"), "Z");
+    EXPECT_EQ(loc.format_datetime(epoch, "z"), "GMT+00:00");
+
+    const datetime west(2024, 1, 1, 0, 0, 0, -18000);
+    EXPECT_EQ(loc.format_datetime(west, "Z"), "GMT-0500");
+    EXPECT_EQ(loc.format_datetime(west, "z"), "GMT-05:00");
+    EXPECT_EQ(loc.format_datetime(west, "X"), "GMT-0500");
+
+    const datetime west_half(2024, 1, 1, 0, 0, 0, -19800);
+    EXPECT_EQ(loc.format_datetime(west_half, "Z"), "GMT-0530");
+    EXPECT_EQ(loc.format_datetime(west_half, "z"), "GMT-05:30");
+
+    const datetime east_half(2024, 1, 1, 0, 0, 0, 19800);
+    EXPECT_EQ(loc.format_datetime(east_half, "Z"), "GMT+0530");
+    EXPECT_EQ(loc.format_datetime(east_half, "z"), "GMT+05:30");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, FormatDatetime_QuoteBoundaries) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const locale loc("en-US");
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+
+    EXPECT_EQ(loc.format_datetime(fixed, "''"), "'");
+    EXPECT_EQ(loc.format_datetime(fixed, "''yyyy"), "'2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "'a''b' yyyy"), "a'b 2024");
+    EXPECT_EQ(loc.format_datetime(fixed, "'open"), "open");
+    EXPECT_EQ(loc.format_datetime(fixed, "yyyy '"), "2024 ");
+    EXPECT_EQ(loc.format_datetime(fixed, "yyyy-"), "2024-");
+    EXPECT_EQ(loc.format_datetime(fixed, "HH:mm:ss"), "12:00:00");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, FormatNumber_NaNInfinityAndNegatives) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const locale loc("en-US");
+    const double nan_value = numeric_traits<double>::quiet_nan();
+    const double inf_value = numeric_traits<double>::infinity();
+
+    EXPECT_EQ(loc.format_number(nan_value, 2), "NaN");
+    EXPECT_EQ(loc.format_number(nan_value, -1), "NaN");
+    EXPECT_EQ(loc.format_number(inf_value, 2), "\xE2\x88\x9E");
+    EXPECT_EQ(loc.format_number(-inf_value, 2), "-\xE2\x88\x9E");
+    EXPECT_EQ(loc.format_number(-1234.5, 2), "-1,234.50");
+    EXPECT_EQ(loc.format_number(-1234.5, -1), "-1,234.5");
+    EXPECT_EQ(loc.format_number(-1234.0, -1), "-1,234");
+    EXPECT_EQ(loc.format_number(-0.5, -1), "-0.5");
+    EXPECT_EQ(loc.format_number(static_cast<int64_t>(0)), "0");
+    EXPECT_EQ(loc.format_number(0.0, 2), "0.00");
+    EXPECT_EQ(loc.format_number(0.0, -1), "0");
+    EXPECT_EQ(loc.format_number(1234.6, 0), "1,235");
+    EXPECT_EQ(loc.format_number(1234.4, 0), "1,234");
+    EXPECT_EQ(loc.format_currency(0.0, "USD"), "$0.00");
+
+    EXPECT_EQ(loc.format_currency(-1234.56, "USD"), "$-1,234.56");
+    EXPECT_EQ(loc.format_currency(1.5, "usd"), "$1.50");
+    EXPECT_EQ(loc.format_currency(1.0, ""), "1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "AED"), "\xD8\xAF.\xD8\xA5"
+                                               "1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "aed"), "\xD8\xAF.\xD8\xA5"
+                                               "1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "ZAR"), "R1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "zar"), "R1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "AUD"), "A$1.00");
+    EXPECT_EQ(loc.format_currency(1.0, "aud"), "A$1.00");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, LocaleName_ParsingEdgeCases) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_EQ(locale("en--US").name(), "en-US");
+    EXPECT_THROW(static_cast<void>(locale("-")), locale_exception);
+    EXPECT_EQ(locale("zh-hans-cn").name(), "zh-Hans-CN");
+    EXPECT_EQ(locale("zh-hans-cn").script_code(), "Hans");
+    EXPECT_EQ(locale("EN-us").name(), "en-US");
+    EXPECT_EQ(locale("en-us-posix").name(), "en-US-POSIX");
+    EXPECT_EQ(locale("es-419").name(), "es-419");
+    EXPECT_EQ(locale("es-419").country_code(), "419");
+    EXPECT_THROW(static_cast<void>(locale("1en")), locale_exception);
+    EXPECT_THROW(static_cast<void>(locale("!!")), locale_exception);
+    EXPECT_THROW(static_cast<void>(locale("e!")), locale_exception);
+    EXPECT_NO_THROW(static_cast<void>(locale("x")));
+
+    EXPECT_EQ(locale("AZ").name(), "az");
+    EXPECT_EQ(locale("ZZ").name(), "zz");
+    EXPECT_EQ(locale("en-az").name(), "en-AZ");
+    EXPECT_EQ(locale("en-zz").name(), "en-ZZ");
+    EXPECT_EQ(locale("en-azzz").name(), "en-Azzz");
+    EXPECT_EQ(locale("en-zzzz").name(), "en-Zzzz");
+    EXPECT_EQ(locale("en-ZAZA").name(), "en-Zaza");
+    EXPECT_EQ(locale("en-ZZZZ").name(), "en-Zzzz");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, IsValidLocale_LanguageLengthBounds) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_FALSE(locale::is_valid_locale("e"));
+    EXPECT_FALSE(locale::is_valid_locale("abcd"));
+    EXPECT_FALSE(locale::is_valid_locale("e-US"));
+    EXPECT_FALSE(locale::is_valid_locale("1en"));
+    EXPECT_FALSE(locale::is_valid_locale("-"));
+    EXPECT_TRUE(locale::is_valid_locale("en"));
+    EXPECT_TRUE(locale::is_valid_locale("es-419"));
+    EXPECT_TRUE(locale::is_valid_locale("en-US-POSIX"));
+    EXPECT_TRUE(locale::is_valid_locale("az"));
+    EXPECT_TRUE(locale::is_valid_locale("fil"));
+    EXPECT_FALSE(locale::is_valid_locale("xx-YY"));
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, DisplayName_UnknownLanguageAndCountry) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_EQ(locale("xx").display_name(locale("en-US")), "xx");
+    EXPECT_EQ(locale("xx").display_name(locale("xx")), "xx");
+    EXPECT_EQ(locale("de-XX").display_name(locale("en-US")), "German");
+    EXPECT_EQ(locale("de-XX").display_name(locale("de-XX")), "Deutsch");
+    EXPECT_EQ(locale("en-US").display_name(locale("zh-CN")), "English（United States）");
+    EXPECT_EQ(locale("en-US").display_name(locale("ko-KR")), "English(United States)");
+    EXPECT_EQ(locale("fr-FR").display_name(locale("ja-JP")), "French (France)");
+    EXPECT_EQ(locale("de").native_country_name(), "");
+    EXPECT_EQ(locale("de-XX").native_country_name(), "Deutsch");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, UiLanguages_VariantScriptAndRegionChain) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const locale variant_locale("en-US-POSIX");
+    const auto variant_chain = variant_locale.ui_languages();
+    ASSERT_EQ(variant_chain.size(), 3u);
+    EXPECT_EQ(variant_chain[0], "en-US-POSIX");
+    EXPECT_EQ(variant_chain[1], "en-US");
+    EXPECT_EQ(variant_chain[2], "en");
+
+    const locale script_locale("zh-Hans-CN-POSIX");
+    const auto script_chain = script_locale.ui_languages();
+    ASSERT_EQ(script_chain.size(), 5u);
+    EXPECT_EQ(script_chain[0], "zh-Hans-CN-POSIX");
+    EXPECT_EQ(script_chain[1], "zh-Hans-CN");
+    EXPECT_EQ(script_chain[2], "zh-Hans");
+    EXPECT_EQ(script_chain[3], "zh-CN");
+    EXPECT_EQ(script_chain[4], "zh");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, RegionStyles_SelectRegionalPatterns) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+
+    EXPECT_EQ(locale("en-GB").format_datetime(fixed, locale::date_style::medium, locale::time_style::none),
+              "15 Jun 2024");
+    EXPECT_EQ(locale("en-AU").format_datetime(fixed, locale::date_style::short_fmt, locale::time_style::none),
+              "15/6/24");
+    EXPECT_EQ(locale("pt-PT").format_datetime(fixed, locale::date_style::medium, locale::time_style::none),
+              "15/06/2024");
+    EXPECT_EQ(locale("en-US").format_datetime(fixed, locale::date_style::medium, locale::time_style::none),
+              "Jun 15, 2024");
+    EXPECT_EQ(locale("en-GB").time().date_fmt, "d MMM y");
+    EXPECT_EQ(locale("en-AU").time().time_fmt, "h:mm:ss a");
+    EXPECT_EQ(locale("en-GB").time().time_fmt, "HH:mm:ss");
+
+    EXPECT_EQ(locale("xx-YY").format_datetime(fixed, locale::date_style::medium, locale::time_style::none),
+              "Jun 15, 2024");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, RegionFlags_EdgesAndDefaults) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    EXPECT_EQ(locale("ar-EG").first_day_of_week(), 7);
+    EXPECT_EQ(locale("en-US").first_day_of_week(), 1);
+    EXPECT_EQ(locale("de-DE").first_day_of_week(), 2);
+    EXPECT_EQ(locale("de").first_day_of_week(), 2);
+
+    EXPECT_EQ(locale("en-US").measurement(), locale::measurement_system::US);
+    EXPECT_EQ(locale("en-GB").measurement(), locale::measurement_system::UK);
+    EXPECT_EQ(locale("de").measurement(), locale::measurement_system::SI);
+
+    EXPECT_EQ(locale("de").monetary().int_curr_symbol, "USD");
+    EXPECT_EQ(locale("ar-DZ").monetary().int_curr_symbol, "DZD");
+    EXPECT_EQ(locale("ar-DZ").monetary().currency_symbol, "DZD");
+    EXPECT_EQ(locale("ar-DZ").monetary().frac_digits, 2);
+    EXPECT_EQ(locale("de-DE").monetary().int_curr_symbol, "EUR");
+    EXPECT_EQ(locale("de-DE").monetary().p_cs_precedes, false);
+
+    EXPECT_EQ(locale("zh-CN").numeric().percent_sign, "%");
+    EXPECT_EQ(locale("en-US").numeric().percent_sign, "%");
+    EXPECT_EQ(locale("ar-SA").numeric().percent_sign, "٪");
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
+#    endif
+}
+
+TEST_F(LocaleTest, CompactDatetimeSeparatorForCjkLanguages) {
+#    ifndef NEFORCE_SUPPORT_ICU
+    const datetime fixed = datetime::parse("2024-06-15 12:00:00");
+    EXPECT_TRUE(locale("zh-CN")
+                        .format_datetime(fixed, locale::date_style::medium, locale::time_style::medium)
+                        .contains("日 12:00:00"));
+    EXPECT_TRUE(locale("ja-JP")
+                        .format_datetime(fixed, locale::date_style::medium, locale::time_style::medium)
+                        .contains("2024/06/15 12:00:00"));
+    EXPECT_TRUE(locale("ko-KR").time().datetime_fmt.contains(" "));
+    EXPECT_TRUE(locale("en-US")
+                        .format_datetime(fixed, locale::date_style::medium, locale::time_style::medium)
+                        .contains(", 12:00:00"));
+#    else
+    GTEST_SKIP() << "built-in locale backend only";
 #    endif
 }
 

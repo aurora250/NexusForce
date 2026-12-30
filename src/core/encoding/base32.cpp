@@ -102,15 +102,12 @@ namespace {
             if ((cleaned.size() % 8) != 0 || (padding != 1 && padding != 3 && padding != 4 && padding != 6)) {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base32 padding"));
             }
-            if (remaining != 8 - padding) {
-                NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base32 padding"));
-            }
         } else if (remaining != 0 && remaining != 2 && remaining != 4 && remaining != 5 && remaining != 7) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid Base32 length"));
         }
 
-        byte_vector result;
-        result.reserve((core_size * 5) / 8);
+        byte_vector result((core_size * 5) / 8);
+        size_t out = 0;
 
         size_t i = 0;
         while (i + 8 <= core_size) {
@@ -123,7 +120,7 @@ namespace {
                 value = (value << 5) | static_cast<uint64_t>(index);
             }
             for (size_t j = 0; j < 5; ++j) {
-                result.push_back(static_cast<byte_t>((value >> (32 - j * 8)) & 0xFF));
+                result[out++] = static_cast<byte_t>((value >> (32 - j * 8)) & 0xFF);
             }
             i += 8;
         }
@@ -142,7 +139,7 @@ namespace {
 
             const size_t byte_count = (count * 5) / 8;
             for (size_t j = 0; j < byte_count; ++j) {
-                result.push_back(static_cast<byte_t>((value >> (32 - j * 8)) & 0xFF));
+                result[out++] = static_cast<byte_t>((value >> (32 - j * 8)) & 0xFF);
             }
         }
 
@@ -158,5 +155,22 @@ byte_vector base32::decode(const string_view data) { return base32_decode_impl(d
 string base32::encode_hex(const const_byte_view data) { return base32_encode_impl(data, BASE32HEX_ALPHABET); }
 
 byte_vector base32::decode_hex(const string_view data) { return base32_decode_impl(data, true); }
+
+string base32_encode(const const_byte_view data) { return base32::encode(data); }
+
+string base32_encode(const byte_vector& data) { return base32::encode(data.view()); }
+
+string base32_encode(const string& data) {
+    return base32::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
+}
+
+string base32_decode(const string_view data) {
+    const byte_vector decoded = base32::decode(data);
+    return string{reinterpret_cast<const char*>(decoded.data()), decoded.size()};
+}
+
+string base32_hex_encode(const const_byte_view data) { return base32::encode_hex(data); }
+
+byte_vector base32_hex_decode(const string_view data) { return base32::decode_hex(data); }
 
 NEFORCE_END_NAMESPACE__

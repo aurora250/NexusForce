@@ -1129,11 +1129,13 @@ NEFORCE_ALWAYS_INLINE_INLINE bool atomic_cmpexch_strong_any(volatile T* ptr, rem
  * @note 用于非整数类型的原子存储
  */
 template <typename T>
-NEFORCE_ALWAYS_INLINE_INLINE void atomic_store_any(T* ptr, remove_volatile_t<T> value, const memory_order mo) noexcept {
+NEFORCE_ALWAYS_INLINE_INLINE void atomic_store_any(volatile T* ptr, remove_volatile_t<T> value,
+                                                   const memory_order mo) noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
     __atomic_store(ptr, _NEFORCE addressof(value), static_cast<int32_t>(mo));
 #else
-    remove_volatile_t<T> expected = *ptr;
+    remove_volatile_t<T> expected;
+    _NEFORCE memory_copy(&expected, const_cast<const remove_volatile_t<T>*>(ptr), sizeof(T));
     while (!_NEFORCE atomic_cmpexch_weak_any(ptr, &expected, &value, mo, memory_order_relaxed)) {
         // Retry
     }
@@ -1149,7 +1151,7 @@ NEFORCE_ALWAYS_INLINE_INLINE void atomic_store_any(T* ptr, remove_volatile_t<T> 
  * @note 用于非整数类型的原子加载
  */
 template <typename T>
-NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_load_any(const T* ptr, memory_order mo) noexcept {
+NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_load_any(const volatile T* ptr, memory_order mo) noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
     alignas(T) byte_t buffer[sizeof(T)];
     auto* dest = reinterpret_cast<remove_volatile_t<T>*>(buffer);
@@ -1157,7 +1159,7 @@ NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_load_any(const T* ptr, 
     return *dest;
 #else
     remove_volatile_t<T> result;
-    _NEFORCE memory_copy<remove_volatile_t<T>>(&result, ptr);
+    _NEFORCE memory_copy(&result, const_cast<const remove_volatile_t<T>*>(ptr), sizeof(T));
     // Get a consistency snapshot with CMPXCHG16B self-comparison CAS
     inner::atomic_load_verifier<sizeof(T)>::verify(ptr, result);
     if (mo == memory_order_seq_cst || mo == memory_order_acquire) {
@@ -1177,7 +1179,7 @@ NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_load_any(const T* ptr, 
  * @note 用于非整数类型的原子交换
  */
 template <typename T>
-NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_exchange_any(T* ptr, remove_volatile_t<T> desired,
+NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_exchange_any(volatile T* ptr, remove_volatile_t<T> desired,
                                                                       memory_order mo) noexcept {
 #ifdef NEFORCE_COMPILER_GNUC
     alignas(T) byte_t buffer[sizeof(T)];
@@ -1202,7 +1204,7 @@ NEFORCE_ALWAYS_INLINE_INLINE remove_volatile_t<T> atomic_exchange_any(T* ptr, re
  * @return 添加前的值
  */
 template <typename T>
-remove_volatile_t<T> atomic_fetch_add_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_fetch_add_any(volatile T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1220,7 +1222,7 @@ remove_volatile_t<T> atomic_fetch_add_any(T* ptr, remove_volatile_t<T> value, me
  * @return 减去前的值
  */
 template <typename T>
-remove_volatile_t<T> atomic_fetch_sub_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_fetch_sub_any(volatile T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1238,7 +1240,7 @@ remove_volatile_t<T> atomic_fetch_sub_any(T* ptr, remove_volatile_t<T> value, me
  * @return 添加后的值
  */
 template <typename T>
-remove_volatile_t<T> atomic_add_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_add_fetch_any(volatile T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {
@@ -1256,7 +1258,7 @@ remove_volatile_t<T> atomic_add_fetch_any(T* ptr, remove_volatile_t<T> value, me
  * @return 减去后的值
  */
 template <typename T>
-remove_volatile_t<T> atomic_sub_fetch_any(T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
+remove_volatile_t<T> atomic_sub_fetch_any(volatile T* ptr, remove_volatile_t<T> value, memory_order mo) noexcept {
     remove_volatile_t<T> old_value = _NEFORCE atomic_load_any(ptr, memory_order_relaxed);
     remove_volatile_t<T> new_value;
     do {

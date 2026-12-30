@@ -16,8 +16,14 @@
 
 ### 🚀 New Features
 
+- 新增 `tsc_counter`，显式初始化、CPUID invariant TSC 检测与 `steady_clock` 频率校准的 x86 原始 TSC 计数器，提供带屏障/无屏障读取与 tick 到纳秒换算。
+- 新增 `hardware_counter`，按平台选择 x86 TSC、AArch64 CNTVCT_EL0、RISC-V64 time CSR、LoongArch64 rdtime.d。
+- 新增 `scope_timer`，基于 `steady_clock` 的作用域计时器，析构时写入耗时结果。
+
 ### 🔧 Improvements
 
+- 移除基于 `system_clock` 且会抛异常的 `click`/`scoped_click`，作用域计时由 `scope_timer` 提供。
+- 重构 `ssl_option` 为库内连续位值，`no_ssl_2`/`no_ssl_3`/`no_tls_1`/`no_tls_1_1`，`no_tls_1_2`/`no_tls_1_3` 仅从当前版本范围移除对应协议，不再隐式启用另一版本。
 - 新增通用的 `inner::callback_operation` 桥接助手与 `current_cancellation_slot`，将回调式异步操作统一桥接为任务。
 - `task` 取消状态沿 await 链共享并按需创建，去掉每层 await 的取消节点与取消源分配，`cancellation_state` 的取消状态与原因同时考虑自身取消源。
 - `stream` 新增 `try_read_some` / `try_write_some` 同步快速路径，`tcp_socket` 实现非阻塞一次读写，async_read` / `async_write` 优先尝试快速路径，遇到 `would_block` 或未实现的流回退到异步路径。
@@ -28,6 +34,10 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 FTP 异步命令封装对临时字符串生命周期的依赖，`CWD`/`MKD`/`RMD`/`DELE`/`RETR`/`STOR`/`REST` 等临时命令串在任务延迟恢复时已失效的问题。
+- 修复 FTP 异步服务端 TLS 握手完成后未设置 `tls_active_`，导致后续 `PROT P`/`CCC` 判断错误的问题，并清理异步 CCC 后残留的对端 close_notify。
+- 修复 FTP 回复码分类器中的不可达短路分支，以及 `ftp_data_listener` 中多余的阻塞状态检查。
+- 修复 MSVC/clang-cl 下通用 `atomic` 的 volatile `store`/`load`/`exchange` 与浮点运算辅助函数指针限定不匹配导致的编译失败。
 - 修复 `ssl_socket` 继承 `tcp_socket` 的 `try_read_some` / `try_write_some` 快速路径绕过 TLS 加解密、导致 `async_read` / `async_write` 读取密文并使异步 DoT 查询失败的问题；SSL 激活时返回 `operation_not_supported` 以回退到 SSL 异步路径。
 - 修复 `ssl_stream::async_read_some` / `async_write_some` 失败时未回写底层 `last_error_`、调用方只能得到泛化 `TLS protocol error` 的问题。
 - 修复 macOS 僵尸子进程状态查询：`proc_pidinfo` 的两个 flavor 都可能对僵尸进程失败，增加 `sysctl(KERN_PROC_PID)` 回退，避免 `watch_process` 无法检测退出而挂起。
@@ -42,5 +52,10 @@
 - 修复任务取消状态在根任务自身取消源触发后，`is_cancelled()` 返回 false 且 `reason()` 为空的问题。
 - 修复 Linux 与 FreeBSD 上 `is_debugger_present()` 以读写方式打开 `/proc/self/status` 失败而始终返回 false 的问题。
 - 修复 `crash_dump::write()` 直接引用 `options.directory.str()` 临时字符串视图导致目录路径指针悬空的问题，并修正安装处理器时最大目录长度判断的边界。
+- 修复 ICU 后端 `format_number(int64_t)` 复用 `format_number(double, fraction_digits)` 留在共享 formatter 上的小数位属性、导致整数被格式化为带小数的问题。
+- 修复 `datetime - datetime` 以 32 位秒数返回、1970 年之前的差值回绕导致 ICU 后端按错误日期渲染的问题，改为 64 位差值以覆盖 1900-9999 全部年份区间。
+- 修复 ICU 后端 `monetary()` 未从 ICU 货币格式读取货币符号位置与间距，`p_cs_precedes`/`n_cs_precedes`/`p_sep_by_space`/`n_sep_by_space` 恒为默认值的问题。
+- 修复 ICU 后端 `locale::system()` 只读取 ICU 初始化时的默认 locale、运行期环境变量变化不生效的问题，改为与内置后端一致地读取 `LC_ALL`/`LC_CTYPE`/`LANG`。
+- 修复 ICU 后端 `format_datetime` 对携带时区偏移的 `datetime` 按系统时区渲染、与内置后端按自身偏移渲染不一致的问题。
 
 ### 📚 Documentation

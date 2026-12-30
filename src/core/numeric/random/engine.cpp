@@ -8,7 +8,7 @@ uint64_t random_seed() noexcept {
     thread_local uint64_t sequence = 0;
     ++sequence;
 
-    uint64_t state = static_cast<uint64_t>(timestamp::now().value());
+    uint64_t state = timestamp::now().to_uint64();
     state ^= sequence * 0x9e3779b97f4a7c15ULL;
     state ^= static_cast<uint64_t>(reinterpret_cast<size_t>(&sequence)) * 0xbf58476d1ce4e5b9ULL;
     return splitmix64(state);

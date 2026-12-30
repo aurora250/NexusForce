@@ -4,31 +4,37 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 
-#ifdef NEFORCE_STANDARD_20
-
 namespace {
+#ifdef NEFORCE_STANDARD_20
     task<int> task_answer() { co_return 42; }
 
     task<int> task_double(int x) { co_return x * 2; }
+#endif
 } // namespace
 
 
 TEST(WhenAll, TwoTasks) {
+#ifdef NEFORCE_STANDARD_20
     auto t = when_all(task_answer(), task_double(3));
     auto [a, b] = t.get();
     EXPECT_EQ(a, 42);
     EXPECT_EQ(b, 6);
+#else
+    GTEST_SKIP() << "skip in non-C++20 environment";
+#endif
 }
 
 TEST(WhenAll, ThreeTasks) {
+#ifdef NEFORCE_STANDARD_20
     auto t = when_all(task_double(1), task_double(2), task_double(3));
     auto [a, b, c] = t.get();
     EXPECT_EQ(a, 2);
     EXPECT_EQ(b, 4);
     EXPECT_EQ(c, 6);
-}
-
+#else
+    GTEST_SKIP() << "skip in non-C++20 environment";
 #endif
+}
 
 TEST(ComposeWhenAll, RunsConcurrently) {
     thread_pool pool;

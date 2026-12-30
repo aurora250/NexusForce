@@ -22,7 +22,7 @@ namespace {
 
     NEFORCE_OPTIMIZE("O3") byte_t aes128_gf_mult(byte_t a, byte_t b) noexcept {
         byte_t result = 0;
-        for (int i = 0; i < 8; ++i) {
+        for (int i = 0; i != 8; ++i) {
             result ^= static_cast<byte_t>(a & static_cast<byte_t>(-static_cast<int>(b & 1)));
             const auto high_bit = static_cast<byte_t>(a & 0x80);
             a = static_cast<byte_t>(a << 1);
@@ -60,6 +60,7 @@ namespace {
         return static_cast<byte_t>(y ^ 0x63);
     }
 
+#if !defined(NEFORCE_AES128_AESNI)
     NEFORCE_OPTIMIZE("O3") byte_t aes128_inv_sbox(const byte_t x) noexcept {
         // invS(x) = gf_inv(rotl1(x) ^ rotl3(x) ^ rotl6(x) ^ 0x05)
         const auto r1 = static_cast<byte_t>((x << 1) | (x >> 7));
@@ -160,13 +161,21 @@ namespace {
         }
     }
 
+#endif
+
     void aes128_key_expansion(const byte_t* key, byte_t* round_keys) noexcept {
         constexpr int total_words = 4 * (static_cast<int>(aes128_rounds) + 1);
-        memory_copy(round_keys, key, aes128_key_size);
+        for (size_t index = 0; index != aes128_key_size; ++index) {
+            round_keys[index] = key[index];
+        }
 
-        for (int i = 4; i < total_words; ++i) {
+        for (int i = 4; i != total_words; ++i) {
+            const byte_t* previous = round_keys + static_cast<ptrdiff_t>((i - 1) * 4);
             byte_t temp[4];
-            memory_copy(temp, round_keys + static_cast<ptrdiff_t>((i - 1) * 4), 4);
+            temp[0] = previous[0];
+            temp[1] = previous[1];
+            temp[2] = previous[2];
+            temp[3] = previous[3];
 
             if (i % 4 == 0) {
                 const byte_t first = temp[0];
@@ -180,7 +189,7 @@ namespace {
                 temp[0] ^= aes128_rcon[(i / 4) - 1];
             }
 
-            for (int j = 0; j < 4; ++j) {
+            for (int j = 0; j != 4; ++j) {
                 round_keys[(i * 4) + j] = round_keys[((i - 4) * 4) + j] ^ temp[j];
             }
         }
@@ -189,14 +198,20 @@ namespace {
 #if defined(NEFORCE_AES128_AESNI)
     NEFORCE_AES128_TARGET void aes128_build_decrypt_keys(const byte_t* round_keys, byte_t* inv_round_keys) noexcept {
         // Decryption schedule: reverse order with InvMixColumns applied to the middle round keys.
-        memory_copy(inv_round_keys, round_keys + static_cast<ptrdiff_t>(aes128_rounds * 16), 16);
-        for (size_t round = 1; round < aes128_rounds; ++round) {
+        const byte_t* tail = round_keys + static_cast<ptrdiff_t>(aes128_rounds * 16);
+        for (size_t index = 0; index != 16; ++index) {
+            inv_round_keys[index] = tail[index];
+        }
+        for (size_t round = 1; round != aes128_rounds; ++round) {
             const ::__m128i key = ::_mm_loadu_si128(reinterpret_cast<const ::__m128i*>(
                     round_keys + static_cast<ptrdiff_t>((aes128_rounds - round) * 16)));
             ::_mm_storeu_si128(reinterpret_cast<::__m128i*>(inv_round_keys + static_cast<ptrdiff_t>(round * 16)),
                                ::_mm_aesimc_si128(key));
         }
-        memory_copy(inv_round_keys + static_cast<ptrdiff_t>(aes128_rounds * 16), round_keys, 16);
+        byte_t* head = inv_round_keys + static_cast<ptrdiff_t>(aes128_rounds * 16);
+        for (size_t index = 0; index != 16; ++index) {
+            head[index] = round_keys[index];
+        }
     }
 #endif
 

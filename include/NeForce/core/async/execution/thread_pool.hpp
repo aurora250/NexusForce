@@ -328,13 +328,13 @@ struct task_info {
 
     /**
      * @brief 获取任务执行时间
-     * @return 执行时间（微秒），未开始或未完成返回-1
+     * @return 执行时间，未开始或未完成返回 -1
      */
-    NEFORCE_NODISCARD int64_t exec_time() const noexcept {
-        if (start_time.value() == 0 || finish_time.value() == 0) {
+    NEFORCE_NODISCARD microseconds execution_time() const noexcept {
+        if (start_time.second() == seconds::zero() || finish_time.second() == seconds::zero()) {
             return -1;
         }
-        return finish_time.value() - start_time.value();
+        return finish_time.second() - start_time.second();
     }
 };
 

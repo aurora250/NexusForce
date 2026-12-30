@@ -798,7 +798,7 @@ task<result<void>> ftp_client::async_connect(const ip_address& addr, const tls_m
     co_return result<void>{};
 }
 
-task<result<ftp_response>> ftp_client::async_send_command_once(const string& cmd, cancellation_slot slot) {
+task<result<ftp_response>> ftp_client::async_send_command_once(string cmd, cancellation_slot slot) {
     if (contains_control_character(cmd.view())) {
         co_return unexpected(make_error_code(errc::invalid_argument));
     }
@@ -810,7 +810,7 @@ task<result<ftp_response>> ftp_client::async_send_command_once(const string& cmd
     co_return co_await async_read_response(slot);
 }
 
-task<result<ftp_response>> ftp_client::async_send_command(const string& cmd, cancellation_slot slot) {
+task<result<ftp_response>> ftp_client::async_send_command(string cmd, cancellation_slot slot) {
     auto response = co_await async_send_command_once(cmd, slot);
     if (!response) {
         co_return unexpected(response.error());
@@ -829,7 +829,7 @@ task<result<ftp_response>> ftp_client::async_send_command(const string& cmd, can
     co_return response;
 }
 
-task<result<void>> ftp_client::async_expect_code(const int expected, const string& cmd, cancellation_slot slot) {
+task<result<void>> ftp_client::async_expect_code(const int expected, string cmd, cancellation_slot slot) {
     const auto response = co_await async_send_command(cmd, slot);
     if (!response) {
         co_return unexpected(response.error());
@@ -918,8 +918,8 @@ task<result<void>> ftp_client::async_set_data_protection(const data_protection l
 }
 
 task<result<void>> ftp_client::async_set_utf8(const bool enable, cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok),
-                                         enable ? "OPTS UTF8 ON" : "OPTS UTF8 OFF", slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::command_ok), enable ? "OPTS UTF8 ON" : "OPTS UTF8 OFF",
+                             move(slot));
 }
 
 task<result<void>> ftp_client::async_clear_command_channel(cancellation_slot slot) {
@@ -932,6 +932,20 @@ task<result<void>> ftp_client::async_clear_command_channel(cancellation_slot slo
     const auto response = co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "CCC", slot);
     if (!response) {
         co_return unexpected(response.error());
+    }
+    if (auto* reactor_ctx = co_await _NEFORCE inner::current_reactor{};
+        reactor_ctx != nullptr && ctrl_ssl_.is_valid()) {
+        char discard[64]{};
+        for (int attempt = 0; attempt < 4; ++attempt) {
+            const auto readable = co_await reactor_ctx->async_wait(native_handle(), io_event::readable, slot);
+            if (!readable) {
+                break;
+            }
+            const auto consumed = co_await ctrl_ssl_.async_read_some(memory_view<char>(discard, sizeof(discard)), slot);
+            if (!consumed || *consumed == 0) {
+                break;
+            }
+        }
     }
     drop_control_tls();
     tls_mode_ = tls_mode::none;
@@ -992,19 +1006,19 @@ task<result<string>> ftp_client::async_pwd(cancellation_slot slot) {
 }
 
 task<result<void>> ftp_client::async_cwd(const string& path, cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CWD " + path, slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CWD " + path, move(slot));
 }
 
 task<result<void>> ftp_client::async_cdup(cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CDUP", slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "CDUP", move(slot));
 }
 
 task<result<void>> ftp_client::async_mkdir(const string& path, cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::pathname_created), "MKD " + path, slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::pathname_created), "MKD " + path, move(slot));
 }
 
 task<result<void>> ftp_client::async_rmdir(const string& path, cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RMD " + path, slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "RMD " + path, move(slot));
 }
 
 task<result<void>> ftp_client::async_rename(const string& from, const string& to, cancellation_slot slot) {
@@ -1017,11 +1031,11 @@ task<result<void>> ftp_client::async_rename(const string& from, const string& to
 }
 
 task<result<void>> ftp_client::async_remove(const string& remote_path, cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "DELE " + remote_path, slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::file_action_ok), "DELE " + remote_path, move(slot));
 }
 
 task<result<void>> ftp_client::async_noop(cancellation_slot slot) {
-    co_return co_await async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "NOOP", slot);
+    return async_expect_code(static_cast<int>(ftp_reply_code::command_ok), "NOOP", move(slot));
 }
 
 task<result<uint64_t>> ftp_client::async_file_size(const string& remote_path, cancellation_slot slot) {
@@ -1154,7 +1168,7 @@ task<result<void>> ftp_client::async_start_data_tls(ftp_data_channel& channel, c
     co_return result<void>{};
 }
 
-task<result<ftp_data_channel>> ftp_client::async_begin_transfer(const string& command, cancellation_slot slot) {
+task<result<ftp_data_channel>> ftp_client::async_begin_transfer(string command, cancellation_slot slot) {
     auto prepared = co_await async_prepare_data_setup(slot);
     if (!prepared) {
         co_return unexpected(prepared.error());
@@ -1207,7 +1221,7 @@ task<result<void>> ftp_client::async_finish_transfer(cancellation_slot slot) {
     co_return result<void>{};
 }
 
-task<result<vector<char>>> ftp_client::async_download_impl(const string& remote_path, const uint64_t offset,
+task<result<vector<char>>> ftp_client::async_download_impl(string remote_path, const uint64_t offset,
                                                            cancellation_slot slot) {
     if (offset > 0) {
         if (is_ascii()) {
@@ -1246,7 +1260,7 @@ task<result<vector<char>>> ftp_client::async_download_impl(const string& remote_
     co_return result;
 }
 
-task<result<void>> ftp_client::async_upload_impl(const string& remote_path, const char* data, const size_t len,
+task<result<void>> ftp_client::async_upload_impl(string remote_path, const char* data, const size_t len,
                                                  const uint64_t offset, const bool append_mode,
                                                  cancellation_slot slot) {
     if (offset > 0) {
@@ -1360,27 +1374,27 @@ task<result<ftp_client::entry>> ftp_client::async_mlst(const string& path, cance
 }
 
 task<result<vector<char>>> ftp_client::async_download(const string& remote_path, cancellation_slot slot) {
-    co_return co_await async_download_impl(remote_path, 0, slot);
+    return async_download_impl(remote_path, 0, move(slot));
 }
 
 task<result<vector<char>>> ftp_client::async_download_resume(const string& remote_path, const uint64_t offset,
                                                              cancellation_slot slot) {
-    co_return co_await async_download_impl(remote_path, offset, slot);
+    return async_download_impl(remote_path, offset, move(slot));
 }
 
 task<result<void>> ftp_client::async_upload(const string& remote_path, const char* data, const size_t len,
                                             cancellation_slot slot) {
-    co_return co_await async_upload_impl(remote_path, data, len, 0, false, slot);
+    return async_upload_impl(remote_path, data, len, 0, false, move(slot));
 }
 
 task<result<void>> ftp_client::async_upload_resume(const string& remote_path, const char* data, const size_t len,
                                                    const uint64_t offset, cancellation_slot slot) {
-    co_return co_await async_upload_impl(remote_path, data, len, offset, false, slot);
+    return async_upload_impl(remote_path, data, len, offset, false, move(slot));
 }
 
 task<result<void>> ftp_client::async_append(const string& remote_path, const char* data, const size_t len,
                                             cancellation_slot slot) {
-    co_return co_await async_upload_impl(remote_path, data, len, 0, true, slot);
+    return async_upload_impl(remote_path, data, len, 0, true, move(slot));
 }
 
 #endif

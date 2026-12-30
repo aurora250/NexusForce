@@ -66,8 +66,8 @@ namespace {
         decimal_t get_decimal(size_type) const override { return static_cast<decimal_t>(f64_); }
         vector<char> get_blob(size_type) const override { return {}; }
         uint64_t get_bit(size_type) const override { return 0; }
-        date get_date(size_type) const override { return {}; }
-        neforce::time get_time(size_type) const override { return {}; }
+        dates get_date(size_type) const override { return {}; }
+        neforce::times get_time(size_type) const override { return {}; }
         datetime get_datetime(size_type) const override { return {}; }
         timestamp get_timestamp(size_type) const override { return {}; }
     };

@@ -1,4 +1,5 @@
 #include <NeForce/core/locale/locale.hpp>
+#include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/time/datetime.hpp>
 #ifdef NEFORCE_SUPPORT_ICU
 #    include <unicode/uloc.h>
@@ -29,7 +30,7 @@ namespace {
     ::UDate datetime_to_udate(const datetime& dt) {
         const datetime utc_dt = dt.has_timezone() ? dt.to_UTC() : dt;
         const timestamp ts(utc_dt);
-        return static_cast<UDate>(ts.value()) * 1000.0;
+        return static_cast<::UDate>(ts.to_int64()) * 1000.0;
     }
 
     ::UDateFormatStyle to_udate_style(const locale::date_style ds) {
@@ -157,9 +158,96 @@ namespace {
         return static_cast<void*>(fmt);
     }
 
-    const ::UChar* formatter_timezone(const datetime& dt) {
-        static const ::UChar utc_id[] = {0x45, 0x74, 0x63, 0x2F, 0x55, 0x54, 0x43, 0};
-        return dt.has_timezone() ? nullptr : utc_id;
+    // Formats the wall-clock fields the same way the built-in backend does:
+    // naive datetimes are rendered as UTC and datetimes carrying an offset use that offset through the custom
+    // "GMT+HH:MM" time zone identifier ICU accepts.
+    vector<::UChar> formatter_timezone(const datetime& dt) {
+        string id = "GMT";
+        if (!dt.has_timezone()) {
+            id = "Etc/UTC";
+        } else {
+            const auto offset = dt.offset_second();
+            const auto total_minutes = time_cast<minutes>(offset);
+            int64_t hours = total_minutes.count() / 60;
+            int64_t minutes = total_minutes.count() % 60;
+            if (hours < 0) {
+                hours = -hours;
+            }
+            if (minutes < 0) {
+                minutes = -minutes;
+            }
+            id += (offset < seconds::zero()) ? "-" : "+";
+            if (hours < 10) {
+                id += "0";
+            }
+            id += to_string(hours);
+            id += ":";
+            if (minutes < 10) {
+                id += "0";
+            }
+            id += to_string(minutes);
+        }
+        vector<::UChar> result;
+        result.reserve(id.size() + 1);
+        for (const char value: id) {
+            result.push_back(static_cast<::UChar>(static_cast<unsigned char>(value)));
+        }
+        result.push_back(0);
+        return result;
+    }
+
+    struct currency_affix {
+        string prefix;
+        string suffix;
+    };
+
+    NEFORCE_NODISCARD bool has_space_token(const string& text) noexcept {
+        for (size_t index = 0; index < text.size(); ++index) {
+            const char value = text[index];
+            if (value == ' ') {
+                return true;
+            }
+            if (value == '\xC2' && index + 1 < text.size() && text[index + 1] == '\xA0') {
+                return true;
+            }
+            if (value == '\xE2' && index + 2 < text.size() && text[index + 1] == '\x80' && text[index + 2] == '\xAF') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    NEFORCE_NODISCARD currency_affix query_currency_affix(::UNumberFormat* fmt, const bool negative) {
+        ::UErrorCode status = ::U_ZERO_ERROR;
+        ::UChar prefix[64] = {};
+        ::unum_getTextAttribute(fmt, negative ? ::UNUM_NEGATIVE_PREFIX : ::UNUM_POSITIVE_PREFIX, prefix, 64, &status);
+        status = ::U_ZERO_ERROR;
+        ::UChar suffix[64] = {};
+        ::unum_getTextAttribute(fmt, negative ? ::UNUM_NEGATIVE_SUFFIX : ::UNUM_POSITIVE_SUFFIX, suffix, 64, &status);
+        currency_affix result;
+        result.prefix = icu_to_string(prefix, -1);
+        result.suffix = icu_to_string(suffix, -1);
+        return result;
+    }
+
+    // The affix carrying the currency symbol tells whether the symbol precedes the amount,
+    // and the space inside that affix tells whether a space separates the two
+    // (the localeconv p_cs_precedes / p_sep_by_space pair).
+    NEFORCE_NODISCARD bool currency_symbol_precedes(const currency_affix& affix, const string& symbol) {
+        if (symbol.empty()) {
+            return true;
+        }
+        if (affix.prefix.find(symbol) != string::npos) {
+            return true;
+        }
+        if (affix.suffix.find(symbol) != string::npos) {
+            return false;
+        }
+        return true;
+    }
+
+    NEFORCE_NODISCARD int32_t currency_sep_by_space(const currency_affix& affix, const bool precedes) {
+        return has_space_token(precedes ? affix.prefix : affix.suffix) ? 1 : 0;
     }
 
     void* open_date_pattern_formatter(const char* locale_id, const datetime& dt, const char* pattern) {
@@ -174,8 +262,10 @@ namespace {
             return nullptr;
         }
 
-        ::UDateFormat* fmt = ::udat_open(::UDAT_IGNORE, ::UDAT_IGNORE, locale_id, formatter_timezone(dt), -1,
-                                         upattern.data(), actual_len, &status);
+        const vector<::UChar> timezone = formatter_timezone(dt);
+        ::UDateFormat* fmt =
+                ::udat_open(::UDAT_IGNORE, ::UDAT_IGNORE, locale_id, timezone.data(),
+                            static_cast<int32_t>(timezone.size()) - 1, upattern.data(), actual_len, &status);
         if (::U_FAILURE(status) != 0) {
             return nullptr;
         }
@@ -322,7 +412,19 @@ locale& locale::operator=(locale&& other) noexcept {
 
 locale locale::classic() { return locale("en-US-POSIX"); }
 
-locale locale::system() { return locale(icu_to_string(::uloc_getDefault())); }
+locale locale::system() {
+    for (const string_view variable: {"LC_ALL", "LC_CTYPE", "LANG"}) {
+        const string value = environment::get(variable);
+        if (!value.empty() && value != "C" && value != "POSIX") {
+            return locale(value);
+        }
+    }
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+    return locale(icu_to_string(::uloc_getDefault()));
+#    else
+    return locale("en-US-POSIX");
+#    endif
+}
 
 locale locale::from_name(const string& name) { return locale(name); }
 
@@ -608,12 +710,15 @@ u32string locale::to_ucs4(const string& mb) const {
 }
 
 string locale::format_number(const int64_t value) const {
-    const auto* fmt = static_cast<::UNumberFormat*>(num_fmt_);
+    auto* fmt = static_cast<::UNumberFormat*>(num_fmt_);
     if (fmt == nullptr) {
         return to_string(value);
     }
 
     ::UErrorCode status = ::U_ZERO_ERROR;
+    // The shared formatter keeps the fraction digits of the last double formatting call.
+    ::unum_setAttribute(fmt, ::UNUM_MIN_FRACTION_DIGITS, 0);
+    ::unum_setAttribute(fmt, ::UNUM_MAX_FRACTION_DIGITS, 0);
     const int32_t needed = ::unum_formatInt64(fmt, value, nullptr, 0, nullptr, &status);
     if (status == ::U_BUFFER_OVERFLOW_ERROR && needed > 0) {
         string result(static_cast<size_t>(needed) + 1, '\0');
@@ -682,8 +787,9 @@ string locale::format_currency(const double value, const string& iso_4217_code) 
 string locale::format_datetime(const datetime& dt, const date_style ds, const time_style ts) const {
     const ::UDate udate = datetime_to_udate(dt);
     ::UErrorCode status = ::U_ZERO_ERROR;
-    ::UDateFormat* fmt = ::udat_open(to_utime_style(ts), to_udate_style(ds), name_.data(), formatter_timezone(dt), -1,
-                                     nullptr, 0, &status);
+    const vector<::UChar> timezone = formatter_timezone(dt);
+    ::UDateFormat* fmt = ::udat_open(to_utime_style(ts), to_udate_style(ds), name_.data(), timezone.data(),
+                                     static_cast<int32_t>(timezone.size()) - 1, nullptr, 0, &status);
     if (::U_FAILURE(status) != 0) {
         return dt.to_string();
     }
@@ -828,6 +934,13 @@ locale::monetary_info locale::monetary() const {
     info.mon_grouping = (monetary_grouping > 0) ? to_string(static_cast<int64_t>(monetary_grouping)) : "";
 
     info.frac_digits = ::unum_getAttribute(fmt, ::UNUM_MIN_FRACTION_DIGITS);
+
+    const currency_affix positive = query_currency_affix(fmt, false);
+    const currency_affix negative = query_currency_affix(fmt, true);
+    info.p_cs_precedes = currency_symbol_precedes(positive, info.currency_symbol);
+    info.n_cs_precedes = currency_symbol_precedes(negative, info.currency_symbol);
+    info.p_sep_by_space = currency_sep_by_space(positive, info.p_cs_precedes);
+    info.n_sep_by_space = currency_sep_by_space(negative, info.n_cs_precedes);
 
     ::unum_close(fmt);
     return info;

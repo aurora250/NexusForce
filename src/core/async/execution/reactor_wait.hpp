@@ -5,6 +5,7 @@
 #include <NeForce/core/async/execution/reactor.hpp>
 #include <NeForce/core/atomic/atomic.hpp>
 #include <NeForce/core/memory/shared_ptr.hpp>
+#ifdef NEFORCE_STANDARD_20
 NEFORCE_BEGIN_NAMESPACE__
 NEFORCE_BEGIN_INNER__
 
@@ -154,4 +155,5 @@ struct reactor_wait_awaiter {
 
 NEFORCE_END_INNER__
 NEFORCE_END_NAMESPACE__
+#endif
 #endif // NEFORCE_CORE_ASYNC_EXECUTION_REACTOR_WAIT_SRC__

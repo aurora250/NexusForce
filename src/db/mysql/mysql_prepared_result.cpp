@@ -301,7 +301,7 @@ uint64_t mysql_prepared_result::get_bit(const size_type n) const {
     return value;
 }
 
-date mysql_prepared_result::get_date(const size_type n) const {
+dates mysql_prepared_result::get_date(const size_type n) const {
     NEFORCE_DEBUG_VERIFY(has_current_row_, "No current row to fetch data from")
     NEFORCE_DEBUG_VERIFY(n < column_count_, "Column index out of range")
     if (column_types_->at(n) != mysql_column_type::date) {
@@ -313,11 +313,10 @@ date mysql_prepared_result::get_date(const size_type n) const {
     }
 
     const auto* mt = reinterpret_cast<const ::MYSQL_TIME*>((*buffers_)[n].data());
-    using date_type = date::date_type;
-    return date(static_cast<date_type>(mt->year), static_cast<date_type>(mt->month), static_cast<date_type>(mt->day));
+    return dates(mt->year, mt->month, mt->day);
 }
 
-time mysql_prepared_result::get_time(const size_type n) const {
+times mysql_prepared_result::get_time(const size_type n) const {
     NEFORCE_DEBUG_VERIFY(has_current_row_, "No current row to fetch data from")
     NEFORCE_DEBUG_VERIFY(n < column_count_, "Column index out of range")
     if (column_types_->at(n) != mysql_column_type::time) {
@@ -325,13 +324,11 @@ time mysql_prepared_result::get_time(const size_type n) const {
     }
 
     if ((*is_null_)[n]) {
-        return time{};
+        return times{};
     }
 
     const auto* mt = reinterpret_cast<const ::MYSQL_TIME*>((*buffers_)[n].data());
-    using time_type = time::time_type;
-    return time(static_cast<time_type>(mt->hour), static_cast<time_type>(mt->minute),
-                static_cast<time_type>(mt->second));
+    return times(mt->hour, mt->minute, mt->second);
 }
 
 datetime mysql_prepared_result::get_datetime(const size_type n) const {
@@ -346,12 +343,7 @@ datetime mysql_prepared_result::get_datetime(const size_type n) const {
     }
 
     const auto* mt = reinterpret_cast<const ::MYSQL_TIME*>((*buffers_)[n].data());
-    using date_type = date::date_type;
-    using time_type = time::time_type;
-    return datetime(
-            date(static_cast<date_type>(mt->year), static_cast<date_type>(mt->month), static_cast<date_type>(mt->day)),
-            time(static_cast<time_type>(mt->hour), static_cast<time_type>(mt->minute),
-                 static_cast<time_type>(mt->second)));
+    return datetime(mt->year, mt->month, mt->day, mt->hour, mt->minute, mt->second);
 }
 
 timestamp mysql_prepared_result::get_timestamp(const size_type n) const {
@@ -366,12 +358,7 @@ timestamp mysql_prepared_result::get_timestamp(const size_type n) const {
     }
 
     const auto* mt = reinterpret_cast<const ::MYSQL_TIME*>((*buffers_)[n].data());
-    using date_type = date::date_type;
-    using time_type = time::time_type;
-    return timestamp(datetime(
-            date(static_cast<date_type>(mt->year), static_cast<date_type>(mt->month), static_cast<date_type>(mt->day)),
-            time(static_cast<time_type>(mt->hour), static_cast<time_type>(mt->minute),
-                 static_cast<time_type>(mt->second))));
+    return timestamp(datetime(mt->year, mt->month, mt->day, mt->hour, mt->minute, mt->second));
 }
 
 column_meta mysql_prepared_result::column_metadata(const size_type n) const {

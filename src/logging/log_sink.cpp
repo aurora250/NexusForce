@@ -63,29 +63,29 @@ namespace {
 
     void append_datetime(string& out, const datetime& dt) {
         char buffer[19];
-        const auto year = static_cast<uint32_t>(dt.year());
+        const auto year = static_cast<uint32_t>(dt.year().count());
         buffer[0] = static_cast<char>('0' + (year / 1000) % 10);
         buffer[1] = static_cast<char>('0' + (year / 100) % 10);
         buffer[2] = static_cast<char>('0' + (year / 10) % 10);
         buffer[3] = static_cast<char>('0' + year % 10);
         buffer[4] = '-';
-        const auto month = static_cast<uint32_t>(dt.month());
+        const auto month = static_cast<uint32_t>(dt.month().count());
         buffer[5] = static_cast<char>('0' + (month / 10) % 10);
         buffer[6] = static_cast<char>('0' + month % 10);
         buffer[7] = '-';
-        const auto day = static_cast<uint32_t>(dt.day());
+        const auto day = static_cast<uint32_t>(dt.day().count());
         buffer[8] = static_cast<char>('0' + (day / 10) % 10);
         buffer[9] = static_cast<char>('0' + day % 10);
         buffer[10] = ' ';
-        const auto hours = static_cast<uint32_t>(dt.hours());
+        const auto hours = static_cast<uint32_t>(dt.hour().count());
         buffer[11] = static_cast<char>('0' + (hours / 10) % 10);
         buffer[12] = static_cast<char>('0' + hours % 10);
         buffer[13] = ':';
-        const auto minutes = static_cast<uint32_t>(dt.minutes());
+        const auto minutes = static_cast<uint32_t>(dt.minute().count());
         buffer[14] = static_cast<char>('0' + (minutes / 10) % 10);
         buffer[15] = static_cast<char>('0' + minutes % 10);
         buffer[16] = ':';
-        const auto seconds = static_cast<uint32_t>(dt.seconds());
+        const auto seconds = static_cast<uint32_t>(dt.second().count());
         buffer[17] = static_cast<char>('0' + (seconds / 10) % 10);
         buffer[18] = static_cast<char>('0' + seconds % 10);
         out.append(buffer, 19);

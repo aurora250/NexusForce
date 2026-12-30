@@ -36,12 +36,8 @@ namespace {
     byte_vector hkdf_extract(const const_byte_view salt, const const_byte_view ikm) {
         constexpr size_t digest_size = hmac_traits<Hash>::digest_size;
         if (salt.empty()) {
-            byte_vector zero_salt;
-            zero_salt.reserve(digest_size);
-            for (size_t i = 0; i < digest_size; ++i) {
-                zero_salt.push_back(0);
-            }
-            return hmac_hash<Hash>(zero_salt.view(), ikm);
+            byte_t zero_salt[64] = {};
+            return hmac_hash<Hash>(const_byte_view{zero_salt, digest_size}, ikm);
         }
         return hmac_hash<Hash>(salt, ikm);
     }
@@ -62,15 +58,15 @@ namespace {
         uint32_t counter = 1;
 
         while (result.size() < length) {
-            byte_vector input;
-            input.reserve(previous.size() + info.size() + 1);
-            for (const byte_t byte: previous) {
-                input.push_back(byte);
+            byte_vector input(previous.size() + info.size() + 1);
+            size_t offset = 0;
+            for (size_t i = 0; i < previous.size(); ++i) {
+                input[offset++] = previous[i];
             }
             for (size_t i = 0; i < info.size(); ++i) {
-                input.push_back(info[i]);
+                input[offset++] = info[i];
             }
-            input.push_back(static_cast<byte_t>(counter));
+            input[offset] = static_cast<byte_t>(counter);
 
             previous = hmac_hash<Hash>(prk, input.view());
             for (const byte_t byte: previous) {

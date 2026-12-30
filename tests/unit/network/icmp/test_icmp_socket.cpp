@@ -1,10 +1,20 @@
 #include <NeForce/network/icmp/icmp_socket.hpp>
 #include <helper/network_helpers.hpp>
 #include <helper/async.hpp>
+#include <helper/icmp_helpers.hpp>
 #include <helper/utils.hpp>
 #include <gtest/gtest.h>
+#ifdef NEFORCE_PLATFORM_POSIX
+#    include <sys/select.h>
+#    include <unistd.h>
+#endif
 using namespace neforce;
 using namespace neforce::icmp;
+using neforce::test::ipv4_packet;
+#ifdef NEFORCE_PLATFORM_POSIX
+using neforce::test::icmp_udp_channel;
+using neforce::test::make_echo_reply_packet;
+#endif
 
 class IcmpSocketTest : public ::testing::Test {
 protected:
@@ -330,4 +340,159 @@ TEST_F(IcmpSocketTest, AsyncValidationWithoutRawSocket) {
     const auto route = ::test::run(ioc, sock.async_traceroute(dest, options));
     ASSERT_FALSE(route);
     EXPECT_TRUE(route.error());
+}
+
+TEST_F(IcmpSocketTest, InjectedDatagramSendAndReceive) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    icmp_udp_channel channel;
+    icmp_socket socket = channel.make_socket();
+    const auto target = channel.target();
+    const auto message = icmp_message::make_echo_request(7, 8);
+    EXPECT_NO_THROW(socket.send(message, target));
+    EXPECT_NO_THROW(socket.send(message, target, 32, 0x10));
+    EXPECT_THROW(socket.send(message, ip_address{}), value_exception);
+    EXPECT_THROW(socket.send(message, target, 0, 0), value_exception);
+    byte_vector bad_raw(8, byte_t{0});
+    const auto invalid_message = icmp_message::parse(memory_view<const byte_t>(bad_raw.data(), bad_raw.size()));
+    EXPECT_THROW(socket.send(invalid_message, target), value_exception);
+    const auto port_zero = ip_address::loopback(ports::undef, ip_family::inet4);
+    EXPECT_THROW(socket.send(message, port_zero), socket_exception);
+
+    const auto reply = icmp_message::make_echo_reply(7, 8);
+    channel.send_packet(ipv4_packet(reply));
+    const auto packet = socket.receive(target, 7, 8, milliseconds(100));
+    ASSERT_TRUE(packet.has_value());
+    EXPECT_EQ(packet->message.type(), icmp_type::echo_reply);
+
+    channel.send_packet(ipv4_packet(icmp_message::make_echo_reply(7, 9)));
+    channel.send_packet(ipv4_packet(reply));
+    EXPECT_TRUE(socket.receive(target, 7, 8, milliseconds(100)).has_value());
+
+    channel.send_packet(byte_vector(8, byte_t{0}));
+    channel.send_packet(ipv4_packet(reply));
+    EXPECT_TRUE(socket.receive(target, 7, 8, milliseconds(100)).has_value());
+
+    EXPECT_FALSE(socket.receive(target, 7, 8, milliseconds(10)).has_value());
+    EXPECT_FALSE(socket.receive(target, 7, 8, milliseconds(0)).has_value());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(IcmpSocketTest, InjectedTracerouteValidationAndPayload) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    icmp_udp_channel channel;
+    icmp_socket socket = channel.make_socket();
+    const auto target = channel.target();
+    auto ipv6 = ip_address::parse("::1", ports::undef);
+    ASSERT_TRUE(ipv6.has_value());
+
+    traceroute_options options;
+    options.max_hops = 1;
+    options.probes_per_hop = 1;
+    options.probe_timeout = milliseconds(10);
+    options.interval = milliseconds(0);
+    EXPECT_THROW(socket.traceroute(ip_address{}, options), value_exception);
+    EXPECT_THROW(socket.traceroute(*ipv6, options), value_exception);
+    options.max_hops = 0;
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.max_hops = 256;
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.max_hops = 1;
+    options.probes_per_hop = 0;
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.probes_per_hop = 257;
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.probes_per_hop = 1;
+    options.probe_timeout = milliseconds(0);
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.probe_timeout = milliseconds(10);
+    options.interval = milliseconds(-1);
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.interval = milliseconds(0);
+    options.payload_size = 65508;
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+    options.payload_size = 0;
+    options.payload = byte_vector(65508, byte_t{0});
+    EXPECT_THROW(socket.traceroute(target, options), value_exception);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(IcmpSocketTest, InjectedSocketDescriptorBoundaries) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    const auto target = ip_address::loopback(ports::undef, ip_family::inet4);
+    icmp_socket oversized(static_cast<native_socket_type>(FD_SETSIZE));
+    EXPECT_THROW(ignore = oversized.receive(target, 1, 2, milliseconds(10)), value_exception);
+    oversized.release();
+    icmp_socket negative(static_cast<native_socket_type>(-2));
+    EXPECT_THROW(ignore = negative.receive(target, 1, 2, milliseconds(10)), value_exception);
+    negative.release();
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(IcmpSocketTest, InjectedClosedDescriptorErrors) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    icmp_udp_channel channel;
+    icmp_socket socket = channel.make_socket();
+    const auto target = channel.target();
+    const auto fd = socket.native_handle();
+    ::close(fd);
+    EXPECT_THROW(socket.send(icmp_message::make_echo_request(1, 2), target), socket_exception);
+    EXPECT_THROW(ignore = socket.receive(target, 1, 2, milliseconds(10)), socket_exception);
+    socket.release();
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(IcmpSocketTest, InjectedSourceBindAndLegacyTraceroute) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    icmp_udp_channel channel;
+    icmp_socket socket = neforce::test::make_unbound_icmp_socket();
+    const auto source = ip_address::loopback(ports::undef, ip_family::inet4);
+    EXPECT_NO_THROW(socket.bind_source(source));
+    EXPECT_NO_THROW(socket.bind_source(source));
+    ping_options ping_config;
+    ping_config.source = source;
+    ping_config.timeout = milliseconds(10);
+    const auto result = socket.ping(channel.target(), ping_config);
+    EXPECT_EQ(result.status, icmp_status::timeout);
+    traceroute_options trace_config;
+    trace_config.source = source;
+    trace_config.max_hops = 1;
+    trace_config.probes_per_hop = 1;
+    trace_config.probe_timeout = milliseconds(10);
+    trace_config.interval = milliseconds(0);
+    const auto hops = socket.traceroute(channel.target(), trace_config);
+    ASSERT_EQ(hops.size(), 1U);
+
+    icmp_udp_channel legacy_channel;
+    icmp_socket legacy_socket = legacy_channel.make_socket();
+    legacy_channel.start([&legacy_channel](const icmp_message& request) {
+        legacy_channel.send_packet(make_echo_reply_packet(request));
+    });
+    const auto legacy_hops = legacy_socket.traceroute(legacy_channel.target(), 1, milliseconds(100), 1);
+    ASSERT_EQ(legacy_hops.size(), 1U);
+    EXPECT_TRUE(legacy_hops[0].reached);
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
+}
+
+TEST_F(IcmpSocketTest, OpenWithSourceAddress) {
+#ifdef NEFORCE_PLATFORM_POSIX
+    if (!has_root()) {
+        GTEST_SKIP() << "Root privileges required for raw ICMP socket";
+    }
+    icmp_socket socket;
+    socket.bind_source(ip_address::loopback(ports::undef, ip_family::inet4));
+    EXPECT_NO_THROW(socket.open());
+    EXPECT_TRUE(socket.is_open());
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }

@@ -85,18 +85,18 @@ private:
     void upload_impl(const string& remote_path, const char* data, size_t len, uint64_t offset, bool append);
 
 #ifdef NEFORCE_STANDARD_20
-    task<result<ftp_response>> async_send_command_once(const string& cmd, cancellation_slot slot);
-    task<result<ftp_response>> async_send_command(const string& cmd, cancellation_slot slot);
-    task<result<void>> async_expect_code(int expected, const string& cmd, cancellation_slot slot);
+    task<result<ftp_response>> async_send_command_once(string cmd, cancellation_slot slot);
+    task<result<ftp_response>> async_send_command(string cmd, cancellation_slot slot);
+    task<result<void>> async_expect_code(int expected, string cmd, cancellation_slot slot);
     task<result<void>> async_do_ctrl_tls_handshake(const ssl_context& ctx, cancellation_slot slot);
     task<result<void>> async_do_post_connect(cancellation_slot slot);
     task<result<data_setup>> async_prepare_data_setup(cancellation_slot slot);
-    task<result<ftp_data_channel>> async_begin_transfer(const string& command, cancellation_slot slot);
+    task<result<ftp_data_channel>> async_begin_transfer(string command, cancellation_slot slot);
     task<result<void>> async_start_data_tls(ftp_data_channel& channel, cancellation_slot slot);
     task<result<void>> async_finish_transfer(cancellation_slot slot);
-    task<result<vector<char>>> async_download_impl(const string& remote_path, uint64_t offset, cancellation_slot slot);
-    task<result<void>> async_upload_impl(const string& remote_path, const char* data, size_t len, uint64_t offset,
-                                         bool append, cancellation_slot slot);
+    task<result<vector<char>>> async_download_impl(string remote_path, uint64_t offset, cancellation_slot slot);
+    task<result<void>> async_upload_impl(string remote_path, const char* data, size_t len, uint64_t offset, bool append,
+                                         cancellation_slot slot);
 #endif
 
     NEFORCE_NODISCARD bool is_ascii() const noexcept;

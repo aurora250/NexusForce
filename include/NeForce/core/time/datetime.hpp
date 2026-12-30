@@ -14,6 +14,7 @@
  * - 多种格式的解析和格式化
  */
 
+#include "NeForce/core/time/duration.hpp"
 #include "NeForce/core/utility/packages.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -82,34 +83,31 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
- * @class date
+ * @class dates
  * @brief 日期类
  *
  * 表示公历日期，支持日期间隔计算、儒略日转换、日期验证等功能。
  * 年份范围：1900-9999
  */
-class NEFORCE_API date : public iobject<date>, public icommon<date> {
-public:
-    using date_type = int32_t; ///< 日期分量类型
-
+class NEFORCE_API dates : public iobject<dates>, public icommon<dates> {
 private:
-    date_type year_ = 1970; ///< 年份
-    date_type month_ = 1;   ///< 月份（1-12）
-    date_type day_ = 1;     ///< 日期（1-31）
+    years year_{1970}; ///< 年份
+    months month_{1};  ///< 月份
+    days day_{1};      ///< 日期
 
 public:
     /**
      * @brief 每月天数表（非闰年）
      */
-    static constexpr int32_t month_days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    static constexpr days month_days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 public:
     /**
      * @brief 默认构造函数，创建1970-01-01
      */
-    constexpr date() noexcept = default;
+    constexpr dates() noexcept = default;
 
-    NEFORCE_CONSTEXPR20 ~date() = default;
+    NEFORCE_CONSTEXPR20 ~dates() = default;
 
     /**
      * @brief 构造函数
@@ -119,7 +117,7 @@ public:
      *
      * 如果日期无效，将保持默认值1970-01-01。
      */
-    constexpr explicit date(date_type year, const date_type month, const date_type day) noexcept {
+    constexpr explicit dates(years year, const months month, const days day) noexcept {
         if (is_valid(year, month, day)) {
             year_ = year;
             month_ = month;
@@ -127,28 +125,28 @@ public:
         }
     }
 
-    constexpr date(const date&) noexcept = default;
-    constexpr date& operator=(const date&) noexcept = default;
-    constexpr date(date&&) noexcept = default;
-    constexpr date& operator=(date&&) noexcept = default;
+    constexpr dates(const dates&) noexcept = default;
+    constexpr dates& operator=(const dates&) noexcept = default;
+    constexpr dates(dates&&) noexcept = default;
+    constexpr dates& operator=(dates&&) noexcept = default;
 
     /**
      * @brief 获取年份
      * @return 年份
      */
-    NEFORCE_NODISCARD constexpr date_type year() const noexcept { return year_; }
+    NEFORCE_NODISCARD constexpr years year() const noexcept { return year_; }
 
     /**
      * @brief 获取月份
      * @return 月份
      */
-    NEFORCE_NODISCARD constexpr date_type month() const noexcept { return month_; }
+    NEFORCE_NODISCARD constexpr months month() const noexcept { return month_; }
 
     /**
      * @brief 获取日期
      * @return 日期
      */
-    NEFORCE_NODISCARD constexpr date_type day() const noexcept { return day_; }
+    NEFORCE_NODISCARD constexpr days day() const noexcept { return day_; }
 
     /**
      * @brief 检查日期是否有效
@@ -157,50 +155,50 @@ public:
      * @param day 日期
      * @return 是否有效
      */
-    static constexpr bool is_valid(date_type year, date_type month, date_type day) noexcept {
-        if (year < 1900 || year > 9999) {
+    static constexpr bool is_valid(years year, months month, days day) noexcept {
+        if (year.count() < 1900 || year.count() > 9999) {
             return false;
         }
-        if (month < 1 || month > 12) {
+        if (month.count() < 1 || month.count() > 12) {
             return false;
         }
-        return day > 0 && day <= days_of_month(year, month);
+        return day.count() > 0 && day <= days_of_month(year, month);
     }
 
     /**
      * @brief 检查日期是否有效
      * @return 是否有效
      */
-    NEFORCE_NODISCARD constexpr bool is_valid() const noexcept { return is_valid(year_, month_, day_); }
+    NEFORCE_NODISCARD constexpr bool is_valid() const noexcept { return is_valid(year(), month(), day()); }
 
     /**
-     * @brief 获取纪元起始日期（1970-01-01）
-     * @return 纪元起始日期
+     * @brief 获取纪元起始日期
+     * @return 纪元起始日期 1970-01-01
      */
-    static constexpr date epoch() noexcept { return date{}; }
+    static constexpr dates epoch() noexcept { return dates{}; }
 
     /**
      * @brief 检查是否为闰年
      * @param year 年份
      * @return 是否为闰年
      */
-    static constexpr bool is_leap_year(const date_type year) noexcept {
-        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    static constexpr bool is_leap_year(const years year) noexcept {
+        return (year % 4 == years::zero() && year % 100 != years::zero()) || (year % 400 == years::zero());
     }
 
     /**
      * @brief 获取星期几
      * @return 0=周日，1=周一，...，6=周六
      */
-    NEFORCE_NODISCARD constexpr date_type days_of_week() const noexcept {
-        date_type y = year_;
-        date_type m = month_;
-        const date_type d = day_;
+    NEFORCE_NODISCARD constexpr days days_of_week() const noexcept {
+        int64_t y = year().count();
+        int64_t m = month().count();
+        const int64_t d = day().count();
         if (m < 3) {
-            y--;
+            --y;
             m += 12;
         }
-        return (d + 2 * m + 3 * (m + 1) / 5 + y + y / 4 - y / 100 + y / 400 + 1) % 7;
+        return days((d + 2 * m + 3 * (m + 1) / 5 + y + y / 4 - y / 100 + y / 400 + 1) % 7);
     }
 
     /**
@@ -209,9 +207,9 @@ public:
      * @param month 月份
      * @return 天数
      */
-    static constexpr date_type days_of_month(const date_type year, const date_type month) noexcept {
-        date_type day = month_days[month - 1];
-        if (month == 2 && is_leap_year(year)) {
+    static constexpr days days_of_month(const years year, const months month) noexcept {
+        days day = month_days[month.count() - 1];
+        if (month.count() == 2 && is_leap_year(year)) {
             day += 1;
         }
         return day;
@@ -221,23 +219,27 @@ public:
      * @brief 获取一年中的第几天
      * @return 天数（1-366）
      */
-    NEFORCE_NODISCARD constexpr date_type days_of_year() const noexcept {
-        date_type days = 0;
-        for (date_type i = 1; i < month_; ++i) {
-            days += days_of_month(year_, i);
+    NEFORCE_NODISCARD constexpr days days_of_year() const noexcept {
+        const years y = year();
+        const months m = month();
+        days days = 0;
+        for (months i = 1; i < m; ++i) {
+            days += days_of_month(y, i);
         }
-        return days + day_;
+        return days + day();
     }
 
     /**
      * @brief 转换为儒略日
      * @return 儒略日数
      */
-    NEFORCE_NODISCARD constexpr int64_t to_julian_day() const noexcept {
-        const date_type a = (14 - month_) / 12;
-        const date_type year = year_ + 4800 - a;
-        const date_type month = month_ + 12 * a - 3;
-        return day_ + (153 * month + 2) / 5 + 365 * year + year / 4 - year / 100 + year / 400 - 32045;
+    NEFORCE_NODISCARD constexpr days to_julian_day() const noexcept {
+        const int64_t y = year().count();
+        const int64_t m = month().count();
+        const int64_t a = (14 - m) / 12;
+        const int64_t year = y + 4800 - a;
+        const int64_t month = m + 12 * a - 3;
+        return day() + days((153 * month + 2) / 5 + 365 * year + year / 4 - year / 100 + year / 400 - 32045);
     }
 
     /**
@@ -245,41 +247,40 @@ public:
      * @param julian_day 儒略日数
      * @return 对应的日期
      */
-    static constexpr date from_julian_day(const int64_t julian_day) noexcept {
-        const int64_t a = julian_day + 32044;
+    static constexpr dates from_julian_day(const days julian_day) noexcept {
+        const int64_t a = julian_day.count() + 32044;
         const int64_t b = (4 * a + 3) / 146097;
         const int64_t c = a - (146097 * b) / 4;
         const int64_t d = (4 * c + 3) / 1461;
         const int64_t e = c - (1461 * d) / 4;
         const int64_t m = (5 * e + 2) / 153;
 
-        const auto day = static_cast<date_type>(e - (153 * m + 2) / 5 + 1);
-        const auto month = static_cast<date_type>(m + 3 - 12 * (m / 10));
-        const auto year = static_cast<date_type>(100 * b + d - 4800 + (m / 10));
-
-        return date(year, month, day);
+        const days day(e - (153 * m + 2) / 5 + 1);
+        const months month(m + 3 - 12 * (m / 10));
+        const years year(100 * b + d - 4800 + (m / 10));
+        return dates(year, month, day);
     }
 
     /**
      * @brief 重置为纪元起始日期
      */
     constexpr void clear() noexcept {
-        year_ = 1970;
-        month_ = 1;
-        day_ = 1;
+        year_ = years(1970);
+        month_ = months(1);
+        day_ = days(1);
     }
 
     /**
      * @brief 相等比较
      */
-    NEFORCE_NODISCARD constexpr bool equal_to(const date& rhs) const noexcept {
+    NEFORCE_NODISCARD constexpr bool equal_to(const dates& rhs) const noexcept {
         return year_ == rhs.year_ && month_ == rhs.month_ && day_ == rhs.day_;
     }
 
     /**
      * @brief 小于比较
      */
-    NEFORCE_NODISCARD constexpr bool less_than(const date& rhs) const noexcept {
+    NEFORCE_NODISCARD constexpr bool less_than(const dates& rhs) const noexcept {
         if (year_ < rhs.year_) {
             return true;
         }
@@ -297,24 +298,24 @@ public:
      * @param day 要加的天数
      * @return 自身引用
      */
-    constexpr date& operator+=(const date_type day) noexcept {
-        if (day == 0) {
+    constexpr dates& operator+=(const days day) noexcept {
+        if (day == days::zero()) {
             return *this;
         }
-        if (day < 0) {
+        if (day < days::zero()) {
             return *this -= -day;
         }
 
-        if (day > 365) {
-            const int64_t jd = to_julian_day() + day;
+        if (day > days{365}) {
+            const days jd = to_julian_day() + day;
             *this = from_julian_day(jd);
             return *this;
         }
 
-        date_type remaining = day;
-        while (remaining > 0) {
-            const date_type days_in_month = days_of_month(year_, month_);
-            const date_type available = days_in_month - day_ + 1;
+        days remaining = day;
+        while (remaining > days::zero()) {
+            const days days_in_month = days_of_month(year(), month());
+            const days available = days_in_month - day_ + days{1};
 
             if (remaining < available) {
                 day_ += remaining;
@@ -322,9 +323,9 @@ public:
             }
 
             remaining -= available;
-            day_ = 1;
-            if (++month_ > 12) {
-                month_ = 1;
+            day_ = days(1);
+            if (++month_ > months(12)) {
+                month_ = months(1);
                 ++year_;
             }
         }
@@ -336,18 +337,18 @@ public:
      * @param day 要减的天数
      * @return 自身引用
      */
-    constexpr date& operator-=(const date_type day) noexcept {
-        if (day < 0) {
+    constexpr dates& operator-=(const days day) noexcept {
+        if (day < days::zero()) {
             return *this += -day;
         }
 
         day_ -= day;
-        while (day_ <= 0) {
-            if (--month_ == 0) {
-                month_ = 12;
-                year_--;
+        while (day_ <= days::zero()) {
+            if (--month_ == months::zero()) {
+                month_ = months(12);
+                --year_;
             }
-            day_ += days_of_month(year_, month_);
+            day_ += days_of_month(year(), month());
         }
         return *this;
     }
@@ -357,8 +358,8 @@ public:
      * @param day 天数
      * @return 新日期
      */
-    constexpr date operator+(const date_type day) const noexcept {
-        date ret(*this);
+    constexpr dates operator+(const days day) const noexcept {
+        dates ret(*this);
         ret += day;
         return ret;
     }
@@ -368,8 +369,8 @@ public:
      * @param day 天数
      * @return 新日期
      */
-    constexpr date operator-(const date_type day) const noexcept {
-        date ret(*this);
+    constexpr dates operator-(const days day) const noexcept {
+        dates ret(*this);
         ret -= day;
         return ret;
     }
@@ -377,7 +378,7 @@ public:
     /**
      * @brief 前置递增（加1天）
      */
-    constexpr date& operator++() {
+    constexpr dates& operator++() {
         *this += 1;
         return *this;
     }
@@ -385,28 +386,25 @@ public:
     /**
      * @brief 后置递增（加1天）
      */
-    constexpr date operator++(int) {
-        const date ret(*this);
+    constexpr dates operator++(int) {
+        const dates ret(*this);
         *this += 1;
         return ret;
     }
 
     /**
-     * @brief 日期差（天数）
+     * @brief 日期差
      * @param other 另一个日期
-     * @return 相差的天数
+     * @return 相差天数
      */
-    constexpr date_type operator-(const date& other) const noexcept {
-        return static_cast<date_type>(to_julian_day() - other.to_julian_day());
-    }
+    constexpr days operator-(const dates& other) const noexcept { return to_julian_day() - other.to_julian_day(); }
 
     /**
      * @brief 计算哈希值
      * @return 哈希值
      */
     NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept {
-        constexpr hash<date_type> hasher;
-        return hasher(day()) ^ hasher(month()) ^ hasher(year());
+        return hash_combine_all(day().count(), month().count(), year().count());
     }
 
     /**
@@ -414,7 +412,7 @@ public:
      * @return 格式为 YYYY-MM-DD 的字符串
      */
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 string to_string() const {
-        return _NEFORCE format("{:04d}-{:02d}-{:02d}", year(), month(), day());
+        return format("{:04d}-{:02d}-{:02d}", year().count(), month().count(), day().count());
     }
 
     /**
@@ -423,21 +421,21 @@ public:
      * @return 解析得到的日期
      * @throws value_exception 格式错误时抛出
      */
-    NEFORCE_NODISCARD constexpr static date parse(const string_view view) {
+    NEFORCE_NODISCARD constexpr static dates parse(const string_view view) {
         if (view.size() != 10 || view[4] != '-' || view[7] != '-') {
             NEFORCE_THROW_EXCEPTION(value_exception("Wrong string formation."));
         }
-        const date_type year = integer32::parse(view.substr(0, 4)).value();
-        const date_type month = integer32::parse(view.substr(5, 2)).value();
-        const date_type day = integer32::parse(view.substr(8, 2)).value();
-        return date(year, month, day);
+        const years year{integer64::parse(view.substr(0, 4)).value()};
+        const months month{integer64::parse(view.substr(5, 2)).value()};
+        const days day{integer64::parse(view.substr(8, 2)).value()};
+        return dates(year, month, day);
     }
 
     /**
      * @brief 交换两个日期
      * @param other 另一个日期
      */
-    constexpr void swap(date& other) noexcept {
+    constexpr void swap(dates& other) noexcept {
         _NEFORCE swap(year_, other.year_);
         _NEFORCE swap(month_, other.month_);
         _NEFORCE swap(day_, other.day_);
@@ -446,30 +444,24 @@ public:
 
 
 /**
- * @class time
+ * @class times
  * @brief 时间类
  *
- * 表示一天中的时间（时、分、秒），支持时间间隔计算。
+ * 表示一天中的时间，支持时间间隔计算。
  */
-class NEFORCE_API time : public iobject<time>, public icommon<time> {
-public:
-    using time_type = int32_t; ///< 时间分量类型
-
+class NEFORCE_API times : public iobject<times>, public icommon<times> {
 private:
-    time_type hours_ = 0;   ///< 小时（0-23）
-    time_type minutes_ = 0; ///< 分钟（0-59）
-    time_type seconds_ = 0; ///< 秒（0-59）
+    hours hour_{hours::zero()};       ///< 小时
+    minutes minute_{minutes::zero()}; ///< 分钟
+    seconds second_{seconds::zero()}; ///< 秒
 
 public:
     /**
      * @brief 默认构造函数，创建00:00:00
      */
-    constexpr time() noexcept = default;
+    constexpr times() noexcept = default;
 
-    /**
-     * @brief 析构函数
-     */
-    NEFORCE_CONSTEXPR20 ~time() = default;
+    NEFORCE_CONSTEXPR20 ~times() = default;
 
     /**
      * @brief 构造函数
@@ -477,36 +469,36 @@ public:
      * @param minute 分钟
      * @param second 秒
      */
-    constexpr explicit time(const time_type hour, const time_type minute, const time_type second) noexcept {
+    constexpr explicit times(const hours hour, const minutes minute, const seconds second) noexcept {
         if (is_valid(hour, minute, second)) {
-            hours_ = hour;
-            minutes_ = minute;
-            seconds_ = second;
+            hour_ = hour;
+            minute_ = minute;
+            second_ = second;
         }
     }
 
-    constexpr time(const time&) noexcept = default;
-    constexpr time& operator=(const time&) noexcept = default;
-    constexpr time(time&&) noexcept = default;
-    constexpr time& operator=(time&&) noexcept = default;
+    constexpr times(const times&) noexcept = default;
+    constexpr times& operator=(const times&) noexcept = default;
+    constexpr times(times&&) noexcept = default;
+    constexpr times& operator=(times&&) noexcept = default;
 
     /**
      * @brief 获取小时
      * @return 小时
      */
-    NEFORCE_NODISCARD constexpr time_type hours() const noexcept { return hours_; }
+    NEFORCE_NODISCARD constexpr hours hour() const noexcept { return hour_; }
 
     /**
      * @brief 获取分钟
      * @return 分钟
      */
-    NEFORCE_NODISCARD constexpr time_type minutes() const noexcept { return minutes_; }
+    NEFORCE_NODISCARD constexpr minutes minute() const noexcept { return minute_; }
 
     /**
      * @brief 获取秒
      * @return 秒
      */
-    NEFORCE_NODISCARD constexpr time_type seconds() const noexcept { return seconds_; }
+    NEFORCE_NODISCARD constexpr seconds second() const noexcept { return second_; }
 
     /**
      * @brief 检查时间是否有效
@@ -515,52 +507,51 @@ public:
      * @param second 秒
      * @return 是否有效
      */
-    static constexpr bool is_valid(time_type hour, time_type minute, time_type second) noexcept {
-        return hour >= 0 && hour < 24 && minute >= 0 && minute < 60 && second >= 0 && second < 60;
+    static constexpr bool is_valid(hours hour, minutes minute, seconds second) noexcept {
+        return hour.count() >= 0 && hour.count() < 24 && minute.count() >= 0 && minute.count() < 60 &&
+               second.count() >= 0 && second.count() < 60;
     }
 
     /**
      * @brief 检查时间是否有效
      * @return 是否有效
      */
-    NEFORCE_NODISCARD constexpr bool is_valid() const noexcept { return is_valid(hours_, minutes_, seconds_); }
+    NEFORCE_NODISCARD constexpr bool is_valid() const noexcept { return is_valid(hour(), minute(), second()); }
 
     /**
      * @brief 重置为00:00:00
      */
     constexpr void clear() noexcept {
-        hours_ = 0;
-        minutes_ = 0;
-        seconds_ = 0;
+        hour_ = hours::zero();
+        minute_ = minutes::zero();
+        second_ = seconds::zero();
     }
 
     /**
      * @brief 转换为总秒数
      * @return 从00:00:00开始的秒数
      */
-    NEFORCE_NODISCARD constexpr time_type to_seconds() const noexcept {
-        return hours_ * 3600 + minutes_ * 60 + seconds_;
-    }
+    NEFORCE_NODISCARD constexpr seconds to_seconds() const noexcept { return hour() + minute() + second(); }
 
     /**
      * @brief 相等比较
      */
-    NEFORCE_NODISCARD constexpr bool equal_to(const time& other) const noexcept {
-        return hours_ == other.hours_ && minutes_ == other.minutes_ && seconds_ == other.seconds_;
+    NEFORCE_NODISCARD constexpr bool equal_to(const times& other) const noexcept {
+        return hour_ == other.hour_ && minute_ == other.minute_ && second_ == other.second_;
     }
 
     /**
      * @brief 小于比较
      */
-    NEFORCE_NODISCARD constexpr bool less_than(const time& other) const noexcept {
-        if (hours_ < other.hours_) {
+    NEFORCE_NODISCARD constexpr bool less_than(const times& other) const noexcept {
+        if (hour_ < other.hour_) {
             return true;
         }
-        if (hours_ == other.hours_) {
-            if (minutes_ < other.minutes_) {
+        if (hour_ == other.hour_) {
+            if (minute_ < other.minute_) {
                 return true;
             }
-            if (minutes_ == other.minutes_ && seconds_ < other.seconds_) {
+            if (minute_ == other.minute_ && second_ < other.second_) {
                 return true;
             }
         }
@@ -569,82 +560,82 @@ public:
 
     /**
      * @brief 时间加秒数
-     * @param seconds 要加的秒数
+     * @param second 要加的秒数
      * @return 自身引用
      */
-    constexpr time& operator+=(const time_type seconds) {
-        if (seconds < 0) {
-            return *this -= -seconds;
+    constexpr times& operator+=(const seconds second) {
+        if (second < seconds::zero()) {
+            return *this -= -second;
         }
 
-        seconds_ += seconds;
-        const time_type extra_min = seconds_ / 60;
-        seconds_ %= 60;
+        second_ += second;
+        const auto extra_min = time_cast<minutes>(second_);
+        second_ %= seconds(60);
 
-        minutes_ += extra_min;
-        const time_type extra_hour = minutes_ / 60;
-        minutes_ %= 60;
+        minute_ += extra_min;
+        const auto extra_hour = time_cast<hours>(minute_);
+        minute_ %= minutes(60);
 
-        hours_ += extra_hour;
-        hours_ %= 24;
+        hour_ += extra_hour;
+        hour_ %= hours(24);
 
         return *this;
     }
 
     /**
      * @brief 时间减秒数
-     * @param seconds 要减的秒数
+     * @param second 要减的秒数
      * @return 自身引用
      */
-    constexpr time& operator-=(const time_type seconds) noexcept {
-        if (seconds < 0) {
-            return *this += -seconds;
+    constexpr times& operator-=(const seconds second) noexcept {
+        if (second < seconds::zero()) {
+            return *this += -second;
         }
 
-        int64_t total_sec = to_seconds() - seconds;
-        total_sec %= 86400;
-        if (total_sec < 0) {
-            total_sec += 86400;
+        seconds total = to_seconds() - second;
+        total %= seconds(86400);
+        if (total < seconds::zero()) {
+            total += seconds(86400);
         }
 
-        hours_ = static_cast<time_type>(total_sec / 3600);
-        minutes_ = static_cast<time_type>((total_sec % 3600) / 60);
-        seconds_ = static_cast<time_type>(total_sec % 60);
+        hour_ = hours((total / 3600).count());
+        minute_ = minutes(((total % 3600) / 60).count());
+        second_ = seconds((total % 60).count());
         return *this;
     }
 
     /**
      * @brief 时间加秒数
-     * @param seconds 秒数
+     * @param second 秒数
      * @return 新时间
      */
-    constexpr time operator+(const time_type seconds) const noexcept {
-        time ret(*this);
-        ret += seconds;
+    constexpr times operator+(const seconds second) const noexcept {
+        times ret(*this);
+        ret += second;
         return ret;
     }
 
     /**
      * @brief 时间减秒数
-     * @param seconds 秒数
+     * @param second 秒数
      * @return 新时间
      */
-    constexpr time operator-(const time_type seconds) const noexcept {
-        time ret(*this);
-        ret -= seconds;
+    constexpr times operator-(const seconds second) const noexcept {
+        times ret(*this);
+        ret -= second;
         return ret;
     }
 
     /**
      * @brief 前置递增（加1秒）
      */
-    constexpr time& operator++() { return *this += 1; }
+    constexpr times& operator++() { return *this += 1; }
 
     /**
      * @brief 后置递增（加1秒）
      */
-    constexpr time operator++(int) {
-        const time ret(*this);
+    constexpr times operator++(int) {
+        const times ret(*this);
         *this += 1;
         return ret;
     }
@@ -652,27 +643,27 @@ public:
     /**
      * @brief 前置递减（减1秒）
      */
-    constexpr time& operator--() { return *this -= 1; }
+    constexpr times& operator--() { return *this -= 1; }
 
     /**
      * @brief 后置递减（减1秒）
      */
-    constexpr time operator--(int) {
-        const time ret(*this);
+    constexpr times operator--(int) {
+        const times ret(*this);
         *this -= 1;
         return ret;
     }
 
     /**
-     * @brief 时间差（秒数）
+     * @brief 时间差
      * @param other 另一个时间
      * @return 相差的秒数
      */
-    constexpr time_type operator-(const time& other) const noexcept {
-        time_type sec_diff = (hours_ - other.hours_) * 3600;
-        sec_diff += (minutes_ - other.minutes_) * 60;
-        sec_diff += (seconds_ - other.seconds_);
-        return sec_diff;
+    constexpr seconds operator-(const times& other) const noexcept {
+        seconds diff = hour() - other.hour();
+        diff += minute() - other.minute();
+        diff += second() - other.second();
+        return diff;
     }
 
     /**
@@ -680,8 +671,7 @@ public:
      * @return 哈希值
      */
     NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept {
-        constexpr hash<time_type> hasher;
-        return hasher(hours()) ^ hasher(minutes()) ^ hasher(seconds());
+        return hash_combine_all(hour().count(), minute().count(), second().count());
     }
 
     /**
@@ -689,7 +679,7 @@ public:
      * @return 格式为 HH:MM:SS 的字符串
      */
     NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 string to_string() const {
-        return _NEFORCE format("{:02d}:{:02d}:{:02d}", hours(), minutes(), seconds());
+        return format("{:02d}:{:02d}:{:02d}", hour().count(), minute().count(), second().count());
     }
 
     /**
@@ -698,24 +688,24 @@ public:
      * @return 解析得到的时间
      * @throws value_exception 格式错误时抛出
      */
-    NEFORCE_NODISCARD static constexpr time parse(const string_view view) {
+    NEFORCE_NODISCARD static constexpr times parse(const string_view view) {
         if (view.size() != 8 || view[2] != ':' || view[5] != ':') {
             NEFORCE_THROW_EXCEPTION(value_exception("Wrong string formation."));
         }
-        const time_type hour = integer32::parse(view.substr(0, 2)).value();
-        const time_type minute = integer32::parse(view.substr(3, 2)).value();
-        const time_type second = integer32::parse(view.substr(6, 2)).value();
-        return time(hour, minute, second);
+        const hours hour{integer64::parse(view.substr(0, 2)).value()};
+        const minutes minute{integer64::parse(view.substr(3, 2)).value()};
+        const seconds second{integer64::parse(view.substr(6, 2)).value()};
+        return times(hour, minute, second);
     }
 
     /**
      * @brief 交换两个时间
      * @param other 另一个时间
      */
-    constexpr void swap(time& other) noexcept {
-        _NEFORCE swap(hours_, other.hours_);
-        _NEFORCE swap(minutes_, other.minutes_);
-        _NEFORCE swap(seconds_, other.seconds_);
+    constexpr void swap(times& other) noexcept {
+        _NEFORCE swap(hour_, other.hour_);
+        _NEFORCE swap(minute_, other.minute_);
+        _NEFORCE swap(second_, other.second_);
     }
 };
 
@@ -732,23 +722,19 @@ public:
  * - 简单格式（YYYY-MM-DD HH:MM:SS）
  */
 class NEFORCE_API datetime : public iobject<datetime>, public icommon<datetime> {
-public:
-    using date_type = _NEFORCE date::date_type; ///< 日期分量类型
-    using time_type = _NEFORCE time::time_type; ///< 时间分量类型
-
 private:
-    _NEFORCE date date_;         ///< 日期部分
-    _NEFORCE time time_;         ///< 时间部分
-    int64_t offset_seconds_ = 0; ///< 时区偏移
-    bool has_timezone_ = false;  ///< 是否有时区信息
+    dates date_;                              ///< 日期部分
+    times time_;                              ///< 时间部分
+    seconds offset_second_ = seconds::zero(); ///< 时区偏移
+    bool has_timezone_ = false;               ///< 是否有时区信息
 
 private:
     /**
-     * @brief 将月份名称转换为月份数字
-     * @param view 月份名称（如"Jan"）
-     * @return 月份数字（1-12），失败返回0
+     * @brief 将月份名称转换为月份
+     * @param view 月份名称
+     * @return 月份数字，失败返回 0
      */
-    static constexpr int months_to_int(const string_view view) {
+    static constexpr months prase_months(const string_view view) {
         constexpr string_view months_string[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
                                                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
         for (int i = 0; i < 12; ++i) {
@@ -778,8 +764,8 @@ public:
      * @param minute 分钟
      * @param second 秒
      */
-    constexpr explicit datetime(const date_type year, const date_type month, const date_type day, const time_type hour,
-                                const time_type minute, const time_type second) noexcept :
+    constexpr explicit datetime(const years year, const months month, const days day, const hours hour,
+                                const minutes minute, const seconds second) noexcept :
     date_(year, month, day),
     time_(hour, minute, second) {}
 
@@ -791,13 +777,13 @@ public:
      * @param hour 小时
      * @param minute 分钟
      * @param second 秒
-     * @param offset 时区偏移（秒）
+     * @param offset 时区偏移
      */
-    constexpr explicit datetime(const date_type year, const date_type month, const date_type day, const time_type hour,
-                                const time_type minute, const time_type second, const int64_t offset) noexcept :
+    constexpr explicit datetime(const years year, const months month, const days day, const hours hour,
+                                const minutes minute, const seconds second, const seconds offset) noexcept :
     date_(year, month, day),
     time_(hour, minute, second),
-    offset_seconds_(offset),
+    offset_second_(offset),
     has_timezone_(true) {}
 
     /**
@@ -805,7 +791,7 @@ public:
      * @param date 日期对象
      * @param time 时间对象
      */
-    constexpr explicit datetime(const _NEFORCE date& date, const _NEFORCE time& time) noexcept :
+    constexpr explicit datetime(const dates& date, const times& time) noexcept :
     date_(date),
     time_(time) {}
 
@@ -813,72 +799,27 @@ public:
      * @brief 从日期、时间对象和时区构造
      * @param date 日期对象
      * @param time 时间对象
-     * @param offset 时区偏移（秒）
+     * @param offset 时区偏移
      */
-    constexpr explicit datetime(const _NEFORCE date& date, const _NEFORCE time& time, const int64_t offset) noexcept :
+    constexpr explicit datetime(const dates& date, const times& time, const seconds offset) noexcept :
     date_(date),
     time_(time),
-    offset_seconds_(offset),
+    offset_second_(offset),
     has_timezone_(true) {}
 
     /**
-     * @brief 从日期构造（时间部分为00:00:00）
+     * @brief 从日期构造，时间部分为 00:00:00
      * @param date 日期对象
      */
-    constexpr explicit datetime(const _NEFORCE date& date) noexcept :
+    constexpr explicit datetime(const dates& date) noexcept :
     date_(date) {}
 
     /**
-     * @brief 从时间构造（日期部分为1970-01-01）
+     * @brief 从时间构造，日期部分为 1970-01-01
      * @param time 时间对象
      */
-    constexpr explicit datetime(const _NEFORCE time& time) noexcept :
+    constexpr explicit datetime(const times& time) noexcept :
     time_(time) {}
-
-    /**
-     * @brief 从日期构造（时间部分为00:00:00）
-     * @param date 日期对象
-     */
-    constexpr explicit datetime(_NEFORCE date&& date) noexcept :
-    date_(date) {
-        date.clear();
-    }
-
-    /**
-     * @brief 从时间构造（日期部分为1970-01-01）
-     * @param time 时间对象
-     */
-    constexpr explicit datetime(_NEFORCE time&& time) noexcept :
-    time_(time) {
-        time.clear();
-    }
-
-    /**
-     * @brief 从日期和时间对象移动构造
-     * @param date 日期对象
-     * @param time 时间对象
-     */
-    constexpr explicit datetime(_NEFORCE date&& date, _NEFORCE time&& time) noexcept :
-    date_(date),
-    time_(time) {
-        date.clear();
-        time.clear();
-    }
-
-    /**
-     * @brief 从日期、时间对象和时区移动构造
-     * @param date 日期对象
-     * @param time 时间对象
-     * @param offset 时区偏移（秒）
-     */
-    constexpr explicit datetime(_NEFORCE date&& date, _NEFORCE time&& time, const int64_t offset) noexcept :
-    date_(date),
-    time_(time),
-    offset_seconds_(offset),
-    has_timezone_(true) {
-        date.clear();
-        time.clear();
-    }
 
     /**
      * @brief 检查时间是否有效
@@ -891,19 +832,8 @@ public:
      * @param date 日期对象
      * @return 自身引用
      */
-    constexpr datetime& operator=(const _NEFORCE date& date) noexcept {
+    constexpr datetime& operator=(const dates& date) noexcept {
         date_ = date;
-        return *this;
-    }
-
-    /**
-     * @brief 从日期移动赋值
-     * @param date 日期对象
-     * @return 自身引用
-     */
-    constexpr datetime& operator=(_NEFORCE date&& date) noexcept {
-        date_ = date;
-        date.clear();
         return *this;
     }
 
@@ -912,19 +842,8 @@ public:
      * @param time 时间对象
      * @return 自身引用
      */
-    constexpr datetime& operator=(const _NEFORCE time& time) noexcept {
+    constexpr datetime& operator=(const times& time) noexcept {
         time_ = time;
-        return *this;
-    }
-
-    /**
-     * @brief 从时间移动赋值
-     * @param time 时间对象
-     * @return 自身引用
-     */
-    constexpr datetime& operator=(_NEFORCE time&& time) noexcept {
-        time_ = time;
-        time.clear();
         return *this;
     }
 
@@ -932,49 +851,49 @@ public:
      * @brief 获取日期部分
      * @return 日期对象
      */
-    NEFORCE_NODISCARD constexpr const _NEFORCE date& date() const noexcept { return date_; }
+    NEFORCE_NODISCARD constexpr const dates& date() const noexcept { return date_; }
 
     /**
      * @brief 获取时间部分
      * @return 时间对象
      */
-    NEFORCE_NODISCARD constexpr const _NEFORCE time& time() const noexcept { return time_; }
+    NEFORCE_NODISCARD constexpr const times& time() const noexcept { return time_; }
 
     /**
      * @brief 获取小时
      * @return 小时
      */
-    NEFORCE_NODISCARD constexpr time_type hours() const noexcept { return time_.hours(); }
+    NEFORCE_NODISCARD constexpr hours hour() const noexcept { return time_.hour(); }
 
     /**
      * @brief 获取分钟
      * @return 分钟
      */
-    NEFORCE_NODISCARD constexpr time_type minutes() const noexcept { return time_.minutes(); }
+    NEFORCE_NODISCARD constexpr minutes minute() const noexcept { return time_.minute(); }
 
     /**
      * @brief 获取秒
      * @return 秒
      */
-    NEFORCE_NODISCARD constexpr time_type seconds() const noexcept { return time_.seconds(); }
+    NEFORCE_NODISCARD constexpr seconds second() const noexcept { return time_.second(); }
 
     /**
      * @brief 获取年份
      * @return 年份
      */
-    NEFORCE_NODISCARD constexpr date_type year() const noexcept { return date_.year(); }
+    NEFORCE_NODISCARD constexpr years year() const noexcept { return date_.year(); }
 
     /**
      * @brief 获取月份
      * @return 月份
      */
-    NEFORCE_NODISCARD constexpr date_type month() const noexcept { return date_.month(); }
+    NEFORCE_NODISCARD constexpr months month() const noexcept { return date_.month(); }
 
     /**
      * @brief 获取日期
      * @return 日期
      */
-    NEFORCE_NODISCARD constexpr date_type day() const noexcept { return date_.day(); }
+    NEFORCE_NODISCARD constexpr days day() const noexcept { return date_.day(); }
 
     /**
      * @brief 检查是否有时区信息
@@ -984,12 +903,12 @@ public:
 
     /**
      * @brief 获取时区偏移
-     * @return 时区偏移（秒）
+     * @return 时区偏移
      */
-    NEFORCE_NODISCARD constexpr int64_t offset_seconds() const noexcept { return offset_seconds_; }
+    NEFORCE_NODISCARD constexpr seconds offset_second() const noexcept { return offset_second_; }
 
     /**
-     * @brief 获取纪元起始时间（1970-01-01 00:00:00 UTC）
+     * @brief 获取纪元起始时间，1970-01-01 00:00:00 UTC
      * @return 纪元起始时间
      */
     NEFORCE_NODISCARD static constexpr datetime epoch() noexcept { return datetime{}; }
@@ -1006,7 +925,7 @@ public:
     constexpr void clear() noexcept {
         date_.clear();
         time_.clear();
-        offset_seconds_ = 0;
+        offset_second_ = seconds::zero();
         has_timezone_ = false;
     }
 
@@ -1015,7 +934,7 @@ public:
      */
     NEFORCE_NODISCARD constexpr bool equal_to(const datetime& other) const noexcept {
         return date_ == other.date_ && time_ == other.time_ && has_timezone_ == other.has_timezone_ &&
-               offset_seconds_ == other.offset_seconds_;
+               offset_second_ == other.offset_second_;
     }
 
     /**
@@ -1028,7 +947,7 @@ public:
             if (time_ < other.time_) {
                 return true;
             } else if (time_ == other.time_) {
-                if (has_timezone_ && other.has_timezone_ && offset_seconds_ < other.offset_seconds_) {
+                if (has_timezone_ && other.has_timezone_ && offset_second_ < other.offset_second_) {
                     return true;
                 }
             }
@@ -1037,83 +956,64 @@ public:
     }
 
     /**
-     * @brief 加秒数
-     * @param seconds 秒数
+     * @brief 加持续时间
+     * @param delta 要加的持续时间
      * @return 自身引用
      */
-    constexpr datetime& operator+=(const int64_t seconds) {
-        if (seconds < 0) {
-            return *this -= -seconds;
+    constexpr datetime& operator+=(const seconds delta) noexcept {
+        if (delta < seconds::zero()) {
+            return *this -= -delta;
         }
 
-        const int64_t current_total_sec = static_cast<int64_t>(time_.hours()) * 3600 +
-                                          static_cast<int64_t>(time_.minutes()) * 60 +
-                                          static_cast<int64_t>(time_.seconds());
+        const seconds current_total(time_.to_seconds());
+        seconds new_total = current_total + delta;
+        const days to_add = floor<days>(new_total);
+        new_total -= time_cast<seconds>(to_add);
 
-        int64_t new_total_sec = current_total_sec + seconds;
-        int64_t days_to_add = new_total_sec / 86400;
-        new_total_sec %= 86400;
-
-        if (new_total_sec < 0) {
-            new_total_sec += 86400;
-            days_to_add--;
-        }
-
-        date_ += static_cast<date_type>(days_to_add);
-        time_ = _NEFORCE time(static_cast<time_type>(new_total_sec / 3600),
-                              static_cast<time_type>((new_total_sec % 3600) / 60),
-                              static_cast<time_type>(new_total_sec % 60));
+        date_ += to_add;
+        time_ = times(new_total.count() / 3600, (new_total.count() % 3600) / 60, new_total.count() % 60);
         return *this;
     }
 
     /**
-     * @brief 减秒数
-     * @param seconds 秒数
+     * @brief 减持续时间
+     * @param delta 要减的持续时间
      * @return 自身引用
      */
-    constexpr datetime& operator-=(const int64_t seconds) noexcept {
-        if (seconds < 0) {
-            return *this += -seconds;
+    constexpr datetime& operator-=(const seconds delta) noexcept {
+        if (delta < seconds::zero()) {
+            return *this += -delta;
         }
 
-        const int64_t current_total_sec = static_cast<int64_t>(time_.hours()) * 3600 +
-                                          static_cast<int64_t>(time_.minutes()) * 60 +
-                                          static_cast<int64_t>(time_.seconds());
+        const seconds current_total(time_.to_seconds());
+        seconds new_total = current_total - delta;
+        const days days_to_subtract = floor<days>(new_total);
+        new_total -= time_cast<seconds>(days_to_subtract);
 
-        int64_t new_total_sec = current_total_sec - seconds;
-        int64_t days_to_subtract = 0;
-
-        if (new_total_sec < 0) {
-            days_to_subtract = (-new_total_sec + 86399) / 86400;
-            new_total_sec += days_to_subtract * 86400;
-        }
-
-        date_ -= static_cast<date_type>(days_to_subtract);
-        time_ = _NEFORCE time(static_cast<time_type>(new_total_sec / 3600),
-                              static_cast<time_type>((new_total_sec % 3600) / 60),
-                              static_cast<time_type>(new_total_sec % 60));
+        date_ -= -days_to_subtract;
+        time_ = times(new_total.count() / 3600, (new_total.count() % 3600) / 60, new_total.count() % 60);
         return *this;
     }
 
     /**
-     * @brief 加秒数
-     * @param seconds 秒数
+     * @brief 加持续时间
+     * @param delta 要加的持续时间
      * @return 新时间
      */
-    constexpr datetime operator+(const int64_t seconds) const noexcept {
+    constexpr datetime operator+(const _NEFORCE seconds delta) const noexcept {
         datetime ret(*this);
-        ret += seconds;
+        ret += delta;
         return ret;
     }
 
     /**
-     * @brief 减秒数
-     * @param seconds 秒数
+     * @brief 减持续时间
+     * @param delta 要减的持续时间
      * @return 新时间
      */
-    constexpr datetime operator-(const int64_t seconds) const noexcept {
+    constexpr datetime operator-(const _NEFORCE seconds delta) const noexcept {
         datetime ret(*this);
-        ret -= seconds;
+        ret -= delta;
         return ret;
     }
 
@@ -1146,18 +1046,15 @@ public:
     }
 
     /**
-     * @brief 时间差（秒数）
+     * @brief 时间差
      * @param other 另一个时间
-     * @return 相差的秒数
+     * @return 相差的秒数，1970 年之前的时间为负
      */
-    constexpr time_type operator-(const datetime& other) const noexcept {
+    constexpr seconds operator-(const datetime& other) const noexcept {
         const datetime lhs_utc = this->to_UTC();
         const datetime rhs_utc = other.to_UTC();
-
-        const time_type day_diff = lhs_utc.date_ - rhs_utc.date_;
-        time_type sec_diff = day_diff * 86400;
-        sec_diff += (lhs_utc.time_ - rhs_utc.time_);
-        return sec_diff;
+        const days diff = lhs_utc.date_ - rhs_utc.date_;
+        return time_cast<seconds>(diff) + (lhs_utc.time_ - rhs_utc.time_);
     }
 
     /**
@@ -1168,30 +1065,28 @@ public:
         if (!has_timezone_) {
             return {};
         }
-        if (offset_seconds_ == 0) {
+        if (offset_second_ == seconds::zero()) {
             return "Z";
         }
-        int64_t total_sec = offset_seconds_;
-        const char sign = total_sec >= 0 ? '+' : '-';
-        total_sec = total_sec >= 0 ? total_sec : -total_sec;
-        const int64_t hours = total_sec / 3600;
-        const int64_t minutes = (total_sec % 3600) / 60;
-        return sign + _NEFORCE format("{:02d}:{:02d}", hours, minutes);
+        seconds total = offset_second_;
+        const char sign = total >= seconds::zero() ? '+' : '-';
+        total = total >= seconds::zero() ? total : -total;
+        return sign + format("{:02d}:{:02d}", (total / 3600).count(), ((total % 3600) / 60).count());
     }
 
     /**
      * @brief 从UTC时间转换为本地时间
      * @param utc UTC时间
-     * @param offset 本地时区偏移（秒）
+     * @param offset 本地时区偏移
      * @return 本地时间
      */
-    static constexpr datetime from_UTC(const datetime& utc, const int32_t offset = 0) noexcept {
+    static constexpr datetime from_UTC(const datetime& utc, const seconds offset = 0) noexcept {
         datetime utc_time = utc;
-        if (utc.has_timezone_ && utc.offset_seconds_ != 0) {
+        if (utc.has_timezone_ && utc.offset_second_ != seconds::zero()) {
             utc_time = utc.to_UTC();
         }
         datetime local = utc_time + offset;
-        local.offset_seconds_ = offset;
+        local.offset_second_ = offset;
         local.has_timezone_ = true;
         return local;
     }
@@ -1205,8 +1100,8 @@ public:
             return *this;
         }
         datetime utc = *this;
-        utc -= offset_seconds_;
-        utc.offset_seconds_ = 0;
+        utc -= offset_second_;
+        utc.offset_second_ = seconds::zero();
         utc.has_timezone_ = true;
         return utc;
     }
@@ -1235,8 +1130,8 @@ public:
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 datetime format."));
         }
 
-        const auto d = date::parse(view.substr(0, 10));
-        const auto t = time::parse(view.substr(11, 8));
+        const auto d = dates::parse(view.substr(0, 10));
+        const auto t = times::parse(view.substr(11, 8));
 
         size_t pos = 19;
         if (pos < view.size() && view[pos] == '.') {
@@ -1268,14 +1163,14 @@ public:
             }
 
             const char sign = view[pos];
-            const int hours = integer32::parse(view.substr(pos + 1, 2)).value();
-            const int minutes = integer32::parse(view.substr(pos + 4, 2)).value();
+            const int64_t hours = integer64::parse(view.substr(pos + 1, 2)).value();
+            const int64_t minutes = integer64::parse(view.substr(pos + 4, 2)).value();
 
             if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
                 NEFORCE_THROW_EXCEPTION(value_exception("Invalid RFC3339 timezone offset values."));
             }
 
-            int32_t total_offset = hours * 3600 + minutes * 60;
+            seconds total_offset = hours * 3600 + minutes * 60;
             if (sign == '-') {
                 total_offset = -total_offset;
             }
@@ -1293,9 +1188,8 @@ public:
     NEFORCE_CONSTEXPR20 bool try_parse_RFC3339(const string_view view) noexcept {
         try {
             datetime tmp = datetime::parse_RFC3339(view);
-            this->swap(tmp);
+            swap(tmp);
         } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
             return false;
         }
         return true;
@@ -1315,18 +1209,18 @@ public:
         const auto utc_date = utc.date();
         const auto utc_time = utc.time();
 
-        int wday = utc_date.days_of_week();
+        int64_t wday = utc_date.days_of_week().count();
         if (wday < 0 || wday >= 7) {
             wday = 0;
         }
 
-        int mon_idx = utc_date.month() - 1;
+        int64_t mon_idx = utc_date.month().count() - 1;
         if (mon_idx < 0 || mon_idx >= 12) {
             mon_idx = 0;
         }
 
-        return _NEFORCE format("{}, {:02d} {} {} {} GMT", weekdays_string[wday], utc_date.day(), months_string[mon_idx],
-                               utc_date.year(), utc_time.to_string());
+        return format("{}, {:02d} {} {} {} GMT", weekdays_string[wday], utc_date.day().count(), months_string[mon_idx],
+                      utc_date.year().count(), utc_time.to_string());
     }
 
     /**
@@ -1344,20 +1238,20 @@ public:
         }
 
         view.remove_prefix(5);
-        const int day = integer32::parse(view.head(2)).value();
+        const int64_t day = integer64::parse(view.head(2)).value();
         view.remove_prefix(3);
-        const int mon = months_to_int(view.head(3));
+        const int64_t mon = prase_months(view.head(3)).count();
         if (mon == 0) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid month in date"));
         }
         view.remove_prefix(4);
-        const int year = integer32::parse(view.head(4)).value();
+        const int64_t year = integer64::parse(view.head(4)).value();
         view.remove_prefix(5);
-        const int hour = integer32::parse(view.head(2)).value();
+        const int64_t hour = integer64::parse(view.head(2)).value();
         view.remove_prefix(3);
-        const int minute = integer32::parse(view.head(2)).value();
+        const int64_t minute = integer64::parse(view.head(2)).value();
         view.remove_prefix(3);
-        const int second = integer32::parse(view.head(2)).value();
+        const int64_t second = integer64::parse(view.head(2)).value();
         view.remove_prefix(3);
 
         if (view != "GMT") {
@@ -1374,9 +1268,8 @@ public:
     NEFORCE_CONSTEXPR20 bool try_parse_RFC1123(const string_view view) noexcept {
         try {
             datetime tmp = datetime::parse_RFC1123(view);
-            this->swap(tmp);
+            swap(tmp);
         } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
             return false;
         }
         return true;
@@ -1400,12 +1293,12 @@ public:
         if (view.size() < 19 || view[10] != 'T') {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid ISO 8601 datetime format."));
         }
-        const _NEFORCE date d = _NEFORCE date::parse(view.substr(0, 10));
+        const dates d = dates::parse(view.substr(0, 10));
         size_t time_len = 8;
         if (view.size() >= 19) {
             time_len = 8;
         }
-        const _NEFORCE time t = _NEFORCE time::parse(view.substr(11, time_len));
+        const times t = times::parse(view.substr(11, time_len));
         return datetime(d, t);
     }
 
@@ -1417,9 +1310,8 @@ public:
     NEFORCE_CONSTEXPR20 bool try_parse_ISO8601(const string_view view) noexcept {
         try {
             datetime tmp = datetime::parse_ISO8601(view);
-            this->swap(tmp);
+            swap(tmp);
         } catch (const exception& e) {
-            NEFORCE_REPORT_EXCEPTION(e);
             return false;
         }
         return true;
@@ -1443,8 +1335,8 @@ public:
         if (view.size() != 19 || view[10] != ' ') {
             NEFORCE_THROW_EXCEPTION(value_exception("Wrong string formation."));
         }
-        const _NEFORCE date d = date::parse(view.substr(0, 10));
-        const _NEFORCE time t = time::parse(view.substr(11, 8));
+        const dates d = dates::parse(view.substr(0, 10));
+        const times t = times::parse(view.substr(11, 8));
         return datetime(d, t);
     }
 
@@ -1453,7 +1345,7 @@ public:
      * @return 哈希值
      */
     NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept {
-        return date_.to_hash() ^ time_.to_hash() ^ hash<bool>()(has_timezone_) ^ hash<int64_t>()(offset_seconds_);
+        return hash_combine_all(date_, time_, has_timezone_, offset_second_.count());
     }
 
     /**
@@ -1463,7 +1355,7 @@ public:
     constexpr void swap(datetime& other) noexcept {
         _NEFORCE swap(date_, other.date_);
         _NEFORCE swap(time_, other.time_);
-        _NEFORCE swap(offset_seconds_, other.offset_seconds_);
+        _NEFORCE swap(offset_second_, other.offset_second_);
         _NEFORCE swap(has_timezone_, other.has_timezone_);
     }
 };
@@ -1476,7 +1368,10 @@ public:
  * 表示从1970-01-01 00:00:00 UTC开始的秒数。
  * 包装了int64_t，提供与datetime的相互转换。
  */
-class NEFORCE_API timestamp : public iobject<timestamp>, public ipackage<timestamp, int64_t> {
+class NEFORCE_API timestamp : public iobject<timestamp>, public icommon<timestamp> {
+private:
+    seconds second_;
+
 public:
     using value_type = int64_t; ///< 值类型
 
@@ -1485,21 +1380,10 @@ public:
     NEFORCE_CONSTEXPR20 ~timestamp() = default;
 
     constexpr timestamp(const timestamp& other) noexcept :
-    ipackage(other.value_) {}
+    second_(other.second_) {}
 
     constexpr timestamp& operator=(const timestamp& other) noexcept {
-        value_ = other.value_;
-        return *this;
-    }
-
-    constexpr timestamp(timestamp&& other) noexcept :
-    ipackage(other.value_) {
-        other.clear();
-    }
-
-    constexpr timestamp& operator=(timestamp&& other) noexcept {
-        value_ = other.value_;
-        other.clear();
+        second_ = other.second_;
         return *this;
     }
 
@@ -1507,8 +1391,8 @@ public:
      * @brief 从秒数构造
      * @param value 秒数
      */
-    constexpr explicit timestamp(const value_type value) noexcept :
-    ipackage(value) {}
+    constexpr explicit timestamp(const seconds value) noexcept :
+    second_(value) {}
 
     /**
      * @brief 从日期时间构造
@@ -1516,7 +1400,7 @@ public:
      */
     constexpr explicit timestamp(const datetime& dt) noexcept {
         const datetime utc = dt.to_UTC();
-        value_ = utc - datetime::epoch().to_UTC();
+        second_ = utc - datetime::epoch().to_UTC();
     }
 
     /**
@@ -1529,13 +1413,31 @@ public:
      * @brief 转换为日期时间
      * @return 对应的日期时间
      */
-    NEFORCE_NODISCARD constexpr datetime to_datetime() const noexcept { return datetime::epoch() + value_; }
+    NEFORCE_NODISCARD constexpr datetime to_datetime() const noexcept { return datetime::epoch() + second_; }
 
     /**
      * @brief 转换为字符串
      * @return 数字字符串
      */
-    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 string to_string() const { return integer64(value_).to_string(); }
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 string to_string() const { return integer64(second_.count()).to_string(); }
+
+    /**
+     * @brief 转换为 64 位有符号整数
+     * @return 64 位有符号整数值
+     */
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 int64_t to_int64() const { return second_.count(); }
+
+    /**
+     * @brief 转换为 64 位无符号整数
+     * @return 64 位无符号整数值
+     */
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 uint64_t to_uint64() const { return static_cast<uint64_t>(second_.count()); }
+
+    /**
+     * @brief 返回时间戳
+     * @return 时间戳
+     */
+    NEFORCE_NODISCARD NEFORCE_CONSTEXPR20 seconds second() const { return second_; }
 
     /**
      * @brief 从字符串解析
@@ -1547,9 +1449,40 @@ public:
     }
 
     /**
-     * @brief 重置为0
+     * @brief 重置为 0
      */
-    constexpr void clear() noexcept { value_ = 0; }
+    constexpr void clear() noexcept { second_ = seconds::zero(); }
+
+
+    /**
+     * @brief 计算哈希值
+     * @return 数值的哈希值
+     */
+    NEFORCE_NODISCARD constexpr size_t to_hash() const noexcept { return hash<int64_t>()(second_.count()); }
+
+    /**
+     * @brief 交换内容
+     * @param other 要交换的另一个对象
+     */
+    constexpr void swap(timestamp& other) noexcept { _NEFORCE swap(second_, other.second_); }
+
+    /**
+     * @brief 相等比较操作符
+     * @param other 右侧对象
+     * @return 两个对象的数值是否相等
+     */
+    NEFORCE_NODISCARD constexpr bool equal_to(const timestamp& other) const noexcept {
+        return second_ == other.second_;
+    }
+
+    /**
+     * @brief 小于比较操作符
+     * @param other 右侧对象
+     * @return 当前对象的数值是否小于右侧对象的数值
+     */
+    NEFORCE_NODISCARD constexpr bool less_than(const timestamp& other) const noexcept {
+        return second_ < other.second_;
+    }
 };
 
 /** @} */ // DateTime

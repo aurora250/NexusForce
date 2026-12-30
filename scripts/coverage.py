@@ -9,6 +9,8 @@ gcov data by module.  Baseline targets are read from baseline.yaml and output
 as target/current/status comparisons in summary.json and modules.csv.  Gcov
 branches flagged as throw edges are excluded from branch coverage because they
 represent implicit exception/unwind paths rather than explicit decisions.
+Compiler-generated coroutine cleanup branch groups at a function closing brace
+are also excluded, since they are not explicit decisions in the source.
 """
 
 import argparse
@@ -339,7 +341,19 @@ def collect_coverage(build_dir, report_dir, jobs, tree):
         raise SystemExit("gcov produced no JSON data")
 
     file_lines = defaultdict(dict)
+    source_line_cache = {}
     prefix = root_str + os.sep
+
+    def source_line(rel, lineno):
+        key = (rel, lineno)
+        if key not in source_line_cache:
+            try:
+                with open(os.path.join(root_str, rel), "r", encoding="utf-8", errors="replace") as handle:
+                    lines = handle.readlines()
+                source_line_cache[key] = lines[lineno - 1].strip() if 0 < lineno <= len(lines) else ""
+            except OSError:
+                source_line_cache[key] = ""
+        return source_line_cache[key]
     for doc in docs:
         for fentry in doc.get("files", []):
             raw_path = fentry.get("file", "")
@@ -359,13 +373,22 @@ def collect_coverage(build_dir, report_dir, jobs, tree):
                 branches = lentry.get("branches") or []
                 slot = file_lines[rel].setdefault(
                     lineno,
-                    {"covered": False, "branch_taken": set(), "branch_slots": 0, "branch_throw": []},
+                    {
+                        "covered": False,
+                        "branch_taken": set(),
+                        "branch_slots": 0,
+                        "branch_throw": [],
+                        "coroutine_cleanup": False,
+                    },
                 )
                 if count > 0:
                     slot["covered"] = True
                 if len(branches) > slot["branch_slots"]:
                     slot["branch_slots"] = len(branches)
                     slot["branch_throw"] = [bool(branch.get("throw", False)) for branch in branches]
+                if len(branches) >= 7 and sum(1 for branch in branches if not branch.get("throw", False)) >= 6:
+                    if source_line(rel, lineno) == "}":
+                        slot["coroutine_cleanup"] = True
                 for index, branch in enumerate(branches):
                     if (branch.get("count", 0) or 0) > 0:
                         slot["branch_taken"].add(index)
@@ -380,6 +403,8 @@ def collect_coverage(build_dir, report_dir, jobs, tree):
         partial_branches = []
 
         for lineno, value in sorted(lines.items()):
+            if value.get("coroutine_cleanup"):
+                continue
             throw_flags = value["branch_throw"]
             nonthrow_slots = [
                 index
@@ -693,7 +718,7 @@ def main():
         "definition": {
             "line_pct": "lines_covered / lines_total * 100",
             "branch_pct": "non-throw branches_taken / non-throw branches_total * 100",
-            "branch_filter": "exclude gcov branches whose throw flag is true",
+            "branch_filter": "exclude gcov throw branches and compiler-generated coroutine cleanup branches at a closing brace",
             "baseline_metric": "branch-coverage",
             "baseline_compare": (
                 "node branch_pct over its effective selected scopes vs the "

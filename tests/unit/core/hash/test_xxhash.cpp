@@ -31,7 +31,7 @@ TEST(XxHashTest, Xxh3ShortAndMediumInputsRespectAlignmentAndLength) {
     for (size_t i = 0; i < sizeof(aligned); ++i) {
         aligned[i] = unaligned[i + 1] = static_cast<byte_t>(i + 1);
     }
-    for (const size_t n: {0u, 1u, 3u, 4u, 8u, 9u, 16u, 17u, 127u, 128u}) {
+    for (const size_t n: {0u, 1u, 3u, 4u, 8u, 9u, 16u, 17u, 32u, 33u, 64u, 65u, 96u, 97u, 112u, 113u, 127u, 128u}) {
         EXPECT_EQ(XXH3_64(aligned, n), XXH3_64(unaligned + 1, n)) << n;
     }
     EXPECT_NE(XXH3_64(aligned, 127), XXH3_64(aligned, 128));
@@ -53,5 +53,51 @@ TEST(XxHashTest, Xxh3LongInputsAreDeterministicAndSeedFree) {
         aligned[n - 1] = static_cast<byte_t>(aligned[n - 1] ^ 0xFFU);
         EXPECT_NE(hash, XXH3_64(aligned, n)) << n;
         aligned[n - 1] = static_cast<byte_t>(aligned[n - 1] ^ 0xFFU);
+    }
+}
+
+TEST(XxHashTest, ReferenceVectorsCoverBoundaryLengths) {
+    byte_t input[4096];
+    for (size_t i = 0; i < sizeof(input); ++i) {
+        input[i] = static_cast<byte_t>(i * 37 + 11);
+    }
+
+    struct xxh32_case {
+        size_t len;
+        uint32_t expected;
+    };
+    constexpr xxh32_case cases32[] = {
+            {4, 0x1EB8F11Au},  {8, 0x9D02A89Cu},  {12, 0xD40FA400u}, {16, 0x96AC9FA6u},
+            {20, 0x428F0501u}, {32, 0xDA8072DCu}, {64, 0x043913C6u}, {128, 0x387AE0C9u},
+    };
+    for (const xxh32_case& test_case: cases32) {
+        EXPECT_EQ(XXH32(input, test_case.len, 0), test_case.expected) << test_case.len;
+    }
+
+    struct xxh64_case {
+        size_t len;
+        uint64_t expected;
+    };
+    constexpr xxh64_case cases64[] = {
+            {4, 0xFB1E5CF2F1AE4D95ULL},  {8, 0x57CB2B7521F3E21AULL},  {12, 0x2F53B00266039E64ULL},
+            {16, 0xC6843CEF99721174ULL}, {20, 0xA62C18328D2D838DULL}, {32, 0xCC6B8AAADA790B2DULL},
+            {40, 0x3B21ED23EEA85C2DULL}, {64, 0x155CCCE4BF32BEFCULL}, {128, 0x01166E04DA0EA4A8ULL},
+    };
+    for (const xxh64_case& test_case: cases64) {
+        EXPECT_EQ(XXH64(input, test_case.len, 0), test_case.expected) << test_case.len;
+    }
+
+    struct xxh3_case {
+        size_t len;
+        uint64_t expected;
+    };
+    constexpr xxh3_case cases3[] = {
+            {4, 0x3F6889EF166B4AD1ULL},   {8, 0x93F1200F9BE82671ULL},    {16, 0xE4AAC501D5BC20C3ULL},
+            {32, 0x38BDCB1B5D34F99AULL},  {64, 0xA9FEA9F7E4C3D05FULL},   {96, 0x13D313F1AD6CD505ULL},
+            {128, 0xF2BB447621CD0C69ULL}, {240, 0x98AFDF7DBE2675E2ULL},  {256, 0x47002462B51F7E7EULL},
+            {512, 0xA874876031069418ULL}, {1024, 0x1E8C81516A8718A3ULL}, {4096, 0x6E83BBFC37228098ULL},
+    };
+    for (const xxh3_case& test_case: cases3) {
+        EXPECT_EQ(XXH3_64(input, test_case.len), test_case.expected) << test_case.len;
     }
 }

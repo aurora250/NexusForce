@@ -115,36 +115,21 @@ struct NEFORCE_API base64 {
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const const_byte_view data) {
-    if (data.empty()) {
-        return {};
-    }
-    return base64::encode(data);
-}
+NEFORCE_API string base64_encode(const_byte_view data);
 
 /**
  * @brief Base64编码便捷函数（字节向量版本）
  * @param data 要编码的数据
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const byte_vector& data) {
-    if (data.empty()) {
-        return {};
-    }
-    return base64::encode(data.view());
-}
+NEFORCE_API string base64_encode(const byte_vector& data);
 
 /**
  * @brief Base64编码便捷函数（字符串版本）
  * @param data 要编码的字符串
  * @return 编码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const string& data) {
-    if (data.empty()) {
-        return {};
-    }
-    return base64::encode(const_byte_view{reinterpret_cast<const byte_t*>(data.data()), data.size()});
-}
+NEFORCE_API string base64_encode(const string& data);
 
 
 /**
@@ -152,38 +137,21 @@ NEFORCE_ALWAYS_INLINE_INLINE string base64_encode(const string& data) {
  * @param data Base64编码的字符串
  * @return 解码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_decode(const string_view data) {
-    if (data.empty()) {
-        return {};
-    }
-    const byte_vector d = base64::decode(data);
-    return string{reinterpret_cast<const char*>(d.data()), d.size()};
-}
+NEFORCE_API string base64_decode(string_view data);
 
 /**
  * @brief Base64解码便捷函数（字节向量版本）
  * @param data Base64编码的字节向量
  * @return 解码后的字节向量
  */
-NEFORCE_ALWAYS_INLINE_INLINE byte_vector base64_decode(const byte_vector& data) {
-    if (data.empty()) {
-        return {};
-    }
-    const string_view view{reinterpret_cast<const char*>(data.data()), data.size()};
-    return base64::decode(view);
-}
+NEFORCE_API byte_vector base64_decode(const byte_vector& data);
 
 /**
  * @brief Base64解码便捷函数（字符串版本）
  * @param data Base64编码的字符串
  * @return 解码后的字符串
  */
-NEFORCE_ALWAYS_INLINE_INLINE string base64_decode(const string& data) {
-    if (data.empty()) {
-        return "";
-    }
-    return base64_decode(data.view());
-}
+NEFORCE_API string base64_decode(const string& data);
 
 /** @} */ // Base64
 

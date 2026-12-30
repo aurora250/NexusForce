@@ -202,7 +202,7 @@ public:
      * @return 日期对象
      * @throws database_typecast_exception 类型不匹配时抛出
      */
-    NEFORCE_NODISCARD date get_date(size_type n) const override;
+    NEFORCE_NODISCARD dates get_date(size_type n) const override;
 
     /**
      * @brief 获取时间值
@@ -210,7 +210,7 @@ public:
      * @return 时间对象
      * @throws database_typecast_exception 类型不匹配时抛出
      */
-    NEFORCE_NODISCARD time get_time(size_type n) const override;
+    NEFORCE_NODISCARD times get_time(size_type n) const override;
 
     /**
      * @brief 获取日期时间值

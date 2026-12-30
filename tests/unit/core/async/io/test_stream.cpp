@@ -83,7 +83,7 @@ namespace {
             if (try_write_calls++ == 0) {
                 return buffer.size() < 4 ? buffer.size() : 4;
             }
-            return unexpected(make_error_code(errc::operation_would_block));
+            return neforce::unexpected(make_error_code(errc::operation_would_block));
         }
 
         int try_write_calls{0};

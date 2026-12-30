@@ -39,6 +39,14 @@ namespace {
     constexpr uint64_t gcm_max_blocks = (static_cast<uint64_t>(1) << 32) - 2;
     constexpr uint64_t gcm_max_invocations = static_cast<uint64_t>(1) << 32;
 
+    void aes_gcm_copy_bytes(void* dest, const void* src, const size_t count) noexcept {
+        auto* dest_bytes = static_cast<byte_t*>(dest);
+        const auto* src_bytes = static_cast<const byte_t*>(src);
+        for (size_t index = 0; index < count; ++index) {
+            dest_bytes[index] = src_bytes[index];
+        }
+    }
+
     constexpr byte_t aes_gcm_rcon[10] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36};
 
     NEFORCE_OPTIMIZE("O3") byte_t aes_gcm_gf_mult(byte_t a, byte_t b) noexcept {
@@ -85,11 +93,11 @@ namespace {
                                const uint32_t rounds) noexcept {
         const size_t nk = key_bytes / 4;
         const size_t total_words = 4 * (static_cast<size_t>(rounds) + 1);
-        memory_copy(round_keys, key, key_bytes);
+        aes_gcm_copy_bytes(round_keys, key, key_bytes);
 
-        for (size_t i = nk; i < total_words; ++i) {
+        for (size_t i = nk; i != total_words; ++i) {
             byte_t temp[4];
-            memory_copy(temp, round_keys + static_cast<ptrdiff_t>((i - 1) * 4), 4);
+            aes_gcm_copy_bytes(temp, round_keys + static_cast<ptrdiff_t>((i - 1) * 4), 4);
 
             if (i % nk == 0) {
                 const byte_t first = temp[0];
@@ -107,7 +115,7 @@ namespace {
                 }
             }
 
-            for (size_t j = 0; j < 4; ++j) {
+            for (size_t j = 0; j != 4; ++j) {
                 round_keys[(i * 4) + j] = round_keys[((i - nk) * 4) + j] ^ temp[j];
             }
         }
@@ -188,7 +196,7 @@ namespace {
         vst1q_u8(out, state);
 #else
         byte_t block[16];
-        memory_copy(block, in, 16);
+        aes_gcm_copy_bytes(block, in, 16);
         aes_gcm_add_round_key(block, round_keys);
 
         for (uint32_t round = 1; round < rounds; ++round) {
@@ -201,7 +209,7 @@ namespace {
         aes_gcm_sub_bytes(block);
         aes_gcm_shift_rows(block);
         aes_gcm_add_round_key(block, round_keys + static_cast<ptrdiff_t>(rounds * 16));
-        memory_copy(out, block, 16);
+        aes_gcm_copy_bytes(out, block, 16);
 #endif
     }
 
@@ -217,10 +225,6 @@ namespace {
 
     void aes_gcm_ctr_xor(byte_t* out, const byte_t* in, const size_t length, byte_t counter[16],
                          const byte_t* round_keys, const uint32_t rounds) {
-        const uint64_t blocks = (static_cast<uint64_t>(length) + 15) / 16;
-        if (blocks > gcm_max_blocks) {
-            NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM message exceeds the maximum number of blocks"));
-        }
         size_t offset = 0;
         while (offset < length) {
             byte_t keystream[16];
@@ -357,7 +361,7 @@ namespace {
         }
         if (length > 0) {
             byte_t padded[16] = {};
-            memory_copy(padded, data, length);
+            aes_gcm_copy_bytes(padded, data, length);
             uint64_t words[2];
             aes_gcm_block_to_words(padded, words);
             ctx.y0 ^= words[0];
@@ -431,7 +435,7 @@ namespace {
         }
         if (length > 0) {
             byte_t padded[16] = {};
-            memory_copy(padded, data, length);
+            aes_gcm_copy_bytes(padded, data, length);
             ctx.y_hi ^= endian::read_be64(padded);
             ctx.y_lo ^= endian::read_be64(padded + 8);
             aes_gcm_gf128_multiply(ctx.y_hi, ctx.y_lo, ctx.h_hi, ctx.h_lo);
@@ -451,7 +455,7 @@ namespace {
 
     void aes_gcm_derive_j0(byte_t j0[16], const byte_t h[16], const_byte_view nonce) noexcept {
         if (nonce.size() == 12) {
-            memory_copy(j0, nonce.data(), 12);
+            aes_gcm_copy_bytes(j0, nonce.data(), 12);
             j0[12] = 0x00;
             j0[13] = 0x00;
             j0[14] = 0x00;
@@ -474,9 +478,9 @@ namespace {
         ghash_final(ctx, aad.size(), ciphertext.size(), tag);
 
         byte_t encrypted_j0[16];
-        memory_copy(encrypted_j0, j0, 16);
+        aes_gcm_copy_bytes(encrypted_j0, j0, 16);
         aes_gcm_encrypt_block(encrypted_j0, encrypted_j0, round_keys, rounds);
-        for (int i = 0; i < 16; ++i) {
+        for (int i = 0; i != 16; ++i) {
             tag[i] = static_cast<byte_t>(tag[i] ^ encrypted_j0[i]);
         }
     }
@@ -540,7 +544,7 @@ key_bytes_(0),
 valid_(false),
 invocations_(0) {
     if (other.valid_) {
-        memory_copy(round_keys_, other.round_keys_, sizeof(round_keys_));
+        aes_gcm_copy_bytes(round_keys_, other.round_keys_, sizeof(round_keys_));
         rounds_ = other.rounds_;
         key_bytes_ = other.key_bytes_;
         valid_ = true;
@@ -560,7 +564,7 @@ aes_gcm& aes_gcm::operator=(aes_gcm&& other) noexcept {
         valid_ = false;
         invocations_ = 0;
         if (other.valid_) {
-            memory_copy(round_keys_, other.round_keys_, sizeof(round_keys_));
+            aes_gcm_copy_bytes(round_keys_, other.round_keys_, sizeof(round_keys_));
             rounds_ = other.rounds_;
             key_bytes_ = other.key_bytes_;
             valid_ = true;
@@ -598,7 +602,7 @@ byte_vector aes_gcm::encrypt(const_byte_view plaintext, const_byte_view nonce, c
     if (static_cast<uint64_t>(plaintext.size()) > gcm_max_plaintext_bytes) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM plaintext exceeds the 2^36-32 byte limit"));
     }
-    if (invocations_ >= gcm_max_invocations) {
+    if (invocations_ == gcm_max_invocations) {
         NEFORCE_THROW_EXCEPTION(value_exception("AES-GCM key invocation limit reached"));
     }
 
@@ -610,14 +614,14 @@ byte_vector aes_gcm::encrypt(const_byte_view plaintext, const_byte_view nonce, c
 
     byte_vector ciphertext(plaintext.size());
     byte_t counter[16];
-    memory_copy(counter, j0, 16);
+    aes_gcm_copy_bytes(counter, j0, 16);
     aes_gcm_inc32(counter);
     aes_gcm_ctr_xor(ciphertext.data(), plaintext.data(), plaintext.size(), counter, round_keys_, rounds_);
 
     byte_t full_tag[16];
     aes_gcm_compute_tag(full_tag, h, aad, const_byte_view{ciphertext.data(), ciphertext.size()}, j0, round_keys_,
                         rounds_);
-    memory_copy(tag, full_tag, tag_length);
+    aes_gcm_copy_bytes(tag, full_tag, tag_length);
     ++invocations_;
     return ciphertext;
 }
@@ -645,7 +649,7 @@ byte_vector aes_gcm::decrypt(const_byte_view ciphertext, const_byte_view nonce, 
 
     byte_vector plaintext(ciphertext.size());
     byte_t counter[16];
-    memory_copy(counter, j0, 16);
+    aes_gcm_copy_bytes(counter, j0, 16);
     aes_gcm_inc32(counter);
     aes_gcm_ctr_xor(plaintext.data(), ciphertext.data(), ciphertext.size(), counter, round_keys_, rounds_);
 

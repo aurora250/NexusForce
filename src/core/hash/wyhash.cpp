@@ -45,11 +45,9 @@ uint64_t wyhash(const void* key, const size_t len, uint64_t seed) noexcept {
                 i += 32;
             } while (i + 32 <= len);
         }
-        if (len > 16) {
-            while (i + 16 <= len) {
-                see1 = wymix(endian::read_le64(p + i) ^ WYHASH_P1, endian::read_le64(p + i + 8) ^ see1);
-                i += 16;
-            }
+        while (i + 16 <= len) {
+            see1 = wymix(endian::read_le64(p + i) ^ WYHASH_P1, endian::read_le64(p + i + 8) ^ see1);
+            i += 16;
         }
         a = endian::read_le64(p + len - 16);
         b = endian::read_le64(p + len - 8);

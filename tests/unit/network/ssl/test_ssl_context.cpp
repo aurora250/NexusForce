@@ -152,7 +152,7 @@ TEST_F(SslContextTest, SetCipherSuites) {
 
 TEST_F(SslContextTest, SetOptions) {
     ssl_context ctx;
-    EXPECT_NO_THROW(ctx.set_options(ssl_option::NO_SSLv2 | ssl_option::NO_SSLv3));
+    EXPECT_NO_THROW(ctx.set_options(ssl_option::no_ssl_2 | ssl_option::no_ssl_3));
 }
 
 TEST_F(SslContextTest, SetVerifyMode) {
@@ -290,7 +290,7 @@ TEST_F(SslContextTest, InvalidContextRejectsEveryConfigurationMutator) {
     ssl_context moved = move(ctx);
     EXPECT_FALSE(ctx.is_valid());
     EXPECT_FALSE(ctx.has_certificate());
-    EXPECT_THROW(ctx.set_options(ssl_option::NO_TLSv1_3), ssl_exception);
+    EXPECT_THROW(ctx.set_options(ssl_option::no_tls_1_3), ssl_exception);
     EXPECT_THROW(ctx.set_verify_mode(ssl_verify::peer), ssl_exception);
     EXPECT_THROW(ctx.require_client_certificate(), ssl_exception);
     EXPECT_THROW(ctx.set_cipher_list("ECDHE-RSA-AES128-GCM-SHA256"), ssl_exception);
@@ -389,24 +389,26 @@ TEST_F(SslContextTest, LegacyAndModernCipherNamesAreAccepted) {
 
 TEST_F(SslContextTest, OptionsMapToVersionRangeForTlsAndDtls) {
     ssl_context tls(ssl_method::tls_client);
-    tls.set_options(ssl_option::NO_TLSv1_3);
+    tls.set_options(ssl_option::no_tls_1_3);
     EXPECT_EQ(tls.min_version(), tls_version::tls_1_2);
     EXPECT_EQ(tls.max_version(), tls_version::tls_1_2);
     ssl_context tls13(ssl_method::tls_client);
-    tls13.set_options(ssl_option::NO_TLSv1_2);
+    tls13.set_options(ssl_option::no_tls_1_2);
     EXPECT_EQ(tls13.min_version(), tls_version::tls_1_3);
     EXPECT_EQ(tls13.max_version(), tls_version::tls_1_3);
-    EXPECT_THROW(tls.set_options(ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3), value_exception);
+    EXPECT_THROW(tls13.set_options(ssl_option::no_tls_1_3), value_exception);
 
     ssl_context dtls(ssl_method::dtls_server);
-    dtls.set_options(ssl_option::NO_TLSv1_3);
+    dtls.set_options(ssl_option::no_tls_1_3);
     EXPECT_EQ(dtls.max_version(), tls_version::tls_1_2);
+    EXPECT_THROW(dtls.set_options(ssl_option::no_tls_1_2), value_exception);
     ssl_context dtls13(ssl_method::dtls_server);
-    dtls13.set_options(ssl_option::NO_TLSv1_2);
+    dtls13.set_max_version(tls_version::tls_1_3);
+    dtls13.set_options(ssl_option::no_tls_1_2);
     EXPECT_EQ(dtls13.min_version(), tls_version::tls_1_3);
     EXPECT_EQ(dtls13.max_version(), tls_version::tls_1_3);
     ssl_context dtls_both(ssl_method::dtls_client);
-    EXPECT_THROW(dtls_both.set_options(ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3), value_exception);
+    EXPECT_THROW(dtls_both.set_options(ssl_option::no_tls_1_2 | ssl_option::no_tls_1_3), value_exception);
 }
 
 TEST_F(SslContextTest, ParameterValidationRejectsInvalidValues) {
@@ -749,38 +751,68 @@ TEST_F(SslContextTest, ExplicitVerifyLocationsAppendToDefaultTrustStore) {
 
 TEST_F(SslContextTest, LegacyOptionBitsAreAcceptedAndUnknownBitsRejected) {
     ssl_context ctx(ssl_method::tls_client);
-    EXPECT_NO_THROW(ctx.set_options(ssl_option::NO_SSLv2));
-    EXPECT_NO_THROW(ctx.set_options(ssl_option::NO_SSLv3 | ssl_option::NO_TLSv1 | ssl_option::NO_TLSv1_1));
+    EXPECT_NO_THROW(ctx.set_options(ssl_option::no_ssl_2));
+    EXPECT_NO_THROW(ctx.set_options(ssl_option::no_ssl_3 | ssl_option::no_tls_1 | ssl_option::no_tls_1_1));
     EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
     EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
-    EXPECT_THROW(ctx.set_options(static_cast<ssl_option>(static_cast<uint64_t>(1) << 0)), value_exception);
-    EXPECT_THROW(ctx.set_options(ssl_option::NO_TLSv1_2 | static_cast<ssl_option>(static_cast<uint64_t>(1) << 63)),
+    EXPECT_THROW(ctx.set_options(static_cast<ssl_option>(static_cast<uint64_t>(1) << 6)), value_exception);
+    EXPECT_THROW(ctx.set_options(ssl_option::no_tls_1_2 | static_cast<ssl_option>(static_cast<uint64_t>(1) << 63)),
                  value_exception);
     EXPECT_EQ(ctx.min_version(), tls_version::tls_1_2);
     EXPECT_EQ(ctx.max_version(), tls_version::tls_1_3);
 }
 
-TEST_F(SslContextTest, DisablingOneTlsVersionLeavesOnlyTheOther) {
+TEST_F(SslContextTest, OptionBitsAreDistinct) {
+    const uint64_t bits[] = {
+            static_cast<uint64_t>(ssl_option::no_ssl_2),   static_cast<uint64_t>(ssl_option::no_ssl_3),
+            static_cast<uint64_t>(ssl_option::no_tls_1),   static_cast<uint64_t>(ssl_option::no_tls_1_1),
+            static_cast<uint64_t>(ssl_option::no_tls_1_2), static_cast<uint64_t>(ssl_option::no_tls_1_3)};
+    for (const uint64_t bit: bits) {
+        EXPECT_NE(bit, 0u);
+    }
+    for (size_t left = 0; left < 6; ++left) {
+        for (size_t right = left + 1; right < 6; ++right) {
+            EXPECT_EQ(bits[left] & bits[right], 0u);
+        }
+    }
+}
+
+TEST_F(SslContextTest, DisablingTlsVersionsNeverEnablesOtherVersions) {
     ssl_context only13(ssl_method::tls_client);
-    only13.set_options(ssl_option::NO_TLSv1_2);
+    only13.set_options(ssl_option::no_tls_1_2);
     EXPECT_EQ(only13.min_version(), tls_version::tls_1_3);
     EXPECT_EQ(only13.max_version(), tls_version::tls_1_3);
-    only13.set_options(ssl_option::NO_TLSv1_3);
-    EXPECT_EQ(only13.min_version(), tls_version::tls_1_2);
-    EXPECT_EQ(only13.max_version(), tls_version::tls_1_2);
+    EXPECT_THROW(only13.set_options(ssl_option::no_tls_1_3), value_exception);
+    EXPECT_EQ(only13.min_version(), tls_version::tls_1_3);
+    EXPECT_EQ(only13.max_version(), tls_version::tls_1_3);
 
     ssl_context only12(ssl_method::tls_client);
-    only12.set_options(ssl_option::NO_TLSv1_3);
+    only12.set_options(ssl_option::no_tls_1_3);
+    EXPECT_EQ(only12.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(only12.max_version(), tls_version::tls_1_2);
+    EXPECT_THROW(only12.set_options(ssl_option::no_tls_1_2), value_exception);
     EXPECT_EQ(only12.min_version(), tls_version::tls_1_2);
     EXPECT_EQ(only12.max_version(), tls_version::tls_1_2);
 
     ssl_context tls_only13(ssl_method::tls_client);
-    tls_only13.set_options(ssl_option::NO_TLSv1_2);
+    tls_only13.set_options(ssl_option::no_tls_1_2);
     EXPECT_EQ(tls_only13.min_version(), tls_version::tls_1_3);
     EXPECT_EQ(tls_only13.max_version(), tls_version::tls_1_3);
 
+    ssl_context capped12(ssl_method::tls_client);
+    capped12.set_max_version(tls_version::tls_1_2);
+    EXPECT_THROW(capped12.set_options(ssl_option::no_tls_1_2), value_exception);
+    EXPECT_EQ(capped12.min_version(), tls_version::tls_1_2);
+    EXPECT_EQ(capped12.max_version(), tls_version::tls_1_2);
+
+    ssl_context floored13(ssl_method::tls_client);
+    floored13.set_min_version(tls_version::tls_1_3);
+    EXPECT_THROW(floored13.set_options(ssl_option::no_tls_1_3), value_exception);
+    EXPECT_EQ(floored13.min_version(), tls_version::tls_1_3);
+    EXPECT_EQ(floored13.max_version(), tls_version::tls_1_3);
+
     ssl_context both(ssl_method::tls_client);
-    EXPECT_THROW(both.set_options(ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3), value_exception);
+    EXPECT_THROW(both.set_options(ssl_option::no_tls_1_2 | ssl_option::no_tls_1_3), value_exception);
     EXPECT_EQ(both.min_version(), tls_version::tls_1_2);
     EXPECT_EQ(both.max_version(), tls_version::tls_1_3);
 }

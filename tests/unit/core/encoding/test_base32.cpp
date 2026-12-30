@@ -118,3 +118,31 @@ TEST(Base32Test, ConvenienceWrappersCoverAllInputTypes) {
     EXPECT_THROW(static_cast<void>(base32_decode("!!!!")), value_exception);
     EXPECT_THROW(static_cast<void>(base32_hex_decode("MZXW6===")), value_exception);
 }
+
+TEST(Base32Test, RejectsCharactersBetweenAlphabetRanges) {
+    for (const char c: {'1', '8', ':', '~', '@', '['}) {
+        string encoded("MZXW6YT");
+        encoded.push_back(c);
+        EXPECT_THROW(base32_decode(encoded.view()), value_exception) << c;
+    }
+    for (const char c: {'!', ':', 'W', 'w', '~', '@', '['}) {
+        string encoded("CPNMUOJ");
+        encoded.push_back(c);
+        EXPECT_THROW(base32_hex_decode(encoded.view()), value_exception) << c;
+    }
+}
+
+TEST(Base32Test, RejectsAllPaddingInput) {
+    EXPECT_THROW(base32_decode(string_view{"========"}), value_exception);
+    EXPECT_THROW(base32_hex_decode(string_view{"========"}), value_exception);
+}
+
+TEST(Base32Test, HexDecodeAcceptsLowercaseAlphabetBoundaries) {
+    const char upper[] = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+    const char lower[] = "0123456789abcdefghijklmnopqrstuv";
+    const string_view upper_view{upper, 32};
+    const string_view lower_view{lower, 32};
+    const byte_vector expected = base32::decode_hex(upper_view);
+    EXPECT_EQ(expected.size(), static_cast<size_t>(20));
+    EXPECT_EQ(base32::decode_hex(lower_view), expected);
+}

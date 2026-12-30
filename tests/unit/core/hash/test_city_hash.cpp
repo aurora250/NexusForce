@@ -22,3 +22,23 @@ TEST(CityHash64Test, ReadsExactLengthsAcrossBlockThresholds) {
     }
     EXPECT_NE(city_hash64(input, 64), city_hash64(input, 65));
 }
+
+TEST(CityHash64Test, ReferenceVectorsCoverLengthDispatchBoundaries) {
+    byte_t input[129];
+    for (size_t i = 0; i < sizeof(input); ++i) {
+        input[i] = static_cast<byte_t>(i * 29 + 7);
+    }
+    struct vector_case {
+        size_t len;
+        uint64_t expected;
+    };
+    constexpr vector_case cases[] = {
+            {0, 0x9AE16A3B2F90404FULL},  {4, 0x0B55E56715FC8C62ULL},   {8, 0x5345601A0AF8320CULL},
+            {9, 0x97EB608CE03D8EAAULL},  {16, 0x78D93A96E201A4C0ULL},  {17, 0x10103453D73EC1D6ULL},
+            {32, 0x042DFF8904A14F9DULL}, {33, 0x87BD41A1E62454B8ULL},  {64, 0x6ED884D48E736A25ULL},
+            {65, 0x08421F57A19AFB62ULL}, {129, 0x86CC32982804A83EULL},
+    };
+    for (const vector_case& test_case: cases) {
+        EXPECT_EQ(city_hash64(input, test_case.len), static_cast<size_t>(test_case.expected)) << test_case.len;
+    }
+}

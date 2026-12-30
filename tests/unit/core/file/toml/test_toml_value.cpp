@@ -109,8 +109,8 @@ TEST_F(TomlValueTest, DatetimeLocalDateTime) {
     const toml_value value = doc.make_datetime_value("1979-05-27T07:32:00", toml_local_datetime);
     EXPECT_EQ(value.as_datetime().get_datetime_type(), toml_datetime::LocalDateTime);
     EXPECT_EQ(value.as_datetime().get_string_value(), "1979-05-27T07:32:00");
-    EXPECT_EQ(value.as_datetime().get_value().year(), 1979);
-    EXPECT_EQ(value.as_datetime().get_value().minutes(), 32);
+    EXPECT_EQ(value.as_datetime().get_value().year().count(), 1979);
+    EXPECT_EQ(value.as_datetime().get_value().minute().count(), 32);
 }
 
 TEST_F(TomlValueTest, DatetimeLocalDate) {
@@ -131,7 +131,7 @@ TEST_F(TomlValueTest, DatetimeLocalTime) {
 TEST_F(TomlValueTest, DatetimeOffsetRoundTrip) {
     toml_document doc;
     const toml_value value = doc.make_datetime_value("1979-05-27T00:32:00-07:00", toml_offset_datetime);
-    EXPECT_EQ(value.as_datetime().get_value().offset_seconds(), -7 * 3600);
+    EXPECT_EQ(value.as_datetime().get_value().offset_second().count(), -7 * 3600);
     EXPECT_EQ(value.as_datetime().get_string_value(), "1979-05-27T00:32:00-07:00");
 }
 

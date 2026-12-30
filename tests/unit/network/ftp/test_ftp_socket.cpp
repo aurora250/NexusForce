@@ -1,5 +1,6 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/ftp/ftp_socket.hpp>
+#include <helper/async.hpp>
 #include <helper/network_helpers.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
@@ -45,6 +46,11 @@ namespace {
         explicit extended_ftp_socket(tcp_socket&& sock) :
         ftp_socket(sock.release()) {}
 
+        using ftp_socket::async_ctrl_read_line;
+        using ftp_socket::async_ctrl_recv;
+        using ftp_socket::async_ctrl_send;
+        using ftp_socket::async_read_response;
+        using ftp_socket::async_write_all;
         using ftp_socket::clear_buffer;
         using ftp_socket::ctrl_read_line;
         using ftp_socket::ctrl_recv;
@@ -104,6 +110,10 @@ TEST(FtpSocket, ReadLineAndBufferState) {
     EXPECT_TRUE(socket.ctrl_read_line(line));
     EXPECT_EQ(line, "two");
 
+    send_text(pair.client, "\r\n");
+    EXPECT_TRUE(socket.ctrl_read_line(line));
+    EXPECT_TRUE(line.empty());
+
     char probe = 0;
     EXPECT_EQ(socket.ctrl_recv(&probe, 0), 0);
 
@@ -113,6 +123,8 @@ TEST(FtpSocket, ReadLineAndBufferState) {
 
     extended_ftp_socket idle;
     EXPECT_EQ(idle.ctrl_recv(&probe, 1), -1);
+    EXPECT_EQ(idle.ctrl_send(&probe, 1), -1);
+    idle = move(idle);
     EXPECT_FALSE(idle.ctrl_read_line(line));
 }
 
@@ -120,8 +132,11 @@ TEST(FtpSocket, LineLengthLimitAndOverlongResponse) {
     auto pair = make_tcp_pair();
     extended_ftp_socket socket{move(pair.server)};
     socket.set_max_line_length(byte_size{4});
-    send_text(pair.client, "12345\r\n");
+    send_text(pair.client, "123\r\n");
     string line;
+    EXPECT_TRUE(socket.ctrl_read_line(line));
+    EXPECT_EQ(line, "123");
+    send_text(pair.client, "12345\r\n");
     EXPECT_THROW(static_cast<void>(socket.ctrl_read_line(line)), ftp_exception);
 
     socket.clear_buffer();
@@ -252,3 +267,76 @@ TEST(FtpSocket, TlsStateAndMoveSemantics) {
         EXPECT_EQ(buffered.message, "B");
     }
 }
+
+#ifdef NEFORCE_STANDARD_20
+TEST(FtpSocket, AsyncControlPrimitives) {
+    reactor ctx;
+    auto pair = make_tcp_pair();
+    extended_ftp_socket socket{move(pair.server)};
+    socket.set_nonblocking(true);
+
+    ASSERT_TRUE(::test::run(ctx, socket.async_write_all("", {})));
+    char empty_probe = 0;
+    const auto empty_recv = ::test::run(ctx, socket.async_ctrl_recv(memory_view<char>(&empty_probe, 0), {}));
+    ASSERT_TRUE(empty_recv);
+    EXPECT_EQ(*empty_recv, 0U);
+
+    send_text(pair.client, "one\r\n220 Two\r\n");
+    string line;
+    const auto read_line = ::test::run(ctx, socket.async_ctrl_read_line(line, {}));
+    ASSERT_TRUE(read_line);
+    EXPECT_TRUE(*read_line);
+    EXPECT_EQ(line, "one");
+
+    const auto response = ::test::run(ctx, socket.async_read_response({}));
+    ASSERT_TRUE(response);
+    EXPECT_EQ(response->code, 220);
+    EXPECT_EQ(response->message, "Two");
+
+    ASSERT_TRUE(::test::run(ctx, socket.async_write_all("PONG\r\n", {})));
+    EXPECT_EQ(read_control_line(pair.client), "PONG");
+
+    const auto limited = [&] {
+        socket.set_max_line_length(byte_size{4});
+        send_text(pair.client, "12345\r\n");
+        string overlong;
+        return ::test::run(ctx, socket.async_ctrl_read_line(overlong, {}));
+    }();
+    EXPECT_FALSE(limited);
+}
+
+TEST(FtpSocket, AsyncControlErrorsAndClose) {
+    reactor ctx;
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        socket.set_nonblocking(true);
+        send_text(pair.client, "bad\r\n");
+        EXPECT_FALSE(::test::run(ctx, socket.async_read_response({})));
+    }
+    {
+        auto pair = make_tcp_pair();
+        extended_ftp_socket socket{move(pair.server)};
+        socket.set_nonblocking(true);
+        pair.client.close();
+        string line;
+        const auto eof = ::test::run(ctx, socket.async_ctrl_read_line(line, {}));
+        ASSERT_TRUE(eof);
+        EXPECT_FALSE(*eof);
+        EXPECT_FALSE(::test::run(ctx, socket.async_read_response({})));
+    }
+    {
+        extended_ftp_socket closed;
+        string line;
+        EXPECT_FALSE(::test::run(ctx, closed.async_ctrl_read_line(line, {})));
+        EXPECT_FALSE(::test::run(ctx, closed.async_read_response({})));
+        EXPECT_FALSE(::test::run(ctx, closed.async_write_all("x", {})));
+        const auto sent = ::test::run(ctx, closed.async_ctrl_send(memory_view<const char>("x", 1), {}));
+        EXPECT_FALSE(sent);
+        char probe = 0;
+        const auto recv = ::test::run(ctx, closed.async_ctrl_recv(memory_view<char>(&probe, 0), {}));
+        ASSERT_TRUE(recv);
+        EXPECT_EQ(*recv, 0U);
+    }
+}
+#endif

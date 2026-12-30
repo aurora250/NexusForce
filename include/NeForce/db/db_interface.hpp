@@ -118,8 +118,8 @@ struct NEFORCE_API idb_tb_result : idb_result {
     NEFORCE_NODISCARD virtual decimal_t get_decimal(size_type n) const = 0;   ///< 高精度十进制数
     NEFORCE_NODISCARD virtual vector<char> get_blob(size_type n) const = 0;   ///< BLOB二进制数据
     NEFORCE_NODISCARD virtual uint64_t get_bit(size_type n) const = 0;        ///< 位字段值
-    NEFORCE_NODISCARD virtual date get_date(size_type n) const = 0;           ///< 日期类型
-    NEFORCE_NODISCARD virtual time get_time(size_type n) const = 0;           ///< 时间类型
+    NEFORCE_NODISCARD virtual dates get_date(size_type n) const = 0;          ///< 日期类型
+    NEFORCE_NODISCARD virtual times get_time(size_type n) const = 0;          ///< 时间类型
     NEFORCE_NODISCARD virtual datetime get_datetime(size_type n) const = 0;   ///< 日期时间类型
     NEFORCE_NODISCARD virtual timestamp get_timestamp(size_type n) const = 0; ///< 时间戳类型
 };

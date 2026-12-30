@@ -435,7 +435,7 @@ bool http_jwt_verifier::verify(const string_view token, http_jwt_claims& claims,
         claims.expires_at = seconds{static_cast<int64_t>(expires_at)};
         claims.not_before = seconds{static_cast<int64_t>(not_before)};
         claims.issued_at = issued_at;
-        const seconds cur = now == 0 ? static_cast<uint64_t>(timestamp::now().value()) : now;
+        const seconds cur = now == 0 ? timestamp::now().second() : now;
         if (!issuer_.empty() && claims.issuer != issuer_) {
             return false;
         }

@@ -356,9 +356,10 @@ See [HTTP/HTTPS performance test records](benchmark/network/http/PERFORMANCE.md)
 
 ### ⏰ Time Utilities
 - **`steady_clock` / `system_clock`** - High-resolution clocks with multiple clock sources
+- **`hardware_counter` / `tsc_counter`** - Calibrated raw hardware counters with per-architecture backends
 - **`duration`** - Time span calculation
 - **`date` / `time` / `datetime` / `timestamp`** - Calendar operations
-- **`scoped_click`** - Execution time measurement for code blocks
+- **`scoped_timer`** - Monotonic, noexcept execution time measurement for code blocks
 
 ### 🛠️ Utility Library
 - **Literal Type Wrapper Classes** - Advanced encapsulation of literal types

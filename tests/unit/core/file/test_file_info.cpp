@@ -51,11 +51,11 @@ TEST(CoreFileInfoTest, AccessAndWriteTimesRoundTripThroughOpenHandle) {
     const datetime access_time(2021, 5, 6, 7, 8, 9);
     const datetime write_time(2022, 6, 7, 8, 9, 10);
     EXPECT_TRUE(info.set_last_access_time(access_time));
-    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time).value());
+    EXPECT_EQ(timestamp(info.last_access_time()), timestamp(access_time));
     EXPECT_TRUE(info.set_last_write_time(write_time));
-    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
-    EXPECT_EQ(timestamp(info.last_access_time()).to_datetime().year(), 2021);
-    EXPECT_NE(timestamp(info.last_write_time()).value(), timestamp(before_write).value());
+    EXPECT_EQ(timestamp(info.last_write_time()), timestamp(write_time));
+    EXPECT_EQ(timestamp(info.last_access_time()).to_datetime().year(), years{2021});
+    EXPECT_NE(timestamp(info.last_write_time()), timestamp(before_write));
     const datetime access_time2(2023, 1, 2, 3, 4, 5);
     const datetime write_time2(2024, 2, 3, 4, 5, 6);
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -63,8 +63,8 @@ TEST(CoreFileInfoTest, AccessAndWriteTimesRoundTripThroughOpenHandle) {
 #else
     EXPECT_TRUE(info.set_all_times(access_time2, write_time2));
 #endif
-    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time2).value());
-    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time2).value());
+    EXPECT_EQ(timestamp(info.last_access_time()), timestamp(access_time2));
+    EXPECT_EQ(timestamp(info.last_write_time()), timestamp(write_time2));
 }
 
 TEST(CoreFileInfoTest, InvalidHandleReportsDefaultFailures) {
@@ -104,11 +104,11 @@ TEST(CoreFileInfoTest, TimeSettersPreserveUnrelatedTimestamp) {
     ASSERT_TRUE(info.set_last_access_time(access_time));
     ASSERT_TRUE(info.set_last_write_time(write_time));
     ASSERT_TRUE(info.set_last_access_time(next_access_time));
-    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(next_access_time).value());
-    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
+    EXPECT_EQ(timestamp(info.last_access_time()), timestamp(next_access_time));
+    EXPECT_EQ(timestamp(info.last_write_time()), timestamp(write_time));
     ASSERT_TRUE(info.set_last_write_time(next_write_time));
-    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(next_access_time).value());
-    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(next_write_time).value());
+    EXPECT_EQ(timestamp(info.last_access_time()), timestamp(next_access_time));
+    EXPECT_EQ(timestamp(info.last_write_time()), timestamp(next_write_time));
 }
 
 TEST(CoreFileInfoTest, SetAllTimesAppliesBothTimestampsTogether) {
@@ -123,8 +123,8 @@ TEST(CoreFileInfoTest, SetAllTimesAppliesBothTimestampsTogether) {
 #else
     ASSERT_TRUE(info.set_all_times(access_time, write_time));
 #endif
-    EXPECT_EQ(timestamp(info.last_access_time()).value(), timestamp(access_time).value());
-    EXPECT_EQ(timestamp(info.last_write_time()).value(), timestamp(write_time).value());
+    EXPECT_EQ(timestamp(info.last_access_time()), timestamp(access_time));
+    EXPECT_EQ(timestamp(info.last_write_time()), timestamp(write_time));
 }
 
 TEST(CoreFileInfoTest, SizeByRefLeavesOutputAtZeroOnInvalidHandle) {

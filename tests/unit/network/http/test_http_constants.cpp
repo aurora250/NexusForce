@@ -626,51 +626,51 @@ TEST(HttpDateHelpersTest, FormatDateUsesRfc1123) {
 TEST(HttpDateHelpersTest, ParseCookieDateRfc1123) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Wed, 21 Dec 2022 10:00:00 GMT", parsed));
-    EXPECT_EQ(parsed.year(), 2022);
-    EXPECT_EQ(parsed.month(), 12);
-    EXPECT_EQ(parsed.day(), 21);
-    EXPECT_EQ(parsed.hours(), 10);
-    EXPECT_EQ(parsed.minutes(), 0);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.year().count(), 2022);
+    EXPECT_EQ(parsed.month().count(), 12);
+    EXPECT_EQ(parsed.day().count(), 21);
+    EXPECT_EQ(parsed.hour().count(), 10);
+    EXPECT_EQ(parsed.minute().count(), 0);
+    EXPECT_EQ(parsed.second().count(), 0);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateAsctime) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Sun Nov  6 08:49:37 1994", parsed));
-    EXPECT_EQ(parsed.year(), 1994);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 8);
-    EXPECT_EQ(parsed.minutes(), 49);
-    EXPECT_EQ(parsed.seconds(), 37);
+    EXPECT_EQ(parsed.year().count(), 1994);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 8);
+    EXPECT_EQ(parsed.minute().count(), 49);
+    EXPECT_EQ(parsed.second().count(), 37);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateTwoDigitYears) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 08:49:37 94", parsed));
-    EXPECT_EQ(parsed.year(), 1994);
+    EXPECT_EQ(parsed.year().count(), 1994);
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 08:49:37 70", parsed));
-    EXPECT_EQ(parsed.year(), 1970);
+    EXPECT_EQ(parsed.year().count(), 1970);
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 08:49:37 69", parsed));
-    EXPECT_EQ(parsed.year(), 2069);
+    EXPECT_EQ(parsed.year().count(), 2069);
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 08:49:37 05", parsed));
-    EXPECT_EQ(parsed.year(), 2005);
+    EXPECT_EQ(parsed.year().count(), 2005);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateDefaultsMissingClockToMidnight) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 2024", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 0);
-    EXPECT_EQ(parsed.minutes(), 0);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 0);
+    EXPECT_EQ(parsed.minute().count(), 0);
+    EXPECT_EQ(parsed.second().count(), 0);
 
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:34:00 2024", parsed));
-    EXPECT_EQ(parsed.hours(), 12);
-    EXPECT_EQ(parsed.minutes(), 34);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.hour().count(), 12);
+    EXPECT_EQ(parsed.minute().count(), 34);
+    EXPECT_EQ(parsed.second().count(), 0);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateRejectsInvalidCalendarDates) {
@@ -680,10 +680,10 @@ TEST(HttpDateHelpersTest, ParseCookieDateRejectsInvalidCalendarDates) {
     EXPECT_FALSE(http_parse_cookie_date("Feb 29 2023 10:00:00", parsed));
     EXPECT_FALSE(http_parse_cookie_date("Nov 6 10:00:00", parsed));
     ASSERT_TRUE(http_parse_cookie_date("Feb 29 2024 10:00:00", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 2);
-    EXPECT_EQ(parsed.day(), 29);
-    EXPECT_EQ(parsed.hours(), 10);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 2);
+    EXPECT_EQ(parsed.day().count(), 29);
+    EXPECT_EQ(parsed.hour().count(), 10);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateRejectsMalformedInputs) {
@@ -730,50 +730,50 @@ TEST(HttpCookieNameTest, SelfMoveAssignmentKeepsValue) {
 TEST(HttpDateHelpersTest, ParseCookieDateClockVariants) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:34 2024", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 0);
-    EXPECT_EQ(parsed.minutes(), 0);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 0);
+    EXPECT_EQ(parsed.minute().count(), 0);
 
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 :00:00 2024", parsed));
-    EXPECT_EQ(parsed.hours(), 0);
-    EXPECT_EQ(parsed.minutes(), 0);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.hour().count(), 0);
+    EXPECT_EQ(parsed.minute().count(), 0);
+    EXPECT_EQ(parsed.second().count(), 0);
 
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:xx:00 2024", parsed));
-    EXPECT_EQ(parsed.hours(), 0);
+    EXPECT_EQ(parsed.hour().count(), 0);
 
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 12:30:xx 2024", parsed));
-    EXPECT_EQ(parsed.hours(), 0);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.hour().count(), 0);
+    EXPECT_EQ(parsed.second().count(), 0);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateSkipsOutOfRangeNumericToken) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 123456 2024 10:00:00", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 10);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 10);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateUsesSmallDayFallback) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("01 Jan 2020 10:00:00 15 16", parsed));
-    EXPECT_EQ(parsed.year(), 2020);
-    EXPECT_EQ(parsed.month(), 1);
-    EXPECT_EQ(parsed.day(), 1);
-    EXPECT_EQ(parsed.hours(), 10);
+    EXPECT_EQ(parsed.year().count(), 2020);
+    EXPECT_EQ(parsed.month().count(), 1);
+    EXPECT_EQ(parsed.day().count(), 1);
+    EXPECT_EQ(parsed.hour().count(), 10);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateTokenLimitAndSeparators) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("Nov\t6,,2024 10:00:00   ", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 10);
-    EXPECT_EQ(parsed.minutes(), 0);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 10);
+    EXPECT_EQ(parsed.minute().count(), 0);
 
     const string too_many_tokens = "a a a a a a a a a a a a a a a a Nov 6 2024 10:00:00";
     EXPECT_FALSE(http_parse_cookie_date(too_many_tokens.view(), parsed));
@@ -787,13 +787,13 @@ TEST(HttpDateHelpersTest, ParseCookieDateAcceptsAllMonthNames) {
         text += " 2024 10:00:00";
         datetime parsed;
         ASSERT_TRUE(http_parse_cookie_date(text.view(), parsed)) << months[index];
-        EXPECT_EQ(parsed.month(), index + 1);
-        EXPECT_EQ(parsed.day(), 15);
-        EXPECT_EQ(parsed.year(), 2024);
+        EXPECT_EQ(parsed.month().count(), index + 1);
+        EXPECT_EQ(parsed.day().count(), 15);
+        EXPECT_EQ(parsed.year().count(), 2024);
     }
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("15 nov 2024 10:00:00", parsed));
-    EXPECT_EQ(parsed.month(), 11);
+    EXPECT_EQ(parsed.month().count(), 11);
 }
 
 TEST(HttpParsingHelpersTest, UppercaseBoundaryCharactersAreRecognized) {
@@ -813,29 +813,29 @@ TEST(HttpDateHelpersTest, ParseCookieDateNumericTokenLimits) {
     datetime parsed;
     EXPECT_FALSE(http_parse_cookie_date("Nov 6 100000:00:00 2024", parsed));
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 100001:00:00 2024", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 6);
-    EXPECT_EQ(parsed.hours(), 0);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 6);
+    EXPECT_EQ(parsed.hour().count(), 0);
 
     ASSERT_TRUE(http_parse_cookie_date("Jan 1 1900 00:00:00", parsed));
-    EXPECT_EQ(parsed.year(), 1900);
-    EXPECT_EQ(parsed.month(), 1);
-    EXPECT_EQ(parsed.day(), 1);
+    EXPECT_EQ(parsed.year().count(), 1900);
+    EXPECT_EQ(parsed.month().count(), 1);
+    EXPECT_EQ(parsed.day().count(), 1);
 
     ASSERT_TRUE(http_parse_cookie_date("Nov 6 23:59:59 2024", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.hours(), 23);
-    EXPECT_EQ(parsed.minutes(), 59);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.hour().count(), 23);
+    EXPECT_EQ(parsed.minute().count(), 59);
 }
 
 TEST(HttpDateHelpersTest, ParseCookieDateKeepsFirstClockToken) {
     datetime parsed;
     ASSERT_TRUE(http_parse_cookie_date("10:00:00 Nov 5 2024 11:00:00", parsed));
-    EXPECT_EQ(parsed.year(), 2024);
-    EXPECT_EQ(parsed.month(), 11);
-    EXPECT_EQ(parsed.day(), 5);
-    EXPECT_EQ(parsed.hours(), 10);
-    EXPECT_EQ(parsed.minutes(), 0);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.year().count(), 2024);
+    EXPECT_EQ(parsed.month().count(), 11);
+    EXPECT_EQ(parsed.day().count(), 5);
+    EXPECT_EQ(parsed.hour().count(), 10);
+    EXPECT_EQ(parsed.minute().count(), 0);
+    EXPECT_EQ(parsed.second().count(), 0);
 }

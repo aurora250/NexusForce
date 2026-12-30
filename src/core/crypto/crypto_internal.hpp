@@ -917,14 +917,14 @@ inline optional<system_clock::time_point> parse_time(const asn1_element& element
     if (!read_decimal(data, offset + 8, 2, second)) {
         return none;
     }
-    if (!date::is_valid(year, month, day) || !time::is_valid(hour, minute, second)) {
+    if (!dates::is_valid(year, month, day) || !times::is_valid(hour, minute, second)) {
         return none;
     }
-    const date parsed_date(year, month, day);
-    const time parsed_time(hour, minute, second);
-    constexpr int64_t epoch_julian_day = 2440588;
-    const int64_t epoch = (parsed_date.to_julian_day() - epoch_julian_day) * 86400 + parsed_time.to_seconds();
-    return system_clock::from_seconds(seconds(epoch));
+    const dates parsed_date(year, month, day);
+    const times parsed_time(hour, minute, second);
+    constexpr days epoch_julian_day = 2440588;
+    const seconds epoch = (parsed_date.to_julian_day() - epoch_julian_day) + parsed_time.to_seconds();
+    return system_clock::from_seconds(epoch);
 }
 
 struct signature_parameters {

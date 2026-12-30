@@ -183,7 +183,7 @@ TEST_F(PgsqlResultTest, ReadsAllColumnTypesAndRows) {
         EXPECT_EQ(result.get_date(9).to_string(), string("2024-01-02"));
         EXPECT_EQ(result.get_time(10).to_string(), string("03:04:05"));
         EXPECT_EQ(result.get_datetime(11).to_string(), string("2024-01-02 03:04:05"));
-        EXPECT_EQ(result.get_timestamp(12).value(), timestamp(datetime::parse("2024-01-02 03:04:05")).value());
+        EXPECT_EQ(result.get_timestamp(12), timestamp(datetime::parse("2024-01-02 03:04:05")));
         EXPECT_TRUE(result.is_null(13));
         EXPECT_TRUE(result.get(13).empty());
         EXPECT_TRUE(result.get_blob(13).empty());

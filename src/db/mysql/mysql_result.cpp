@@ -230,22 +230,22 @@ uint64_t mysql_result::get_bit(const size_type n) const {
     return value;
 }
 
-date mysql_result::get_date(const size_type n) const {
+dates mysql_result::get_date(const size_type n) const {
     NEFORCE_DEBUG_VERIFY(cursor_, "index can`t dereference nullptr.")
     NEFORCE_DEBUG_VERIFY(columns_ > n, "index out of ranges.")
     if (column_types_->at(n) != mysql_column_type::date) {
         NEFORCE_THROW_EXCEPTION(database_typecast_exception("database type cast to date mismatch"));
     }
-    return date::parse(cursor_[n]);
+    return dates::parse(cursor_[n]);
 }
 
-time mysql_result::get_time(const size_type n) const {
+times mysql_result::get_time(const size_type n) const {
     NEFORCE_DEBUG_VERIFY(cursor_, "index can`t dereference nullptr.")
     NEFORCE_DEBUG_VERIFY(columns_ > n, "index out of ranges.")
     if (column_types_->at(n) != mysql_column_type::time) {
         NEFORCE_THROW_EXCEPTION(database_typecast_exception("database type cast to time mismatch"));
     }
-    return time::parse(cursor_[n]);
+    return times::parse(cursor_[n]);
 }
 
 datetime mysql_result::get_datetime(const size_type n) const {

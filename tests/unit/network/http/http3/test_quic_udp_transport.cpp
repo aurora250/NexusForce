@@ -1481,8 +1481,11 @@ TEST(QuicUdpDeadlineTest, TimedOutHandshakeRouteAcceptsSameClientsRetry) {
     quic_udp_proxy proxy(server.port());
     proxy.drop_server_packets(true);
     shared_ptr<quic_udp_transport> client;
-    thread connecting(
-            [&] { client = quic_udp_client::connect("127.0.0.1", proxy.port(), false, milliseconds(16000)); });
+    const milliseconds connect_timeout =
+            neforce::test::running_on_valgrind() ? milliseconds(60000) : milliseconds(16000);
+    const milliseconds retry_accept_timeout =
+            neforce::test::running_on_valgrind() ? milliseconds(60000) : milliseconds(14000);
+    thread connecting([&] { client = quic_udp_client::connect("127.0.0.1", proxy.port(), false, connect_timeout); });
     atomic<bool> done{false};
     server_thread_guard guard{done, connecting};
     const auto expired = server.accept(milliseconds(900));
@@ -1490,7 +1493,7 @@ TEST(QuicUdpDeadlineTest, TimedOutHandshakeRouteAcceptsSameClientsRetry) {
     EXPECT_TRUE(proxy.saw_server_packet());
 
     proxy.drop_server_packets(false);
-    const auto accepted = server.accept(milliseconds(14000));
+    const auto accepted = server.accept(retry_accept_timeout);
     guard.join();
     ASSERT_NE(accepted, nullptr);
     ASSERT_NE(client, nullptr);

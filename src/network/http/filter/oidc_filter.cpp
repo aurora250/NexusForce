@@ -424,8 +424,7 @@ bool oidc_filter::begin_login(http_request& request, http_response& response) {
     const string nonce = random_token(16);
     const string verifier = config_.enable_pkce ? generate_pkce_verifier() : string{};
     state_data data;
-    data.expires_at =
-            static_cast<uint64_t>(timestamp::now().value()) + static_cast<uint64_t>(config_.state_ttl.count());
+    data.expires_at = timestamp::now().to_uint64() + static_cast<uint64_t>(config_.state_ttl.count());
     data.state = state;
     data.nonce = nonce;
     data.code_verifier = verifier;
@@ -590,10 +589,10 @@ bool oidc_filter::store_tokens(http_request& request, const oidc_token_result& r
     }
 
     // Fail closed: an authenticated session must always carry a positive expiry.
-    const int64_t now = timestamp::now().value();
+    const uint64_t now = timestamp::now().to_uint64();
     uint64_t expires_at = 0;
     if (result.expires_in.count() > 0) {
-        expires_at = static_cast<uint64_t>(now) + static_cast<uint64_t>(result.expires_in.count());
+        expires_at = now + static_cast<uint64_t>(result.expires_in.count());
     } else if (claims.expires_at.count() > 0) {
         expires_at = static_cast<uint64_t>(claims.expires_at.count());
     }
@@ -602,7 +601,7 @@ bool oidc_filter::store_tokens(http_request& request, const oidc_token_result& r
         if (config_.default_access_token_ttl.count() <= 0) {
             return false;
         }
-        expires_at = static_cast<uint64_t>(now) + static_cast<uint64_t>(config_.default_access_token_ttl.count());
+        expires_at = now + static_cast<uint64_t>(config_.default_access_token_ttl.count());
     }
 
     http_session* session = request.session.get();
@@ -690,7 +689,7 @@ bool oidc_filter::handle_callback(http_request& request, http_response& response
         set_error(response, http_status::bad_request, "Malformed OIDC state");
         return false;
     }
-    if (static_cast<uint64_t>(timestamp::now().value()) > data->expires_at) {
+    if (timestamp::now().to_uint64() > data->expires_at) {
         set_error(response, http_status::bad_request, "OIDC state expired");
         return false;
     }
@@ -769,7 +768,7 @@ bool oidc_filter::is_authenticated(http_request& request) const {
         if (expires_at == 0) {
             return false;
         }
-        const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+        const auto now = timestamp::now().to_uint64();
         const uint64_t skew = config_.clock_skew.count() > 0 ? static_cast<uint64_t>(config_.clock_skew.count()) : 0U;
         if (now > expires_at && now - expires_at >= skew) {
             return false;

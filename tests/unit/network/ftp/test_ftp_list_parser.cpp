@@ -151,6 +151,25 @@ TEST(FtpListParser, MlsxFactVariants) {
     EXPECT_TRUE(parse_mlsx_line("type=file;").name.empty());
 }
 
+TEST(FtpListParser, EmptyAndMalformedFields) {
+    EXPECT_TRUE(parse_list_line("12-05-96  05:03PM       <DIR>          ").name.empty());
+    EXPECT_TRUE(parse_list_line("12-05-96  05:03PM              1234").name.empty());
+    EXPECT_TRUE(parse_list_line("-rw-r--r-- 1 a b 5 Jan 01 2024   trailing   ").name.contains("trailing"));
+    EXPECT_TRUE(parse_mlsx_line("type=file;size=; name").name.contains("name"));
+    EXPECT_TRUE(parse_mlsx_line("size=;").name.empty());
+    EXPECT_TRUE(parse_mlsx_line("type=file;size=1;").name.empty());
+    EXPECT_TRUE(parse_mlsx_line("type=file; size=1; name").name.contains("name"));
+    ftp_response response;
+    response.code = 250;
+    response.message = "Listing /x\n noequals\n only;\n type=file;size=1; /x\nEnd";
+    EXPECT_EQ(parse_mlst_response(response).name, "/x");
+    EXPECT_TRUE(parse_mlsx_line("").name.empty());
+    EXPECT_EQ(parse_list_line("brw-rw---- 1 a b 0 Jan 01 2024 b").name, "b");
+    EXPECT_EQ(parse_list_line("crw-rw---- 1 a b 0 Jan 01 2024 c").name, "c");
+    EXPECT_EQ(parse_list_line("prw-rw---- 1 a b 0 Jan 01 2024 p").name, "p");
+    EXPECT_EQ(parse_list_line("srwxrwxrwx 1 a b 0 Jan 01 2024 s").name, "s");
+}
+
 TEST(FtpListParser, MlstResponseEdges) {
     ftp_response response;
     response.code = 250;

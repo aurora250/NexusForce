@@ -87,3 +87,11 @@ TEST(PercentTest, ConvenienceWrappersAndEmptyInputs) {
     EXPECT_EQ(percent::decode_tolerant("abc+def"), "abc def");
     EXPECT_FALSE(percent::try_decode("%4").has_value());
 }
+
+TEST(PercentTest, EscapeBoundaryDoesNotReadPastView) {
+    const char raw[] = "%41";
+    const string_view truncated{raw, 2};
+    EXPECT_THROW(percent::decode(truncated), value_exception);
+    EXPECT_FALSE(static_cast<bool>(percent::try_decode(truncated)));
+    EXPECT_EQ(percent::decode_tolerant(truncated), "%4");
+}

@@ -2156,10 +2156,10 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
     }
 
     const seconds current = now.count() == 0 ? system_clock::now_seconds() : now;
-    if (current + dnssec_clock_skew < seconds{signature->inception.value()}) {
+    if (current + dnssec_clock_skew < signature->inception.second()) {
         return set_error(error, "RRSIG is not yet valid");
     }
-    if (current > seconds{signature->expiration.value()} + dnssec_clock_skew) {
+    if (current > signature->expiration.second() + dnssec_clock_skew) {
         return set_error(error, "RRSIG has expired");
     }
 
@@ -2181,9 +2181,9 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
     writer.write_be16(signature->type_covered);
     writer.write_u8(signature->algorithm);
     writer.write_u8(signature->labels);
-    writer.write_be32(signature->original_ttl.value());
-    writer.write_be32(signature->expiration.value());
-    writer.write_be32(signature->inception.value());
+    writer.write_be32(static_cast<uint32_t>(signature->original_ttl.to_uint64()));
+    writer.write_be32(static_cast<uint32_t>(signature->expiration.to_uint64()));
+    writer.write_be32(static_cast<uint32_t>(signature->inception.to_uint64()));
     writer.write_be16(signature->key_tag);
     if (!append_name(signed_data, signer.view())) {
         return set_error(error, "invalid signer name");
@@ -2194,7 +2194,7 @@ bool dnssec_validator::verify_rrsig(const vector<dns_record>& rrset, const dns_r
         }
         writer.write_be16(static_cast<uint16_t>(expected_type));
         writer.write_be16(static_cast<uint16_t>(expected_class));
-        writer.write_be32(signature->original_ttl.value());
+        writer.write_be32(static_cast<uint32_t>(signature->original_ttl.to_uint64()));
         if (rdata.size() > 0xFFFF) {
             return set_error(error, "RDATA exceeds the maximum wire length");
         }

@@ -12,8 +12,8 @@
 #include "NeForce/core/exception/system_exception.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
-class date;
-class time;
+class dates;
+class times;
 class datetime;
 class timestamp;
 

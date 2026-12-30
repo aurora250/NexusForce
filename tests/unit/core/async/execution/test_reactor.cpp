@@ -2,12 +2,12 @@
 #include <NeForce/core/system/pipe.hpp>
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/network/tcp/tcp_socket.hpp>
+#include <helper/async.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <sys/socket.h>
 #    include <unistd.h>
 #endif
-#include "../../../../helper/async.hpp"
 using namespace neforce;
 
 namespace {
@@ -30,9 +30,8 @@ namespace {
 } // namespace
 
 
-#ifdef NEFORCE_PLATFORM_LINUX
-
 TEST(CompletionBackend, SubmitReadWriteOnSocketPair) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2] = {-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
     ASSERT_EQ(::write(fds[1], "hello", 5), 5);
@@ -72,9 +71,13 @@ TEST(CompletionBackend, SubmitReadWriteOnSocketPair) {
 
     ::close(fds[0]);
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, TcpSocketReadIntoRegisteredBuffer) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2] = {-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
     ASSERT_EQ(::write(fds[1], "fixed", 5), 5);
@@ -97,9 +100,13 @@ TEST(CompletionBackend, TcpSocketReadIntoRegisteredBuffer) {
     EXPECT_EQ(string_view(buffer->bytes().data(), *read), "fixed");
 
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, TcpSocketAsyncReadWriteUsesCompletionPath) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2] = {-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
 
@@ -139,9 +146,13 @@ TEST(CompletionBackend, TcpSocketAsyncReadWriteUsesCompletionPath) {
     EXPECT_EQ(string_view(peer, 10), "completion");
 
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, CancelPendingReadCompletesOnce) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2] = {-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
 
@@ -181,9 +192,13 @@ TEST(CompletionBackend, CancelPendingReadCompletesOnce) {
 
     ::close(fds[0]);
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, AcceptCompletesFromAnotherThread) {
+#ifdef NEFORCE_PLATFORM_LINUX
     tcp_acceptor listener;
     listener.open(ip_address::loopback());
     const auto bound = listener.local_endpoint();
@@ -228,9 +243,13 @@ TEST(CompletionBackend, AcceptCompletesFromAnotherThread) {
     }
     client.join();
     listener.close();
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, TcpAcceptorAndSocketRoundTrip) {
+#ifdef NEFORCE_PLATFORM_LINUX
     tcp_acceptor acceptor;
     acceptor.open(ip_address::loopback());
     const auto bound = acceptor.local_endpoint();
@@ -263,9 +282,13 @@ TEST(CompletionBackend, TcpAcceptorAndSocketRoundTrip) {
     accepted->close();
     client.join();
     acceptor.close();
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, TcpSocketAsyncConnectCompletes) {
+#ifdef NEFORCE_PLATFORM_LINUX
     tcp_acceptor acceptor;
     acceptor.open(ip_address::loopback());
     const auto bound = acceptor.local_endpoint();
@@ -301,14 +324,22 @@ TEST(CompletionBackend, TcpSocketAsyncConnectCompletes) {
     server.join();
     acceptor.close();
     ASSERT_TRUE(connected) << connected.error().message().data();
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(CompletionBackend, BatchOptionIsExposed) {
+#ifdef NEFORCE_PLATFORM_LINUX
     reactor ctx(completion_options(7));
     EXPECT_EQ(ctx.batch(), 7u);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(ReactorCoroutine, AsyncWaitReadsPipe) {
+#ifdef NEFORCE_PLATFORM_LINUX
     neforce::pipe channel(false);
     ASSERT_EQ(channel.write("hi", 2), 2);
 
@@ -323,9 +354,13 @@ TEST(ReactorCoroutine, AsyncWaitReadsPipe) {
     ASSERT_TRUE(drive_until(ctx, hot));
     EXPECT_EQ(sync_wait(move(hot)), 2u);
     EXPECT_EQ(buffer[0], 'h');
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(ReactorCoroutine, AsyncSubmitSocketPair) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2]{-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
 
@@ -356,9 +391,13 @@ TEST(ReactorCoroutine, AsyncSubmitSocketPair) {
     EXPECT_EQ(buffer[0], 'o');
     ::close(fds[0]);
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(ReactorCoroutine, CancelledWaitCompletes) {
+#ifdef NEFORCE_PLATFORM_LINUX
     int fds[2]{-1, -1};
     ASSERT_EQ(::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
 
@@ -376,9 +415,13 @@ TEST(ReactorCoroutine, CancelledWaitCompletes) {
     EXPECT_EQ(outcome.error(), errc::operation_canceled);
     ::close(fds[0]);
     ::close(fds[1]);
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
+#endif
 }
 
 TEST(ReactorTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
+#ifdef NEFORCE_PLATFORM_LINUX
     neforce::pipe channel(false);
 
     reactor ctx;
@@ -399,9 +442,10 @@ TEST(ReactorTest, AddFdAgainOnSameFdUpdatesTheWatchedDirection) {
     }
 
     EXPECT_EQ(read_ready_calls, 1);
-}
-
+#else
+    GTEST_SKIP() << "skip in non-LINUX platform";
 #endif
+}
 
 TEST(ReactorTest, RunOneReturnsImmediatelyWhenIdle) {
     reactor ctx;

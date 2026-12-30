@@ -1,6 +1,6 @@
 #include <NeForce/network/http/filter/csrf_filter.hpp>
+#include <helper/http_helpers.hpp>
 #include <gtest/gtest.h>
-#include "../../../../helper/http_helpers.hpp"
 using namespace neforce;
 using namespace neforce::http;
 using neforce::test::make_request;

@@ -11,6 +11,7 @@
 #    include <fcntl.h>
 #    include <sys/mman.h>
 #    include <sys/resource.h>
+#    include <sys/wait.h>
 #    include <unistd.h>
 #endif
 #ifdef NEFORCE_PLATFORM_LINUX
@@ -32,12 +33,12 @@
 using namespace neforce;
 
 namespace {
-#if defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_COMPILER_MSVC)
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_COMPILER_MSVC)
     extern "C" void __gcov_dump(void) __attribute__((weak));
 #endif
 
     void flush_coverage() noexcept {
-#if defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_COMPILER_MSVC)
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(NEFORCE_COMPILER_GNUC) && !defined(NEFORCE_COMPILER_MSVC)
         if (__gcov_dump != nullptr) {
             __gcov_dump();
         }

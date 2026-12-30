@@ -724,6 +724,15 @@ TEST(FtpSession, PassiveTransferErrorBranches) {
 
     {
         tcp_socket data = open_passive();
+        send_text(runner.pair.client, "STOR /exact.txt\r\n");
+        EXPECT_EQ(read_control_line(runner.pair.client), "150 Opening data connection for STOR");
+        send_text(data, "1234");
+        data.close();
+        EXPECT_EQ(read_control_line(runner.pair.client), "226 Transfer complete");
+        EXPECT_EQ(filesystem::size(root.root / "exact.txt").bytes(), 4U);
+    }
+    {
+        tcp_socket data = open_passive();
         send_text(runner.pair.client, "STOR /big.txt\r\n");
         EXPECT_EQ(read_control_line(runner.pair.client), "150 Opening data connection for STOR");
         send_text(data, "12345");
@@ -970,6 +979,25 @@ TEST(FtpClient, LoginAndAccountFlows) {
     EXPECT_FALSE(client.is_connected());
     fake.stop();
     EXPECT_TRUE(fake.error.empty());
+}
+
+TEST(FtpClient, HostnameResolutionConnect) {
+    temp_root root;
+    client_server server{make_client_config()};
+    server.server.set_session_config([&] {
+        auto cfg = make_client_config();
+        cfg.root = root.root;
+        return cfg;
+    }());
+    server.start();
+    ftp_client client;
+    client.connect("localhost", server.port);
+    EXPECT_TRUE(client.is_connected());
+    client.login_anonymous();
+    client.noop();
+    client.disconnect();
+    server.stop();
+    EXPECT_TRUE(server.error.empty());
 }
 
 TEST(FtpClient, CommandErrorBranches) {
@@ -1397,6 +1425,45 @@ TEST(FtpSession, RunRejectsInvalidRootAndMalformedInput) {
         overlong += "\r\n";
         runner.pair.client.send_all(memory_view<const char>(overlong.data(), overlong.size()));
         EXPECT_TRUE(read_control_line(runner.pair.client).starts_with("500 "));
+        runner.worker.join();
+        EXPECT_TRUE(runner.error.empty());
+    }
+}
+
+TEST(FtpSession, ExtraCommandErrorReplies) {
+    temp_root root;
+    ASSERT_TRUE(filesystem::create_and_write(root.root / "hello.txt", "hello"));
+    {
+        auto cfg = make_session_config(root.root);
+        cfg.require_tls = true;
+        raw_session runner{cfg};
+        runner.start();
+        read_control_line(runner.pair.client);
+        EXPECT_EQ(send_raw(runner.pair.client, "PASS x"), "503 Send USER first");
+        EXPECT_EQ(send_raw(runner.pair.client, "QUIT"), "221 Goodbye");
+        runner.worker.join();
+    }
+    {
+        raw_session runner{make_session_config(root.root)};
+        runner.start();
+        read_control_line(runner.pair.client);
+        EXPECT_EQ(send_raw(runner.pair.client, "REIN"), "220 Service ready for new user");
+        EXPECT_EQ(send_raw(runner.pair.client, "PASS"), "503 Send USER first");
+        EXPECT_EQ(send_raw(runner.pair.client, "USER anonymous"), "331 User name okay, need password");
+        EXPECT_EQ(send_raw(runner.pair.client, "PASS"), "230 Anonymous login okay");
+        const string bare_mlst = send_and_read_reply(runner.pair.client, "MLST");
+        EXPECT_TRUE(bare_mlst.starts_with("250-"));
+        EXPECT_TRUE(send_raw(runner.pair.client, "PASV").starts_with("227 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "NLST /missing").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "LIST /hello.txt").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "MLSD /hello.txt").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "NLST /hello.txt").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "MDTM /").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "RMD /hello.txt").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "DELE /").starts_with("550 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "RNFR /hello.txt").starts_with("350 "));
+        EXPECT_TRUE(send_raw(runner.pair.client, "RNTO /missing/renamed.txt").starts_with("550 "));
+        EXPECT_EQ(send_raw(runner.pair.client, "QUIT"), "221 Goodbye");
         runner.worker.join();
         EXPECT_TRUE(runner.error.empty());
     }

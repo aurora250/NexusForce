@@ -844,13 +844,13 @@ void yaml_document::set_size_hint(yaml_value& root, const size_t size) noexcept 
 }
 
 yaml_value yaml_document::make_timestamp_value(const datetime& value) noexcept {
-    uint64_t packed = static_cast<uint64_t>(value.year()) & 0xFFFFU;
-    packed |= (static_cast<uint64_t>(value.month()) & 0xFU) << 16;
-    packed |= (static_cast<uint64_t>(value.day()) & 0x1FU) << 20;
-    packed |= (static_cast<uint64_t>(value.hours()) & 0x1FU) << 25;
-    packed |= (static_cast<uint64_t>(value.minutes()) & 0x3FU) << 30;
-    packed |= (static_cast<uint64_t>(value.seconds()) & 0x3FU) << 36;
-    packed |= (static_cast<uint64_t>(value.offset_seconds() + 131071) & 0x3FFFFU) << 42;
+    uint64_t packed = static_cast<uint64_t>(value.year().count()) & 0xFFFFU;
+    packed |= (static_cast<uint64_t>(value.month().count()) & 0xFU) << 16;
+    packed |= (static_cast<uint64_t>(value.day().count()) & 0x1FU) << 20;
+    packed |= (static_cast<uint64_t>(value.hour().count()) & 0x1FU) << 25;
+    packed |= (static_cast<uint64_t>(value.minute().count()) & 0x3FU) << 30;
+    packed |= (static_cast<uint64_t>(value.second().count()) & 0x3FU) << 36;
+    packed |= (static_cast<uint64_t>(value.offset_second().count() + 131071) & 0x3FFFFU) << 42;
 
     yaml_value result;
     result.form_ = yaml_value::storage_form();

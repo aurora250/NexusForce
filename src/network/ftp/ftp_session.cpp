@@ -22,9 +22,9 @@ namespace {
         return lhs.to_ip_string().compare_ignore_case(rhs.to_ip_string()) == 0;
     }
 
-    string two_digits(const int value) { return (value < 10 ? "0" : "") + to_string(value); }
+    string two_digits(const int64_t value) { return (value < 10 ? "0" : "") + to_string(value); }
 
-    string four_digits(const int value) {
+    string four_digits(const int64_t value) {
         const string text = to_string(value);
         string result;
         for (size_t i = text.size(); i < 4; ++i) {
@@ -34,18 +34,18 @@ namespace {
     }
 
     string format_mdtm(const datetime& value) {
-        return four_digits(static_cast<int>(value.year())) + two_digits(static_cast<int>(value.month())) +
-               two_digits(static_cast<int>(value.day())) + two_digits(static_cast<int>(value.hours())) +
-               two_digits(static_cast<int>(value.minutes())) + two_digits(static_cast<int>(value.seconds()));
+        return four_digits(value.year().count()) + two_digits(value.month().count()) + two_digits(value.day().count()) +
+               two_digits(value.hour().count()) + two_digits(value.minute().count()) +
+               two_digits(value.second().count());
     }
 
     string format_list_time(const datetime& value) {
-        static const string months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                                        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-        const int month = static_cast<int>(value.month());
-        const int index = month >= 1 && month <= 12 ? month - 1 : 0;
-        return months[index] + " " + two_digits(static_cast<int>(value.day())) + " " +
-               two_digits(static_cast<int>(value.hours())) + ":" + two_digits(static_cast<int>(value.minutes()));
+        static constexpr string_view months[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                                 "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+        const int64_t month = value.month().count();
+        const int64_t index = month >= 1 && month <= 12 ? month - 1 : 0;
+        return months[index] + " "_s + two_digits(value.day().count()) + " " + two_digits(value.hour().count()) + ":" +
+               two_digits(value.minute().count());
     }
 
     datetime entry_time(const path& value) {
@@ -1301,6 +1301,7 @@ task<result<void>> ftp_session::async_accept_tls(const ssl_context& ctx, cancell
         reset_tls();
         co_return unexpected(make_error_code(errc::permission_denied));
     }
+    tls_active_ = true;
     clear_buffer();
     refresh_ctrl_session();
     co_return result<void>{};

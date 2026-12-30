@@ -991,3 +991,25 @@ TEST_F(AES256Test, RejectsInvalidGcmParametersAndContextLifecycle) {
     const byte_vector plaintext = target.decrypt(ciphertext.view(), const_byte_view(), const_byte_view(tag, 16), 16);
     EXPECT_EQ(to_hex(plaintext), to_hex(data));
 }
+
+TEST_F(AES256Test, GcmContextMoveAssignmentHandlesSelfAndEmpty) {
+    const byte_vector data(16, 0x5a);
+    byte_t tag[16];
+    AES256_gcm_context context(key_32.view(), iv_12.view(), 3);
+    AES256_gcm_context& self = context;
+    context = move(self);
+    EXPECT_EQ(context.max_invocations(), 3u);
+    EXPECT_NO_THROW(static_cast<void>(context.encrypt(data.view(), const_byte_view(), tag, 16)));
+
+    AES256_gcm_context source(key_32.view(), iv_12.view(), 1);
+    AES256_gcm_context moved_source(move(source));
+    EXPECT_EQ(moved_source.max_invocations(), 1u);
+    AES256_gcm_context target(key_32.view(), iv_12.view(), 7);
+    target = move(source);
+    EXPECT_EQ(target.max_invocations(), 0u);
+    EXPECT_THROW(static_cast<void>(target.encrypt(data.view(), const_byte_view(), tag, 16)), value_exception);
+
+    AES256_gcm_context replacement(key_32.view(), iv_12.view(), 5);
+    target = move(replacement);
+    EXPECT_EQ(target.max_invocations(), 5u);
+}

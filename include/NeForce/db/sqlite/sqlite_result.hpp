@@ -202,14 +202,14 @@ public:
      * @param n 列索引
      * @return 日期对象
      */
-    NEFORCE_NODISCARD date get_date(size_type n) const override { return get_datetime(n).date(); }
+    NEFORCE_NODISCARD dates get_date(size_type n) const override { return get_datetime(n).date(); }
 
     /**
      * @brief 获取时间值
      * @param n 列索引
      * @return 时间对象
      */
-    NEFORCE_NODISCARD time get_time(size_type n) const override { return get_datetime(n).time(); }
+    NEFORCE_NODISCARD times get_time(size_type n) const override { return get_datetime(n).time(); }
 
     /**
      * @brief 获取日期时间值

@@ -18,7 +18,7 @@ namespace {
 
     ::FILETIME datetime_to_filetime(const datetime& dt) noexcept {
         constexpr uint64_t EPOCH_DIFF = 116444736000000000ULL;
-        const uint64_t val = static_cast<uint64_t>(timestamp(dt).value()) * 10000000ULL + EPOCH_DIFF;
+        const uint64_t val = static_cast<uint64_t>(timestamp(dt).to_int64()) * 10000000ULL + EPOCH_DIFF;
         ::FILETIME ft;
         ft.dwLowDateTime = static_cast<::DWORD>(val & 0xFFFFFFFF);
         ft.dwHighDateTime = static_cast<::DWORD>(val >> 32);
@@ -154,7 +154,7 @@ bool file_info::set_last_access_time(const datetime& dt) noexcept {
     return ::SetFileTime(handle_, nullptr, &ftA, nullptr) != 0;
 #else
     ::timespec times[2]{};
-    times[0].tv_sec = static_cast<::time_t>(timestamp(dt).value());
+    times[0].tv_sec = static_cast<::time_t>(timestamp(dt).to_int64());
     times[0].tv_nsec = 0;
     times[1].tv_nsec = UTIME_OMIT;
     return ::futimens(handle_, times) == 0;
@@ -184,7 +184,7 @@ bool file_info::set_last_write_time(const datetime& dt) noexcept {
 #else
     ::timespec times[2]{};
     times[0].tv_nsec = UTIME_OMIT;
-    times[1].tv_sec = static_cast<::time_t>(timestamp(dt).value());
+    times[1].tv_sec = static_cast<::time_t>(timestamp(dt).to_int64());
     times[1].tv_nsec = 0;
     return ::futimens(handle_, times) == 0;
 #endif
@@ -215,9 +215,9 @@ bool file_info::set_all_times(const datetime& create, const datetime& access, co
 #else
 bool file_info::set_all_times(const datetime& access, const datetime& write) noexcept {
     ::timespec times[2]{};
-    times[0].tv_sec = static_cast<::time_t>(timestamp(access).value());
+    times[0].tv_sec = static_cast<::time_t>(timestamp(access).to_int64());
     times[0].tv_nsec = 0;
-    times[1].tv_sec = static_cast<::time_t>(timestamp(write).value());
+    times[1].tv_sec = static_cast<::time_t>(timestamp(write).to_int64());
     times[1].tv_nsec = 0;
     return ::futimens(handle_, times) == 0;
 }

@@ -411,7 +411,7 @@ TEST(OidcFilterTest, CallbackExchangesCodeAndValidatesHs256IdToken) {
         EXPECT_FALSE(request.code_verifier.empty());
         const string payload =
                 R"({"iss":"https://issuer.example","aud":"client-id","sub":"alice","email":"alice@example.com","exp":)" +
-                to_string(timestamp::now().value() + 3600) + R"(,"nonce":")" + expected_nonce + R"("})";
+                to_string(timestamp::now().to_int64() + 3600) + R"(,"nonce":")" + expected_nonce + R"("})";
         oidc_token_result result;
         result.access_token = "access-token";
         result.refresh_token = "refresh-token";
@@ -455,7 +455,7 @@ TEST(OidcFilterTest, CallbackRejectsInvalidNonceAndAudience) {
         filter.set_token_exchanger([&](const oidc_token_request&) -> optional<oidc_token_result> {
             const string nonce = use_wrong_nonce ? "wrong-nonce" : expected_nonce;
             const string payload = R"({"iss":"https://issuer.example","aud":")" + audience +
-                                   R"(","sub":"alice","exp":)" + to_string(timestamp::now().value() + 3600) +
+                                   R"(","sub":"alice","exp":)" + to_string(timestamp::now().to_int64() + 3600) +
                                    R"(,"nonce":")" + nonce + R"("})";
             oidc_token_result result;
             result.access_token = "access-token";
@@ -499,7 +499,7 @@ TEST(OidcFilterTest, RefreshUpdatesTokensAndPreservesClaims) {
     session.set("oidc.access_token", "access-1");
     session.set("oidc.refresh_token", "refresh-1");
     session.set("oidc.subject", "alice");
-    session.set("oidc.expires_at", to_string(timestamp::now().value() - 120));
+    session.set("oidc.expires_at", to_string(timestamp::now().to_int64() - 120));
     http_request request;
     request.method = http_method::GET();
     request.path = "/protected";
@@ -520,7 +520,7 @@ TEST(OidcFilterTest, LogoutClearsAuthenticationState) {
     http_session session;
     session.set("oidc.access_token", "access");
     session.set("oidc.id_token", "id");
-    session.set("oidc.expires_at", to_string(timestamp::now().value() + 3600));
+    session.set("oidc.expires_at", to_string(timestamp::now().to_int64() + 3600));
     http_request request;
     request.method = http_method::GET();
     request.path = "/protected";
@@ -616,7 +616,7 @@ TEST(OidcExtra, ConfigDisabledEndpointAndUrlConstruction) {
 
 TEST(OidcExtra, CallbackValidationErrorBranches) {
     const string key = "client-secret";
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     oidc_filter filter(config);
 
@@ -712,7 +712,7 @@ TEST(OidcExtra, CallbackValidationErrorBranches) {
 }
 
 TEST(OidcExtra, TokenExchangeFailuresAndClaimStorage) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     const string key = "client-secret";
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
@@ -803,7 +803,7 @@ TEST(OidcExtra, TokenExchangeFailuresAndClaimStorage) {
 }
 
 TEST(OidcExtra, JwksUnavailableFailsIdTokenValidation) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     const string key = "client-secret";
     {
         oidc_config config = base_config();
@@ -846,7 +846,7 @@ TEST(OidcExtra, JwksUnavailableFailsIdTokenValidation) {
 }
 
 TEST(OidcExtra, AuthenticationRefreshLogoutAndPreFilterPaths) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
     oidc_filter filter(config);
@@ -962,7 +962,7 @@ TEST(OidcExtra, AuthenticationRefreshLogoutAndPreFilterPaths) {
     {
         http_session session;
         session.set("oidc.access_token", "valid");
-        session.set("oidc.expires_at", to_string(timestamp::now().value() + 3600));
+        session.set("oidc.expires_at", to_string(timestamp::now().to_int64() + 3600));
         http_request request;
         request.method = http_method::GET();
         request.path = "/protected";
@@ -999,7 +999,7 @@ TEST(OidcExtra, AuthenticationRefreshLogoutAndPreFilterPaths) {
 }
 
 TEST(OidcExtra, PkceDisabledLoginAndCallback) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     config.enable_pkce = false;
     config.id_token_hs256_secret = "hs-secret";
@@ -1077,7 +1077,7 @@ TEST(OidcAdditional, CallbackErrorWithoutSessionClearsStateCookie) {
 }
 
 TEST(OidcAdditional, SetIdTokenSecretAndCallbackWithoutSession) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     config.id_token_hs256_secret.clear();
     oidc_filter filter(config);
@@ -1102,7 +1102,7 @@ TEST(OidcAdditional, SetIdTokenSecretAndCallbackWithoutSession) {
 }
 
 TEST(OidcAdditional, CookieSecretCustomNameAndCallbackPath) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     config.cookie_secret = "cookie-secret";
     config.cookie_name = "custom-state";
@@ -1155,7 +1155,7 @@ TEST(OidcAdditional, CookieSecretCustomNameAndCallbackPath) {
 }
 
 TEST(OidcAdditional, RandomCookieKeyRoundTrip) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     config.client_secret.clear();
     config.cookie_secret.clear();
@@ -1193,7 +1193,7 @@ TEST(OidcAdditional, RandomCookieKeyRoundTrip) {
 }
 
 TEST(OidcHttp, CallbackTokenExchangeOverLoopback) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     loopback_http_server server;
     oidc_config config = base_config();
     config.token_endpoint = server.base_url() + "token";
@@ -1234,7 +1234,7 @@ TEST(OidcHttp, CallbackTokenExchangeOverLoopback) {
 }
 
 TEST(OidcHttp, CallbackWithoutPkceOmitsCodeVerifier) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     loopback_http_server server;
     oidc_config config = base_config();
     config.token_endpoint = server.base_url() + "token";
@@ -1258,7 +1258,7 @@ TEST(OidcHttp, CallbackWithoutPkceOmitsCodeVerifier) {
 }
 
 TEST(OidcHttp, RefreshTokenExchangeResponseShapes) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     oidc_config base = base_config();
     {
         const auto run = run_refresh_exchange(base, "200 OK", R"({"access_token":"refreshed","expires_in":"3600"})");
@@ -1351,7 +1351,7 @@ TEST(OidcHttp, MissingTokenEndpointFailsCallback) {
 }
 
 TEST(OidcHttp, FetchJwksOverLoopbackAndVerifyRs256IdToken) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     auto key = load_rsa_private_key();
     ASSERT_TRUE(key.has_value());
     loopback_http_server server;
@@ -1385,7 +1385,7 @@ TEST(OidcHttp, FetchJwksOverLoopbackAndVerifyRs256IdToken) {
 }
 
 TEST(OidcHttp, SetJwksVerifiesAndRejectsIdTokens) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     auto key = load_rsa_private_key();
     ASSERT_TRUE(key.has_value());
     const auto jwks = http_jwks::parse(rsa_jwks_json().view());
@@ -1441,7 +1441,7 @@ TEST(OidcHttp, SetJwksVerifiesAndRejectsIdTokens) {
 }
 
 TEST(OidcHttp, FetchJwksFailuresRejectCallback) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     auto key = load_rsa_private_key();
     ASSERT_TRUE(key.has_value());
     {
@@ -1495,7 +1495,7 @@ TEST(OidcHttp, FetchJwksFailuresRejectCallback) {
 }
 
 TEST(OidcAdditional, StatePayloadTruncationBranches) {
-    const uint64_t now = static_cast<uint64_t>(timestamp::now().value());
+    const uint64_t now = static_cast<uint64_t>(timestamp::now().to_int64());
     oidc_config config = base_config();
     oidc_filter filter(config);
     const string key = "client-secret";
@@ -1516,7 +1516,7 @@ TEST(OidcAdditional, StatePayloadTruncationBranches) {
 }
 
 TEST(OidcAdditional, IdTokenOnlyResultAndSessionStates) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
     oidc_filter filter(config);
@@ -1551,7 +1551,7 @@ TEST(OidcAdditional, IdTokenOnlyResultAndSessionStates) {
 }
 
 TEST(OidcSecurity, SuccessfulLoginRotatesSessionAndCsrfToken) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
     oidc_filter filter(config);
@@ -1590,7 +1590,7 @@ TEST(OidcSecurity, SuccessfulLoginRotatesSessionAndCsrfToken) {
 }
 
 TEST(OidcSecurity, FailedSessionRotationAbortsLogin) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
     oidc_filter filter(config);
@@ -1616,7 +1616,7 @@ TEST(OidcSecurity, FailedSessionRotationAbortsLogin) {
 }
 
 TEST(OidcSecurity, CallbackRejectsSchemeRelativeRedirectTarget) {
-    const int64_t now = timestamp::now().value();
+    const int64_t now = timestamp::now().to_int64();
     oidc_config config = base_config();
     config.id_token_hs256_secret = "hs-secret";
     oidc_filter filter(config);

@@ -6,12 +6,12 @@
 using namespace neforce;
 
 namespace {
-#if defined(__GNUC__) && !defined(_MSC_VER)
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(__GNUC__) && !defined(_MSC_VER)
     extern "C" void __gcov_dump(void) __attribute__((weak));
 #endif
 
     void flush_coverage() noexcept {
-#if defined(__GNUC__) && !defined(_MSC_VER)
+#if defined(NEFORCE_PLATFORM_LINUX) && defined(__GNUC__) && !defined(_MSC_VER)
         if (__gcov_dump != nullptr) {
             __gcov_dump();
         }

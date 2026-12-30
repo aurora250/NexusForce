@@ -344,12 +344,12 @@ TEST_F(TomlParserTest, ParseDatetimeFractional) {
     ASSERT_NE(val, nullptr);
     EXPECT_EQ(val->as_datetime().get_datetime_type(), toml_datetime::OffsetDateTime);
     const datetime parsed = val->as_datetime().get_value();
-    EXPECT_EQ(parsed.year(), 1979);
-    EXPECT_EQ(parsed.month(), 5);
-    EXPECT_EQ(parsed.day(), 27);
-    EXPECT_EQ(parsed.hours(), 7);
-    EXPECT_EQ(parsed.minutes(), 32);
-    EXPECT_EQ(parsed.seconds(), 0);
+    EXPECT_EQ(parsed.year().count(), 1979);
+    EXPECT_EQ(parsed.month().count(), 5);
+    EXPECT_EQ(parsed.day().count(), 27);
+    EXPECT_EQ(parsed.hour().count(), 7);
+    EXPECT_EQ(parsed.minute().count(), 32);
+    EXPECT_EQ(parsed.second().count(), 0);
 }
 
 TEST_F(TomlParserTest, ParseDatetimeLocalDate) {

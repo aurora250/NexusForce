@@ -11,8 +11,9 @@ NEFORCE_BEGIN_NAMESPACE__
 namespace {
     constexpr size_t max_ocsp_stapling_response_size = 0xFFFFU - 8U;
 
-    constexpr ssl_option known_ssl_option_bits = ssl_option::NO_SSLv3 | ssl_option::NO_TLSv1 | ssl_option::NO_TLSv1_1 |
-                                                 ssl_option::NO_TLSv1_2 | ssl_option::NO_TLSv1_3;
+    constexpr ssl_option known_ssl_option_bits = ssl_option::no_ssl_2 | ssl_option::no_ssl_3 | ssl_option::no_tls_1 |
+                                                 ssl_option::no_tls_1_1 | ssl_option::no_tls_1_2 |
+                                                 ssl_option::no_tls_1_3;
 
     constexpr ssl_verify known_ssl_verify_bits =
             ssl_verify::peer | ssl_verify::fail_if_no_peer_cert | ssl_verify::client_once | ssl_verify::post_handshake;
@@ -252,24 +253,23 @@ void ssl_context::set_options(const ssl_option options) {
     if ((options & ~known_ssl_option_bits) != ssl_option::none) {
         NEFORCE_THROW_EXCEPTION(value_exception("Unknown SSL option bits"));
     }
-    const bool disable_12 = (options & ssl_option::NO_TLSv1_2) != ssl_option::none;
-    const bool disable_13 = (options & ssl_option::NO_TLSv1_3) != ssl_option::none;
-    if (disable_12 && disable_13) {
+    const bool disable_12 = (options & ssl_option::no_tls_1_2) != ssl_option::none;
+    const bool disable_13 = (options & ssl_option::no_tls_1_3) != ssl_option::none;
+    tls_version min_version = config_->min_version;
+    tls_version max_version = config_->max_version;
+
+    if (disable_12 && min_version == tls_version::tls_1_2) {
+        min_version = tls_version::tls_1_3;
+    }
+    if (disable_13 && max_version == tls_version::tls_1_3) {
+        max_version = tls_version::tls_1_2;
+    }
+    if (static_cast<uint16_t>(min_version) > static_cast<uint16_t>(max_version)) {
         NEFORCE_THROW_EXCEPTION(value_exception("All supported TLS versions are disabled"));
     }
-    constexpr auto tls12 = static_cast<uint16_t>(tls_version::tls_1_2);
-    constexpr auto tls13 = static_cast<uint16_t>(tls_version::tls_1_3);
-    if (disable_12) {
-        config_->min_version = tls_version::tls_1_3;
-        if (static_cast<uint16_t>(config_->max_version) < tls13) {
-            config_->max_version = tls_version::tls_1_3;
-        }
-    } else if (disable_13) {
-        config_->max_version = tls_version::tls_1_2;
-        if (static_cast<uint16_t>(config_->min_version) > tls12) {
-            config_->min_version = tls_version::tls_1_2;
-        }
-    }
+
+    config_->min_version = min_version;
+    config_->max_version = max_version;
 }
 
 void ssl_context::set_verify_mode(const ssl_verify mode) {

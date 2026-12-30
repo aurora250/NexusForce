@@ -17,7 +17,7 @@
 #    undef __NEFORCE_AI
 #endif
 #if defined(NEFORCE_COMPILER_GNUC)
-#    define __NEFORCE_AI NEFORCE_ALWAYS_INLINE_INLINE
+#    define __NEFORCE_AI inline
 #else
 #    define __NEFORCE_AI
 #endif
@@ -26,6 +26,14 @@ NEFORCE_BEGIN_NAMESPACE__
 namespace {
     constexpr uint64_t gcm_max_plaintext_bytes = (static_cast<uint64_t>(1) << 36) - 32;
     constexpr uint64_t gcm_max_blocks = (static_cast<uint64_t>(1) << 32) - 2;
+
+    void AES256_copy_bytes(void* dest, const void* src, const size_t count) noexcept {
+        auto* dest_bytes = static_cast<byte_t*>(dest);
+        const auto* src_bytes = static_cast<const byte_t*>(src);
+        for (size_t index = 0; index < count; ++index) {
+            dest_bytes[index] = src_bytes[index];
+        }
+    }
 
     size_t AES256_pkcs7_padding_length(const const_byte_view decrypted) noexcept {
         const size_t block_size = decrypted.size();
@@ -37,7 +45,7 @@ namespace {
         uint32_t bad = invalid_range;
 
         // Always inspect the final 16 bytes and mask out bytes outside the padding.
-        for (uint32_t index = 0; index < 16; ++index) {
+        for (uint32_t index = 0; index != 16; ++index) {
             const uint32_t in_padding = ((padding - 1U - index) >> 31U) ^ 1U;
             const uint32_t mask = 0U - in_padding;
             const uint32_t difference = decrypted[block_size - 1 - index] ^ padding;
@@ -50,6 +58,7 @@ namespace {
         return static_cast<size_t>(padding) & mask;
     }
 
+#if !defined(NEFORCE_SIMD_AES_NI)
     NEFORCE_OPTIMIZE("O3") byte_t AES256_gf_mult(byte_t a, byte_t b) noexcept {
         byte_t result = 0;
         for (int i = 0; i < 8; ++i) {
@@ -120,10 +129,10 @@ namespace {
     }
 
     NEFORCE_OPTIMIZE("O3") void AES256_key_expansion_scalar(const byte_t* key, byte_t* expanded_key) noexcept {
-        memory_copy(expanded_key, key, 32);
+        AES256_copy_bytes(expanded_key, key, 32);
         for (int i = 8; i < 60; ++i) {
             byte_t temp[4];
-            memory_copy(temp, expanded_key + static_cast<ptrdiff_t>((i - 1) * 4), 4);
+            AES256_copy_bytes(temp, expanded_key + static_cast<ptrdiff_t>((i - 1) * 4), 4);
 
             if (i % 8 == 0) {
                 const byte_t t = temp[0];
@@ -146,6 +155,8 @@ namespace {
             }
         }
     }
+
+#endif
 
 #if defined(NEFORCE_SIMD_AES_NI)
     __NEFORCE_TARGET_APS simd::vec128_t AES256_key_expand_256_assist_1(simd::vec128_t temp1,
@@ -229,6 +240,7 @@ namespace {
 #endif
     }
 
+#if !defined(NEFORCE_SIMD_AES_NI)
     NEFORCE_OPTIMIZE("O3") void AES256_shift_rows(byte_t state[16]) noexcept {
         byte_t temp = state[1];
         state[1] = state[5];
@@ -303,6 +315,8 @@ namespace {
         }
     }
 
+#endif
+
     __NEFORCE_TARGET_APS void encrypt_block(byte_t dst[16], const byte_t* src, const byte_t* expanded_key) noexcept {
 #if defined(NEFORCE_SIMD_AES_NI)
         simd::vec128_t state = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(src));
@@ -341,7 +355,7 @@ namespace {
 
 #else
         byte_t block[16];
-        memory_copy(block, src, 16);
+        AES256_copy_bytes(block, src, 16);
         AES256_add_round_key(block, expanded_key);
 
         for (int round = 1; round < 14; ++round) {
@@ -354,7 +368,7 @@ namespace {
         AES256_sub_bytes(block);
         AES256_shift_rows(block);
         AES256_add_round_key(block, expanded_key + static_cast<ptrdiff_t>(14 * 16));
-        memory_copy(dst, block, 16);
+        AES256_copy_bytes(dst, block, 16);
 #endif
     }
 
@@ -403,7 +417,7 @@ namespace {
 
 #else
         byte_t block[16];
-        memory_copy(block, src, 16);
+        AES256_copy_bytes(block, src, 16);
         AES256_add_round_key(block, inv_expanded_key + static_cast<ptrdiff_t>(14 * 16));
 
         for (int round = 13; round >= 1; --round) {
@@ -416,7 +430,7 @@ namespace {
         AES256_inv_shift_rows(block);
         AES256_inv_sub_bytes(block);
         AES256_add_round_key(block, inv_expanded_key);
-        memory_copy(dst, block, 16);
+        AES256_copy_bytes(dst, block, 16);
 #endif
     }
 
@@ -511,7 +525,7 @@ namespace {
             const simd::vec128_t vb = ::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(b + i));
             ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(dst + i), ::_mm_xor_si128(va, vb));
         }
-        for (; i < len; ++i) {
+        for (; i != len; ++i) {
             dst[i] = a[i] ^ b[i];
         }
 #else
@@ -529,6 +543,7 @@ namespace {
         return diff != 0;
     }
 
+#if !defined(NEFORCE_SIMD_PCLMUL)
     NEFORCE_OPTIMIZE("O3")
     void gf128_multiply(uint64_t& hi, uint64_t& lo, const uint64_t H_hi, const uint64_t H_lo) noexcept {
         uint64_t Z_hi = 0, Z_lo = 0;
@@ -565,6 +580,7 @@ namespace {
         hi = Z_hi;
         lo = Z_lo;
     }
+#endif
 
 #ifdef NEFORCE_SIMD_PCLMUL
     __NEFORCE_TARGET_APS simd::vec128_t ghash_byteswap(const simd::vec128_t value) noexcept {
@@ -822,7 +838,7 @@ namespace {
         }
         if (len > 0) {
             byte_t padded[16] = {0};
-            memory_copy(padded, data, len);
+            AES256_copy_bytes(padded, data, len);
             simd::vec128_t aw = ghash_byteswap(::_mm_loadu_si128(reinterpret_cast<const simd::vec128_t*>(padded)));
             aw = ::_mm_xor_si128(aw, yw);
             simd::vec128_t t1;
@@ -847,7 +863,7 @@ namespace {
         }
         if (len > 0) {
             byte_t padded[16] = {};
-            memory_copy(padded, data, len);
+            AES256_copy_bytes(padded, data, len);
             hi ^= endian::read_be64(padded);
             lo ^= endian::read_be64(padded + 8);
             gf128_multiply(hi, lo, ctx.H_hi, ctx.H_lo);
@@ -1115,7 +1131,7 @@ namespace {
                                                                    byte_t keystream[64]) noexcept {
         simd::vec128_t out[4];
         AES256_ctr_keystream_x4_vec(counter, expanded_key, out);
-        for (int i = 0; i < 4; ++i) {
+        for (int i = 0; i != 4; ++i) {
             ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(keystream + static_cast<ptrdiff_t>(i) * 16), out[i]);
         }
     }
@@ -1201,11 +1217,10 @@ string AES256::encrypt_ecb_hex(const string_view data, const string_view key_hex
         NEFORCE_THROW_EXCEPTION(value_exception("AES-256 key must be 64 hex characters (32 bytes)"));
     }
 
-    byte_vector key_bytes;
-    key_bytes.reserve(32);
-    for (size_t i = 0; i + 2 <= key_hex.size(); i += 2) {
-        const auto hex_val = hexadecimal::parse(key_hex.substr(i, 2));
-        key_bytes.push_back(static_cast<byte_t>(hex_val.value()));
+    byte_vector key_bytes(32);
+    for (size_t i = 0; i < 32; ++i) {
+        const auto hex_val = hexadecimal::parse(key_hex.substr(i * 2, 2));
+        key_bytes[i] = static_cast<byte_t>(hex_val.value());
     }
 
     const byte_vector data_bytes(reinterpret_cast<const byte_t*>(data.data()), data.size());
@@ -1268,13 +1283,13 @@ __NEFORCE_TARGET_APS byte_vector AES256::encrypt_cbc(const_byte_view data, const
     }
 #else
     byte_t previous[16];
-    memory_copy(previous, iv.data(), 16);
+    AES256_copy_bytes(previous, iv.data(), 16);
     for (size_t i = 0; i < data.size(); i += 16) {
         byte_t block[16];
-        memory_copy(block, data.data() + i, 16);
+        AES256_copy_bytes(block, data.data() + i, 16);
         xor_block(block, previous);
         encrypt_block(result.data() + i, block, expanded_key);
-        memory_copy(previous, result.data() + i, 16);
+        AES256_copy_bytes(previous, result.data() + i, 16);
     }
 #endif
     return result;
@@ -1297,7 +1312,7 @@ __NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(const_byte_view data, const
     byte_vector result(data.size());
 
     byte_t prev[16];
-    memory_copy(prev, iv.data(), 16);
+    AES256_copy_bytes(prev, iv.data(), 16);
 
     size_t i = 0;
 
@@ -1328,15 +1343,15 @@ __NEFORCE_TARGET_APS byte_vector AES256::decrypt_cbc(const_byte_view data, const
         ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(result.data() + i + 32), p2);
         ::_mm_storeu_si128(reinterpret_cast<simd::vec128_t*>(result.data() + i + 48), p3);
 
-        memory_copy(prev, data.data() + i + 48, 16);
+        AES256_copy_bytes(prev, data.data() + i + 48, 16);
     }
 #endif
     for (; i < data.size(); i += 16) {
         byte_t block[16];
-        memory_copy(block, data.data() + i, 16);
+        AES256_copy_bytes(block, data.data() + i, 16);
         decrypt_block(result.data() + i, block, inv_expanded_key);
         xor_block(result.data() + i, prev);
-        memory_copy(prev, data.data() + i, 16);
+        AES256_copy_bytes(prev, data.data() + i, 16);
     }
     return result;
 }
@@ -1383,8 +1398,7 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
     if (tag_len < 12 || tag_len > 16) {
         NEFORCE_THROW_EXCEPTION(value_exception("GCM tag length must be between 12 and 16 bytes"));
     }
-    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes ||
-        (static_cast<uint64_t>(data.size()) + 15) / 16 > gcm_max_blocks) {
+    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes) {
         NEFORCE_THROW_EXCEPTION(value_exception("GCM plaintext exceeds the SP 800-38D length limit"));
     }
 
@@ -1399,7 +1413,7 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
 
     byte_t J0[16] = {0};
     if (iv.size() == 12) {
-        memory_copy(J0, iv.data(), 12);
+        AES256_copy_bytes(J0, iv.data(), 12);
         J0[15] = 0x01;
     } else {
         uint64_t state_hi = 0, state_lo = 0;
@@ -1410,7 +1424,7 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
     byte_vector ciphertext(data.size());
 
     byte_t counter[16];
-    memory_copy(counter, J0, 16);
+    AES256_copy_bytes(counter, J0, 16);
     inc32(counter);
 
     uint64_t state_hi = 0, state_lo = 0;
@@ -1448,7 +1462,7 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
 #endif
     for (; i < data.size(); i += 16) {
         byte_t keystream[16];
-        memory_copy(keystream, counter, 16);
+        AES256_copy_bytes(keystream, counter, 16);
         encrypt_block(keystream, keystream, expanded_key);
 
         const size_t block_len = min<size_t>(16, data.size() - i);
@@ -1466,11 +1480,11 @@ byte_vector AES256::encrypt_gcm(const_byte_view data, const_byte_view key, const
     ghash_final(gh_ctx, state_hi, state_lo, aad.size(), ciphertext.size(), full_tag);
 
     byte_t enc_J0[16];
-    memory_copy(enc_J0, J0, 16);
+    AES256_copy_bytes(enc_J0, J0, 16);
     encrypt_block(enc_J0, enc_J0, expanded_key);
     xor_block(full_tag, enc_J0);
 
-    memory_copy(tag, full_tag, tag_len);
+    AES256_copy_bytes(tag, full_tag, tag_len);
     return ciphertext;
 }
 
@@ -1489,8 +1503,7 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
     if (tag.size() < tag_len) {
         NEFORCE_THROW_EXCEPTION(value_exception("Tag size mismatch"));
     }
-    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes ||
-        (static_cast<uint64_t>(data.size()) + 15) / 16 > gcm_max_blocks) {
+    if (static_cast<uint64_t>(data.size()) > gcm_max_plaintext_bytes) {
         NEFORCE_THROW_EXCEPTION(value_exception("GCM ciphertext exceeds the SP 800-38D length limit"));
     }
 
@@ -1504,7 +1517,7 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
 
     byte_t J0[16] = {0};
     if (iv.size() == 12) {
-        memory_copy(J0, iv.data(), 12);
+        AES256_copy_bytes(J0, iv.data(), 12);
         J0[15] = 1;
     } else {
         uint64_t state_hi = 0, state_lo = 0;
@@ -1514,7 +1527,7 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
 
     byte_vector plaintext(data.size());
     byte_t counter[16];
-    memory_copy(counter, J0, 16);
+    AES256_copy_bytes(counter, J0, 16);
     inc32(counter);
 
     uint64_t state_hi = 0, state_lo = 0;
@@ -1552,7 +1565,7 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
 #endif
     for (; i < data.size(); i += 16) {
         byte_t keystream[16];
-        memory_copy(keystream, counter, 16);
+        AES256_copy_bytes(keystream, counter, 16);
         encrypt_block(keystream, keystream, expanded_key);
 
         const size_t block_len = min<size_t>(16, data.size() - i);
@@ -1570,7 +1583,7 @@ byte_vector AES256::decrypt_gcm(const_byte_view data, const_byte_view key, const
     ghash_final(gh_ctx, state_hi, state_lo, aad.size(), data.size(), expected_tag);
 
     byte_t enc_J0[16];
-    memory_copy(enc_J0, J0, 16);
+    AES256_copy_bytes(enc_J0, J0, 16);
     encrypt_block(enc_J0, enc_J0, expanded_key);
     xor_block(expected_tag, enc_J0);
 
