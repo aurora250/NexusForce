@@ -1,4 +1,5 @@
 #include <NeForce/core/exception/debug.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <sys/ptrace.h>
@@ -38,6 +39,9 @@ TEST(DebugUtilTest, AssertStacktraceFailureTerminatesProcess) {
 
 TEST(DebugUtilTest, DebuggerPresentDetectsAttachedTracer) {
 #ifdef NEFORCE_PLATFORM_LINUX
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "ptrace is unavailable under user-mode emulation";
+    }
     const pid_t child = ::fork();
     ASSERT_GE(child, 0);
     if (child == 0) {

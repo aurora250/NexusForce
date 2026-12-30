@@ -6,6 +6,7 @@
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/system/signal.hpp>
 #include <NeForce/network/socket_base.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 #if defined(NEFORCE_PLATFORM_LINUX) && defined(__has_include)
 #    if __has_include(<valgrind/valgrind.h>)
@@ -2203,6 +2204,9 @@ TEST_F(ProcessTest, RelaunchCurrentReexecutesModifiedCommandLine) {
         GTEST_SKIP() << "Valgrind does not preserve modified /proc/self/cmdline";
     }
 #    endif
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "guest /proc/self command line is not writable under user-mode emulation";
+    }
     uint64_t begin = 0;
     uint64_t end = 0;
     ASSERT_TRUE(parse_self_arg_bounds(begin, end));

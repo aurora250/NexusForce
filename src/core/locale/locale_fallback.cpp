@@ -525,15 +525,15 @@ namespace {
 
     NEFORCE_NODISCARD date_fields fields_of(const datetime& value) {
         date_fields fields;
-        fields.year = value.year();
-        fields.month = value.month();
-        fields.day = value.day();
-        fields.hour = value.hours();
-        fields.minute = value.minutes();
-        fields.second = value.seconds();
-        fields.weekday = value.date().days_of_week();
-        fields.day_of_year = value.date().days_of_year();
-        fields.offset_seconds = value.offset_seconds();
+        fields.year = static_cast<int32_t>(value.year().count());
+        fields.month = static_cast<int32_t>(value.month().count());
+        fields.day = static_cast<int32_t>(value.day().count());
+        fields.hour = static_cast<int32_t>(value.hour().count());
+        fields.minute = static_cast<int32_t>(value.minute().count());
+        fields.second = static_cast<int32_t>(value.second().count());
+        fields.weekday = static_cast<int32_t>(value.date().days_of_week().count());
+        fields.day_of_year = static_cast<int32_t>(value.date().days_of_year().count());
+        fields.offset_seconds = value.offset_second().count();
         return fields;
     }
 

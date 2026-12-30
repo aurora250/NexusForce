@@ -5,6 +5,7 @@
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/string/to_string.hpp>
 #include <NeForce/core/system/process.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 #include <csignal>
 #ifdef NEFORCE_PLATFORM_POSIX
@@ -675,14 +676,15 @@ TEST_F(CrashDumpTest, ManualDumpFilenameAndMessageFields) {
     ASSERT_EQ(result.written, native_writer_available());
     ASSERT_TRUE(g_capture.called);
     EXPECT_TRUE(g_capture.message.contains("manual dump"));
-    EXPECT_TRUE(g_capture.message.contains("segments=0"));
-    EXPECT_TRUE(g_capture.message.contains(" bytes="));
     EXPECT_TRUE(g_capture.message.contains(" thread="));
-    EXPECT_FALSE(g_capture.message.contains("segments=00"));
-    EXPECT_TRUE(g_capture.message.ends_with("segments=0"));
     if (!result.written) {
+        EXPECT_TRUE(g_capture.message.contains("dump-failed"));
         return;
     }
+    EXPECT_TRUE(g_capture.message.contains("segments=0"));
+    EXPECT_TRUE(g_capture.message.contains(" bytes="));
+    EXPECT_FALSE(g_capture.message.contains("segments=00"));
+    EXPECT_TRUE(g_capture.message.ends_with("segments=0"));
 
     const string name = result.file.filename();
     const string expected_prefix = "fields-";
@@ -1090,6 +1092,9 @@ TEST_F(CrashDumpTest, InstallHandlersAcceptsLargestDirectory) {
 
 TEST_F(CrashDumpTest, FatalSignalReportsSegfaultAddress) {
 #if defined(NEFORCE_PLATFORM_POSIX) && defined(NEFORCE_SUPPORT_NATIVE_DUMP)
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "fault address reporting is unreliable under user-mode emulation";
+    }
     static_cast<void>(filesystem::remove(g_death_marker));
     g_death_directory = directory_;
     g_death_marker = directory_ / path("segfault-address.txt");

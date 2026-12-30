@@ -275,17 +275,19 @@ namespace {
             ::timeval timeout{};
             timeout.tv_sec = static_cast<long>(remaining.count() / 1000);
             timeout.tv_usec = static_cast<long>((remaining.count() % 1000) * 1000);
+#ifdef NEFORCE_PLATFORM_WINDOWS
             ::fd_set read_set;
             FD_ZERO(&read_set);
             FD_SET(fd, &read_set);
-#if defined(NEFORCE_PLATFORM_WINDOWS)
             const int selected = ::select(0, &read_set, nullptr, nullptr, &timeout);
 #else
-            const auto descriptor = static_cast<int>(fd);
-            if (descriptor < 0 || descriptor >= FD_SETSIZE) {
+            if (fd < 0 || fd >= FD_SETSIZE) {
                 NEFORCE_THROW_EXCEPTION(value_exception("ICMP socket descriptor exceeds FD_SETSIZE"));
             }
-            const int selected = ::select(descriptor + 1, &read_set, nullptr, nullptr, &timeout);
+            ::fd_set read_set;
+            FD_ZERO(&read_set);
+            FD_SET(fd, &read_set);
+            const int selected = ::select(fd + 1, &read_set, nullptr, nullptr, &timeout);
 #endif
             if (selected > 0) {
                 return true;

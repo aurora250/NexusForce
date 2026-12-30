@@ -1,7 +1,8 @@
 #include <NeForce/core/string/format.hpp>
 #include <NeForce/core/numeric/random/mt.hpp>
 #include <gtest/gtest.h>
-#if NEFORCE_STANDARD_20
+#if NEFORCE_STANDARD_20 && (!defined(__APPLE__) || !defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) || \
+                            __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ >= 130300)
 #    include <format>
 #endif
 using namespace neforce;
@@ -294,7 +295,8 @@ TEST(FormatFloatShortest, RoundTripsLargeIntegerValues) {
     EXPECT_GT(checked, 19000);
 }
 
-#ifdef NEFORCE_STANDARD_20
+#if NEFORCE_STANDARD_20 && (!defined(__APPLE__) || !defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) || \
+                            __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ >= 130300)
 
 TEST(FormatFloatShortest, MatchesStdFormat) {
     vector<double> values = {0.0,

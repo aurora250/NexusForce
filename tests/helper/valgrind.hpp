@@ -1,6 +1,7 @@
 #ifndef NEFORCE_TESTS_HELPER_VALGRIND_HPP__
 #define NEFORCE_TESTS_HELPER_VALGRIND_HPP__
 #include <NeForce/core/time/duration.hpp>
+#include <helper/emulation.hpp>
 #if defined(NEFORCE_PLATFORM_LINUX) && defined(__has_include)
 #    if __has_include(<valgrind/valgrind.h>)
 #        include <valgrind/valgrind.h>
@@ -17,7 +18,7 @@ namespace neforce::test {
     }
 
     inline milliseconds slow_timeout(const milliseconds normal) noexcept {
-        return running_on_valgrind() ? normal * 10 : normal;
+        return (running_on_valgrind() || emulation::running_under_emulation()) ? normal * 10 : normal;
     }
 } // namespace neforce::test
 #endif

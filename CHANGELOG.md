@@ -34,6 +34,9 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `reactor::impl::stop()` 在 reactor 池线程的定时器回调中调用时 `join` 自身导致 `terminate` 的竞态，池线程只标记停止，由其他线程完成回收。
+- 修复 ICMP `wait_readable` 在检查 `FD_SETSIZE` 之前调用 `FD_SET`，导致非法描述符触发运行时 abort 而非 `value_exception`。
+- 修复 ARM NEON XXH3 累积阶段将 32 位 lane 交叉相乘导致 ARM64 长输入哈希错误的问题。
 - 修复 FTP 异步命令封装对临时字符串生命周期的依赖，`CWD`/`MKD`/`RMD`/`DELE`/`RETR`/`STOR`/`REST` 等临时命令串在任务延迟恢复时已失效的问题。
 - 修复 FTP 异步服务端 TLS 握手完成后未设置 `tls_active_`，导致后续 `PROT P`/`CCC` 判断错误的问题，并清理异步 CCC 后残留的对端 close_notify。
 - 修复 FTP 回复码分类器中的不可达短路分支，以及 `ftp_data_listener` 中多余的阻塞状态检查。

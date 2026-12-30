@@ -53,6 +53,12 @@ TEST_F(ColumnMetaTest, CopyConstruction) {
 
 class DatabasePoolTest : public ::testing::Test {
 protected:
+    void SetUp() override {
+#ifndef NEFORCE_SUPPORT_DB
+        GTEST_SKIP() << "database support is disabled";
+#endif
+    }
+
     db_config config{db_config::for_sqlite(":memory:")};
 };
 

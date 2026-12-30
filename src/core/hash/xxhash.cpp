@@ -197,7 +197,9 @@ namespace {
             acc_vec = vaddq_u64(acc_vec, swapped);
 
             const ::uint32x4_t key_u32 = vreinterpretq_u32_u64(key_vec);
-            const ::uint64x2_t product = vmull_u32(vget_low_u32(key_u32), vget_high_u32(key_u32));
+            const ::uint32x2_t key_lo = vget_low_u32(key_u32);
+            const ::uint32x2_t key_hi = vget_high_u32(key_u32);
+            const ::uint64x2_t product = vmull_u32(vuzp1_u32(key_lo, key_hi), vuzp2_u32(key_lo, key_hi));
             acc_vec = vaddq_u64(acc_vec, product);
 
             vst1q_u64(reinterpret_cast<neon_u64*>(acc + i), acc_vec);

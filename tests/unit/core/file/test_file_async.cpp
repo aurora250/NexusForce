@@ -11,6 +11,7 @@
 #    include <unistd.h>
 #endif
 #include <helper/async.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 
@@ -1027,6 +1028,9 @@ TEST_F(FileAsyncTest, FallbackRunOneDrivesWorkerRead) {
 
 TEST_F(FileAsyncTest, SubmitFailureReportsResourceUnavailable) {
 #    ifdef NEFORCE_PLATFORM_LINUX
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "io_uring is unavailable under user-mode emulation";
+    }
     const auto p = get_path("submit_failure.bin");
     filesystem::create_and_write(p, "data");
 

@@ -6,6 +6,7 @@
 #include <NeForce/core/system/environment.hpp>
 #include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <cerrno>
@@ -429,6 +430,12 @@ namespace {
 
     class SysinfoFakeTest : public ::testing::Test {
     protected:
+        void SetUp() override {
+            if (emulation::running_under_emulation()) {
+                GTEST_SKIP() << "fake /proc and /sys files are not reliable under user-mode emulation";
+            }
+        }
+
         void TearDown() override {
             clear_fake_sysinfo_files();
             clear_fake_access_entries();
@@ -620,7 +627,14 @@ int fake_open_readable(const char* pathname) {
             errno = ENOENT;
             return -1;
         }
-        const int fd = ::memfd_create("neforce-fake-file", MFD_CLOEXEC);
+        int fd = ::memfd_create("neforce-fake-file", MFD_CLOEXEC);
+        if (fd < 0) {
+            char temporary_name[] = "/tmp/neforce-fake-file-XXXXXX";
+            fd = ::mkstemp(temporary_name);
+            if (fd >= 0) {
+                ::unlink(temporary_name);
+            }
+        }
         if (fd < 0) {
             return -1;
         }

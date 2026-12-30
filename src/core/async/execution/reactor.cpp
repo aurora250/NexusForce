@@ -1214,19 +1214,22 @@ void reactor::impl::run_pool(const size_t n) {
 }
 
 void reactor::impl::stop() {
-    if (stopped_.load(memory_order_acquire)) {
-        return;
-    }
-
-    stopped_.store(true, memory_order_release);
-
-    for (int i = 0; i < 256; ++i) {
-        wake();
+    const bool already_stopped = stopped_.exchange(true, memory_order_acq_rel);
+    if (!already_stopped) {
+        for (int i = 0; i < 256; ++i) {
+            wake();
+        }
     }
 
     vector<thread> to_join;
     {
         lock<mutex> lk(pool_mutex_);
+        const auto current = this_thread::id();
+        for (const auto& worker: pool_threads_) {
+            if (worker.get_id() == current) {
+                return;
+            }
+        }
         to_join.swap(pool_threads_);
     }
 

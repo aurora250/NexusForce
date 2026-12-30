@@ -3,6 +3,7 @@
 #include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/time/duration.hpp>
+#include <helper/emulation.hpp>
 #include <gtest/gtest.h>
 #ifndef NEFORCE_PLATFORM_WINDOWS
 #    include <fcntl.h>
@@ -1201,6 +1202,9 @@ TEST_F(ShareMemoryTest, Open_OpenOrCreate_InvalidLongName_ThrowsException) {
 
 #    ifndef NEFORCE_PLATFORM_MACOS
 TEST_F(ShareMemoryTest, Lock_RecoversFromDeadOwner) {
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "dead-owner mutex recovery is unavailable under user-mode emulation";
+    }
     share_memory owner(test_shm_name, test_size, share_memory::open_mode::create_only);
     owner.map();
     ASSERT_TRUE(spawn_dead_lock_owner(test_shm_name));
@@ -1212,6 +1216,9 @@ TEST_F(ShareMemoryTest, Lock_RecoversFromDeadOwner) {
 }
 
 TEST_F(ShareMemoryTest, TryLock_RecoversFromDeadOwner) {
+    if (emulation::running_under_emulation()) {
+        GTEST_SKIP() << "dead-owner mutex recovery is unavailable under user-mode emulation";
+    }
     share_memory owner(test_shm_name, test_size, share_memory::open_mode::create_only);
     owner.map();
     ASSERT_TRUE(spawn_dead_lock_owner(test_shm_name));

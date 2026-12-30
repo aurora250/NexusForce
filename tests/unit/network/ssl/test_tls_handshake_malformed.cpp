@@ -10,6 +10,7 @@
 #include <NeForce/network/tcp/tcp_acceptor.hpp>
 #include <NeForce/core/time/duration.hpp>
 #include <helper/tls_vectors.hpp>
+#include <helper/valgrind.hpp>
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::append_extension;
@@ -4868,7 +4869,7 @@ TEST(Tls13ClientPostHandshakeTest, ReadCancelsWhenRunningFlagBecomesFalse) {
         try {
             auto pending = acceptor.accept();
             ssl_socket socket(move(pending));
-            socket.init_server_ssl(server_context, milliseconds(3000));
+            socket.init_server_ssl(server_context, neforce::test::slow_timeout(milliseconds(3000)));
             this_thread::sleep_for(milliseconds(500));
         } catch (...) {
         }
@@ -4946,7 +4947,7 @@ TEST(Tls13ClientPostHandshakeTest, WritesCompleteWhenPeerDrains) {
         try {
             auto pending = acceptor.accept();
             ssl_socket socket(move(pending));
-            socket.init_server_ssl(server_context, milliseconds(3000));
+            socket.init_server_ssl(server_context, neforce::test::slow_timeout(milliseconds(3000)));
             char buffer[65536] = {};
             size_t received = 0;
             while (received < payload_size) {
@@ -4963,10 +4964,11 @@ TEST(Tls13ClientPostHandshakeTest, WritesCompleteWhenPeerDrains) {
     client_context.set_verify_mode(ssl_verify::none);
     ssl_socket client;
     client.open();
-    ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
-    ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)));
+    ASSERT_TRUE(client.connect(*endpoint, neforce::test::slow_timeout(milliseconds(5000))));
+    ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr,
+                                           neforce::test::slow_timeout(milliseconds(3000))));
     ASSERT_TRUE(client.set_nonblocking(true));
-    client.get_ssl_stream().set_io_deadline(steady_clock::now() + milliseconds(30000));
+    client.get_ssl_stream().set_io_deadline(steady_clock::now() + neforce::test::slow_timeout(milliseconds(30000)));
     const byte_vector payload(payload_size, 0x55);
     EXPECT_EQ(client.get_ssl_stream().write(payload.data(), payload.size()), static_cast<ssize_t>(payload.size()));
     client.get_ssl_stream().set_io_deadline(none);
