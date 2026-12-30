@@ -138,7 +138,10 @@ TEST(AtomicTimedWaitTest, ValueWaitUntilCoversImmediateTimeoutAndWake) {
         const milliseconds timeout = immediate ? milliseconds(0) : (wake ? milliseconds(1000) : milliseconds(5));
         platform_wait_t narrow = 0;
         unsigned long long wide = 0;
-        EXPECT_EQ(value_until_case(&narrow, 0, immediate ? 7 : 0, 7, timeout, wake), immediate || wake);
+        EXPECT_EQ(value_until_case(&narrow, static_cast<platform_wait_t>(0),
+                                   static_cast<platform_wait_t>(immediate ? 7 : 0), static_cast<platform_wait_t>(7),
+                                   timeout, wake),
+                  immediate || wake);
         EXPECT_EQ(value_until_case(&wide, 0ull, immediate ? 9ull : 0ull, 9ull, timeout, wake), immediate || wake);
     }
 }
@@ -152,7 +155,10 @@ TEST(AtomicTimedWaitTest, ValueWaitForCoversImmediateZeroTimeoutAndWake) {
                 immediate || zero ? milliseconds(0) : (wake ? milliseconds(1000) : milliseconds(5));
         platform_wait_t narrow = 0;
         unsigned long long wide = 0;
-        EXPECT_EQ(value_for_case(&narrow, 0, immediate ? 7 : 0, 7, timeout, wake), immediate || wake);
+        EXPECT_EQ(value_for_case(&narrow, static_cast<platform_wait_t>(0),
+                                 static_cast<platform_wait_t>(immediate ? 7 : 0), static_cast<platform_wait_t>(7),
+                                 timeout, wake),
+                  immediate || wake);
         EXPECT_EQ(value_for_case(&wide, 0ull, immediate ? 9ull : 0ull, 9ull, timeout, wake), immediate || wake);
     }
 }
@@ -165,13 +171,17 @@ TEST(AtomicTimedWaitTest, PredicateWaitUntilCoversImmediateTimeoutSpuriousAndWak
                 immediate ? milliseconds(0) : (scenario == 1 ? milliseconds(5) : milliseconds(1000));
         platform_wait_t narrow = 0;
         unsigned long long wide = 0;
-        EXPECT_EQ(predicate_until_case<steady_clock>(&narrow, immediate ? 5 : 0, 5, timeout, mode),
+        EXPECT_EQ(predicate_until_case<steady_clock>(&narrow, static_cast<platform_wait_t>(immediate ? 5 : 0),
+                                                     static_cast<platform_wait_t>(5), timeout, mode),
                   immediate || mode != 0);
-        EXPECT_EQ(predicate_until_case<steady_clock>(&wide, immediate ? 6ull : 0ull, 6ull, timeout, mode),
+        EXPECT_EQ(predicate_until_case<steady_clock>(&wide, static_cast<unsigned long long>(immediate ? 6 : 0),
+                                                     static_cast<unsigned long long>(6), timeout, mode),
                   immediate || mode != 0);
-        EXPECT_EQ(predicate_until_case<system_clock>(&narrow, immediate ? 5 : 0, 5, timeout, mode),
+        EXPECT_EQ(predicate_until_case<system_clock>(&narrow, static_cast<platform_wait_t>(immediate ? 5 : 0),
+                                                     static_cast<platform_wait_t>(5), timeout, mode),
                   immediate || mode != 0);
-        EXPECT_EQ(predicate_until_case<system_clock>(&wide, immediate ? 6ull : 0ull, 6ull, timeout, mode),
+        EXPECT_EQ(predicate_until_case<system_clock>(&wide, static_cast<unsigned long long>(immediate ? 6 : 0),
+                                                     static_cast<unsigned long long>(6), timeout, mode),
                   immediate || mode != 0);
     }
 }
@@ -185,8 +195,12 @@ TEST(AtomicTimedWaitTest, PredicateWaitForCoversImmediateZeroTimeoutSpuriousAndW
                 immediate || zero ? milliseconds(0) : (scenario == 2 ? milliseconds(5) : milliseconds(1000));
         platform_wait_t narrow = 0;
         unsigned long long wide = 0;
-        EXPECT_EQ(predicate_for_case(&narrow, immediate ? 5 : 0, 5, timeout, mode), immediate || mode != 0);
-        EXPECT_EQ(predicate_for_case(&wide, immediate ? 6ull : 0ull, 6ull, timeout, mode), immediate || mode != 0);
+        EXPECT_EQ(predicate_for_case(&narrow, static_cast<platform_wait_t>(immediate ? 5 : 0),
+                                     static_cast<platform_wait_t>(5), timeout, mode),
+                  immediate || mode != 0);
+        EXPECT_EQ(predicate_for_case(&wide, static_cast<unsigned long long>(immediate ? 6 : 0),
+                                     static_cast<unsigned long long>(6), timeout, mode),
+                  immediate || mode != 0);
     }
 }
 

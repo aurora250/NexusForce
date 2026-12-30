@@ -126,6 +126,9 @@ bool file_mapper::map(const size_type offset, size_type size, const file_access 
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
     do_unmap(ptr_, size_, offset_, mapping_handle_);
+    if (file_handle_ == invalid_handle || file_handle_ == nullptr) {
+        return false;
+    }
 #else
     do_unmap(ptr_, size_, offset_);
 #endif

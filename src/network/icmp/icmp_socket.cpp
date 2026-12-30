@@ -266,6 +266,11 @@ namespace {
 #endif
 
     NEFORCE_NODISCARD bool wait_readable(const native_socket_type fd, const steady_clock::time_point& deadline) {
+#ifdef NEFORCE_PLATFORM_POSIX
+        if (fd < 0 || fd >= FD_SETSIZE) {
+            NEFORCE_THROW_EXCEPTION(value_exception("ICMP socket descriptor exceeds FD_SETSIZE"));
+        }
+#endif
         while (true) {
             const auto now = steady_clock::now();
             if (now >= deadline) {
@@ -281,9 +286,6 @@ namespace {
             FD_SET(fd, &read_set);
             const int selected = ::select(0, &read_set, nullptr, nullptr, &timeout);
 #else
-            if (fd < 0 || fd >= FD_SETSIZE) {
-                NEFORCE_THROW_EXCEPTION(value_exception("ICMP socket descriptor exceeds FD_SETSIZE"));
-            }
             ::fd_set read_set;
             FD_ZERO(&read_set);
             FD_SET(fd, &read_set);

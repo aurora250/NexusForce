@@ -122,7 +122,7 @@ TEST(CoreAtomicWaitTest, ValueWaitHandlesImmediateDelayedAndSpuriousWakes) {
     for (int scenario = 0; scenario < 3; ++scenario) {
         const bool immediate = scenario == 0;
         const bool spurious = scenario == 2;
-        value_wait_case(&narrow, 0, 7, immediate, spurious);
+        value_wait_case(&narrow, static_cast<platform_wait_t>(0), static_cast<platform_wait_t>(7), immediate, spurious);
         value_wait_case(&wide, 0ull, 9ull, immediate, spurious);
     }
 }
@@ -133,7 +133,8 @@ TEST(CoreAtomicWaitTest, PredicateWaitHandlesImmediateDelayedAndSpuriousWakes) {
     for (int scenario = 0; scenario < 3; ++scenario) {
         const bool immediate = scenario == 0;
         const bool spurious = scenario == 2;
-        predicate_wait_case(&narrow, 0, 5, immediate, spurious);
+        predicate_wait_case(&narrow, static_cast<platform_wait_t>(0), static_cast<platform_wait_t>(5), immediate,
+                            spurious);
         predicate_wait_case(&wide, 0ull, 6ull, immediate, spurious);
     }
 }

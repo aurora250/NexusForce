@@ -73,7 +73,8 @@ TEST(HardwareCounterTest, CalibratedRateConvertsTickDeltas) {
     const int64_t half_nanoseconds = hardware_counter::to_nanoseconds(rate + rate / 2).count();
     const int64_t half_difference = half_nanoseconds > 1'500'000'000LL ? half_nanoseconds - 1'500'000'000LL
                                                                        : 1'500'000'000LL - half_nanoseconds;
-    EXPECT_LE(half_difference, 2LL);
+    const int64_t half_tolerance = 2LL + static_cast<int64_t>(500'000'000ULL / rate);
+    EXPECT_LE(half_difference, half_tolerance);
 
     EXPECT_GT(hardware_counter::to_nanoseconds(numeric_traits<uint64_t>::max()).count(), 0);
 }

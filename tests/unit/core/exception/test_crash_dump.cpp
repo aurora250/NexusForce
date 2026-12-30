@@ -801,6 +801,7 @@ TEST_F(CrashDumpTest, InstallHandlersOptionToggles) {
 
     options.install_terminate_handler = false;
     options.install_signal_handlers = true;
+    options.install_exception_filter = true;
     options.kernel_core_fallback = false;
     EXPECT_TRUE(crash_dump::install_handlers(options));
     crash_dump::uninstall_handlers();
@@ -819,10 +820,22 @@ TEST_F(CrashDumpTest, InstallHandlersOptionToggles) {
 }
 
 TEST_F(CrashDumpTest, ManualDumpTruncatesSummaryAtCapacity) {
+#ifdef NEFORCE_PLATFORM_FREEBSD
+    GTEST_SKIP() << "FreeBSD PATH_MAX cannot hold a dump path long enough to truncate the summary";
+#else
     path long_directory = directory_;
+#    if defined(NEFORCE_PLATFORM_WINDOWS)
+    long_directory = path{R"(\\?\)"} / long_directory;
+#    endif
+#    if defined(NEFORCE_PLATFORM_MACOS)
+    for (int depth = 0; depth < 4; ++depth) {
+        long_directory = long_directory / path(string(180, 'd'));
+    }
+#    else
     for (int depth = 0; depth < 7; ++depth) {
         long_directory = long_directory / path(string(180, 'd'));
     }
+#    endif
     ASSERT_TRUE(filesystem::create_directories(long_directory));
 
     g_capture = captured_report{};
@@ -840,6 +853,7 @@ TEST_F(CrashDumpTest, ManualDumpTruncatesSummaryAtCapacity) {
     EXPECT_GT(g_capture.file.size(), 1024U);
     EXPECT_EQ(g_capture.message.size(), 1023U);
     EXPECT_TRUE(g_capture.message.starts_with("manual dump"));
+#endif
 }
 
 TEST_F(CrashDumpTest, FatalSignalsWriteCoresForAllHandledSignals) {

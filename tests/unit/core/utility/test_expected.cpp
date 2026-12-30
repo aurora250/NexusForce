@@ -159,20 +159,20 @@ using expected_cstr = expected<int, const char*>;
 using expected_void_cstr = expected<void, const char*>;
 
 TEST(CoreExpectedTest, UnexpectedAccessSwapAndComparisonCoverAllQualifiers) {
-    unexpected<int> first(11);
-    const unexpected<int>& const_first = first;
+    neforce::unexpected<int> first(11);
+    const neforce::unexpected<int>& const_first = first;
     EXPECT_EQ(first.error(), 11);
     EXPECT_EQ(const_first.error(), 11);
     first.error() = 12;
     EXPECT_EQ(first.error(), 12);
-    EXPECT_EQ(static_cast<const unexpected<int>&&>(const_first).error(), 12);
-    EXPECT_EQ(static_cast<unexpected<int>&&>(unexpected<int>(13)).error(), 13);
+    EXPECT_EQ(static_cast<const neforce::unexpected<int>&&>(const_first).error(), 12);
+    EXPECT_EQ(static_cast<neforce::unexpected<int>&&>(neforce::unexpected<int>(13)).error(), 13);
 
-    unexpected<int> second(20);
+    neforce::unexpected<int> second(20);
     first.swap(second);
     EXPECT_EQ(first.error(), 20);
     EXPECT_EQ(second.error(), 12);
-    EXPECT_TRUE(first == unexpected<int>(20));
+    EXPECT_TRUE(first == neforce::unexpected<int>(20));
     EXPECT_FALSE(first == second);
 }
 
@@ -212,11 +212,11 @@ TEST(CoreExpectedTest, CopyMoveAndConvertingConstructorsCoverBothStates) {
     ASSERT_FALSE(moved_error);
     EXPECT_EQ(moved_error.error(), 11L);
 
-    unexpected<int> unex(7);
+    neforce::unexpected<int> unex(7);
     expected_int implicit_const(unex);
     ASSERT_FALSE(implicit_const);
     EXPECT_EQ(implicit_const.error(), 7);
-    expected_int implicit_move(unexpected<int>(8));
+    expected_int implicit_move(neforce::unexpected<int>(8));
     ASSERT_FALSE(implicit_move);
     EXPECT_EQ(implicit_move.error(), 8);
 }
@@ -391,9 +391,9 @@ TEST(CoreExpectedTest, EqualityOperatorsCoverValueErrorAndUnexpected) {
     EXPECT_TRUE(value == 5);
     EXPECT_FALSE(value == 6);
     EXPECT_FALSE(error == 7);
-    EXPECT_TRUE(error == unexpected<int>(7));
-    EXPECT_FALSE(error == unexpected<int>(8));
-    EXPECT_FALSE(value == unexpected<int>(5));
+    EXPECT_TRUE(error == neforce::unexpected<int>(7));
+    EXPECT_FALSE(error == neforce::unexpected<int>(8));
+    EXPECT_FALSE(value == neforce::unexpected<int>(5));
 }
 
 TEST(CoreExpectedTest, VoidExpectedQualifiersAndSwapsCoverBothStates) {
@@ -512,10 +512,10 @@ TEST(CoreExpectedTest, VoidExpectedConversionsAndEqualityCoverBothStates) {
     expected_void converted_moved_error(move(mutable_error));
     EXPECT_FALSE(converted_moved_error);
     EXPECT_EQ(converted_moved_error.error(), 6);
-    unexpected<long> unexpected_value(7L);
+    neforce::unexpected<long> unexpected_value(7L);
     expected<void, long> unexpected_copied(unexpected_value);
     EXPECT_EQ(unexpected_copied.error(), 7L);
-    expected<void, long> unexpected_moved(unexpected<long>(8L));
+    expected<void, long> unexpected_moved(neforce::unexpected<long>(8L));
     EXPECT_EQ(unexpected_moved.error(), 8L);
 
     expected_void value;
@@ -528,9 +528,9 @@ TEST(CoreExpectedTest, VoidExpectedConversionsAndEqualityCoverBothStates) {
     EXPECT_TRUE(error.operator==(same_error));
     EXPECT_FALSE(error.operator==(other_error));
     EXPECT_FALSE(error.operator==(value));
-    EXPECT_TRUE(error == unexpected<int>(9));
-    EXPECT_FALSE(error == unexpected<int>(10));
-    EXPECT_FALSE(value == unexpected<int>(9));
+    EXPECT_TRUE(error == neforce::unexpected<int>(9));
+    EXPECT_FALSE(error == neforce::unexpected<int>(10));
+    EXPECT_FALSE(value == neforce::unexpected<int>(9));
 }
 
 TEST(CoreExpectedTest, MoveAssignmentAndVoidMoveCoverEveryState) {

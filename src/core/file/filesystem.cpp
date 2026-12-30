@@ -198,6 +198,9 @@ bool filesystem::create_directories(const path& p) {
     string subdir;
 
 #ifdef NEFORCE_PLATFORM_WINDOWS
+    if (ps.starts_with(R"(\\?\)") && ps.size() > 6 && ps[5] == ':') {
+        pos = 6;
+    }
     while ((pos = ps.find_first_of(path::spliter, pos + 1)) != string::npos) {
         subdir = ps.head(pos);
         if (!subdir.empty() && !path::is_directory(subdir)) {

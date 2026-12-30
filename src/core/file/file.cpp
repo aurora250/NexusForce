@@ -1256,7 +1256,7 @@ bool file::prefetch(const size_type hint_size) const {
     }
 
     if (region_size == 0) {
-        return true;
+        return false;
     }
 
     const ::HANDLE h_mapping = ::CreateFileMappingW(handle_, nullptr, PAGE_READONLY, 0, 0, nullptr);

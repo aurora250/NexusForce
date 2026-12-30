@@ -406,6 +406,7 @@ TEST_F(FileLockerTest, IsLockedInvalidHandleReportsFalse) {
 }
 
 TEST_F(FileLockerTest, IsLockedDetectsExclusiveLockFromOtherProcess) {
+#ifdef NEFORCE_PLATFORM_POSIX
     auto p = get_path("is_locked_other_exclusive.txt");
     filesystem::create_and_write(p, string(100, 'E'));
     lock_holder_process holder;
@@ -421,9 +422,13 @@ TEST_F(FileLockerTest, IsLockedDetectsExclusiveLockFromOtherProcess) {
 
     holder.stop();
     EXPECT_FALSE(locker.is_locked(0, 100, &lock_out));
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }
 
 TEST_F(FileLockerTest, IsLockedDetectsSharedLockFromOtherProcess) {
+#ifdef NEFORCE_PLATFORM_POSIX
     auto p = get_path("is_locked_other_shared.txt");
     filesystem::create_and_write(p, string(100, 'S'));
     lock_holder_process holder;
@@ -439,9 +444,13 @@ TEST_F(FileLockerTest, IsLockedDetectsSharedLockFromOtherProcess) {
 
     holder.stop();
     EXPECT_FALSE(locker.is_locked(0, 100, &lock_out));
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }
 
 TEST_F(FileLockerTest, TryLockSharedSucceedsAgainstSharedHolder) {
+#ifdef NEFORCE_PLATFORM_POSIX
     auto p = get_path("try_lock_shared_holder.txt");
     filesystem::create_and_write(p, string(100, 'H'));
     lock_holder_process holder;
@@ -453,6 +462,9 @@ TEST_F(FileLockerTest, TryLockSharedSucceedsAgainstSharedHolder) {
     EXPECT_FALSE(locker.try_lock(0, 100, file_lock::exclusive));
     EXPECT_TRUE(locker.try_lock(0, 100, file_lock::shared));
     EXPECT_TRUE(locker.unlock(0, 100));
+#else
+    GTEST_SKIP() << "skip in non-POSIX platform";
+#endif
 }
 
 class FileLockGuardTest : public ::testing::Test {

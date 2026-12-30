@@ -591,7 +591,7 @@ public:
      */
     void resume() {
         if (handle_ && !done()) {
-            handle_.promise().cancel_.ensure();
+            static_cast<void>(handle_.promise().cancel_.ensure());
             handle_.resume();
         }
     }
@@ -610,7 +610,7 @@ public:
         bool expected = false;
         static_cast<void>(
                 handle_.promise().state_.started_.compare_exchange_strong(expected, true, memory_order_acq_rel));
-        handle_.promise().cancel_.ensure();
+        static_cast<void>(handle_.promise().cancel_.ensure());
         while (!done()) {
             handle_.resume();
         }
@@ -670,7 +670,7 @@ private:
             auto& state = handle.promise().state_;
             bool expected = false;
             if (state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
-                handle.promise().cancel_.ensure();
+                static_cast<void>(handle.promise().cancel_.ensure());
                 handle.resume();
             }
         }
@@ -939,7 +939,7 @@ public:
 
     void resume() {
         if (handle_ && !done()) {
-            handle_.promise().cancel_.ensure();
+            static_cast<void>(handle_.promise().cancel_.ensure());
             handle_.resume();
         }
     }
@@ -955,7 +955,7 @@ public:
         bool expected = false;
         static_cast<void>(
                 handle_.promise().state_.started_.compare_exchange_strong(expected, true, memory_order_acq_rel));
-        handle_.promise().cancel_.ensure();
+        static_cast<void>(handle_.promise().cancel_.ensure());
         while (!done()) {
             handle_.resume();
         }
@@ -1007,7 +1007,7 @@ private:
             auto& state = handle.promise().state_;
             bool expected = false;
             if (state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
-                handle.promise().cancel_.ensure();
+                static_cast<void>(handle.promise().cancel_.ensure());
                 handle.resume();
             }
         }
@@ -1120,7 +1120,7 @@ task<T> spawn(any_executor ex, task<T> t) {
     if (!state.started_.compare_exchange_strong(expected, true, memory_order_acq_rel)) {
         return t;
     }
-    t.handle_.promise().cancel_.ensure();
+    static_cast<void>(t.handle_.promise().cancel_.ensure());
     t.handle_.resume();
     return t;
 }

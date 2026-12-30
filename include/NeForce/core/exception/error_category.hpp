@@ -82,7 +82,7 @@ public:
 
     NEFORCE_NODISCARD bool equal_to(const error_category& rhs) const noexcept { return this == &rhs; }
     NEFORCE_NODISCARD bool less_than(const error_category& rhs) const noexcept {
-        return less<const error_category*>()(this, &rhs);
+        return reinterpret_cast<uintptr_t>(this) < reinterpret_cast<uintptr_t>(&rhs);
     }
 
     /**

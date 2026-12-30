@@ -126,14 +126,22 @@ class expected {
     static_assert(!is_unexpected<remove_cv_t<T>>, "T must not be unexpected");
     static_assert(inner::can_be_unexpected<ErrorT>, "ErrorT must be unexpected");
 
+    template <typename U, typename Err, bool Same = is_same_v<U, T> && is_same_v<Err, ErrorT>>
+    struct constructible_from_expected_impl
+    : disjunction<is_constructible<T, expected<U, Err>&>, is_constructible<T, expected<U, Err>>,
+                  is_constructible<T, const expected<U, Err>&>, is_constructible<T, const expected<U, Err>>,
+                  is_convertible<expected<U, Err>&, T>, is_convertible<expected<U, Err>, T>,
+                  is_convertible<const expected<U, Err>&, T>, is_convertible<const expected<U, Err>, T>,
+                  is_constructible<unexpected<ErrorT>, expected<U, Err>&>,
+                  is_constructible<unexpected<ErrorT>, expected<U, Err>>,
+                  is_constructible<unexpected<ErrorT>, const expected<U, Err>&>,
+                  is_constructible<unexpected<ErrorT>, const expected<U, Err>>> {};
+
+    template <typename U, typename Err>
+    struct constructible_from_expected_impl<U, Err, true> : true_type {};
+
     template <typename U, typename Err, typename UE = unexpected<ErrorT>>
-    using constructible_from_expected =
-            disjunction<is_constructible<T, expected<U, Err>&>, is_constructible<T, expected<U, Err>>,
-                        is_constructible<T, const expected<U, Err>&>, is_constructible<T, const expected<U, Err>>,
-                        is_convertible<expected<U, Err>&, T>, is_convertible<expected<U, Err>, T>,
-                        is_convertible<const expected<U, Err>&, T>, is_convertible<const expected<U, Err>, T>,
-                        is_constructible<UE, expected<U, Err>&>, is_constructible<UE, expected<U, Err>>,
-                        is_constructible<UE, const expected<U, Err>&>, is_constructible<UE, const expected<U, Err>>>;
+    using constructible_from_expected = constructible_from_expected_impl<U, Err>;
 
     template <typename U, typename Err>
     static constexpr bool explicit_conversion =

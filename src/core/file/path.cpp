@@ -22,6 +22,13 @@
 #    include <sys/stat.h>
 #    include <unistd.h>
 #endif
+#ifdef NEFORCE_PLATFORM_FREEBSD
+#    include <sys/sysctl.h>
+#    include <sys/types.h>
+#endif
+#ifdef NEFORCE_PLATFORM_MACOS
+#    include <mach-o/dyld.h>
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 
 void path::split_iterator::find_next() {
@@ -426,6 +433,28 @@ path path::current_executable_path() {
         return {};
     }
     return path{wcharacter::to_string({buf, len})};
+#elif defined(NEFORCE_PLATFORM_FREEBSD)
+    constexpr int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
+    char buf[PATH_MAX] = {};
+    size_t len = sizeof(buf) - 1;
+    if (::sysctl(mib, 4, buf, &len, nullptr, 0) != 0 || len == 0) {
+        return {};
+    }
+    if (buf[len - 1] == '\0') {
+        --len;
+    }
+    return path{string_view{buf, len}};
+#elif defined(NEFORCE_PLATFORM_MACOS)
+    uint32_t size = 0;
+    ::_NSGetExecutablePath(nullptr, &size);
+    if (size == 0) {
+        return {};
+    }
+    vector<char> buf(static_cast<size_t>(size), '\0');
+    if (::_NSGetExecutablePath(buf.data(), &size) != 0) {
+        return {};
+    }
+    return path{string_view{buf.data()}};
 #else
     char buf[PATH_MAX];
     const ssize_t len = ::readlink("/proc/self/exe", buf, sizeof(buf) - 1);

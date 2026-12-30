@@ -355,8 +355,11 @@ TEST_F(IcmpSocketTest, InjectedDatagramSendAndReceive) {
     byte_vector bad_raw(8, byte_t{0});
     const auto invalid_message = icmp_message::parse(memory_view<const byte_t>(bad_raw.data(), bad_raw.size()));
     EXPECT_THROW(socket.send(invalid_message, target), value_exception);
-    const auto port_zero = ip_address::loopback(ports::undef, ip_family::inet4);
-    EXPECT_THROW(socket.send(message, port_zero), socket_exception);
+
+    byte_vector oversized_payload(65507, byte_t{0});
+    const auto oversized_message = icmp_message::make_echo_request(
+            7, 8, memory_view<const byte_t>(oversized_payload.data(), oversized_payload.size()));
+    EXPECT_THROW(socket.send(oversized_message, target), socket_exception);
 
     const auto reply = icmp_message::make_echo_reply(7, 8);
     channel.send_packet(ipv4_packet(reply));

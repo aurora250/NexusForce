@@ -249,27 +249,39 @@ void path_tree::scan_impl(const node::ptr& parent, const scan_options& options, 
             type = node_type::file;
         } else {
             struct ::stat st{};
-            if (::stat(child_path.data(), &st) == 0) {
-                if (S_ISDIR(st.st_mode)) {
+            if (::lstat(child_path.data(), &st) == 0) {
+                if (S_ISLNK(st.st_mode)) {
+                    type = node_type::symlink;
+                    if (options.follow_symlinks) {
+                        is_dir = child_path.is_directory();
+                        if (is_dir) {
+                            type = node_type::directory;
+                        }
+                    }
+                } else if (S_ISDIR(st.st_mode)) {
                     type = node_type::directory;
                     is_dir = true;
                 } else if (S_ISREG(st.st_mode)) {
                     type = node_type::file;
-                } else if (S_ISLNK(st.st_mode)) {
-                    type = node_type::symlink;
                 }
             }
         }
 #    else
         struct ::stat st{};
-        if (::stat(child_path.data(), &st) == 0) {
-            if (S_ISDIR(st.st_mode)) {
+        if (::lstat(child_path.data(), &st) == 0) {
+            if (S_ISLNK(st.st_mode)) {
+                type = node_type::symlink;
+                if (options.follow_symlinks) {
+                    is_dir = child_path.is_directory();
+                    if (is_dir) {
+                        type = node_type::directory;
+                    }
+                }
+            } else if (S_ISDIR(st.st_mode)) {
                 type = node_type::directory;
                 is_dir = true;
             } else if (S_ISREG(st.st_mode)) {
                 type = node_type::file;
-            } else if (S_ISLNK(st.st_mode)) {
-                type = node_type::symlink;
             }
         }
 #    endif

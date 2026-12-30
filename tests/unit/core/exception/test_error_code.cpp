@@ -153,7 +153,7 @@ TEST(ErrorCodeTest, ErrcComparisonOperators) {
 TEST(ErrorCodeTest, LessThanCoversCategoryOrderingAndValues) {
     mapping_error_category first;
     mapping_error_category second;
-    const bool first_before_second = addressof(first) < addressof(second);
+    const bool first_before_second = first.less_than(second);
     const error_code low(1, first);
     const error_code high(2, first);
     EXPECT_TRUE(low.less_than(high));

@@ -273,9 +273,9 @@ TEST(ExceptionPtrTest, MultipleCopiesShareSame) {
 
 TEST(ExceptionPtrTest, RethrowNullWithFlushingTerminateHandler) {
     const auto previous = get_terminate();
-    set_terminate([]() { flush_coverage(); });
+    neforce::set_terminate([]() { flush_coverage(); });
     EXPECT_DEATH(rethrow_exception(exception_ptr()), "");
-    set_terminate(previous);
+    neforce::set_terminate(previous);
 }
 
 TEST(ExceptionPtrTest, TypedWrapperCloneTypeAndRethrow) {

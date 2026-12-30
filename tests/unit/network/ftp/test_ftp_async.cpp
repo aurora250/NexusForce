@@ -279,7 +279,11 @@ TEST(FtpAsync, ClientRoundTrip) {
     ASSERT_TRUE(::test::run(ctx, client.async_set_transfer_mode(transfer_mode::ascii)));
     const auto ascii = ::test::run(ctx, client.async_download("text.txt"));
     ASSERT_TRUE(ascii);
+#    ifdef NEFORCE_PLATFORM_WINDOWS
+    EXPECT_EQ(as_text(*ascii), "a\r\nb");
+#    else
     EXPECT_EQ(as_text(*ascii), "a\nb");
+#    endif
     ASSERT_TRUE(::test::run(ctx, client.async_set_transfer_mode(transfer_mode::binary)));
 
     ASSERT_TRUE(::test::run(ctx, client.async_disconnect()));
@@ -365,7 +369,7 @@ TEST(FtpAsync, FtpsAndCcc) {
 
     ASSERT_TRUE(::test::run(ctx, client.async_upload("secure.txt", "secret", 6)));
     const auto uploaded = ::test::run(ctx, client.async_download("secure.txt"));
-    ASSERT_TRUE(uploaded);
+    ASSERT_TRUE(uploaded) << uploaded.error().message().data() << " server=" << server.error.data();
     EXPECT_EQ(as_text(*uploaded), "secret");
 
     ASSERT_TRUE(::test::run(ctx, client.async_clear_command_channel()));
