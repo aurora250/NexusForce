@@ -3048,6 +3048,7 @@ bool ssl_context::tls_connection::handshake13_server() {
     vector<x509_cert> client_chain;
     bool client_certificate_seen = false;
     bool client_certificate_verify_seen = false;
+    bool resumed_client_certificate_mismatch = false;
     while (true) {
         byte_t type = 0;
         byte_vector message;
@@ -3106,7 +3107,7 @@ bool ssl_context::tls_connection::handshake13_server() {
             }
             if (psk_accepted_ && !resumed_client_cert_fingerprint_.empty() &&
                 !constant_time_equal(client_cert_fingerprint_.view(), resumed_client_cert_fingerprint_.view())) {
-                return fail("client certificate does not match the resumed session");
+                resumed_client_certificate_mismatch = true;
             }
             peer_chain_ = client_chain;
             client_certificate_seen = true;
@@ -3156,6 +3157,9 @@ bool ssl_context::tls_connection::handshake13_server() {
     }
     if (!client_chain.empty() && !client_certificate_verify_seen) {
         return fail("client CertificateVerify is required", static_cast<uint8_t>(tls_alert::decrypt_error));
+    }
+    if (resumed_client_certificate_mismatch) {
+        return fail("client certificate does not match the resumed session");
     }
 
     tls_traffic_keys client_app_keys{suite_,

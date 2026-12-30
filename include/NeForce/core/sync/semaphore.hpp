@@ -19,6 +19,9 @@
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <semaphore.h>
 #endif
+#ifdef NEFORCE_PLATFORM_MACOS
+#    include <pthread.h>
+#endif
 NEFORCE_BEGIN_NAMESPACE__
 
 /**
@@ -187,6 +190,10 @@ public:
 private:
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::HANDLE handle_ = nullptr;
+#elif defined(NEFORCE_PLATFORM_MACOS)
+    mutable ::pthread_mutex_t mutex_{};
+    mutable ::pthread_cond_t condition_{};
+    long count_ = 0;
 #else
     ::sem_t sem_{};
 #endif

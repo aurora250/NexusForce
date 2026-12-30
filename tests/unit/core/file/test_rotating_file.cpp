@@ -379,7 +379,7 @@ TEST_F(RotatingFileTest, CleanupErrorHandlerReceivesFailure) {
     ASSERT_EQ(::chmod(directory_.str().data(), 0755), 0);
     EXPECT_TRUE(called);
     EXPECT_FALSE(async_flag);
-    EXPECT_EQ(failed.str(), old_file.str());
+    EXPECT_EQ(failed.absolute().str(), old_file.absolute().str());
 }
 #endif
 

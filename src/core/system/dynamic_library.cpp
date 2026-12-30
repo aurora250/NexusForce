@@ -314,21 +314,36 @@ vector<string> dynamic_library::list_symbols(const string& name_filter) const {
 
         const auto* command = reinterpret_cast<const ::load_command*>(header + 1);
         const ::symtab_command* symtab = nullptr;
+        const ::segment_command_64* linkedit = nullptr;
         for (uint32_t index = 0; index < header->ncmds; ++index) {
             if (command->cmd == LC_SYMTAB) {
                 symtab = reinterpret_cast<const ::symtab_command*>(command);
-                break;
+            } else if (command->cmd == LC_SEGMENT_64) {
+                const auto* segment = reinterpret_cast<const ::segment_command_64*>(command);
+                if (string_view(segment->segname).starts_with("__LINKEDIT")) {
+                    linkedit = segment;
+                }
             }
             command =
                     reinterpret_cast<const ::load_command*>(reinterpret_cast<const char*>(command) + command->cmdsize);
         }
-        if (symtab == nullptr) {
+        if (symtab == nullptr || linkedit == nullptr || symtab->symoff < linkedit->fileoff ||
+            symtab->stroff < linkedit->fileoff) {
             continue;
         }
 
-        const auto* symbols_table =
-                reinterpret_cast<const ::nlist_64*>(reinterpret_cast<const char*>(header) + symtab->symoff);
-        const char* string_table = reinterpret_cast<const char*>(header) + symtab->stroff;
+        const uint64_t symbol_offset = symtab->symoff - linkedit->fileoff;
+        const uint64_t string_offset = symtab->stroff - linkedit->fileoff;
+        if (symbol_offset > linkedit->filesize || string_offset > linkedit->filesize ||
+            symtab->strsize > linkedit->filesize - string_offset ||
+            static_cast<uint64_t>(symtab->nsyms) * sizeof(::nlist_64) > linkedit->filesize - symbol_offset) {
+            continue;
+        }
+        const auto linkedit_address = static_cast<uintptr_t>(linkedit->vmaddr) +
+                                      static_cast<uintptr_t>(::_dyld_get_image_vmaddr_slide(image_index));
+        const auto* linkedit_base = reinterpret_cast<const char*>(linkedit_address);
+        const auto* symbols_table = reinterpret_cast<const ::nlist_64*>(linkedit_base + symbol_offset);
+        const char* string_table = linkedit_base + string_offset;
         for (uint32_t index = 0; index < symtab->nsyms; ++index) {
             const ::nlist_64& entry = symbols_table[index];
             if (entry.n_un.n_strx == 0 || entry.n_un.n_strx >= symtab->strsize || (entry.n_type & N_STAB) != 0 ||

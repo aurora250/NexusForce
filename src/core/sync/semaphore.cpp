@@ -63,21 +63,16 @@ bool semaphore::try_acquire_for_impl(const milliseconds ms, nanoseconds ns) noex
     const ::timespec deadline = relative_to_timespec(ns);
 
 #    ifdef NEFORCE_PLATFORM_MACOS
-    for (;;) {
-        if (::sem_trywait(&sem_) == 0) {
-            return true;
-        }
-        if (errno != EAGAIN && errno != EINTR) {
+    ::pthread_mutex_lock(&mutex_);
+    while (count_ <= 0) {
+        if (::pthread_cond_timedwait(&condition_, &mutex_, &deadline) == ETIMEDOUT) {
+            ::pthread_mutex_unlock(&mutex_);
             return false;
         }
-        ::timespec now{};
-        ::clock_gettime(CLOCK_REALTIME, &now);
-        if (now.tv_sec > deadline.tv_sec || (now.tv_sec == deadline.tv_sec && now.tv_nsec >= deadline.tv_nsec)) {
-            return false;
-        }
-        const ::timespec pause{0, 1'000'000L};
-        ::nanosleep(&pause, nullptr);
     }
+    --count_;
+    ::pthread_mutex_unlock(&mutex_);
+    return true;
 #    else
     int ret = 0;
     do {
@@ -99,10 +94,21 @@ semaphore::semaphore(const long initial, const long maximum) {
     }
 #else
     (void) maximum;
+#    ifdef NEFORCE_PLATFORM_MACOS
+    count_ = initial;
+    if (::pthread_mutex_init(&mutex_, nullptr) != 0) {
+        NEFORCE_THROW_EXCEPTION(system_exception("pthread_mutex_init failed"));
+    }
+    if (::pthread_cond_init(&condition_, nullptr) != 0) {
+        ::pthread_mutex_destroy(&mutex_);
+        NEFORCE_THROW_EXCEPTION(system_exception("pthread_cond_init failed"));
+    }
+#    else
     const int ret = ::sem_init(&sem_, 0, static_cast<uint32_t>(initial));
     if (ret != 0) {
         NEFORCE_THROW_EXCEPTION(system_exception("sem_init failed"));
     }
+#    endif
 #endif
 }
 
@@ -113,13 +119,25 @@ semaphore::~semaphore() noexcept {
         handle_ = nullptr;
     }
 #else
+#    ifdef NEFORCE_PLATFORM_MACOS
+    ::pthread_cond_destroy(&condition_);
+    ::pthread_mutex_destroy(&mutex_);
+#    else
     ::sem_destroy(&sem_);
+#    endif
 #endif
 }
 
 void semaphore::acquire() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::WaitForSingleObjectEx(handle_, numeric_traits<::DWORD>::max(), FALSE);
+#elif defined(NEFORCE_PLATFORM_MACOS)
+    ::pthread_mutex_lock(&mutex_);
+    while (count_ <= 0) {
+        ::pthread_cond_wait(&condition_, &mutex_);
+    }
+    --count_;
+    ::pthread_mutex_unlock(&mutex_);
 #else
     int ret = 0;
     do {
@@ -132,6 +150,14 @@ bool semaphore::try_acquire() noexcept {
 #ifdef NEFORCE_PLATFORM_WINDOWS
     const ::DWORD result = ::WaitForSingleObjectEx(handle_, 0, FALSE);
     return result == WAIT_OBJECT_0;
+#elif defined(NEFORCE_PLATFORM_MACOS)
+    ::pthread_mutex_lock(&mutex_);
+    const bool acquired = count_ > 0;
+    if (acquired) {
+        --count_;
+    }
+    ::pthread_mutex_unlock(&mutex_);
+    return acquired;
 #else
     int ret = 0;
     do {
@@ -147,6 +173,11 @@ void semaphore::release(const long update) {
     }
 #ifdef NEFORCE_PLATFORM_WINDOWS
     ::ReleaseSemaphore(handle_, update, nullptr);
+#elif defined(NEFORCE_PLATFORM_MACOS)
+    ::pthread_mutex_lock(&mutex_);
+    count_ += update;
+    ::pthread_cond_broadcast(&condition_);
+    ::pthread_mutex_unlock(&mutex_);
 #else
     for (long i = 0; i < update; ++i) {
         ::sem_post(&sem_);
@@ -176,9 +207,16 @@ int semaphore::value() const noexcept {
     }
     return 0;
 #else
+#    ifdef NEFORCE_PLATFORM_MACOS
+    ::pthread_mutex_lock(&mutex_);
+    const int result = static_cast<int>(count_);
+    ::pthread_mutex_unlock(&mutex_);
+    return result;
+#    else
     int val = 0;
     ::sem_getvalue(const_cast<::sem_t*>(&sem_), &val);
     return val;
+#    endif
 #endif
 }
 

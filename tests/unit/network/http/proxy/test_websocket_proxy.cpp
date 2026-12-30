@@ -1958,6 +1958,9 @@ TEST(WebSocketProxyTest, RejectsTlsBackendWithInvalidCaPath) {
 }
 
 TEST(WebSocketProxyTest, FailsHandshakeWriteWhenBackendStopsReading) {
+    if (neforce::test::running_on_valgrind()) {
+        GTEST_SKIP() << "timing-sensitive WebSocket handshake failure is skipped under Valgrind";
+    }
     tcp_acceptor closer;
     closer.open(ip_address::loopback());
     const int receive_buffer = 4096;

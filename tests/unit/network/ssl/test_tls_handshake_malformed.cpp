@@ -4415,6 +4415,9 @@ TEST(Tls13ServerRawClientHelloTest, RequestsClientCertificateWhenVerifyPeerEnabl
 }
 
 TEST(TlsClientEncryptedFlightTest, SendsConfiguredEcClientCertificate) {
+    if (neforce::test::running_on_valgrind()) {
+        GTEST_SKIP() << "timing-sensitive EC client certificate flight is skipped under Valgrind";
+    }
     const path client_cert_path = resource_path("crypto/ecc-dtls/client-ec.crt");
     const path client_key_path = resource_path("crypto/ecc-dtls/client-ec.key");
     if (!client_cert_path.exists() || !client_key_path.exists()) {

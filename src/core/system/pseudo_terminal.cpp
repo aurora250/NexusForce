@@ -123,6 +123,17 @@ namespace {
         ::winsize size{};
         size.ws_col = static_cast<unsigned short>(max(1, columns));
         size.ws_row = static_cast<unsigned short>(max(1, rows));
+#    ifdef NEFORCE_PLATFORM_MACOS
+        char slave_name[128] = {};
+        if (::ptsname_r(fd, slave_name, sizeof(slave_name)) == 0 && slave_name[0] != '\0') {
+            const int slave = ::open(slave_name, O_RDWR | O_NOCTTY);
+            if (slave >= 0) {
+                (void) ::ioctl(slave, TIOCSWINSZ, &size);
+                ::close(slave);
+                return;
+            }
+        }
+#    endif
         (void) ::ioctl(fd, TIOCSWINSZ, &size);
     }
 

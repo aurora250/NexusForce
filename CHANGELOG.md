@@ -36,6 +36,7 @@
 
 - 修复 Windows 文件映射无效句柄与空文件预取、FTP ASCII 行尾。
 - 修复 FreeBSD 可执行路径、符号链接扫描。
+- 修复 macOS 命名信号量、共享内存只读创建校验、PTY 窗口大小、Mach-O 符号表读取和临时路径规范化问题。
 - 修复 `reactor::impl::stop()` 在 reactor 池线程的定时器回调中调用时 `join` 自身导致 `terminate` 的竞态，池线程只标记停止，由其他线程完成回收。
 - 修复 ICMP `wait_readable` 在检查 `FD_SETSIZE` 之前调用 `FD_SET`，导致非法描述符触发运行时 abort 而非 `value_exception`。
 - 修复 ARM NEON XXH3 累积阶段将 32 位 lane 交叉相乘导致 ARM64 长输入哈希错误的问题。

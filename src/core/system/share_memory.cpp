@@ -295,7 +295,35 @@ void share_memory::open(const string& name, size_t size, open_mode mode, access_
 
     int flags = (access == access_mode::read_only) ? O_RDONLY : O_RDWR;
 
+    if (mode == open_mode::open_or_create && size != 0 && access == access_mode::read_only) {
+        handle_ = ::shm_open(shm_name.data(), O_RDONLY, 0666);
+        if (handle_ == g_invalid_handle) {
+            NEFORCE_THROW_EXCEPTION(share_memory_exception(last_error()));
+        }
+
+        struct ::stat stat_buf;
+        if (::fstat(handle_, &stat_buf) == -1) {
+            const auto error = last_error();
+            ::close(handle_);
+            handle_ = g_invalid_handle;
+            NEFORCE_THROW_EXCEPTION(share_memory_exception(error));
+        }
+        if (stat_buf.st_size <= static_cast<::off_t>(data_offset_)) {
+            ::close(handle_);
+            handle_ = g_invalid_handle;
+            NEFORCE_THROW_EXCEPTION(share_memory_exception("Shared memory exists but has insufficient size"));
+        }
+
+        const size_t stored_size = load_data_size(handle_);
+        size_ = stored_size != 0 ? stored_size : static_cast<size_t>(stat_buf.st_size) - data_offset_;
+        is_open_ = true;
+        return;
+    }
+
     if (mode == open_mode::create_only) {
+        if (access == access_mode::read_only) {
+            NEFORCE_THROW_EXCEPTION(share_memory_exception("Cannot create shared memory with read-only access"));
+        }
         if (size == 0) {
             NEFORCE_THROW_EXCEPTION(share_memory_exception("Size must be greater than 0 for create_only mode"));
         }
@@ -716,6 +744,10 @@ void* share_memory::map(size_t offset, const size_t length) {
                                                        "] exceeds shared memory size (" + to_string(size_) + ")"));
     }
 
+#ifndef NEFORCE_PLATFORM_WINDOWS
+    const size_t requested_length = map_length;
+#endif
+
     const size_t aligned_offset = (offset / granularity) * granularity;
     const size_t padding = offset - aligned_offset;
     map_length += padding;
@@ -745,7 +777,7 @@ void* share_memory::map(size_t offset, const size_t length) {
 #else
     const int prot = (access_mode_ == access_mode::read_only) ? PROT_READ : (PROT_READ | PROT_WRITE);
 
-    const size_t total_map = align_up(data_offset_ + offset + map_length, page_size_or_default());
+    const size_t total_map = align_up(data_offset_ + offset + requested_length, page_size_or_default());
     original_mapped_addr_ = ::mmap(nullptr, total_map, prot, MAP_SHARED, handle_, 0);
 
     if (original_mapped_addr_ == MAP_FAILED) {
