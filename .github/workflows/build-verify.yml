@@ -558,10 +558,19 @@ jobs:
         timeout-minutes: 60
         shell: bash
         run: |
-          ./build/bin/Release/NexusForceUnitTests \
-            --gtest_color=no \
-            --gtest_output=xml:test-results.xml \
-            --gtest_filter='-*Death*:TerminateTest.*:CrashDumpTest.*'
+          if [ "${RUNNER_ARCH:-}" = "ARM64" ]; then
+            # TEMPORARY: capture all-thread stacks if the arm64 HTTP/2 suite hangs.
+            bash .github/scripts/watch_macos_arm64_test.sh macos-arm64-test.log \
+              ./build/bin/Release/NexusForceUnitTests \
+                --gtest_color=no \
+                --gtest_output=xml:test-results.xml \
+                --gtest_filter='-*Death*:TerminateTest.*:CrashDumpTest.*'
+          else
+            ./build/bin/Release/NexusForceUnitTests \
+              --gtest_color=no \
+              --gtest_output=xml:test-results.xml \
+              --gtest_filter='-*Death*:TerminateTest.*:CrashDumpTest.*'
+          fi
 
       - name: Check the allocator boundary (Windows)
         if: runner.os == 'Windows' && matrix.compiler == 'msvc' && matrix.config == 'full'
@@ -637,7 +646,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.config }}
-          path: test-results*.xml
+          path: |
+            test-results*.xml
+            macos-arm64-diagnostics/**
+            macos-arm64-test.log
           if-no-files-found: ignore
 
       - name: Save vcpkg binary cache

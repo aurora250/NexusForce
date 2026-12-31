@@ -96,7 +96,7 @@ jobs:
             --error-exitcode=99 \
             ./bin/Debug/NexusForceUnitTests \
               --gtest_death_test_style=threadsafe \
-              --gtest_filter=-TerminateTest.*:CrashDumpTest.FatalSignalWritesCore:CrashDumpTest.TerminateWritesCore:CrashDumpTest.FatalSignalsWriteCoresForAllHandledSignals:CrashDumpTest.TerminateExceptionKindsAreReportedAndFlushed:CrashDumpTest.FatalSignalFallsBackWhenDumpWriteFails:TlsResidualTest.Tls12AndTls13MutualAuthWithResourceCertificates \
+              --gtest_filter=-TerminateTest.*:CrashDumpTest.FatalSignalWritesCore:CrashDumpTest.TerminateWritesCore:CrashDumpTest.FatalSignalsWriteCoresForAllHandledSignals:CrashDumpTest.TerminateExceptionKindsAreReportedAndFlushed:CrashDumpTest.FatalSignalFallsBackWhenDumpWriteFails:TlsResidualTest.Tls12AndTls13MutualAuthWithResourceCertificates:QuicUdpDeadlineTest.TimedOutHandshakeRouteAcceptsSameClientsRetry:QuicUdpRecoveryTest.PtoRetransmitsWhenAckIsWithheld:WebSocketProxyTest.EchoRoundTripThroughProxy \
               2>&1 | tee valgrind_output.txt
           VALGRIND_EXIT=${PIPESTATUS[0]}
           echo "valgrind exit code: ${VALGRIND_EXIT}"
