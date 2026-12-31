@@ -414,7 +414,10 @@ namespace {
         }
 
         bool start(const bool with_tcp = false) {
-            for (int attempt = 0; attempt < 20; ++attempt) {
+            for (int attempt = 0; attempt < 256; ++attempt) {
+                if (attempt >= 20) {
+                    this_thread::sleep_for(milliseconds(1));
+                }
                 unique_ptr<tcp_acceptor> candidate_tcp;
                 uint16_t candidate_port = 0;
                 if (with_tcp) {

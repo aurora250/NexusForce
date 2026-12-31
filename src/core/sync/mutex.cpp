@@ -14,7 +14,7 @@ mutex::mutex() noexcept {
 }
 
 mutex::~mutex() {
-#ifdef NEFORCE_PLATFORM_LINUX
+#ifndef NEFORCE_PLATFORM_WINDOWS
     ::pthread_mutex_destroy(&mutex_);
 #endif
 }
@@ -98,7 +98,7 @@ shared_mutex::shared_mutex() noexcept {
 }
 
 shared_mutex::~shared_mutex() {
-#ifdef NEFORCE_PLATFORM_LINUX
+#ifndef NEFORCE_PLATFORM_WINDOWS
     ::pthread_rwlock_destroy(&shared_mutex_);
 #endif
 }
