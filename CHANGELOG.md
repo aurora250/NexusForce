@@ -34,6 +34,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 HTTP/2 请求处理路径在 macOS arm64 上死锁的问题，会话默认生命周期改为在 server start 时配置，避免请求线程持有 HTTP/2 stream 锁时再获取会话表写锁。
 - 修复 macOS 上 DTLS 大块应用数据写入因 UDP 默认 maxdgram 9216 发送 16 KiB 记录失败的问题，按 8 KiB 记录分片；修复相关 macOS ICMP 统计与代理空闲池测试的时序假设，并跳过 macOS arm64 上请求超时后会阻塞后续测试的 HTTP/2 重定向测试。
 - 修复 vcpkg 缓存旧 generation 长期占用 Actions cache 配额的问题：保存新 binary archive cache 后删除同一 ABI namespace 的旧 generation，并将 vcpkg baseline 纳入 tool tree cache key。
 - 修复 Windows 文件映射无效句柄与空文件预取、FTP ASCII 行尾。

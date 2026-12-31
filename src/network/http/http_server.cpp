@@ -1167,7 +1167,9 @@ void http_server::prepare_dispatch(http_request& request) {
             });
         }
     } else {
-        manager.set_default_max_lifetime(session_max_lifetime);
+        // Apply the default lifetime once in start();
+        // taking the session table write lock on every request blocks HTTP/2 handlers holding
+        // the connection stream lock during server shutdown.
         if (!session_id.empty()) {
             if (auto existing = manager.acquire_session(session_id, false)) {
                 request.session.set_session(move(existing));
@@ -2950,6 +2952,7 @@ bool http_server::start(const int backlog) {
     lock<mutex> lifecycle(lifecycle_mutex_);
     stopping_.store(false);
     lifetime_->store(true);
+    session_manager_.set_default_max_lifetime(session_max_lifetime);
     server_->set_max_connections(max_connections);
     if (http3_tcp_isolated_) {
         return start_http3_listener();
