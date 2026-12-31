@@ -1076,6 +1076,9 @@ TEST_F(SmtpRelayTest, SmarthostResolutionFailures) {
 }
 
 TEST_F(SmtpRelayTest, MxGroupingPromotionAndMixedFailures) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "MX failure fallback test requires Linux loopback alias 127.0.0.2";
+#endif
     mock_dns_server dns([](const byte_vector& query) -> byte_vector {
         const string name = question_name(query);
         const uint16_t type = question_type(query);
@@ -1315,6 +1318,9 @@ TEST_F(SmtpRelayTest, MtaStsPolicyEnforcement) {
 }
 
 TEST_F(SmtpRelayTest, RetryFallbackBouncesAndDisconnectHandling) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "retry fallback test requires Linux loopback aliases 127.0.0.2 and 127.0.0.3";
+#endif
     const auto retry_queue_config = [this](const char* name) {
         smtp_queue::config cfg = queue_config();
         cfg.directory = directory_ / name;
@@ -1462,6 +1468,9 @@ TEST_F(SmtpRelayTest, DomainConcurrencyLimitAndRelease) {
 }
 
 TEST_F(SmtpRelayTest, ClientConnectsThroughDnsWithAddressFallback) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "address fallback test requires Linux loopback alias 127.0.0.2";
+#endif
     mock_dns_server dns([](const byte_vector& query) -> byte_vector {
         const string name = question_name(query);
         const uint16_t type = question_type(query);

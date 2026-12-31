@@ -1675,6 +1675,9 @@ TEST(DnsResolverFeatures, ServiceNamesAndPorts) {
 class DnsRecursiveTest : public ::testing::Test {
 protected:
     void SetUp() override {
+#ifdef NEFORCE_PLATFORM_MACOS
+        GTEST_SKIP() << "recursive resolver tests require Linux 127.0.0.0/8 loopback aliases";
+#endif
         port_ = pick_port();
         ASSERT_NE(port_, 0);
         deadline_ = steady_clock::now() + seconds(15);
@@ -3341,6 +3344,9 @@ TEST(DnsStubResolver, CookieNegotiationReusesServerCookie) {
 }
 
 TEST(DnsStubResolver, FailoverAcrossServerPoolAndHealthTracking) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     resolver_stub_server first;
     resolver_stub_server second;
     second.bind_address = "127.0.0.2";
@@ -3386,6 +3392,9 @@ TEST(DnsStubResolver, FailoverAcrossServerPoolAndHealthTracking) {
 }
 
 TEST(DnsStubResolver, FailoverAfterTimeoutInServerPool) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     resolver_stub_server silent;
     resolver_stub_server healthy;
     healthy.bind_address = "127.0.0.2";
@@ -3418,6 +3427,9 @@ TEST(DnsStubResolver, FailoverAfterTimeoutInServerPool) {
 }
 
 TEST(DnsStubResolver, ServerPoolEdnsFallbackOnSecondaryPath) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     resolver_stub_server first;
     resolver_stub_server second;
     second.bind_address = "127.0.0.2";
@@ -3453,6 +3465,9 @@ TEST(DnsStubResolver, ServerPoolEdnsFallbackOnSecondaryPath) {
 }
 
 TEST(DnsStubResolver, ServerPoolAllServfailReturnsLastResult) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     resolver_stub_server first;
     resolver_stub_server second;
     second.bind_address = "127.0.0.2";
@@ -3473,6 +3488,9 @@ TEST(DnsStubResolver, ServerPoolAllServfailReturnsLastResult) {
 }
 
 TEST(DnsStubResolver, ServerPoolAllFailuresRethrow) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     resolver_stub_server first;
     resolver_stub_server second;
     second.bind_address = "127.0.0.2";
@@ -5262,6 +5280,9 @@ TEST(DnsStubResolver, SingleServerPoolBypassesOuterPath) {
 }
 
 TEST(DnsStubResolver, ServerPoolResultFiltering) {
+#ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "server pool test requires Linux loopback alias 127.0.0.2";
+#endif
     {
         resolver_stub_server first;
         resolver_stub_server second;

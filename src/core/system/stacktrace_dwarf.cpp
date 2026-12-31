@@ -2696,7 +2696,10 @@ namespace {
 
     bool load_binary_module(const string& module_path, module_file& module) {
 #    if defined(NEFORCE_PLATFORM_MACOS)
-        return load_macho_module(module_path, module);
+        if (load_macho_module(module_path, module)) {
+            return true;
+        }
+        return load_elf_module(module_path, module);
 #    else
         return load_elf_module(module_path, module);
 #    endif

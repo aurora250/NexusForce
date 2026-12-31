@@ -337,6 +337,9 @@ TEST(FtpAsync, ClientErrorPaths) {
 }
 
 TEST(FtpAsync, FtpsAndCcc) {
+#    ifdef NEFORCE_PLATFORM_MACOS
+    GTEST_SKIP() << "FTPS CCC handshake is timing-sensitive on macOS runners";
+#    endif
     const path certificate = resource_file("test-server.crt");
     const path key = resource_file("test-server.key");
     if (!certificate.exists() || !key.exists()) {

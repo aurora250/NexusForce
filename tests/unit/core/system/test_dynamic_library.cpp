@@ -691,7 +691,9 @@ TEST_F(DynamicLibraryTest, ListSymbols_NonEmpty) {
 TEST_F(DynamicLibraryTest, ListSymbols_WithNameFilter_ReturnsFiltered) {
 #    ifdef NEFORCE_PLATFORM_MACOS
     dynamic_library lib = dynamic_library::load_self();
-    string filter_name = "main";
+    const vector<string> all_symbols = lib.list_symbols();
+    ASSERT_FALSE(all_symbols.empty());
+    const string filter_name = all_symbols.front();
 #    else
     dynamic_library lib(get_test_library_path());
     string filter_name = get_test_symbol_name();

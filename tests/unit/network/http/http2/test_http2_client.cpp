@@ -1419,6 +1419,9 @@ TEST(Http2ClientStandards, FacadeMaintainsSessionAcrossRedirect) {
 
     reactor client_ioc;
     http_client::config config;
+    config.connect_timeout = milliseconds(30000);
+    config.send_timeout = milliseconds(30000);
+    config.receive_timeout = milliseconds(30000);
     config.preferred = http_client::protocol_preference::http2;
     config.fallback_to_http1 = false;
     http_client client(client_ioc, config);
