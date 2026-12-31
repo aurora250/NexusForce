@@ -120,6 +120,38 @@ runs:
         path: ${{ inputs.binary-cache }}
         key: ${{ steps.gate.outputs.save-key }}
 
+    - name: Delete superseded archive cache generations
+      if: steps.gate.outputs.archives == 'true'
+      continue-on-error: true
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        CACHE_PREFIX: ${{ inputs.cache-key }}-
+        SAVE_KEY: ${{ steps.gate.outputs.save-key }}
+      run: |
+        set -euo pipefail
+        list_file="$(mktemp)"
+        trap 'rm -f "$list_file"' EXIT
+        gh api --paginate \
+          "repos/${GITHUB_REPOSITORY}/actions/caches?key=${CACHE_PREFIX}&sort=created_at&direction=desc&per_page=100" \
+          --jq '.actions_caches[] | [.id, .key] | @tsv' > "$list_file"
+        keep_newest=true
+        while IFS=$'\t' read -r id key; do
+          [ -n "$id" ] || continue
+          if [ "$key" = "$SAVE_KEY" ]; then
+            echo "keeping newly saved archive cache: ${key}"
+            keep_newest=false
+            continue
+          fi
+          if [ "$keep_newest" = true ]; then
+            keep_newest=false
+            echo "keeping newest archive cache: ${key}"
+            continue
+          fi
+          echo "deleting superseded archive cache: ${key}"
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/caches/${id}" >/dev/null
+        done < "$list_file"
+
     - name: Save vcpkg tool tree
       if: steps.gate.outputs.tool == 'true'
       continue-on-error: true

@@ -228,8 +228,21 @@ TEST(IcmpPingTest, InjectedTransportStatisticsAndErrorReplies) {
     EXPECT_EQ(report.statistics.sent, 8U);
     EXPECT_EQ(report.statistics.received, 3U);
     EXPECT_EQ(report.statistics.errors, 4U);
-    EXPECT_EQ(report.statistics.min_rtt, report.replies[6].rtt);
-    EXPECT_EQ(report.statistics.max_rtt, report.replies[7].rtt);
+    milliseconds expected_min = report.replies[5].rtt;
+    milliseconds expected_max = report.replies[5].rtt;
+    for (size_t index = 6; index < report.replies.size(); ++index) {
+        if (!report.replies[index].success) {
+            continue;
+        }
+        if (report.replies[index].rtt < expected_min) {
+            expected_min = report.replies[index].rtt;
+        }
+        if (report.replies[index].rtt > expected_max) {
+            expected_max = report.replies[index].rtt;
+        }
+    }
+    EXPECT_EQ(report.statistics.min_rtt, expected_min);
+    EXPECT_EQ(report.statistics.max_rtt, expected_max);
 #else
     GTEST_SKIP() << "skip in non-POSIX platform";
 #endif

@@ -69,6 +69,8 @@ jobs:
           languages: ${{ matrix.language }}
           queries: security-and-quality
           build-mode: none
+          # TRAP caches are keyed by commit SHA and never reused.
+          trap-caching: false
           tools: latest
           config-file: .github/codeql/codeql-config.yml
 

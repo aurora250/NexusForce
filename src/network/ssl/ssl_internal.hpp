@@ -61,8 +61,8 @@ NEFORCE_INLINE17 constexpr size_t max_record_size = 18432;
 NEFORCE_INLINE17 constexpr auto max_handshake_buffer = 4_MB;
 NEFORCE_INLINE17 constexpr size_t dtls_datagram_buffer_size = 65535;
 
-#ifdef NEFORCE_PLATFORM_FREEBSD
-// FreeBSD's default net.inet.udp.maxdgram is 9216; keep sealed application records below it.
+#ifdef NEFORCE_PLATFORM_BSD_LIKE
+// FreeBSD and macOS default net.inet.udp.maxdgram is 9216; keep sealed application records below it.
 NEFORCE_INLINE17 constexpr auto dtls_max_application_record_size = 8_KB;
 #else
 NEFORCE_INLINE17 constexpr auto dtls_max_application_record_size = 16_KB;

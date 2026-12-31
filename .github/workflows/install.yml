@@ -15,6 +15,10 @@ name: "Install Check"
 # checked first because the Release install is what makes NexusForce::NexusRsvp available to both
 # consumers.
 
+permissions:
+  contents: read
+  actions: write
+
 on:
   push:
     branches: [ dev ]

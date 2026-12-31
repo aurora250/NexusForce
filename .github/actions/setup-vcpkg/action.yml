@@ -117,6 +117,17 @@ runs:
           workspace="$(cygpath -u "$workspace")"
         fi
 
+        # The tool tree is checked out and bootstrapped at this baseline. Include it in the tool
+        # cache key so a baseline update saves a new entry instead of keeping the old tree, which
+        # would otherwise be restored, re-checked-out, and re-bootstrapped on every later run.
+        baseline="$(sed -n 's/.*"builtin-baseline"[[:space:]]*:[[:space:]]*"\([0-9a-f]\{7,40\}\)".*/\1/p' \
+          "$workspace/vcpkg.json" | head -1)"
+        if [ -z "$baseline" ]; then
+          echo "::error::vcpkg.json does not declare builtin-baseline"
+          exit 1
+        fi
+        baseline_hash="$(printf '%s' "$baseline" | hash_stdin | cut -c1-12)"
+
         # Only cross builds pass VCPKG_CHAINLOAD_TOOLCHAIN_FILE, so for them the toolchain file is an
         # ABI input. Native jobs use stock vcpkg triplets: hashing the whole toolchain directory
         # would let an edit made for one platform (an ASM flag for FreeBSD, for example) invalidate
@@ -157,9 +168,9 @@ runs:
         base_key="${RUNNER_OS}-${RUNNER_ARCH}-${image}-${triplet}-${toolset_hash}-${manifest_hash}"
         echo "cache-key=${base_key}" >> "$GITHUB_OUTPUT"
         echo "restore-key=${base_key}-lookup" >> "$GITHUB_OUTPUT"
-        # v4 entries are written without buildtrees/packages (save-vcpkg-cache prunes them); the v3
-        # entries were multiple GiB each and are left to age out of the repository cache quota.
-        echo "tool-cache-key=${RUNNER_OS}-${RUNNER_ARCH}-vcpkg-tool-v4" >> "$GITHUB_OUTPUT"
+        # Tool entries are written without buildtrees/packages (save-vcpkg-cache prunes them); the
+        # previous v3/v4 entries are left to age out of the repository cache quota.
+        echo "tool-cache-key=${RUNNER_OS}-${RUNNER_ARCH}-vcpkg-tool-v5-${baseline_hash}" >> "$GITHUB_OUTPUT"
 
     - name: Restore vcpkg tool tree
       id: restore-tool

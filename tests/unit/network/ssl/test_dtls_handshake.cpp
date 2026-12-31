@@ -2760,8 +2760,8 @@ TEST(DtlsHandshakeTest, ClientIgnoresOrRejectsOutOfScopePlaintextRecords) {
         record_case(bad_version, "unsupported DTLS version");
     }
     {
-#ifdef NEFORCE_PLATFORM_FREEBSD
-        // FreeBSD's default net.inet.udp.maxdgram (9216) cannot carry a full 16 KiB record;
+#ifdef NEFORCE_PLATFORM_BSD_LIKE
+        // FreeBSD and macOS default net.inet.udp.maxdgram (9216) cannot carry a full 16 KiB record;
         // keep the oversized header so the client still has to ignore it before the alert.
         byte_vector oversized(dtls_record_header_size + 256, 0);
 #else

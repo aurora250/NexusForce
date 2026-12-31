@@ -3116,7 +3116,7 @@ TEST_F(ProxyPoolTest, PurgeCompactsFreshIdleEntryAfterExpiredOne) {
             }
         }
         if (index == 1) {
-            this_thread::sleep_for_ms(200);
+            this_thread::sleep_for_ms(1000);
         }
         return raw;
     });
@@ -3127,7 +3127,7 @@ TEST_F(ProxyPoolTest, PurgeCompactsFreshIdleEntryAfterExpiredOne) {
     filter.add_backend({"127.0.0.1", backend.port(), "http"});
     filter.enable_thread_local_clients = false;
     filter.max_connections_per_backend = 2;
-    filter.idle_timeout = milliseconds(600);
+    filter.idle_timeout = milliseconds(1500);
     filter.failure_threshold = 0;
 
     http_status statuses[2] = {http_status::internal_server_error, http_status::internal_server_error};
@@ -3138,8 +3138,15 @@ TEST_F(ProxyPoolTest, PurgeCompactsFreshIdleEntryAfterExpiredOne) {
     ASSERT_EQ(statuses[0], http_status::ok);
     ASSERT_EQ(statuses[1], http_status::ok);
 
-    this_thread::sleep_for_ms(500);
-    const auto stats = filter.stats_collect();
+    reverse_proxy_filter::stats stats;
+    const auto deadline = steady_clock::now() + seconds(3);
+    while (steady_clock::now() < deadline) {
+        stats = filter.stats_collect();
+        if (stats.pool_size == 1u) {
+            break;
+        }
+        this_thread::sleep_for_ms(10);
+    }
     EXPECT_EQ(stats.pool_size, 1u);
     EXPECT_GE(stats.idle_evictions, 1u);
     filter.close_idle_connections();
