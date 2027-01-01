@@ -7,8 +7,6 @@
  *
  * 此文件提供了基于哈希函数的消息认证码 HMAC 的通用实现，
  * 支持 MD5、SHA-1、SHA-256、SHA-384 与 SHA-512 作为底层哈希算法。
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

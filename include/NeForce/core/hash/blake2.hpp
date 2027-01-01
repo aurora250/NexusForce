@@ -7,8 +7,6 @@
  *
  * 此文件提供 RFC 7693 定义的 BLAKE2b 与 BLAKE2s 两种变体，
  * 支持可变长度输出与密钥化哈希。
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

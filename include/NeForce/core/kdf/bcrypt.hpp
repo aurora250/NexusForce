@@ -6,8 +6,6 @@
  * @brief bcrypt 口令哈希实现
  *
  * 此文件提供 bcrypt 口令哈希的生成与校验，输出 `$2b$` 模块化加密格式。
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

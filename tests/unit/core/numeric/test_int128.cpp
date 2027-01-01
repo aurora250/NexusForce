@@ -961,3 +961,15 @@ TEST(Int128ExtraTest, ArithmeticShiftAndSignedDivisionModes) {
     EXPECT_EQ(int128_t(7) / int128_t(2), int128_t(3));
     EXPECT_EQ(int128_t(7) % int128_t(2), int128_t(1));
 }
+
+TEST(Int128BitwiseTest, PositiveShiftBy128BecomesZero) {
+    int128_t value(1);
+    value >>= 128;
+    EXPECT_EQ(value, int128_t(0));
+}
+
+TEST(Int128BitwiseTest, MinimumShiftsBy128ToAllOnes) {
+    int128_t value(0x8000000000000000ULL, static_cast<uint64_t>(0ULL));
+    value >>= 128;
+    EXPECT_EQ(value, int128_t(-1));
+}

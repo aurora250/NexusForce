@@ -7,8 +7,6 @@
  *
  * 此文件提供了MD5消息摘要算法的实现。MD5产生128位（16字节）的哈希值，
  * 历史上广泛用于校验和验证与数据完整性检查。
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

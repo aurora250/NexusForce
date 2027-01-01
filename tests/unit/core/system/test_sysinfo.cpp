@@ -7,6 +7,7 @@
 #include <NeForce/core/system/sysinfo.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <helper/emulation.hpp>
+#include <helper/io_interposition.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_LINUX
 #    include <cerrno>
@@ -700,6 +701,14 @@ extern "C" __attribute__((visibility("default"))) int open(const char* pathname,
         va_start(args, flags);
         mode = static_cast<mode_t>(va_arg(args, unsigned int));
         va_end(args);
+    }
+    if (test::io_hooks().open_hook != nullptr) {
+        int error = 0;
+        const int hooked = test::io_hooks().open_hook(pathname, flags, static_cast<unsigned int>(mode), create, error);
+        if (hooked != -2) {
+            errno = error;
+            return hooked;
+        }
     }
     if ((flags & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC | O_APPEND)) == 0) {
         const int fd = fake_open_readable(pathname);

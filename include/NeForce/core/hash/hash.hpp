@@ -6,8 +6,6 @@
  * @brief 通用哈希设施
  *
  * 提供 hash 函数对象主模板、基本类型特化、哈希组合工具以及可哈希性检测 traits。
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/typeinfo/type_traits.hpp"

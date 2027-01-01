@@ -1,5 +1,5 @@
 /**
- * @file reflect_scanner.cpp
+ * @file NexusRsvp.cpp
  * @brief NexusRsvp reflection scanner (MOC-like pre-compile code generator)
  *
  * Scans C++ headers for NEFORCE_REFLECT_OBJ markers and generates

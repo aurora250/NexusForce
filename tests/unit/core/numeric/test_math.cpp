@@ -2,6 +2,80 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 
+namespace {
+    template <typename T>
+    void verify_safe_truncate_limits() {
+        constexpr T upper = static_cast<T>(9223372036854775808.0L);
+        constexpr T lower = static_cast<T>(-9223372036854775808.0L);
+        EXPECT_EQ(safe_truncate(upper), 0);
+        EXPECT_EQ(safe_truncate(lower), numeric_traits<int64_t>::min());
+    }
+
+    template <typename T>
+    void verify_absolute_negative_zero() {
+        EXPECT_FALSE(signbit(absolute(-T(0))));
+        EXPECT_TRUE(signbit(absolute(T(0))));
+    }
+
+    template <typename T>
+    void verify_rounding_boundaries() {
+        const T zero = T(0);
+        const T negative_zero = -T(0);
+        EXPECT_FALSE(signbit(neforce::floor(zero)));
+        EXPECT_FALSE(signbit(neforce::floor(negative_zero)));
+        EXPECT_FALSE(signbit(neforce::ceil(zero)));
+        EXPECT_FALSE(signbit(neforce::ceil(negative_zero)));
+        EXPECT_FALSE(signbit(round_bit(zero, 0)));
+
+        const T two_pow_64 = static_cast<T>(numeric_traits<uint64_t>::max());
+        EXPECT_EQ(neforce::floor(two_pow_64), two_pow_64);
+        EXPECT_EQ(neforce::floor(-two_pow_64), -two_pow_64);
+        EXPECT_EQ(neforce::ceil(two_pow_64), two_pow_64);
+        EXPECT_EQ(neforce::ceil(-two_pow_64), -two_pow_64);
+
+        const T epsilon = constants::machine_epsilon_v<T>;
+        EXPECT_EQ(neforce::floor(-epsilon), T(-1));
+        EXPECT_EQ(neforce::ceil(epsilon), T(1));
+        EXPECT_FALSE(is_even_integer(T(2) * epsilon));
+    }
+
+    template <typename T>
+    void verify_nonfinite_rounding() {
+        const T nan = numeric_traits<T>::quiet_nan();
+        const T infinity = numeric_traits<T>::infinity();
+        EXPECT_TRUE(is_nan(neforce::floor(nan)));
+        EXPECT_TRUE(is_infinity(neforce::floor(infinity)));
+        EXPECT_TRUE(is_infinity(neforce::floor(-infinity)));
+        EXPECT_TRUE(is_nan(neforce::ceil(nan)));
+        EXPECT_TRUE(is_infinity(neforce::ceil(infinity)));
+        EXPECT_TRUE(is_infinity(neforce::ceil(-infinity)));
+        EXPECT_TRUE(is_nan(neforce::round(nan)));
+        EXPECT_TRUE(is_infinity(neforce::round(infinity)));
+        EXPECT_TRUE(is_infinity(neforce::round(-infinity)));
+        EXPECT_TRUE(is_nan(truncate(nan)));
+        EXPECT_TRUE(is_infinity(truncate(infinity)));
+        EXPECT_TRUE(is_infinity(truncate(-infinity)));
+    }
+
+    template <typename T>
+    void verify_nonfinite_remainders() {
+        const T nan = numeric_traits<T>::quiet_nan();
+        const T infinity = numeric_traits<T>::infinity();
+        EXPECT_TRUE(is_nan(mod(infinity, T(2))));
+        EXPECT_TRUE(is_nan(mod(T(2), infinity)));
+        EXPECT_TRUE(is_nan(mod(infinity, infinity)));
+        EXPECT_TRUE(is_nan(remainder(infinity, T(2))));
+        EXPECT_TRUE(is_nan(remainder(T(2), infinity)));
+        EXPECT_TRUE(is_nan(remainder(T(2), nan)));
+    }
+
+    template <typename T>
+    void verify_log_factorial_table_boundary() {
+        EXPECT_EQ(logarithm_factorial<T>(32), constants::logarithm_factorial_table<T>::value[32]);
+    }
+} // namespace
+
+
 TEST(SafeTruncTest, NormalValues) {
     EXPECT_EQ(safe_truncate(0.0L), 0);
     EXPECT_EQ(safe_truncate(42.9L), 42);
@@ -666,4 +740,101 @@ TEST(MathPrecisionTest, RoundingFamilyPerType) {
     int64_t int_part = 0;
     EXPECT_NEAR(static_cast<double>(float_apart(-3.25F, &int_part)), -0.25, 1e-6);
     EXPECT_EQ(int_part, -3);
+}
+
+TEST(SafeTruncTest, ExactLimitsAcrossTypes) {
+    verify_safe_truncate_limits<float>();
+    verify_safe_truncate_limits<double>();
+    verify_safe_truncate_limits<decimal_t>();
+}
+
+TEST(SafeTruncTest, OutOfRangeValues) {
+    EXPECT_EQ(safe_truncate(9223372036854775808.0L), 0);
+    EXPECT_EQ(safe_truncate(-9223372036854775808.0L), numeric_traits<int64_t>::min());
+}
+
+TEST(AbsoluteTest, NegativeZeroSigns) {
+    verify_absolute_negative_zero<float>();
+    verify_absolute_negative_zero<double>();
+    verify_absolute_negative_zero<decimal_t>();
+}
+
+TEST(FloorTest, ZeroAndThresholdBoundaries) {
+    verify_rounding_boundaries<float>();
+    verify_rounding_boundaries<double>();
+    verify_rounding_boundaries<decimal_t>();
+    EXPECT_EQ(neforce::floor(-1e20L), -1e20L);
+}
+
+TEST(FloorTest, NonFiniteValues) {
+    verify_nonfinite_rounding<float>();
+    verify_nonfinite_rounding<double>();
+    verify_nonfinite_rounding<decimal_t>();
+}
+
+TEST(RoundTest, DoubleHalfwayValues) {
+    EXPECT_EQ(neforce::round(2.5), 2.0);
+    EXPECT_EQ(neforce::round(3.5), 4.0);
+    EXPECT_EQ(neforce::round(-2.5), -2.0);
+    EXPECT_EQ(neforce::round(-3.5), -4.0);
+}
+
+TEST(TrigonometryTest, ZeroArgumentSigns) {
+    EXPECT_FALSE(signbit(sine(0.0F)));
+    EXPECT_FALSE(signbit(sine(0.0)));
+    EXPECT_FALSE(signbit(sine(0.0L)));
+    EXPECT_FALSE(signbit(tangent(0.0F)));
+    EXPECT_FALSE(signbit(tangent(0.0)));
+    EXPECT_FALSE(signbit(tangent(0.0L)));
+}
+
+TEST(TrigonometryTest, ThirdQuadrantAsymptote) {
+    constexpr decimal_t three_pi_over_two = 3 * constants::pi_v<decimal_t> / 2;
+    EXPECT_TRUE(is_infinity(tangent(three_pi_over_two)));
+}
+
+TEST(TrigonometryTest, NegativeInfinitySquareRoot) {
+    EXPECT_TRUE(is_nan(square_root(-numeric_traits<decimal_t>::infinity())));
+}
+
+TEST(LogarithmTest, ZeroBaseLogarithmThrows) { EXPECT_THROW(static_cast<void>(logarithm(10.0L, 1)), math_exception); }
+
+TEST(LogarithmETest, PositiveInfinity) { EXPECT_TRUE(is_infinity(logarithm_e(numeric_traits<decimal_t>::infinity()))); }
+
+TEST(LogarithmETest, SqrtTwoBoundary) {
+    EXPECT_NEAR(static_cast<double>(logarithm_e(constants::sqrt2_v<decimal_t>)), 0.3465735902799726547, 1e-15);
+}
+
+TEST(Logarithm1pTest, BoundaryMagnitude) {
+    EXPECT_NEAR(static_cast<double>(logarithm_1p(0.125L)), 0.1177830356563834557, 1e-15);
+    EXPECT_NEAR(static_cast<double>(logarithm_1p(-0.125L)), -0.1335313926245226231, 1e-15);
+}
+
+TEST(LogarithmFactorialTest, TableBoundaryAcrossTypes) {
+    verify_log_factorial_table_boundary<float>();
+    verify_log_factorial_table_boundary<double>();
+    verify_log_factorial_table_boundary<decimal_t>();
+}
+
+TEST(RemainderTest, NonFiniteInputs) {
+    verify_nonfinite_remainders<float>();
+    verify_nonfinite_remainders<double>();
+    verify_nonfinite_remainders<decimal_t>();
+}
+
+TEST(AroundMultipleTest, ToleranceAndAxisBoundaries) {
+    EXPECT_FALSE(around_multiple(1.0L, 1.0L, 0.0L));
+    EXPECT_TRUE(around_multiple(0.0L, constants::machine_epsilon_v<decimal_t>));
+}
+
+TEST(AroundZeroTest, ZeroToleranceBoundary) {
+    EXPECT_FALSE(around_zero(0.0F, 0.0F));
+    EXPECT_FALSE(around_zero(0.0, 0.0));
+    EXPECT_FALSE(around_zero(0.0L, 0.0L));
+}
+
+TEST(RoundTest, ZeroSigns) {
+    EXPECT_FALSE(signbit(neforce::round(0.0F)));
+    EXPECT_FALSE(signbit(neforce::round(0.0)));
+    EXPECT_FALSE(signbit(neforce::round(0.0L)));
 }

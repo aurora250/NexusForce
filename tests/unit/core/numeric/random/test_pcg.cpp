@@ -208,3 +208,19 @@ TEST_F(RandomPcg64Test, Uniformity) {
         EXPECT_LT(buckets[i], 4600);
     }
 }
+
+TEST_F(RandomPcg64Test, StreamCarryReferenceVector) {
+    random_pcg64 rng(0, 0x7FFFFFFFFFFFFFFFULL);
+    EXPECT_EQ(rng.next_uint64(), 0xe7c9e775603247bdULL);
+    EXPECT_EQ(rng.next_uint64(), 0xd1191941108e977eULL);
+    EXPECT_EQ(rng.next_uint64(), 0x43b30ba2f470448eULL);
+    EXPECT_EQ(rng.next_uint64(), 0x85f8a81f0444dd10ULL);
+}
+
+TEST_F(RandomPcg64Test, StateCarryReferenceVector) {
+    random_pcg64 rng(numeric_traits<uint64_t>::max());
+    EXPECT_EQ(rng.next_uint64(), 0x3b17d015242767f3ULL);
+    EXPECT_EQ(rng.next_uint64(), 0x4180161fdb39123eULL);
+    EXPECT_EQ(rng.next_uint64(), 0xd58a3e399c161fa3ULL);
+    EXPECT_EQ(rng.next_uint64(), 0x4d591ceb3fb24dceULL);
+}

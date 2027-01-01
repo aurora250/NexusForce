@@ -5,8 +5,9 @@ The script runs
 ``lake env lean --run formal/NexusForce/Conformance/GenerateBigInt.lean``,
 validates the emitted TSV stream and writes
 ``tests/unit/core/crypto/test_bigint_conformance_vectors.hpp``.  Run with
-``--check`` to verify that the committed header is up to date without modifying
-it.
+``--check`` to verify that the committed header content is up to date without
+modifying it; layout and whitespace changes, such as those made by a formatter,
+are ignored.
 
 Only the Python standard library is used.  The Lean toolchain is located from
 PATH or, when it is absent there, from ``~/.elan/bin/lake``.
@@ -398,6 +399,87 @@ def render_header(cases_by_op: Dict[str, List[VectorCase]]) -> str:
     return "\n".join(lines)
 
 
+def canonical_header(text: str) -> str:
+    """Compare generated content independently of layout.
+
+    The checked-in headers are clang-formatted.  The formatter changes
+    whitespace and can split long string literals into adjacent literals.
+    Comments and layout are therefore ignored, and adjacent string literals
+    are concatenated before comparison.
+    """
+
+    length = len(text)
+
+    def skip_trivia(position: int) -> int:
+        while position < length:
+            current = text[position]
+            if current.isspace():
+                position += 1
+                continue
+            if current == "/" and position + 1 < length:
+                following = text[position + 1]
+                if following == "/":
+                    position += 2
+                    while position < length and text[position] != "\n":
+                        position += 1
+                    continue
+                if following == "*":
+                    position += 2
+                    while position + 1 < length and not (
+                            text[position] == "*" and text[position + 1] == "/"):
+                        position += 1
+                    position = min(position + 2, length)
+                    continue
+            break
+        return position
+
+    result: List[str] = []
+    index = 0
+    while True:
+        index = skip_trivia(index)
+        if index >= length:
+            break
+        char = text[index]
+        if char == "\"":
+            content: List[str] = []
+            while index < length and text[index] == "\"":
+                index += 1
+                while index < length:
+                    current = text[index]
+                    if current == "\\" and index + 1 < length:
+                        content.append(current)
+                        content.append(text[index + 1])
+                        index += 2
+                        continue
+                    if current == "\"":
+                        index += 1
+                        break
+                    content.append(current)
+                    index += 1
+                index = skip_trivia(index)
+            result.append("\"")
+            result.extend(content)
+            result.append("\"")
+            continue
+        if char == "'":
+            result.append(char)
+            index += 1
+            while index < length:
+                current = text[index]
+                result.append(current)
+                index += 1
+                if current == "\\" and index < length:
+                    result.append(text[index])
+                    index += 1
+                    continue
+                if current == "'":
+                    break
+            continue
+        result.append(char)
+        index += 1
+    return "".join(result)
+
+
 def _resolve_path(path: Path) -> Path:
     path = path.expanduser()
     if not path.is_absolute():
@@ -504,7 +586,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cache_dir = _resolve_path(args.cache_dir) if args.cache_dir is not None else None
         cases_by_op = parse_vectors(_run_lean(lake, lean_file, cache_dir))
         output_text = render_header(cases_by_op)
-        output_bytes = output_text.encode("utf-8")
     except VectorGenerationError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -514,7 +595,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"error: generated header is missing: {_display(output)}", file=sys.stderr)
             print("run: python3 scripts/generate_bigint_vectors.py", file=sys.stderr)
             return 1
-        if output.read_bytes() != output_bytes:
+        if canonical_header(output.read_text(encoding="utf-8")) != canonical_header(output_text):
             print(f"error: generated header is out of date: {_display(output)}", file=sys.stderr)
             print("run: python3 scripts/generate_bigint_vectors.py", file=sys.stderr)
             return 1
@@ -522,7 +603,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"bigint conformance vectors: PASS ({count} cases, {_display(output)})")
         return 0
 
-    if output.is_file() and output.read_bytes() == output_bytes:
+    if output.is_file() and canonical_header(output.read_text(encoding="utf-8")) == canonical_header(output_text):
         count = sum(len(cases) for cases in cases_by_op.values())
         print(f"bigint conformance vectors unchanged: {_display(output)} ({count} cases)")
         return 0

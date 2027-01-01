@@ -52,3 +52,25 @@ TEST(EngineWordBitsTest, RangeBits) {
     EXPECT_EQ(random_range_bits(0, 0xffffffffffffffffULL, 64), 64u);
     EXPECT_EQ(random_range_bits(5, 68, 64), 6u);
 }
+
+TEST(LemireBoundedTest, RejectionThresholdEquality) {
+    const uint64_t sequence[2] = {1ULL << 63, 1ULL};
+    size_t index = 0;
+    auto generator = [&index, &sequence]() noexcept -> uint64_t { return sequence[index++]; };
+    EXPECT_EQ(lemire_bounded(generator, 2), 1ULL);
+    EXPECT_EQ(index, 1U);
+}
+
+TEST(EngineBoundsTest, ZeroMaxDoesNotConsumeRandomness) {
+    random_pcg64 left(12345);
+    random_pcg64 right(12345);
+    EXPECT_EQ(left.next_int<int8_t>(0), 0);
+    EXPECT_EQ(left.next_int<uint8_t>(0), 0u);
+    EXPECT_EQ(left.next_int<int16_t>(0), 0);
+    EXPECT_EQ(left.next_int<uint16_t>(0), 0u);
+    EXPECT_EQ(left.next_int<int32_t>(0), 0);
+    EXPECT_EQ(left.next_int<uint32_t>(0), 0u);
+    EXPECT_EQ(left.next_int<int64_t>(0), 0);
+    EXPECT_EQ(left.next_int<uint64_t>(0), 0u);
+    EXPECT_EQ(left.next_uint64(), right.next_uint64());
+}

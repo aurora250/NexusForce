@@ -4,8 +4,6 @@
 /**
  * @file fnv.hpp
  * @brief FNV-1a 非加密哈希算法
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/numeric/constants.hpp"

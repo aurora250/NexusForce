@@ -4,6 +4,48 @@
 #include <random>
 using namespace neforce;
 
+namespace {
+    struct constant_engine {
+        using result_type = uint64_t;
+
+        static constexpr result_type min() noexcept { return 0; }
+        static constexpr result_type max() noexcept { return ~result_type(0); }
+
+        constexpr explicit constant_engine(const uint64_t initial) noexcept :
+        value(initial) {}
+
+        result_type operator()() noexcept {
+            ++calls;
+            return value;
+        }
+
+        uint64_t value;
+        uint64_t calls = 0;
+    };
+
+    struct sequence_engine {
+        using result_type = uint64_t;
+
+        static constexpr result_type min() noexcept { return 0; }
+        static constexpr result_type max() noexcept { return ~result_type(0); }
+
+        constexpr sequence_engine(const uint64_t* source, const size_t length) noexcept :
+        values(source),
+        count(length) {}
+
+        result_type operator()() noexcept {
+            const uint64_t result = index < count ? values[index] : 0;
+            ++index;
+            return result;
+        }
+
+        const uint64_t* values;
+        size_t count;
+        size_t index = 0;
+    };
+} // namespace
+
+
 TEST(RandomDistributionTest, UniformIntRanges) {
     random_pcg64 engine(13579);
 
@@ -195,4 +237,62 @@ TEST(RandomDistributionTest, WorksWithStandardLibraryEngine) {
     const double value = normal(engine, 5.0, 2.0);
     EXPECT_GT(value, -25.0);
     EXPECT_LT(value, 35.0);
+}
+
+TEST(RandomDistributionTest, UniformBitsFullWidth) {
+    constant_engine engine(~uint64_t(0));
+    EXPECT_EQ(uniform_bits(engine, 64), ~uint64_t(0));
+}
+
+TEST(RandomDistributionTest, UniformRealEqualBoundsDoNotDraw) {
+    constant_engine engine(1ULL << 52);
+    EXPECT_DOUBLE_EQ(uniform_real(engine, 3.0, 3.0), 3.0);
+    EXPECT_EQ(engine.calls, 0u);
+}
+
+TEST(RandomDistributionTest, UniformIntEqualBoundsDoNotDraw) {
+    constant_engine engine(0);
+    EXPECT_EQ(uniform_int(engine, 7, 7), 7);
+    EXPECT_EQ(engine.calls, 0u);
+}
+
+TEST(RandomDistributionTest, BernoulliBoundsDoNotDraw) {
+    constant_engine engine(0);
+    EXPECT_FALSE(bernoulli(engine, 0.0));
+    EXPECT_EQ(engine.calls, 0u);
+    EXPECT_TRUE(bernoulli(engine, 1.0));
+    EXPECT_EQ(engine.calls, 0u);
+}
+
+TEST(RandomDistributionTest, BernoulliHalfProbabilityBoundary) {
+    constant_engine engine(1ULL << 52);
+    EXPECT_FALSE(bernoulli(engine, 0.5));
+}
+
+TEST(RandomDistributionTest, NormalRejectsUnitRadius) {
+    const uint64_t draws[4] = {0, 1ULL << 52, 6755399441055744ULL, 1ULL << 52};
+    sequence_engine engine(draws, 4);
+    EXPECT_NE(normal(engine, 0.0, 1.0), 0.0);
+}
+
+TEST(RandomDistributionTest, PoissonZeroDoesNotDraw) {
+    constant_engine engine(1ULL << 52);
+    EXPECT_EQ(poisson(engine, 0.0), 0u);
+    EXPECT_EQ(engine.calls, 0u);
+}
+
+TEST(RandomDistributionTest, PoissonMeanTenBoundary) {
+    constant_engine engine(1ULL << 52);
+    EXPECT_EQ(poisson(engine, 10.0), 10u);
+}
+
+TEST(RandomDistributionTest, PoissonSmallMeanProductBoundary) {
+    constant_engine engine(8993705778855137ULL);
+    EXPECT_EQ(poisson(engine, 0.0014992), 0u);
+}
+
+TEST(RandomDistributionTest, PoissonLargeMeanKZeroBoundary) {
+    const uint64_t draws[4] = {225107825917952ULL, 70368744177664ULL, 1ULL << 52, 1ULL << 52};
+    sequence_engine engine(draws, 4);
+    EXPECT_EQ(poisson(engine, 10.0), 0u);
 }

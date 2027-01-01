@@ -95,10 +95,6 @@ public:
         seed_type state = seed;
         state_[0] = splitmix64(state);
         state_[1] = splitmix64(state);
-
-        if ((state_[0] | state_[1]) == 0) {
-            state_[0] = 0x9e3779b97f4a7c15ULL;
-        }
     }
 };
 
@@ -171,10 +167,6 @@ public:
         seed_type state = seed;
         for (size_t i = 0; i < 4; ++i) {
             state_[i] = splitmix64(state);
-        }
-
-        if ((state_[0] | state_[1] | state_[2] | state_[3]) == 0) {
-            state_[0] = 0x9e3779b97f4a7c15ULL;
         }
     }
 };

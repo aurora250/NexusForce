@@ -5,6 +5,7 @@
 #include <NeForce/core/thread/this_thread.hpp>
 #include <NeForce/core/thread/thread.hpp>
 #include <NeForce/core/time/clocks.hpp>
+#include <helper/io_interposition.hpp>
 #include <gtest/gtest.h>
 #ifdef NEFORCE_PLATFORM_POSIX
 #    include <cerrno>
@@ -126,6 +127,14 @@ extern "C" __attribute__((visibility("default"))) int ioctl(const int file_descr
 
 extern "C" __attribute__((visibility("default"))) ssize_t read(const int file_descriptor, void* buffer,
                                                                const size_t count) {
+    if (test::io_hooks().read_hook != nullptr) {
+        int error = 0;
+        const ssize_t hooked = test::io_hooks().read_hook(file_descriptor, buffer, count, error);
+        if (hooked != -2) {
+            errno = error;
+            return hooked;
+        }
+    }
     static auto real_read = reinterpret_cast<ssize_t (*)(int, void*, size_t)>(::dlsym(RTLD_NEXT, "read"));
     if (fake_io_active && file_descriptor == fake_io_read_fd && fake_io_read_remaining > 0) {
         --fake_io_read_remaining;

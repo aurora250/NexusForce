@@ -361,3 +361,47 @@ equivalents:
   - {file: "src/core/time/hardware_counter_engine.hpp", line: 50, column: 58, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "仅影响相等样本在插入排序中的相对顺序，排序后的样本多重集不变，中位数与一致性计数不变"}
   - {file: "src/core/time/hardware_counter_engine.hpp", line: 60, column: 56, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "样本恰等于中位数时差值两支都为 0，一致性判断结果不变"}
   - {file: "src/core/time/hardware_counter_engine.hpp", line: 86, column: 31, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "总纳秒数恰等于 int64 最大值时原分支与饱和分支都返回该最大值"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 134, column: 11, mutator: "cxx_ge_to_gt", replacement: ">", reason: "x 恰等于 2^63 时，>= 分支的 (x-2^63)+2^63 与 > 分支的静态转换结果同为 2^63"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 384, column: 25, mutator: "cxx_ge_to_gt", replacement: ">", reason: "exponent==0 时 remaining 为 0，factor 的取值不参与计算，scale 恒为 1"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 385, column: 53, mutator: "cxx_ge_to_gt", replacement: ">", reason: "exponent==0 时两个分支都得到 remaining=0，循环体不执行"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 392, column: 23, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "最后一次右移后 remaining 为 0，额外平方的 factor 不再被使用"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 416, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "跳过 i=0 后，后置 while(value>=2) 以相同的 2 的幂次继续归一化并补回相同指数"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 417, column: 22, mutator: "cxx_ge_to_gt", replacement: ">", reason: "value 恰为 2*steps[i] 时，后续更小步长与最终 while 完成同一 2 的幂次归一化，结果和指数不变"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 427, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "跳过 i=0 后，后置 while(value<1) 以相同的 2 的幂次补回归一化，结果和指数不变"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 428, column: 22, mutator: "cxx_lt_to_le", replacement: "<=", reason: "value==1 时内层 value*steps[i]<=1 恒假，循环体不会执行，额外判断不改变结果"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 428, column: 49, mutator: "cxx_le_to_lt", replacement: "<", reason: "乘积恰为 1 时乘以 steps[i] 并调整指数的效果可由后续更小步长与最终 while 等价完成"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 453, column: 18, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "该分支前已排除 x==0，is_infinity 成立时 x 只能是正负无穷，>0 与 >=0 结果相同"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 468, column: 11, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "x 恰为 max_exponent 时原实现结果已经溢出为 infinity，直接返回 infinity 行为相同"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 471, column: 11, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x 恰为 min_exponent 时原实现结果已经下溢为 0，直接返回 0 行为相同"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 511, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "此前已处理 x<0 与 x==0，此处只可能为正负无穷，>0 与 >=0 结果相同"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 654, column: 29, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "此前已处理 x<0 与 x==0，此处只可能为正负无穷，>0 与 >=0 结果相同"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 700, column: 29, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x==0 已被前面的提前返回处理，剩余输入上 x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 887, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该分支只在 frac==0.5 时进入，此时 x 不可能等于 0，x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 889, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该分支只在 frac==0.5 时进入，此时 x 不可能等于 0，x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 944, column: 14, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x==0 时 floor_bit 与 ceil_bit 都返回 0，x<0 与 x<=0 只在零处分叉"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 972, column: 15, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x==0 时 floor 与 ceil 路径都得到 0，x<0 与 x<=0 只在零处分叉"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 1185, column: 11, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x==0 与 x==-0 进入同一余弦路径，取反不改变 cosine 的结果"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 1253, column: 21, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "进入该分支要求 c 接近 0，此时 s 由归约后的 sin/cos 组合为 ±1，s==0 不可达"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 1285, column: 19, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "该分支只处理 ±infinity，x>0 与 x>=0 对 ±inf 判断一致"}
+  - {file: "include/NeForce/core/numeric/numeric_types.hpp", line: 136, column: 21, mutator: "cxx_lt_to_le", replacement: "<=", reason: "前面 x==0 已提前返回，剩余输入上 x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/numeric_types.hpp", line: 157, column: 21, mutator: "cxx_lt_to_le", replacement: "<=", reason: "前面 x==0 已提前返回，剩余输入上 x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/random/engine.hpp", line: 132, column: 45, mutator: "cxx_lt_to_le", replacement: "<=", reason: "count-filled==available 时三元两侧取同一值，结果相同"}
+  - {file: "include/NeForce/core/numeric/random/engine.hpp", line: 135, column: 23, mutator: "cxx_ge_to_gt", replacement: ">", reason: "take==64 时 available 变为 0，buffer 在下一次提取前必定被重写；返回前只读取移位前的 buffer，行为不变"}
+  - {file: "include/NeForce/core/numeric/random/engine.hpp", line: 221, column: 17, mutator: "cxx_ge_to_gt", replacement: ">", reason: "min==max 时继续调用 next_int<T>(0) 返回 0 且不消耗随机数，结果仍为 min"}
+  - {file: "include/NeForce/core/numeric/random/engine.hpp", line: 302, column: 21, mutator: "cxx_ge_to_gt", replacement: ">", reason: "bits==count 只出现在 word_bits 与提取位数相同的公共调用中，此时缓冲为空，直接移位与 extract_bits 结果一致"}
+  - {file: "include/NeForce/core/numeric/random/pcg.hpp", line: 120, column: 61, mutator: "cxx_lt_to_le", replacement: "<=", reason: "increment_lo_ 始终为奇数，product_lo+increment_lo_ 不可能等于 product_lo，进位判断的等号边界不可达"}
+  - {file: "src/core/numeric/random/pcg.cpp", line: 48, column: 23, mutator: "cxx_lt_to_le", replacement: "<=", reason: "increment_lo_ 是默认奇数增量加 offset，等式要求默认增量为 0，不可达"}
+  - {file: "src/core/numeric/random/pcg.cpp", line: 54, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "step() 后 state_lo_ 等于非零奇数的 increment_lo_，state_lo_+seed==seed 不可达"}
+  - {file: "include/NeForce/core/numeric/random/secret.hpp", line: 58, column: 17, mutator: "cxx_le_to_lt", replacement: "<", reason: "max==0 时无论是提前返回还是 lemire_bounded 结果都为 0，secret 无状态，额外系统随机读取不可观察"}
+  - {file: "include/NeForce/core/numeric/random/secret.hpp", line: 77, column: 17, mutator: "cxx_ge_to_gt", replacement: ">", reason: "min==max 时继续调用 next_int<T>(0) 返回 0 且不读取随机数，结果仍为 min"}
+  - {file: "include/NeForce/core/numeric/random/secret.hpp", line: 135, column: 17, mutator: "cxx_ge_to_gt", replacement: ">", reason: "min==max 时 max-min 为 0，结果仍为 min，仅多耗一次不可观察的随机读取"}
+  - {file: "src/core/numeric/random/secret.cpp", line: 69, column: 53, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "length-bytes_filled==256 时两个分支都得到 chunk=256"}
+  - {file: "src/core/numeric/random/secret.cpp", line: 79, column: 17, mutator: "cxx_gt_to_ge", replacement: ">=", reason: "ret==0 时原路径与 >=0 路径都不推进 bytes_filled，继续下一轮系统随机读取，结果相同"}
+  - {file: "include/NeForce/core/numeric/random/distribution.hpp", line: 36, column: 44, mutator: "cxx_lt_to_le", replacement: "<=", reason: "bits-filled==source_bits 时三元两侧都返回 source_bits，取值相同"}
+  - {file: "include/NeForce/core/numeric/random/distribution.hpp", line: 209, column: 16, mutator: "cxx_ge_to_gt", replacement: ">", reason: "uniform_real 输出是 2^-53 的整数倍，us 也是 2^-53 的整数倍，而 0.07 不是，相等边界不可达"}
+  - {file: "include/NeForce/core/numeric/random/distribution.hpp", line: 212, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "us 是 2^-53 的整数倍，0.013 不是，us==0.013 的等号边界不可达"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 883, column: 19, mutator: "cxx_lt_to_le", replacement: "<=", reason: "该分支要求 frac>0.5，此时 x 不可能为 0，x<0 与 x<=0 等价"}
+  - {file: "include/NeForce/core/numeric/math.hpp", line: 1288, column: 29, mutator: "cxx_lt_to_le", replacement: "<=", reason: "x==0 与 x==-0 经取反后进入同一 arctangent 序列，最终对零的符号处理与不取反路径一致"}
+  - {file: "src/core/numeric/random/mt.cpp", line: 21, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "循环上界变异仅多执行一次越界写入 state_[n]；该位置与紧随数组的 index_ 成员重叠，循环结束后 index_ 立即被置 0，公共状态和随机序列不变；正常测试路径及 CI 的 UBSan/ASan/TSan 均不触发该未定义行为"}
+  - {file: "src/core/numeric/random/mt.cpp", line: 43, column: 26, mutator: "cxx_lt_to_le", replacement: "<=", reason: "set_seed 循环上界变异仅多写一次 state_[n]，其与后续 index_ 成员重叠并在循环结束后被置为 n，公共状态与随机序列不变；正常测试路径及 CI 的 UBSan/ASan/TSan 均不触发该未定义行为"}
+  - {file: "include/NeForce/core/numeric/random/xoroshiro.hpp", line: 168, column: 30, mutator: "cxx_lt_to_le", replacement: "<=", reason: "set_seed 循环上界变异只会多迭代一次并越界写入 state_[4]；该额外迭代不属于公共随机输出序列，正常测试路径及 CI 的 UBSan/ASan/TSan 均不触发该未定义行为"}

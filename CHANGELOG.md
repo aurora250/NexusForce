@@ -25,6 +25,7 @@
 - 移除基于 `system_clock` 且会抛异常的 `click`/`scoped_click`，作用域计时由 `scope_timer` 提供。
 - 重构 `ssl_option` 为库内连续位值，`no_ssl_2`/`no_ssl_3`/`no_tls_1`/`no_tls_1_1`，`no_tls_1_2`/`no_tls_1_3` 仅从当前版本范围移除对应协议，不再隐式启用另一版本。
 - 新增 `ct_arith`/`bigint` 的 Lean→C++ 一致性向量桥、`ct_arith_{base,mod,mont,bytes}`/`bigint_modular` ctgrind 模式、M1R CT 规格/风险登记和 g++/clang O1/O3 ctgrind 矩阵。
+- 加入 `ct_point`、NIST P-256/P-384/P-521、X25519/Ed25519、Ed448 及 SHA-512/SHAKE256 的 Lean 模型/证明。
 - 将 ECC 曲线常量初始化与 RSA PKCS#1/PSS 验签中的 `bigint` 字节编码切换为公开定长 `to_fixed_bytes`，减少 R-05 secret bit-length 分支在密码学路径中的暴露。
 - 新增通用的 `inner::callback_operation` 桥接助手与 `current_cancellation_slot`，将回调式异步操作统一桥接为任务。
 - `task` 取消状态沿 await 链共享并按需创建，去掉每层 await 的取消节点与取消源分配，`cancellation_state` 的取消状态与原因同时考虑自身取消源。
@@ -36,6 +37,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 Lean 映射 C++ conformance 向量 `--check` 在 clang-format 后因排版和长字符串拆分误报的问题，现在按生成内容比较，忽略注释与排版。
 - 修复 clang Release 优化把 `ct_arith`/`bigint` 的掩码选择折叠为秘密相关指针选择/`memcpy` 的常数时间风险，为 `ct_select`/`ct_mod_sub` 引入不透明掩码屏障。
 - 为 `bigint.cpp` 的 `ct_halve_mod`、`ct_subtract_modifier`、`mod_sub_secret` 掩码加法循环补充 `ct_opaque_mask` 屏障。
 - 修复 macOS/FreeBSD 上 `mutex`/`shared_mutex` 析构时未调用对应 pthread destroy、导致复用的 rwlock 残留状态阻塞 HTTP/2 测试的问题。

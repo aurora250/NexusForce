@@ -119,3 +119,9 @@ TEST_F(RandomMtTest, ReproducibilitySameSeed) {
         EXPECT_DOUBLE_EQ(rng1.next_float<double>(), rng2.next_float<double>());
     }
 }
+
+TEST_F(RandomMtTest, StandardSeedReferenceVector) {
+    random_mt rng(5489u);
+    EXPECT_EQ(rng.next_int<uint32_t>(), 3499211612u);
+    EXPECT_EQ(rng.next_int<uint32_t>(), 581869302u);
+}

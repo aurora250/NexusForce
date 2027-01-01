@@ -4,8 +4,6 @@
 /**
  * @file secret.hpp
  * @brief 真随机数生成器
- *
- * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/numeric/random/engine.hpp"
