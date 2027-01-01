@@ -23,7 +23,9 @@ DECLARATION_RE = re.compile(
     r"^[ \t]*(?:@\[[^\n]*\][ \t]*)?"
     r"(?:(?:protected|noncomputable|partial|unsafe)[ \t]+)*"
     r"(?P<visibility>private[ \t]+)?"
-    r"(?:theorem|lemma)[ \t]+(?P<name>[A-Za-z_][A-Za-z0-9_']*)"
+    # Dotted declaration names are valid Lean names (e.g. structure namespace-qualified lemmas);
+    # keep the full suffix so the registry and #print axioms lookup use the same kernel name.
+    r"(?:theorem|lemma)[ \t]+(?P<name>[A-Za-z_][A-Za-z0-9_'.?!]*)"
 )
 NAMESPACE_RE = re.compile(r"^[ \t]*namespace[ \t]+([A-Za-z0-9_.]+)")
 END_RE = re.compile(r"^[ \t]*end[ \t]+([A-Za-z0-9_.]+)")

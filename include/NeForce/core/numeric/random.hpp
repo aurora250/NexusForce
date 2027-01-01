@@ -11,6 +11,8 @@
  * - random/lcg.hpp、random/mt.hpp、random/pcg.hpp、random/xoroshiro.hpp、random/secret.hpp：各类随机数引擎
  * - random/bit_gen.hpp：指定位宽的位生成器适配器
  * - random/distribution.hpp：随机数分布函数
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/numeric/random/bit_generator.hpp"

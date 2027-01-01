@@ -6,6 +6,8 @@
  * @brief 固定宽度恒定时间算术引擎
  *
  * 用于 NIST 素数曲线的域/标量与点运算。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include <NeForce/core/typeinfo/types.hpp>

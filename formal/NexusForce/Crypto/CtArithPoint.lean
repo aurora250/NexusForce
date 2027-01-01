@@ -1,3 +1,4 @@
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
 import NexusForce.Crypto.CtArithMont
 
 /-!
@@ -34,8 +35,27 @@ The models follow the C++ control flow step by step and reuse the M1 models of
 `ct_nonzero`, `ct_bit_mask`, `ct_mont_pow` and `ct_mont_context`.  The
 correctness statements are value-level and take a `ct_mont_context.WellFormed`
 context (in particular `ct_mont_init` is still outside the model).  In
-particular no statement here proves the full elliptic-curve group law for every
-curve, C++ refinement or constant-time behaviour.
+particular no statement here is a C++ refinement or a constant-time claim.
+
+The later sections add the value-level group law for the short Weierstrass
+family `y² = x³ - 3x + b`: the doubling routine is the optimized Jacobian
+doubling for `a = -3` and the complete addition routine is the standard
+Jacobian addition.  Projective equivalence, negation, the inverse identity,
+commutativity and associativity are proved on the represented Mathlib
+Weierstrass group under an explicit curve/nonsingularity hypothesis, and the
+scalar-multiplication ladder is shown to compute `(scalar mod 2^bits) • base`.
+Without the curve equation the point formulas are not associative, so those
+group-law theorems carry the curve hypothesis rather than claiming it
+unconditionally.
+
+The curve-regular points are moreover quotiented by `ct_point.ProjectivelyEq`
+to give `ct_point.CurveProjectivePoint`, on which complete addition, negation
+and zero form an `AddCommGroup`.  The quotient maps injectively into Mathlib's
+Weierstrass group; scalar multiplication is `(scalar mod 2^bits) • base` there.
+The boundary results record that zero normal `z` is the identity, that
+non-regular (off-curve/singular) points are excluded and are mapped to the
+identity by `ct_point.curvePoint`, and that scalar multiplication of a base at
+infinity stays at infinity.
 -/
 
 namespace NexusForce.Crypto
@@ -2551,5 +2571,2172 @@ theorem ct_point_add_complete_affine_comm {lhs rhs : ct_point} {field : ct_mont_
         have hBeq : B = (ct_point_add_general rhs lhs field).1 := by rw [hB', ite_eq_right hHR]
         rw [hAeq, hBeq]
         exact ct_point_add_general_affine_comm hfield hlhs hrhs
+
+/-! ## Projective equivalence, negation and inverse identities
+
+The results below lift the affine value-level statements to a projective
+relation on `ct_point` values and provide the inverse of a point.  The
+relation is the value-level "same point in the projective plane" relation:
+all points with zero Jacobian `z` represent infinity, and two points with
+nonzero `z` are equivalent when their affine coordinates agree.  These
+statements still do not assume a curve equation and therefore do not prove a
+group law; see the curve-model section below for the association law on a
+short Weierstrass curve. -/
+
+/-- Projective equivalence of two Jacobian points in the field's normal
+coordinates.  All points with zero Jacobian `z` are equivalent (they represent
+infinity); two finite points are equivalent when their cross-multiplied
+coordinates agree, which is the projectively invariant form of equality of
+their affine coordinates. -/
+def ct_point.ProjectivelyEq (field : ct_mont_context) (p q : ct_point) : Prop :=
+  (ct_mont_normal field p.z = 0 ∧ ct_mont_normal field q.z = 0) ∨
+    (ct_mont_normal field p.z ≠ 0 ∧ ct_mont_normal field q.z ≠ 0 ∧
+      ct_mont_normal field p.x * (ct_mont_normal field q.z) ^ 2 =
+        ct_mont_normal field q.x * (ct_mont_normal field p.z) ^ 2 ∧
+      ct_mont_normal field p.y * (ct_mont_normal field q.z) ^ 3 =
+        ct_mont_normal field q.y * (ct_mont_normal field p.z) ^ 3)
+
+/-- Projective equivalence is reflexive. -/
+theorem ct_point_projectivelyEq_refl (field : ct_mont_context) (p : ct_point) :
+    p.ProjectivelyEq field p := by
+  by_cases hz : ct_mont_normal field p.z = 0
+  · exact Or.inl ⟨hz, hz⟩
+  · exact Or.inr ⟨hz, hz, by ring, by ring⟩
+
+/-- Projective equivalence is symmetric. -/
+theorem ct_point_projectivelyEq_symm {field : ct_mont_context} {p q : ct_point}
+    (h : p.ProjectivelyEq field q) : q.ProjectivelyEq field p := by
+  rcases h with ⟨hp, hq⟩ | ⟨hp, hq, hx, hy⟩
+  · exact Or.inl ⟨hq, hp⟩
+  · exact Or.inr ⟨hq, hp, hx.symm, hy.symm⟩
+
+/-- Projective equivalence is transitive over a prime field.  The cancellation
+of the squared and cubed `z` coordinates uses that `ZMod (limbValue field.modulus)`
+is a field. -/
+theorem ct_point_projectivelyEq_trans {field : ct_mont_context} (hfield : field.WellFormed)
+    {p q r : ct_point} (hpq : p.ProjectivelyEq field q) (hqr : q.ProjectivelyEq field r) :
+    p.ProjectivelyEq field r := by
+  haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+  rcases hpq with ⟨hp0, hq0⟩ | ⟨hp, hq, hx, hy⟩
+  · rcases hqr with ⟨hq0', hr0⟩ | ⟨hq', _, _, _⟩
+    · exact Or.inl ⟨hp0, hr0⟩
+    · exact absurd hq0 hq'
+  · rcases hqr with ⟨hq0', _hr0⟩ | ⟨hq', hr, hx2, hy2⟩
+    · exact absurd hq0' hq
+    · refine Or.inr ⟨hp, hr, ?_, ?_⟩
+      · have hq2 : (ct_mont_normal field q.z) ^ 2 ≠ 0 := pow_ne_zero 2 hq
+        apply mul_right_cancel₀ hq2
+        calc
+          (ct_mont_normal field p.x * (ct_mont_normal field r.z) ^ 2) *
+              (ct_mont_normal field q.z) ^ 2
+              = (ct_mont_normal field p.x * (ct_mont_normal field q.z) ^ 2) *
+                  (ct_mont_normal field r.z) ^ 2 := by ring
+          _ = (ct_mont_normal field q.x * (ct_mont_normal field p.z) ^ 2) *
+                  (ct_mont_normal field r.z) ^ 2 := by rw [hx]
+          _ = (ct_mont_normal field q.x * (ct_mont_normal field r.z) ^ 2) *
+                  (ct_mont_normal field p.z) ^ 2 := by ring
+          _ = (ct_mont_normal field r.x * (ct_mont_normal field q.z) ^ 2) *
+                  (ct_mont_normal field p.z) ^ 2 := by rw [hx2]
+          _ = (ct_mont_normal field r.x * (ct_mont_normal field p.z) ^ 2) *
+                  (ct_mont_normal field q.z) ^ 2 := by ring
+      · have hq3 : (ct_mont_normal field q.z) ^ 3 ≠ 0 := pow_ne_zero 3 hq
+        apply mul_right_cancel₀ hq3
+        calc
+          (ct_mont_normal field p.y * (ct_mont_normal field r.z) ^ 3) *
+              (ct_mont_normal field q.z) ^ 3
+              = (ct_mont_normal field p.y * (ct_mont_normal field q.z) ^ 3) *
+                  (ct_mont_normal field r.z) ^ 3 := by ring
+          _ = (ct_mont_normal field q.y * (ct_mont_normal field p.z) ^ 3) *
+                  (ct_mont_normal field r.z) ^ 3 := by rw [hy]
+          _ = (ct_mont_normal field q.y * (ct_mont_normal field r.z) ^ 3) *
+                  (ct_mont_normal field p.z) ^ 3 := by ring
+          _ = (ct_mont_normal field r.y * (ct_mont_normal field q.z) ^ 3) *
+                  (ct_mont_normal field p.z) ^ 3 := by rw [hy2]
+          _ = (ct_mont_normal field r.y * (ct_mont_normal field p.z) ^ 3) *
+                  (ct_mont_normal field q.z) ^ 3 := by ring
+
+/-- A cross-multiplied `x` equality implies equality of the affine `x`
+coordinates when both `z` coordinates are nonzero. -/
+private theorem ct_affine_x_eq_of_cross {field : ct_mont_context} (hfield : field.WellFormed)
+    {p q : ct_point} (hp : ct_mont_normal field p.z ≠ 0)
+    (hq : ct_mont_normal field q.z ≠ 0)
+    (h : ct_mont_normal field p.x * (ct_mont_normal field q.z) ^ 2 =
+      ct_mont_normal field q.x * (ct_mont_normal field p.z) ^ 2) :
+    ct_affine_x field p = ct_affine_x field q := by
+  haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+  unfold ct_affine_x
+  exact (ct_mul_inv_eq_of_mul_eq (a := ct_mont_normal field p.x)
+    (b := (ct_mont_normal field q.z) ^ 2) (c := ct_mont_normal field q.x)
+    (d := (ct_mont_normal field p.z) ^ 2) (pow_ne_zero 2 hq) (pow_ne_zero 2 hp) h).symm
+
+/-- A cross-multiplied `y` equality implies equality of the affine `y`
+coordinates when both `z` coordinates are nonzero. -/
+private theorem ct_affine_y_eq_of_cross {field : ct_mont_context} (hfield : field.WellFormed)
+    {p q : ct_point} (hp : ct_mont_normal field p.z ≠ 0)
+    (hq : ct_mont_normal field q.z ≠ 0)
+    (h : ct_mont_normal field p.y * (ct_mont_normal field q.z) ^ 3 =
+      ct_mont_normal field q.y * (ct_mont_normal field p.z) ^ 3) :
+    ct_affine_y field p = ct_affine_y field q := by
+  haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+  unfold ct_affine_y
+  exact (ct_mul_inv_eq_of_mul_eq (a := ct_mont_normal field p.y)
+    (b := (ct_mont_normal field q.z) ^ 3) (c := ct_mont_normal field q.y)
+    (d := (ct_mont_normal field p.z) ^ 3) (pow_ne_zero 3 hq) (pow_ne_zero 3 hp) h).symm
+
+/-- Equality of the affine `x` coordinates implies the cross-multiplied `x`
+equality when both `z` coordinates are nonzero. -/
+private theorem ct_cross_of_affine_x_eq {field : ct_mont_context} (hfield : field.WellFormed)
+    {p q : ct_point} (hp : ct_mont_normal field p.z ≠ 0)
+    (hq : ct_mont_normal field q.z ≠ 0)
+    (h : ct_affine_x field p = ct_affine_x field q) :
+    ct_mont_normal field p.x * (ct_mont_normal field q.z) ^ 2 =
+      ct_mont_normal field q.x * (ct_mont_normal field p.z) ^ 2 := by
+  haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+  unfold ct_affine_x at h
+  have hp2 : (ct_mont_normal field p.z) ^ 2 ≠ 0 := pow_ne_zero 2 hp
+  have hq2 : (ct_mont_normal field q.z) ^ 2 ≠ 0 := pow_ne_zero 2 hq
+  field_simp [hp2, hq2] at h
+  rw [mul_comm (ct_mont_normal field p.z ^ 2) (ct_mont_normal field q.x)] at h
+  exact h
+
+/-- Equality of the affine `y` coordinates implies the cross-multiplied `y`
+equality when both `z` coordinates are nonzero. -/
+private theorem ct_cross_of_affine_y_eq {field : ct_mont_context} (hfield : field.WellFormed)
+    {p q : ct_point} (hp : ct_mont_normal field p.z ≠ 0)
+    (hq : ct_mont_normal field q.z ≠ 0)
+    (h : ct_affine_y field p = ct_affine_y field q) :
+    ct_mont_normal field p.y * (ct_mont_normal field q.z) ^ 3 =
+      ct_mont_normal field q.y * (ct_mont_normal field p.z) ^ 3 := by
+  haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+  unfold ct_affine_y at h
+  have hp3 : (ct_mont_normal field p.z) ^ 3 ≠ 0 := pow_ne_zero 3 hp
+  have hq3 : (ct_mont_normal field q.z) ^ 3 ≠ 0 := pow_ne_zero 3 hq
+  field_simp [hp3, hq3] at h
+  rw [mul_comm (ct_mont_normal field p.z ^ 3) (ct_mont_normal field q.y)] at h
+  exact h
+
+/-- Projective equivalence implies equality of the affine conversions. -/
+theorem ct_point_to_affine_eq_of_projectivelyEq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field) (h : p.ProjectivelyEq field q) :
+    ct_point_to_affine p field = ct_point_to_affine q field := by
+  rcases h with ⟨hpz, hqz⟩ | ⟨hpz, hqz, hx, hy⟩
+  · exact ct_point_to_affine_eq_of_normal_z_eq_zero hfield hp hq hpz hqz
+  · refine ct_point_to_affine_eq_of_projective hfield hp hq ?_ ?_
+    · change ct_affine_x field p = ct_affine_x field q
+      exact ct_affine_x_eq_of_cross hfield hpz hqz hx
+    · change ct_affine_y field p = ct_affine_y field q
+      exact ct_affine_y_eq_of_cross hfield hpz hqz hy
+
+/-- Two finite points with equal affine coordinates are projectively
+equivalent. -/
+theorem ct_point_projectivelyEq_of_affine_eq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p q : ct_point}
+    (hz : (ct_mont_normal field p.z = 0) ↔ (ct_mont_normal field q.z = 0))
+    (hx : ct_affine_x field p = ct_affine_x field q)
+    (hy : ct_affine_y field p = ct_affine_y field q) :
+    p.ProjectivelyEq field q := by
+  by_cases hpz : ct_mont_normal field p.z = 0
+  · exact Or.inl ⟨hpz, hz.mp hpz⟩
+  · have hqz : ct_mont_normal field q.z ≠ 0 := fun h => hpz (hz.mpr h)
+    exact Or.inr ⟨hpz, hqz, ct_cross_of_affine_x_eq hfield hpz hqz hx,
+      ct_cross_of_affine_y_eq hfield hpz hqz hy⟩
+
+/-- Two points with equal affine conversions and the same zero/nonzero status
+of the Jacobian `z` coordinate are projectively equivalent. -/
+theorem ct_point_projectivelyEq_of_to_affine_eq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hz : (ct_mont_normal field p.z = 0) ↔ (ct_mont_normal field q.z = 0))
+    (h : ct_point_to_affine p field = ct_point_to_affine q field) :
+    p.ProjectivelyEq field q := by
+  have hpv := ct_point_to_affine_spec (point := p) (field := field) hfield hp
+  have hqv := ct_point_to_affine_spec (point := q) (field := field) hfield hq
+  have hout1 : limbValue (ct_point_to_affine p field).1 =
+      limbValue (ct_point_to_affine q field).1 := by rw [h]
+  have hout2 : limbValue (ct_point_to_affine p field).2 =
+      limbValue (ct_point_to_affine q field).2 := by rw [h]
+  have hx : ct_affine_x field p = ct_affine_x field q := by
+    unfold ct_affine_x
+    rw [← hpv.2.2.1, ← hqv.2.2.1, hout1]
+  have hy : ct_affine_y field p = ct_affine_y field q := by
+    unfold ct_affine_y
+    rw [← hpv.2.2.2, ← hqv.2.2.2, hout2]
+  exact ct_point_projectivelyEq_of_affine_eq hfield hz hx hy
+
+/-- The count-limb zero point has zero normal `z` coordinate. -/
+@[simp] theorem ct_point_zero_normal_z {field : ct_mont_context} :
+    ct_mont_normal field (ct_point_zero field.count).z = 0 := by
+  simp [ct_mont_normal, ct_point_zero, ct_zero_value]
+
+/-- C++ `ct_point_neg` model: negate the `y` coordinate in the field by
+subtracting it from zero.  The `x` and `z` coordinates are kept unchanged;
+the C++ code has no dedicated negation routine, so this helper names the
+standard Jacobian negation used by the group-law statements below. -/
+def ct_point_neg (point : ct_point) (field : ct_mont_context) : ct_point :=
+  { x := point.x,
+    y := ct_mod_sub field.count (ct_zero field.count) point.y field.modulus,
+    z := point.z }
+
+@[simp] theorem ct_point_neg_x (point : ct_point) (field : ct_mont_context) :
+    (ct_point_neg point field).x = point.x := rfl
+
+@[simp] theorem ct_point_neg_y (point : ct_point) (field : ct_mont_context) :
+    (ct_point_neg point field).y =
+      ct_mod_sub field.count (ct_zero field.count) point.y field.modulus := rfl
+
+@[simp] theorem ct_point_neg_z (point : ct_point) (field : ct_mont_context) :
+    (ct_point_neg point field).z = point.z := rfl
+
+/-- The count-limb zero limb list is a reduced field value. -/
+private theorem ct_zero_fieldValue {field : ct_mont_context} (hfield : field.WellFormed) :
+    ct_field_value field (ct_zero field.count) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [ct_zero_length]
+  · exact ct_zero_valid field.count
+  · simp [ct_zero_value]
+    have := hfield.modulus_gt_two
+    omega
+
+/-- Negation preserves the `InField` invariant. -/
+theorem ct_point_neg_inField {field : ct_mont_context} (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) : (ct_point_neg p field).InField field := by
+  rcases hp with ⟨hx, hy, hz⟩
+  have hneg := ct_mod_sub_fieldValue_normal hfield (ct_zero_fieldValue hfield) hy
+  refine ⟨?_, hneg.1, ?_⟩
+  · simpa [ct_point_neg] using hx
+  · simpa [ct_point_neg] using hz
+
+/-- The normal `x` coordinate is unchanged by negation. -/
+@[simp] theorem ct_point_neg_normal_x (point : ct_point) (field : ct_mont_context) :
+    ct_mont_normal field (ct_point_neg point field).x = ct_mont_normal field point.x := rfl
+
+/-- The normal `z` coordinate is unchanged by negation. -/
+@[simp] theorem ct_point_neg_normal_z (point : ct_point) (field : ct_mont_context) :
+    ct_mont_normal field (ct_point_neg point field).z = ct_mont_normal field point.z := rfl
+
+/-- Negation negates the normal `y` coordinate. -/
+theorem ct_point_neg_normal_y {field : ct_mont_context} (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) :
+    ct_mont_normal field (ct_point_neg p field).y = -ct_mont_normal field p.y := by
+  have h := (ct_mod_sub_fieldValue_normal hfield (ct_zero_fieldValue hfield) hp.2.1).2
+  change ct_mont_normal field
+      (ct_mod_sub field.count (ct_zero field.count) p.y field.modulus) =
+    -ct_mont_normal field p.y
+  rw [h]
+  simp [ct_mont_normal, ct_zero_value]
+
+/-! ### Normal-value injectivity helpers -/
+
+/-- Two reduced field values with equal normal values have equal limb values. -/
+private theorem ct_limbValue_eq_of_mont_normal_eq {field : ct_mont_context}
+    (hfield : field.WellFormed) {a b : List Nat}
+    (ha : ct_field_value field a) (hb : ct_field_value field b)
+    (h : ct_mont_normal field a = ct_mont_normal field b) :
+    limbValue a = limbValue b := by
+  let m := limbValue field.modulus
+  haveI : Fact (Nat.Prime m) := ⟨hfield.modulus_prime⟩
+  have haR := ct_mont_normal_mul_R (field := field) (value := a) hfield
+  have hbR := ct_mont_normal_mul_R (field := field) (value := b) hfield
+  have hcast : (limbValue a : ZMod m) = (limbValue b : ZMod m) := by
+    rw [haR, hbR, h]
+  have hmod := (ZMod.natCast_eq_natCast_iff' _ _ m).mp hcast
+  rw [Nat.mod_eq_of_lt ha.2.2, Nat.mod_eq_of_lt hb.2.2] at hmod
+  exact hmod
+
+/-- Two `InField` points with equal normal coordinates are equal. -/
+private theorem ct_point_eq_of_normal_eq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hx : ct_mont_normal field p.x = ct_mont_normal field q.x)
+    (hy : ct_mont_normal field p.y = ct_mont_normal field q.y)
+    (hz : ct_mont_normal field p.z = ct_mont_normal field q.z) :
+    p = q := by
+  have hpx : limbValue p.x = limbValue q.x :=
+    ct_limbValue_eq_of_mont_normal_eq hfield hp.1 hq.1 hx
+  have hpy : limbValue p.y = limbValue q.y :=
+    ct_limbValue_eq_of_mont_normal_eq hfield hp.2.1 hq.2.1 hy
+  have hpz : limbValue p.z = limbValue q.z :=
+    ct_limbValue_eq_of_mont_normal_eq hfield hp.2.2 hq.2.2 hz
+  have hxeq : p.x = q.x :=
+    ct_limbValue_eq_of_length_eq hp.1.2.1 hq.1.2.1 (by rw [hp.1.1, hq.1.1]) hpx
+  have hyeq : p.y = q.y :=
+    ct_limbValue_eq_of_length_eq hp.2.1.2.1 hq.2.1.2.1
+      (by rw [hp.2.1.1, hq.2.1.1]) hpy
+  have hzeq : p.z = q.z :=
+    ct_limbValue_eq_of_length_eq hp.2.2.2.1 hq.2.2.2.1
+      (by rw [hp.2.2.1, hq.2.2.1]) hpz
+  calc
+    p = ⟨p.x, p.y, p.z⟩ := rfl
+    _ = ⟨q.x, q.y, q.z⟩ := by rw [hxeq, hyeq, hzeq]
+    _ = q := rfl
+
+/-- Negation is an involution on `InField` points. -/
+theorem ct_point_neg_neg {field : ct_mont_context} (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) :
+    ct_point_neg (ct_point_neg p field) field = p := by
+  have hp' : (ct_point_neg p field).InField field := ct_point_neg_inField hfield hp
+  have hp'' : (ct_point_neg (ct_point_neg p field) field).InField field :=
+    ct_point_neg_inField hfield hp'
+  refine ct_point_eq_of_normal_eq hfield hp'' hp ?_ ?_ ?_
+  · simp [ct_point_neg]
+  · rw [ct_point_neg_normal_y hfield hp', ct_point_neg_normal_y hfield hp]
+    ring
+  · simp [ct_point_neg]
+
+/-! ### Inverse and identity identities for complete addition -/
+
+/-- The affine `x` output of the negation is unchanged. -/
+theorem ct_point_to_affine_neg_x {field : ct_mont_context} (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) :
+    (limbValue (ct_point_to_affine (ct_point_neg p field) field).1 : ZMod
+        (limbValue field.modulus)) =
+      (limbValue (ct_point_to_affine p field).1 : ZMod (limbValue field.modulus)) := by
+  have hneg : (ct_point_neg p field).InField field := ct_point_neg_inField hfield hp
+  have hpv := ct_point_to_affine_spec (point := p) (field := field) hfield hp
+  have hnv := ct_point_to_affine_spec (point := ct_point_neg p field) (field := field)
+    hfield hneg
+  rw [hnv.2.2.1, hpv.2.2.1]
+  simp [ct_point_neg]
+
+/-- The affine `y` output of the negation is the negation of the affine `y`
+output. -/
+theorem ct_point_to_affine_neg_y {field : ct_mont_context} (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) :
+    (limbValue (ct_point_to_affine (ct_point_neg p field) field).2 : ZMod
+        (limbValue field.modulus)) =
+      - (limbValue (ct_point_to_affine p field).2 : ZMod (limbValue field.modulus)) := by
+  have hneg : (ct_point_neg p field).InField field := ct_point_neg_inField hfield hp
+  have hpv := ct_point_to_affine_spec (point := p) (field := field) hfield hp
+  have hnv := ct_point_to_affine_spec (point := ct_point_neg p field) (field := field)
+    hfield hneg
+  rw [hnv.2.2.2, hpv.2.2.2]
+  rw [ct_point_neg_normal_y hfield hp]
+  simp [ct_point_neg]
+
+/-- Adding a point to its negation yields a point with zero normal `z`
+coordinate, i.e. a representative of the point at infinity. -/
+theorem ct_point_add_complete_neg_normal_z {field : ct_mont_context}
+    (hfield : field.WellFormed) {p : ct_point} (hp : p.InField field) :
+    ct_mont_normal field
+      (ct_point_add_complete p (ct_point_neg p field) field).z = 0 := by
+  have hneg : (ct_point_neg p field).InField field := ct_point_neg_inField hfield hp
+  have hspec := (ct_point_add_complete_spec (lhs := p) (rhs := ct_point_neg p field)
+    (field := field) hfield hp hneg).2
+  let x1 := ct_mont_normal field p.x
+  let y1 := ct_mont_normal field p.y
+  let z1 := ct_mont_normal field p.z
+  let x2 := ct_mont_normal field (ct_point_neg p field).x
+  let y2 := ct_mont_normal field (ct_point_neg p field).y
+  let z2 := ct_mont_normal field (ct_point_neg p field).z
+  let U1 := x1 * z2 ^ 2
+  let U2 := x2 * z1 ^ 2
+  let S1 := y1 * z2 ^ 3
+  let S2 := y2 * z1 ^ 3
+  let H := U2 - U1
+  let R := S2 - S1
+  have hx2 : x2 = x1 := by simp [x2, ct_point_neg, x1]
+  have hy2 : y2 = -y1 := by
+    dsimp [y2, y1]
+    exact ct_point_neg_normal_y hfield hp
+  have hz2 : z2 = z1 := by simp [z2, ct_point_neg, z1]
+  have hH : H = 0 := by
+    dsimp only [H, U1, U2]
+    rw [hx2, hz2]
+    ring
+  have hR : R = -2 * y1 * z1 ^ 3 := by
+    dsimp only [R, S1, S2]
+    rw [hy2, hz2]
+    ring
+  by_cases hpz : limbValue p.z = 0
+  · have hpzn : ct_mont_normal field p.z = 0 :=
+      (ct_mont_normal_eq_zero_iff hfield hp.2.2).mpr hpz
+    have heq : ct_point_add_complete p (ct_point_neg p field) field = p := by
+      simpa [ct_point_neg, hpz] using hspec
+    rw [heq]
+    exact hpzn
+  · have heq : ct_point_add_complete p (ct_point_neg p field) field =
+        if H = 0 ∧ R = 0 then ct_point_double p field
+        else (ct_point_add_general p (ct_point_neg p field) field).1 := by
+      simpa [ct_point_neg, hpz, H, R, U1, U2, S1, S2, x1, y1, z1, x2, y2, z2] using hspec
+    have hz1ne : z1 ≠ 0 := by
+      intro h
+      exact hpz ((ct_mont_normal_eq_zero_iff hfield hp.2.2).mp h)
+    by_cases hR0 : R = 0
+    · rw [heq, if_pos ⟨hH, hR0⟩]
+      rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2]
+      haveI : Fact (Nat.Prime (limbValue field.modulus)) := ⟨hfield.modulus_prime⟩
+      have h2y : (2 : ZMod (limbValue field.modulus)) * y1 * z1 ^ 3 = 0 := by
+        have h' : -2 * y1 * z1 ^ 3 = 0 := by
+          rw [← hR]
+          exact hR0
+        linear_combination -h'
+      have hz13 : z1 ^ 3 ≠ 0 := pow_ne_zero 3 hz1ne
+      have h2ne : (2 : ZMod (limbValue field.modulus)) ≠ 0 := by
+        intro h2zero
+        have hdvd : limbValue field.modulus ∣ 2 :=
+          (ZMod.natCast_eq_zero_iff 2 (limbValue field.modulus)).mp h2zero
+        have hle := Nat.le_of_dvd (by norm_num) hdvd
+        have := hfield.modulus_gt_two
+        omega
+      have hy1 : y1 = 0 := by
+        have h2y' : (2 : ZMod (limbValue field.modulus)) * y1 = 0 := by
+          rcases mul_eq_zero.mp h2y with h | h
+          · exact h
+          · exact absurd h hz13
+        rcases mul_eq_zero.mp h2y' with h | h
+        · exact absurd h h2ne
+        · exact h
+      have hy1' : ct_mont_normal field p.y = 0 := hy1
+      rw [hy1']
+      ring
+    · rw [heq, if_neg (fun h => hR0 h.2)]
+      have hgen := ct_point_add_general_spec (lhs := p) (rhs := ct_point_neg p field)
+        (field := field) hfield hp hneg
+      rw [hgen.2.2.2.2.2]
+      change z1 * z2 * H = 0
+      rw [hH, mul_zero]
+
+/-- The negation of a point is a full inverse under complete addition: the
+result is projectively equivalent to the count-limb zero point (infinity). -/
+theorem ct_point_add_complete_neg_projectivelyEq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p : ct_point} (hp : p.InField field) :
+    (ct_point_add_complete p (ct_point_neg p field) field).ProjectivelyEq field
+      (ct_point_zero field.count) := by
+  refine Or.inl ⟨ct_point_add_complete_neg_normal_z hfield hp, ?_⟩
+  simpa using ct_point_zero_normal_z (field := field)
+
+/-- The count-limb zero point is a left identity of complete addition in the
+projective sense, even when the right point represents infinity. -/
+theorem ct_point_add_complete_zero_left_projectivelyEq {field : ct_mont_context}
+    (hfield : field.WellFormed) {p : ct_point} (hp : p.InField field) :
+    (ct_point_add_complete (ct_point_zero field.count) p field).ProjectivelyEq field p := by
+  by_cases hpz : ct_mont_normal field p.z = 0
+  · have hlimb : limbValue p.z = 0 :=
+      (ct_mont_normal_eq_zero_iff hfield hp.2.2).mp hpz
+    have hspec := (ct_point_add_complete_spec (lhs := ct_point_zero field.count) (rhs := p)
+      (field := field) hfield (ct_point_zero_inField hfield) hp).2
+    have heq : ct_point_add_complete (ct_point_zero field.count) p field =
+        ct_point_zero field.count := by
+      simpa [hlimb] using hspec
+    rw [heq]
+    exact Or.inl ⟨ct_point_zero_normal_z (field := field), hpz⟩
+  · have hlimb : limbValue p.z ≠ 0 := fun h =>
+      hpz ((ct_mont_normal_eq_zero_iff hfield hp.2.2).mpr h)
+    rw [ct_point_add_complete_zero_left hfield hp hlimb]
+    exact ct_point_projectivelyEq_refl field p
+
+/-! ## Scalar multiplication as a fixed-window ladder
+
+The theorem below isolates the algebraic content of the C++ scalar
+multiplication loop.  The ladder state is a pair of points `(acc, cand)` that,
+under any map `sem` into an additive commutative monoid, satisfy
+`sem acc = j • P` and `sem cand = (j + 1) • P` for a common group element
+`P`.  One ladder step replaces `j` by `2j + bit`.  The final result is the
+low `bits` bits of the scalar times `sem base`.
+
+The map `sem` and the closure/homomorphism hypotheses are parameters: the
+group-law statements are not proved here for arbitrary points of the
+projective model (they are false without a curve equation).  They are proved
+for the short Weierstrass curve model in the next section, which instantiates
+this theorem. -/
+
+/-- Decomposition of `n % 2^(k+1)` when the `k`-th bit of `n` is set. -/
+private theorem nat_mod_two_pow_succ_of_testBit_true {n k : Nat}
+    (h : Nat.testBit n k = true) : n % 2 ^ (k + 1) = 2 ^ k + n % 2 ^ k := by
+  rw [Nat.testBit_eq_decide_div_mod_eq] at h
+  rw [Nat.mod_pow_succ]
+  have hbit : n / 2 ^ k % 2 = 1 := by simpa using h
+  rw [hbit, mul_one, Nat.add_comm]
+
+/-- Decomposition of `n % 2^(k+1)` when the `k`-th bit of `n` is clear. -/
+private theorem nat_mod_two_pow_succ_of_testBit_false {n k : Nat}
+    (h : Nat.testBit n k = false) : n % 2 ^ (k + 1) = n % 2 ^ k := by
+  rw [Nat.testBit_eq_decide_div_mod_eq] at h
+  rw [Nat.mod_pow_succ]
+  have hbit : n / 2 ^ k % 2 = 0 := by
+    have hne : n / 2 ^ k % 2 ≠ 1 := by simpa using h
+    have hlt : n / 2 ^ k % 2 < 2 := Nat.mod_lt _ (by norm_num)
+    omega
+  rw [hbit, mul_zero, Nat.add_zero]
+
+/-- Doubling a `j`-multiple gives a `2j`-multiple. -/
+private theorem nsmul_add_self {G : Type*} [AddCommMonoid G] (j : Nat) (P : G) :
+    j • P + j • P = (2 * j) • P := by
+  rw [← add_nsmul]
+  congr 1
+  omega
+
+/-- The ladder loop, parameterized by a predicate `S` closed under the point
+operations and by a map `sem` that sends the operations to addition.  If the
+ladder starts at `(j, j+1)` multiples of `P`, then after `bits` steps the
+accumulator is the `j * 2^bits + (scalar mod 2^bits)` multiple of `P`. -/
+theorem ct_point_scalar_mul_loop_eq_nsmul_of_pred
+    {G : Type*} [AddCommMonoid G] (sem : ct_point → G) (S : ct_point → Prop)
+    {scalar : List Nat} {field : ct_mont_context}
+    (hfield : field.WellFormed) (hscalar : ValidLimbs scalar)
+    (hS_in : ∀ p, S p → p.InField field)
+    (hS_double : ∀ p, S p → S (ct_point_double p field))
+    (hS_add : ∀ p q, S p → S q → S (ct_point_add_complete p q field))
+    (hdouble : ∀ p, S p → sem (ct_point_double p field) = sem p + sem p)
+    (hadd : ∀ p q, S p → S q →
+      sem (ct_point_add_complete p q field) = sem p + sem q) :
+    ∀ (bits j : Nat) (P : G) (acc cand : ct_point),
+      S acc → S cand → sem acc = j • P → sem cand = (j + 1) • P →
+      sem (ct_point_scalar_mul_loop scalar field bits acc cand) =
+        (j * 2 ^ bits + limbValue scalar % 2 ^ bits) • P := by
+  intro bits
+  induction bits with
+  | zero =>
+      intro j P acc cand hacc _hcand hacc_sem _hcand_sem
+      simp only [ct_point_scalar_mul_loop, Nat.pow_zero, Nat.mul_one, Nat.mod_one,
+        Nat.add_zero]
+      exact hacc_sem
+  | succ k ih =>
+      intro j P acc cand hacc hcand hacc_sem hcand_sem
+      have hstep := ct_point_scalar_mul_step_eq_ite (bit := k) (scalar := scalar)
+        (field := field) (accumulator := acc) (candidate := cand) hfield
+        (hS_in acc hacc) (hS_in cand hcand) hscalar
+      rw [ct_point_scalar_mul_loop_succ]
+      dsimp only
+      rw [hstep]
+      by_cases hbit : Nat.testBit (limbValue scalar) k = true
+      · simp only [hbit, if_true]
+        have hmod := nat_mod_two_pow_succ_of_testBit_true hbit
+        have hscalarEq : j * 2 ^ (k + 1) + limbValue scalar % 2 ^ (k + 1) =
+            (2 * j + 1) * 2 ^ k + limbValue scalar % 2 ^ k := by
+          rw [hmod, Nat.pow_succ]
+          ring
+        rw [hscalarEq]
+        apply ih (j := 2 * j + 1) (P := P)
+        · exact hS_add acc cand hacc hcand
+        · exact hS_double cand hcand
+        · rw [hadd acc cand hacc hcand, hacc_sem, hcand_sem]
+          rw [← add_nsmul]
+          congr 1
+          omega
+        · rw [hdouble cand hcand, hcand_sem, ← add_nsmul]
+          congr 1
+          omega
+      · have hbit' : Nat.testBit (limbValue scalar) k = false := by
+          cases h : Nat.testBit (limbValue scalar) k <;> simp_all
+        simp only [hbit', Bool.false_eq_true, if_false]
+        have hmod := nat_mod_two_pow_succ_of_testBit_false hbit'
+        have hscalarEq : j * 2 ^ (k + 1) + limbValue scalar % 2 ^ (k + 1) =
+            (2 * j) * 2 ^ k + limbValue scalar % 2 ^ k := by
+          rw [hmod, Nat.pow_succ]
+          ring
+        rw [hscalarEq]
+        apply ih (j := 2 * j) (P := P)
+        · exact hS_double acc hacc
+        · exact hS_add acc cand hacc hcand
+        · rw [hdouble acc hacc, hacc_sem]
+          exact nsmul_add_self j P
+        · rw [hadd acc cand hacc hcand, hacc_sem, hcand_sem]
+          rw [← add_nsmul]
+          congr 1
+          omega
+
+/-- Scalar multiplication computes the low `bits` bits of the scalar times the
+base under a map `sem` from the ladder points to an additive commutative monoid
+that sends the zero point to `0` and both point operations to addition. -/
+theorem ct_point_scalar_mul_eq_nsmul_of_pred
+    {G : Type*} [AddCommMonoid G] (sem : ct_point → G) (S : ct_point → Prop)
+    {scalar : List Nat} {base : ct_point} {bits : Nat} {field : ct_mont_context}
+    (hfield : field.WellFormed) (hbase : S base) (hscalar : ValidLimbs scalar)
+    (hS_in : ∀ p, S p → p.InField field)
+    (hS_zero : S (ct_point_zero field.count))
+    (hS_double : ∀ p, S p → S (ct_point_double p field))
+    (hS_add : ∀ p q, S p → S q → S (ct_point_add_complete p q field))
+    (hzero : sem (ct_point_zero field.count) = 0)
+    (hdouble : ∀ p, S p → sem (ct_point_double p field) = sem p + sem p)
+    (hadd : ∀ p q, S p → S q →
+      sem (ct_point_add_complete p q field) = sem p + sem q) :
+    sem (ct_point_scalar_mul scalar base bits field) =
+      (limbValue scalar % 2 ^ bits) • sem base := by
+  have hbase_in : base.InField field := hS_in base hbase
+  have hcopy : ct_point_copy field.count base = base := ct_point_copy_eq hbase_in
+  have hcand_S : S (ct_point_copy field.count base) := by
+    rw [hcopy]
+    exact hbase
+  have hcand_sem : sem (ct_point_copy field.count base) = (0 + 1) • sem base := by
+    rw [hcopy]
+    simp
+  have hloop := ct_point_scalar_mul_loop_eq_nsmul_of_pred (sem := sem) (S := S)
+    (scalar := scalar) (field := field) hfield hscalar hS_in hS_double hS_add
+    hdouble hadd bits 0 (sem base) (ct_point_zero field.count)
+    (ct_point_copy field.count base) hS_zero hcand_S (by simpa using hzero) hcand_sem
+  simpa [ct_point_scalar_mul] using hloop
+
+/-- The scalar-multiplication ladder with the `InField` closure condition
+spelled out directly (no auxiliary predicate). -/
+theorem ct_point_scalar_mul_eq_nsmul
+    {G : Type*} [AddCommMonoid G] (sem : ct_point → G)
+    {scalar : List Nat} {base : ct_point} {bits : Nat} {field : ct_mont_context}
+    (hfield : field.WellFormed) (hbase : base.InField field)
+    (hscalar : ValidLimbs scalar)
+    (hzero : sem (ct_point_zero field.count) = 0)
+    (hdouble : ∀ p, p.InField field →
+      sem (ct_point_double p field) = sem p + sem p)
+    (hadd : ∀ p q, p.InField field → q.InField field →
+      sem (ct_point_add_complete p q field) = sem p + sem q) :
+    sem (ct_point_scalar_mul scalar base bits field) =
+      (limbValue scalar % 2 ^ bits) • sem base :=
+  ct_point_scalar_mul_eq_nsmul_of_pred sem (fun p => p.InField field) hfield hbase hscalar
+    (fun _ hp => hp) (ct_point_zero_inField hfield)
+    (fun _ hp => ct_point_double_inField hfield hp)
+    (fun _ _ hp hq => ct_point_add_complete_inField hfield hp hq)
+    hzero hdouble hadd
+
+/-! ## The short Weierstrass curve model
+
+The C++ point routines are the Jacobian point arithmetic for short Weierstrass
+curves `y² = x³ - 3x + b`: the doubling routine is the optimized doubling formula
+for `a = -3` (the NIST prime curves P-256/P-384/P-521 all have this coefficient),
+and the general addition routine is the standard Jacobian addition formula.
+
+Without a curve equation the point operations have no associativity: the
+formulas are only the chord-and-tangent group law on points of one fixed curve.
+The propositions below make the curve equation explicit and relate the model to
+Mathlib's Weierstrass curve group, whose `AddCommGroup` instance supplies the
+group laws.  The statements here still concern the Lean model; they are not a
+C++ refinement. -/
+
+/-- The short Weierstrass curve `y² = x³ - 3x + b` associated with a field
+context and a curve constant `b`, as a Mathlib `WeierstrassCurve`. -/
+noncomputable def ct_weierstrass_curve (field : ct_mont_context)
+    (b : ZMod (limbValue field.modulus)) :
+    WeierstrassCurve (ZMod (limbValue field.modulus)) :=
+  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := -3, a₆ := b }
+
+/-- The Jacobian coordinate triple of a `ct_point` in the field's normal
+coordinates. -/
+def ct_point.curveCoords (field : ct_mont_context) (p : ct_point) :
+    Fin 3 → ZMod (limbValue field.modulus) :=
+  ![ct_mont_normal field p.x, ct_mont_normal field p.y, ct_mont_normal field p.z]
+
+/-- The point lies on the short Weierstrass curve `y² = x³ - 3x + b` in normal
+coordinates. -/
+def ct_point.OnCurve (field : ct_mont_context) (b : ZMod (limbValue field.modulus))
+    (p : ct_point) : Prop :=
+  WeierstrassCurve.Jacobian.Equation (ct_weierstrass_curve field b) (p.curveCoords field)
+
+/-- The `z = 0 ∨ nonsingular` condition on a curve point used by the group-law
+statements.  Points with zero `z` represent infinity and need no nonsingularity
+test; finite points must be nonsingular points of the curve. -/
+def ct_point.CurveRegular (field : ct_mont_context) (b : ZMod (limbValue field.modulus))
+    (p : ct_point) : Prop :=
+  ct_mont_normal field p.z = 0 ∨
+    WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b) (p.curveCoords field)
+
+/-- The affine group point represented by a `ct_point`: Mathlib's `toAffine`
+maps triples with `z = 0` (and singular representatives) to the identity. -/
+noncomputable def ct_point.curvePoint (field : ct_mont_context)
+    [Fact (Nat.Prime (limbValue field.modulus))] (b : ZMod (limbValue field.modulus))
+    (p : ct_point) : (ct_weierstrass_curve field b).toAffine.Point :=
+  WeierstrassCurve.Jacobian.Point.toAffine (ct_weierstrass_curve field b) (p.curveCoords field)
+
+section CurveModel
+
+variable {field : ct_mont_context}
+variable [Fact (Nat.Prime (limbValue field.modulus))]
+variable {b : ZMod (limbValue field.modulus)}
+
+/-- A point with zero normal `z` coordinate represents the identity. -/
+theorem ct_point_curvePoint_of_z_zero {p : ct_point}
+    (hz : ct_mont_normal field p.z = 0) :
+    ct_point.curvePoint field b p = 0 := by
+  unfold ct_point.curvePoint
+  apply WeierstrassCurve.Jacobian.Point.toAffine_of_Z_eq_zero
+  simpa [ct_point.curveCoords] using hz
+
+/-- A nonsingular point with nonzero normal `z` coordinate is represented by
+its affine coordinates. -/
+theorem ct_point_curvePoint_of_nonsingular {p : ct_point}
+    (hn : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field))
+    (hz : ct_mont_normal field p.z ≠ 0)
+    (hns : (ct_weierstrass_curve field b).toAffine.Nonsingular
+      (ct_affine_x field p) (ct_affine_y field p)) :
+    ct_point.curvePoint field b p =
+      WeierstrassCurve.Affine.Point.some (ct_affine_x field p) (ct_affine_y field p) hns := by
+  unfold ct_point.curvePoint
+  rw [WeierstrassCurve.Jacobian.Point.toAffine_of_Z_ne_zero hn hz]
+  apply (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mpr
+  constructor
+  · simp [ct_point.curveCoords, ct_affine_x, div_eq_mul_inv]
+  · simp [ct_point.curveCoords, ct_affine_y, div_eq_mul_inv]
+
+/-- Relating affine nonsingularity of the normal coordinates to Jacobian
+nonsingularity of the coordinate triple. -/
+private theorem ct_curve_nonsingular_of_affine {p : ct_point}
+    (hz : ct_mont_normal field p.z ≠ 0)
+    (hns : (ct_weierstrass_curve field b).toAffine.Nonsingular
+      (ct_affine_x field p) (ct_affine_y field p)) :
+    WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field) := by
+  apply (WeierstrassCurve.Jacobian.nonsingular_of_Z_ne_zero
+    (P := p.curveCoords field) hz).mpr
+  simpa [ct_point.curveCoords, ct_affine_x, ct_affine_y, div_eq_mul_inv] using hns
+
+/-- The affine coordinates of a nonsingular finite point are nonsingular. -/
+private theorem ct_curve_affine_nonsingular {p : ct_point}
+    (hz : ct_mont_normal field p.z ≠ 0)
+    (hn : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field)) :
+    (ct_weierstrass_curve field b).toAffine.Nonsingular
+      (ct_affine_x field p) (ct_affine_y field p) := by
+  have h := (WeierstrassCurve.Jacobian.nonsingular_of_Z_ne_zero
+    (W := ct_weierstrass_curve field b) (P := p.curveCoords field) hz).mp hn
+  simpa [ct_point.curveCoords, ct_affine_x, ct_affine_y, div_eq_mul_inv] using h
+
+/-! ### Affine formulas of the short Weierstrass curve -/
+
+private theorem ct_curve_negY (x y : ZMod (limbValue field.modulus)) :
+    (ct_weierstrass_curve field b).toAffine.negY x y = -y := by
+  simp [ct_weierstrass_curve, WeierstrassCurve.Affine.negY]
+
+private theorem ct_curve_slope_of_Y_ne (x y : ZMod (limbValue field.modulus))
+    (hy : y ≠ -y) :
+    (ct_weierstrass_curve field b).toAffine.slope x x y y =
+      (3 * x ^ 2 - 3) / (2 * y) := by
+  rw [WeierstrassCurve.Affine.slope_of_Y_ne rfl]
+  · simp [ct_weierstrass_curve]
+    ring_nf
+  · simpa [ct_weierstrass_curve, WeierstrassCurve.Affine.negY] using hy
+
+private theorem ct_curve_addX (x₁ x₂ ℓ : ZMod (limbValue field.modulus)) :
+    (ct_weierstrass_curve field b).toAffine.addX x₁ x₂ ℓ =
+      ℓ ^ 2 - x₁ - x₂ := by
+  simp [ct_weierstrass_curve, WeierstrassCurve.Affine.addX]
+
+private theorem ct_curve_addY (x₁ x₂ y₁ ℓ : ZMod (limbValue field.modulus)) :
+    (ct_weierstrass_curve field b).toAffine.addY x₁ x₂ y₁ ℓ =
+      -(ℓ * ((ℓ ^ 2 - x₁ - x₂) - x₁) + y₁) := by
+  simp [ct_weierstrass_curve, WeierstrassCurve.Affine.addY,
+    WeierstrassCurve.Affine.negY, WeierstrassCurve.Affine.negAddY,
+    WeierstrassCurve.Affine.addX]
+
+/-- `2` is nonzero in a prime field of characteristic larger than two. -/
+private theorem ct_two_ne_zero (hfield : field.WellFormed) :
+    (2 : ZMod (limbValue field.modulus)) ≠ 0 := by
+  intro h
+  have hdvd : limbValue field.modulus ∣ 2 :=
+    (ZMod.natCast_eq_zero_iff 2 (limbValue field.modulus)).mp h
+  have hle := Nat.le_of_dvd (by norm_num) hdvd
+  have hgt := hfield.modulus_gt_two
+  omega
+
+/-- Doubling in the model is the group doubling of the Mathlib Weierstrass
+curve: for an `InField` point that is either at infinity or a nonsingular
+finite point, the represented affine group points satisfy
+`curvePoint (double p) = curvePoint p + curvePoint p`. -/
+theorem ct_point_curvePoint_double (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field)
+    (hpz : ct_mont_normal field p.z = 0 ∨
+      WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field)) :
+    ct_point.curvePoint field b (ct_point_double p field) =
+      ct_point.curvePoint field b p + ct_point.curvePoint field b p := by
+  by_cases hpz0 : ct_mont_normal field p.z = 0
+  · have hdz0 : ct_mont_normal field (ct_point_double p field).z = 0 := by
+      rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2]
+      rw [hpz0]
+      ring
+    rw [ct_point_curvePoint_of_z_zero hdz0, ct_point_curvePoint_of_z_zero hpz0]
+    simp
+  · have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field) := by
+      rcases hpz with h | hn
+      · exact absurd h hpz0
+      · exact hn
+    have hns_aff : (ct_weierstrass_curve field b).toAffine.Nonsingular
+        (ct_affine_x field p) (ct_affine_y field p) := by
+      have h := (WeierstrassCurve.Jacobian.nonsingular_of_Z_ne_zero
+        (W := ct_weierstrass_curve field b) (P := p.curveCoords field) hpz0).mp hpns
+      simpa [ct_point.curveCoords, ct_affine_x, ct_affine_y, div_eq_mul_inv] using h
+    let X := ct_affine_x field p
+    let Y := ct_affine_y field p
+    have hp_point : ct_point.curvePoint field b p =
+        WeierstrassCurve.Affine.Point.some X Y hns_aff := by
+      simpa [X, Y] using ct_point_curvePoint_of_nonsingular hpns hpz0 hns_aff
+    by_cases hY : Y = 0
+    · have hY' : ct_affine_y field p = 0 := hY
+      have hny : ct_mont_normal field p.y = 0 := by
+        unfold ct_affine_y at hY'
+        have hnz3 : (ct_mont_normal field p.z) ^ 3 ≠ 0 := pow_ne_zero 3 hpz0
+        have hinv : ((ct_mont_normal field p.z) ^ 3)⁻¹ ≠ 0 := inv_ne_zero hnz3
+        rcases mul_eq_zero.mp hY' with h | h
+        · exact h
+        · exact absurd h hinv
+      have hdz0 : ct_mont_normal field (ct_point_double p field).z = 0 := by
+        rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2]
+        rw [hny]
+        ring
+      have hsum : ct_point.curvePoint field b p + ct_point.curvePoint field b p = 0 := by
+        rw [hp_point]
+        refine WeierstrassCurve.Affine.Point.add_self_of_Y_eq ?_
+        rw [ct_curve_negY]
+        simp [hY]
+      rw [hsum, ct_point_curvePoint_of_z_zero hdz0]
+    · have hYneg : Y ≠ -Y := by
+        intro h
+        have h2 : (2 : ZMod (limbValue field.modulus)) * Y = 0 := by
+          have hsum : Y + Y = 0 := by
+            nth_rewrite 2 [h]
+            simp
+          simpa [two_mul] using hsum
+        rcases mul_eq_zero.mp h2 with h2z | hYz
+        · exact ct_two_ne_zero hfield h2z
+        · exact hY hYz
+      have hYneg_ne : Y ≠ (ct_weierstrass_curve field b).toAffine.negY X Y := by
+        rw [ct_curve_negY]
+        exact hYneg
+      have hXeq : ct_affine_x field (ct_point_double p field) =
+          (ct_weierstrass_curve field b).toAffine.addX X X
+            ((ct_weierstrass_curve field b).toAffine.slope X X Y Y) := by
+        rw [ct_curve_addX, ct_curve_slope_of_Y_ne X Y hYneg,
+          ct_point_double_affine_x_formula hfield hp hpz0]
+        have hY' : ct_affine_y field p ≠ 0 := hY
+        have h2ne := ct_two_ne_zero hfield
+        have h4 : (4 : ZMod (limbValue field.modulus)) ≠ 0 := by
+          have : (4 : ZMod (limbValue field.modulus)) = 2 * 2 := by norm_num
+          rw [this]
+          exact mul_ne_zero h2ne h2ne
+        dsimp only [X, Y]
+        field_simp [h2ne, h4, hY']
+        ring
+      have hYeq : ct_affine_y field (ct_point_double p field) =
+          (ct_weierstrass_curve field b).toAffine.addY X X Y
+            ((ct_weierstrass_curve field b).toAffine.slope X X Y Y) := by
+        rw [ct_curve_addY, ct_curve_slope_of_Y_ne X Y hYneg,
+          ct_point_double_affine_y_formula hfield hp hpz0]
+        have hY' : ct_affine_y field p ≠ 0 := hY
+        have h2ne := ct_two_ne_zero hfield
+        have h4 : (4 : ZMod (limbValue field.modulus)) ≠ 0 := by
+          have : (4 : ZMod (limbValue field.modulus)) = 2 * 2 := by norm_num
+          rw [this]
+          exact mul_ne_zero h2ne h2ne
+        have h8 : (8 : ZMod (limbValue field.modulus)) ≠ 0 := by
+          have : (8 : ZMod (limbValue field.modulus)) = 2 * 4 := by norm_num
+          rw [this]
+          exact mul_ne_zero h2ne h4
+        dsimp only [X, Y]
+        field_simp [h2ne, h4, h8, hY']
+        ring
+      have hns_double : (ct_weierstrass_curve field b).toAffine.Nonsingular
+          (ct_affine_x field (ct_point_double p field))
+          (ct_affine_y field (ct_point_double p field)) := by
+        rw [hXeq, hYeq]
+        exact WeierstrassCurve.Affine.nonsingular_add hns_aff hns_aff
+          (fun h => hYneg_ne h.2)
+      have hny_ne : ct_mont_normal field p.y ≠ 0 := by
+        intro h
+        apply hY
+        show ct_affine_y field p = 0
+        unfold ct_affine_y
+        rw [h]
+        simp
+      have hz'_ne : ct_mont_normal field (ct_point_double p field).z ≠ 0 := by
+        rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2]
+        exact mul_ne_zero (mul_ne_zero (ct_two_ne_zero hfield) hny_ne) hpz0
+      have hn_double : WeierstrassCurve.Jacobian.Nonsingular
+          (ct_weierstrass_curve field b)
+          ((ct_point_double p field).curveCoords field) :=
+        ct_curve_nonsingular_of_affine hz'_ne hns_double
+      rw [hp_point, WeierstrassCurve.Affine.Point.add_self_of_Y_ne hYneg_ne]
+      rw [ct_point_curvePoint_of_nonsingular hn_double hz'_ne hns_double]
+      apply (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mpr
+      exact ⟨hXeq, hYeq⟩
+
+/-- Complete addition in the model is the group addition of the Mathlib
+Weierstrass curve: for two `InField` points that are each either at infinity
+or a nonsingular finite point, the represented affine group points satisfy
+`curvePoint (add_complete p q) = curvePoint p + curvePoint q`. -/
+theorem ct_point_curvePoint_add_complete (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hpz : ct_mont_normal field p.z = 0 ∨
+      WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field))
+    (hqz : ct_mont_normal field q.z = 0 ∨
+      WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (q.curveCoords field)) :
+    ct_point.curvePoint field b (ct_point_add_complete p q field) =
+      ct_point.curvePoint field b p + ct_point.curvePoint field b q := by
+  have hspec := (ct_point_add_complete_spec (lhs := p) (rhs := q)
+    (field := field) hfield hp hq).2
+  have hpzn : ct_mont_normal field p.z = 0 ↔ limbValue p.z = 0 :=
+    ct_mont_normal_eq_zero_iff hfield hp.2.2
+  have hqzn : ct_mont_normal field q.z = 0 ↔ limbValue q.z = 0 :=
+    ct_mont_normal_eq_zero_iff hfield hq.2.2
+  by_cases hpz0 : limbValue p.z = 0
+  · by_cases hqz0 : limbValue q.z = 0
+    · rw [hspec]
+      simp only [hqz0, if_true]
+      rw [ct_point_curvePoint_of_z_zero (hqzn.mpr hqz0), add_zero]
+    · rw [hspec]
+      simp only [hpz0, hqz0, if_false, if_true]
+      rw [ct_point_curvePoint_of_z_zero (hpzn.mpr hpz0), zero_add]
+  · by_cases hqz0 : limbValue q.z = 0
+    · rw [hspec]
+      simp only [hqz0, if_true]
+      rw [ct_point_curvePoint_of_z_zero (hqzn.mpr hqz0), add_zero]
+    · have hpn : ct_mont_normal field p.z ≠ 0 := fun h => hpz0 (hpzn.mp h)
+      have hqn : ct_mont_normal field q.z ≠ 0 := fun h => hqz0 (hqzn.mp h)
+      have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (p.curveCoords field) := by
+        rcases hpz with h | hn
+        · exact absurd h hpn
+        · exact hn
+      have hqns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (q.curveCoords field) := by
+        rcases hqz with h | hn
+        · exact absurd h hqn
+        · exact hn
+      have hns_aff_p := ct_curve_affine_nonsingular hpn hpns
+      have hns_aff_q := ct_curve_affine_nonsingular hqn hqns
+      have hP : ct_point.curvePoint field b p =
+          WeierstrassCurve.Affine.Point.some (ct_affine_x field p)
+            (ct_affine_y field p) hns_aff_p :=
+        ct_point_curvePoint_of_nonsingular hpns hpn hns_aff_p
+      have hQ : ct_point.curvePoint field b q =
+          WeierstrassCurve.Affine.Point.some (ct_affine_x field q)
+            (ct_affine_y field q) hns_aff_q :=
+        ct_point_curvePoint_of_nonsingular hqns hqn hns_aff_q
+      let x1 := ct_mont_normal field p.x
+      let y1 := ct_mont_normal field p.y
+      let z1 := ct_mont_normal field p.z
+      let x2 := ct_mont_normal field q.x
+      let y2 := ct_mont_normal field q.y
+      let z2 := ct_mont_normal field q.z
+      let U1 := x1 * z2 ^ 2
+      let U2 := x2 * z1 ^ 2
+      let S1 := y1 * z2 ^ 3
+      let S2 := y2 * z1 ^ 3
+      let H := U2 - U1
+      let R := S2 - S1
+      have hspec' : ct_point_add_complete p q field =
+          if H = 0 ∧ R = 0 then ct_point_double p field
+          else (ct_point_add_general p q field).1 := by
+        simpa [hpz0, hqz0, H, R, U1, U2, S1, S2, x1, x2, y1, y2, z1, z2] using hspec
+      by_cases hH0 : H = 0
+      · by_cases hR0 : R = 0
+        · have hres : ct_point_add_complete p q field = ct_point_double p field := by
+            rw [hspec', if_pos ⟨hH0, hR0⟩]
+          have hcomp : ct_point.curvePoint field b p = ct_point.curvePoint field b q := by
+            have hxeq : ct_affine_x field p = ct_affine_x field q :=
+              ct_affine_x_eq_of_H_zero hfield hpn hqn
+                (by simpa [H, U1, U2, x1, x2, z1, z2] using hH0)
+            have hyeq : ct_affine_y field p = ct_affine_y field q :=
+              ct_affine_y_eq_of_R_zero hfield hpn hqn
+                (by simpa [R, S1, S2, y1, y2, z1, z2] using hR0)
+            rw [hP, hQ]
+            apply (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mpr
+            exact ⟨hxeq, hyeq⟩
+          rw [hres, ct_point_curvePoint_double hfield hp hpz, hcomp]
+        · have hres : ct_point_add_complete p q field =
+              (ct_point_add_general p q field).1 := by
+            rw [hspec', if_neg (fun h => hR0 h.2)]
+          have hxeq : ct_affine_x field p = ct_affine_x field q :=
+            ct_affine_x_eq_of_H_zero hfield hpn hqn
+              (by simpa [H, U1, U2, x1, x2, z1, z2] using hH0)
+          have hYne : ct_affine_y field p ≠ ct_affine_y field q := by
+            intro hYeq
+            apply hR0
+            have hcross := ct_cross_of_affine_y_eq hfield hpn hqn hYeq
+            dsimp only [R, S1, S2, y1, y2, z1, z2]
+            rw [hcross]
+            ring
+          have hzres : ct_mont_normal field (ct_point_add_general p q field).1.z = 0 := by
+            have hgen := ct_point_add_general_spec (lhs := p) (rhs := q)
+              (field := field) hfield hp hq
+            rw [hgen.2.2.2.2.2]
+            change z1 * z2 * H = 0
+            rw [hH0, mul_zero]
+          have hsum : ct_point.curvePoint field b p + ct_point.curvePoint field b q = 0 := by
+            rw [hP, hQ]
+            have hYneg : ct_affine_y field p =
+                (ct_weierstrass_curve field b).toAffine.negY
+                  (ct_affine_x field q) (ct_affine_y field q) :=
+              (WeierstrassCurve.Affine.Y_eq_of_X_eq hns_aff_p.1 hns_aff_q.1 hxeq).resolve_left hYne
+            exact WeierstrassCurve.Affine.Point.add_of_Y_eq hxeq hYneg
+          rw [hres, hsum, ct_point_curvePoint_of_z_zero hzres]
+      · have hres : ct_point_add_complete p q field =
+            (ct_point_add_general p q field).1 := by
+          rw [hspec', if_neg (fun h => hH0 h.1)]
+        have hgen := ct_point_add_general_spec (lhs := p) (rhs := q)
+          (field := field) hfield hp hq
+        have hxne : ct_affine_x field p ≠ ct_affine_x field q := by
+          intro hx
+          apply hH0
+          have hcross := ct_cross_of_affine_x_eq hfield hpn hqn hx
+          dsimp only [H, U1, U2, x1, x2, z1, z2]
+          rw [hcross]
+          ring
+        have hH0' : ct_mont_normal field q.x * ct_mont_normal field p.z ^ 2 -
+            ct_mont_normal field p.x * ct_mont_normal field q.z ^ 2 ≠ 0 := by
+          simpa [H, U1, U2, x1, x2, z1, z2] using hH0
+        let slope := (ct_weierstrass_curve field b).toAffine.slope
+          (ct_affine_x field p) (ct_affine_x field q)
+          (ct_affine_y field p) (ct_affine_y field q)
+        have hslope : slope = R / (z1 * z2 * H) := by
+          dsimp only [slope]
+          rw [WeierstrassCurve.Affine.slope_of_X_ne hxne]
+          have hXdiff : ct_affine_x field p - ct_affine_x field q =
+              -H / (z1 ^ 2 * z2 ^ 2) := by
+            unfold ct_affine_x
+            dsimp only [H, U1, U2, x1, x2, z1, z2]
+            field_simp [hpn, hqn]
+            ring
+          have hYdiff : ct_affine_y field p - ct_affine_y field q =
+              -R / (z1 ^ 3 * z2 ^ 3) := by
+            unfold ct_affine_y
+            dsimp only [R, S1, S2, y1, y2, z1, z2]
+            field_simp [hpn, hqn]
+            ring
+          rw [hXdiff, hYdiff]
+          field_simp [hpn, hqn, hH0]
+        have hXeq : ct_affine_x field (ct_point_add_general p q field).1 =
+            (ct_weierstrass_curve field b).toAffine.addX
+              (ct_affine_x field p) (ct_affine_x field q) slope := by
+          rw [ct_curve_addX, hslope]
+          unfold ct_affine_x
+          rw [hgen.2.2.2.1, hgen.2.2.2.2.2]
+          change (R ^ 2 - H ^ 3 - 2 * U1 * H ^ 2) * ((z1 * z2 * H) ^ 2)⁻¹ =
+            (R / (z1 * z2 * H)) ^ 2 - x1 * (z1 ^ 2)⁻¹ - x2 * (z2 ^ 2)⁻¹
+          have hz1 : z1 ≠ 0 := hpn
+          have hz2 : z2 ≠ 0 := hqn
+          have hH2 : H ^ 2 ≠ 0 := pow_ne_zero 2 hH0
+          have hH3 : H ^ 3 ≠ 0 := pow_ne_zero 3 hH0
+          field_simp [hz1, hz2, hH0, hH2, hH3]
+          ring
+        have hYeq : ct_affine_y field (ct_point_add_general p q field).1 =
+            (ct_weierstrass_curve field b).toAffine.addY
+              (ct_affine_x field p) (ct_affine_x field q)
+              (ct_affine_y field p) slope := by
+          rw [ct_curve_addY, hslope]
+          unfold ct_affine_x ct_affine_y
+          rw [hgen.2.2.2.2.1, hgen.2.2.2.2.2]
+          change (R * (U1 * H ^ 2 - (R ^ 2 - H ^ 3 - 2 * U1 * H ^ 2)) - S1 * H ^ 3) *
+              ((z1 * z2 * H) ^ 3)⁻¹ =
+            -((R / (z1 * z2 * H)) *
+                (((R / (z1 * z2 * H)) ^ 2 - x1 * (z1 ^ 2)⁻¹ - x2 * (z2 ^ 2)⁻¹) -
+                  x1 * (z1 ^ 2)⁻¹) + y1 * (z1 ^ 3)⁻¹)
+          have hz1 : z1 ≠ 0 := hpn
+          have hz2 : z2 ≠ 0 := hqn
+          have hH2 : H ^ 2 ≠ 0 := pow_ne_zero 2 hH0
+          have hH3 : H ^ 3 ≠ 0 := pow_ne_zero 3 hH0
+          field_simp [hz1, hz2, hH0, hH2, hH3]
+          ring
+        have hns_g : (ct_weierstrass_curve field b).toAffine.Nonsingular
+            (ct_affine_x field (ct_point_add_general p q field).1)
+            (ct_affine_y field (ct_point_add_general p q field).1) := by
+          rw [hXeq, hYeq]
+          exact WeierstrassCurve.Affine.nonsingular_add hns_aff_p hns_aff_q
+            (fun h => hxne h.1)
+        have hz_g : ct_mont_normal field (ct_point_add_general p q field).1.z ≠ 0 := by
+          rw [hgen.2.2.2.2.2]
+          exact mul_ne_zero (mul_ne_zero hpn hqn) hH0
+        have hn_g : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+            ((ct_point_add_general p q field).1.curveCoords field) :=
+          ct_curve_nonsingular_of_affine hz_g hns_g
+        have hsum : ct_point.curvePoint field b p + ct_point.curvePoint field b q =
+            WeierstrassCurve.Affine.Point.some
+              ((ct_weierstrass_curve field b).toAffine.addX
+                (ct_affine_x field p) (ct_affine_x field q) slope)
+              ((ct_weierstrass_curve field b).toAffine.addY
+                (ct_affine_x field p) (ct_affine_x field q) (ct_affine_y field p) slope)
+              (WeierstrassCurve.Affine.nonsingular_add hns_aff_p hns_aff_q
+                (fun h => hxne h.1)) := by
+          rw [hP, hQ]
+          exact WeierstrassCurve.Affine.Point.add_of_X_ne hxne
+        rw [hres, ct_point_curvePoint_of_nonsingular hn_g hz_g hns_g, hsum]
+        apply (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mpr
+        exact ⟨hXeq, hYeq⟩
+
+/-! ### Regular-point closure and the group laws -/
+
+/-- A point whose curve group element is nonzero is a nonsingular finite point. -/
+private theorem ct_curve_nonsingular_of_curvePoint_ne_zero {p : ct_point}
+    (hp : ct_point.curvePoint field b p ≠ 0) :
+    ct_mont_normal field p.z ≠ 0 ∧
+      WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field) := by
+  by_cases hn : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field)
+  · by_cases hz : ct_mont_normal field p.z = 0
+    · exfalso
+      apply hp
+      unfold ct_point.curvePoint
+      exact WeierstrassCurve.Jacobian.Point.toAffine_of_Z_eq_zero
+        (by simpa [ct_point.curveCoords] using hz)
+    · exact ⟨hz, hn⟩
+  · exfalso
+    apply hp
+    unfold ct_point.curvePoint
+    exact WeierstrassCurve.Jacobian.Point.toAffine_of_singular hn
+
+/-- Doubling preserves `CurveRegular`. -/
+theorem ct_point_double_curveRegular (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    (ct_point_double p field).CurveRegular field b := by
+  by_cases hz : ct_mont_normal field p.z = 0
+  · exact Or.inl (by
+      rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2, hz]
+      ring)
+  · have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field) := by
+      rcases hreg with h | hn
+      · exact absurd h hz
+      · exact hn
+    have hns_aff := ct_curve_affine_nonsingular hz hpns
+    by_cases hy : ct_affine_y field p = 0
+    · have hny : ct_mont_normal field p.y = 0 := by
+        have hy' : ct_affine_y field p = 0 := hy
+        unfold ct_affine_y at hy'
+        have hinv : ((ct_mont_normal field p.z) ^ 3)⁻¹ ≠ 0 :=
+          inv_ne_zero (pow_ne_zero 3 hz)
+        rcases mul_eq_zero.mp hy' with h | h
+        · exact h
+        · exact absurd h hinv
+      exact Or.inl (by
+        rw [(ct_point_double_spec (point := p) (field := field) hfield hp).2.2.2, hny]
+        ring)
+    · have hYneg : ct_affine_y field p ≠ -ct_affine_y field p := by
+        intro h
+        have h2 : (2 : ZMod (limbValue field.modulus)) * ct_affine_y field p = 0 := by
+          have hsum : ct_affine_y field p + ct_affine_y field p = 0 := by
+            nth_rewrite 2 [h]
+            simp
+          simpa [two_mul] using hsum
+        rcases mul_eq_zero.mp h2 with h2z | hyz
+        · exact ct_two_ne_zero hfield h2z
+        · exact hy hyz
+      have hne : ct_point.curvePoint field b (ct_point_double p field) ≠ 0 := by
+        rw [ct_point_curvePoint_double hfield hp hreg]
+        have hP : ct_point.curvePoint field b p =
+            WeierstrassCurve.Affine.Point.some (ct_affine_x field p)
+              (ct_affine_y field p) hns_aff :=
+          ct_point_curvePoint_of_nonsingular hpns hz hns_aff
+        rw [hP]
+        have hYneg_ne : ct_affine_y field p ≠
+            (ct_weierstrass_curve field b).toAffine.negY
+              (ct_affine_x field p) (ct_affine_y field p) := by
+          rw [ct_curve_negY]
+          exact hYneg
+        rw [WeierstrassCurve.Affine.Point.add_self_of_Y_ne hYneg_ne]
+        exact WeierstrassCurve.Affine.Point.some_ne_zero _
+      exact Or.inr (ct_curve_nonsingular_of_curvePoint_ne_zero hne).2
+
+/-- Negation preserves `CurveRegular`. -/
+theorem ct_point_neg_curveRegular (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    (ct_point_neg p field).CurveRegular field b := by
+  by_cases hz : ct_mont_normal field p.z = 0
+  · exact Or.inl (by simpa [ct_point_neg] using hz)
+  · have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field) := by
+      rcases hreg with h | hn
+      · exact absurd h hz
+      · exact hn
+    have hcoords : (ct_point_neg p field).curveCoords field =
+        WeierstrassCurve.Jacobian.neg (ct_weierstrass_curve field b)
+          (p.curveCoords field) := by
+      funext i
+      fin_cases i
+      · simp [ct_point.curveCoords, WeierstrassCurve.Jacobian.neg, ct_point_neg]
+      · simp [ct_point.curveCoords, WeierstrassCurve.Jacobian.neg,
+          WeierstrassCurve.Jacobian.negY, ct_weierstrass_curve, ct_point_neg]
+        exact ct_point_neg_normal_y hfield hp
+      · simp [ct_point.curveCoords, WeierstrassCurve.Jacobian.neg, ct_point_neg]
+    refine Or.inr ?_
+    rw [hcoords]
+    exact WeierstrassCurve.Jacobian.nonsingular_neg hpns
+
+/-- Complete addition preserves `CurveRegular`. -/
+theorem ct_point_add_complete_curveRegular (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b) :
+    (ct_point_add_complete p q field).CurveRegular field b := by
+  have hspec := (ct_point_add_complete_spec (lhs := p) (rhs := q)
+    (field := field) hfield hp hq).2
+  have hpzL := ct_mont_normal_eq_zero_iff hfield hp.2.2
+  have hqzL := ct_mont_normal_eq_zero_iff hfield hq.2.2
+  by_cases hpz0 : ct_mont_normal field p.z = 0
+  · have hlimbp : limbValue p.z = 0 := hpzL.mp hpz0
+    by_cases hqz0 : ct_mont_normal field q.z = 0
+    · have hlimbq : limbValue q.z = 0 := hqzL.mp hqz0
+      have heq : ct_point_add_complete p q field = p := by
+        simpa [hlimbp, hlimbq] using hspec
+      rw [heq]
+      exact Or.inl hpz0
+    · have hlimbq : limbValue q.z ≠ 0 := fun h => hqz0 (hqzL.mpr h)
+      have heq : ct_point_add_complete p q field = q := by
+        simpa [hlimbp, hlimbq] using hspec
+      rw [heq]
+      rcases hregq with h | hn
+      · exact absurd h hqz0
+      · exact Or.inr hn
+  · have hlimbp : limbValue p.z ≠ 0 := fun h => hpz0 (hpzL.mpr h)
+    by_cases hqz0 : ct_mont_normal field q.z = 0
+    · have hlimbq : limbValue q.z = 0 := hqzL.mp hqz0
+      have heq : ct_point_add_complete p q field = p := by
+        simpa [hlimbq] using hspec
+      rw [heq]
+      rcases hregp with h | hn
+      · exact absurd h hpz0
+      · exact Or.inr hn
+    · have hlimbq : limbValue q.z ≠ 0 := fun h => hqz0 (hqzL.mpr h)
+      have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (p.curveCoords field) := by
+        rcases hregp with h | hn
+        · exact absurd h hpz0
+        · exact hn
+      have hqns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (q.curveCoords field) := by
+        rcases hregq with h | hn
+        · exact absurd h hqz0
+        · exact hn
+      let x1 := ct_mont_normal field p.x
+      let y1 := ct_mont_normal field p.y
+      let z1 := ct_mont_normal field p.z
+      let x2 := ct_mont_normal field q.x
+      let y2 := ct_mont_normal field q.y
+      let z2 := ct_mont_normal field q.z
+      let U1 := x1 * z2 ^ 2
+      let U2 := x2 * z1 ^ 2
+      let S1 := y1 * z2 ^ 3
+      let S2 := y2 * z1 ^ 3
+      let H := U2 - U1
+      let R := S2 - S1
+      have hspec' : ct_point_add_complete p q field =
+          if H = 0 ∧ R = 0 then ct_point_double p field
+          else (ct_point_add_general p q field).1 := by
+        simpa [hlimbp, hlimbq, H, R, U1, U2, S1, S2, x1, x2, y1, y2, z1, z2] using hspec
+      have hgen := ct_point_add_general_spec (lhs := p) (rhs := q)
+        (field := field) hfield hp hq
+      by_cases hH0 : H = 0
+      · by_cases hR0 : R = 0
+        · have hres : ct_point_add_complete p q field = ct_point_double p field := by
+            rw [hspec', if_pos ⟨hH0, hR0⟩]
+          rw [hres]
+          exact ct_point_double_curveRegular hfield hp hregp
+        · have hres : ct_point_add_complete p q field =
+              (ct_point_add_general p q field).1 := by
+            rw [hspec', if_neg (fun h => hR0 h.2)]
+          have hzres : ct_mont_normal field (ct_point_add_general p q field).1.z = 0 := by
+            rw [hgen.2.2.2.2.2]
+            change z1 * z2 * H = 0
+            rw [hH0, mul_zero]
+          rw [hres]
+          exact Or.inl hzres
+      · have hres : ct_point_add_complete p q field =
+            (ct_point_add_general p q field).1 := by
+          rw [hspec', if_neg (fun h => hH0 h.1)]
+        have hne : ct_point.curvePoint field b (ct_point_add_complete p q field) ≠ 0 := by
+          rw [ct_point_curvePoint_add_complete hfield hp hq hregp hregq]
+          have hns_aff_p := ct_curve_affine_nonsingular hpz0 hpns
+          have hns_aff_q := ct_curve_affine_nonsingular hqz0 hqns
+          have hP := ct_point_curvePoint_of_nonsingular hpns hpz0 hns_aff_p
+          have hQ := ct_point_curvePoint_of_nonsingular hqns hqz0 hns_aff_q
+          have hxne : ct_affine_x field p ≠ ct_affine_x field q := by
+            intro hx
+            apply hH0
+            have hcross := ct_cross_of_affine_x_eq hfield hpz0 hqz0 hx
+            dsimp only [H, U1, U2, x1, x2, z1, z2]
+            rw [hcross]
+            ring
+          rw [hP, hQ, WeierstrassCurve.Affine.Point.add_of_X_ne hxne]
+          exact WeierstrassCurve.Affine.Point.some_ne_zero _
+        exact Or.inr (ct_curve_nonsingular_of_curvePoint_ne_zero hne).2
+
+/-- The group law of complete addition: for regular points of the short
+Weierstrass curve, the represented Mathlib group points are associative. -/
+theorem ct_point_add_complete_curvePoint_assoc (hfield : field.WellFormed)
+    {p q r : ct_point}
+    (hp : p.InField field) (hq : q.InField field) (hr : r.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b)
+    (hregr : r.CurveRegular field b) :
+    ct_point.curvePoint field b
+        (ct_point_add_complete (ct_point_add_complete p q field) r field) =
+      ct_point.curvePoint field b
+        (ct_point_add_complete p (ct_point_add_complete q r field) field) := by
+  have hpq_in := ct_point_add_complete_inField hfield hp hq
+  have hqr_in := ct_point_add_complete_inField hfield hq hr
+  have hpq_reg := ct_point_add_complete_curveRegular hfield hp hq hregp hregq
+  have hqr_reg := ct_point_add_complete_curveRegular hfield hq hr hregq hregr
+  rw [ct_point_curvePoint_add_complete hfield hpq_in hr hpq_reg hregr,
+    ct_point_curvePoint_add_complete hfield hp hq hregp hregq]
+  rw [ct_point_curvePoint_add_complete hfield hp hqr_in hregp hqr_reg,
+    ct_point_curvePoint_add_complete hfield hq hr hregq hregr]
+  exact add_assoc _ _ _
+
+/-- Complete addition commutes on curve group points. -/
+theorem ct_point_add_complete_curvePoint_comm (hfield : field.WellFormed)
+    {p q : ct_point} (hp : p.InField field) (hq : q.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b) :
+    ct_point.curvePoint field b (ct_point_add_complete p q field) =
+      ct_point.curvePoint field b (ct_point_add_complete q p field) := by
+  rw [ct_point_curvePoint_add_complete hfield hp hq hregp hregq,
+    ct_point_curvePoint_add_complete hfield hq hp hregq hregp]
+  exact add_comm _ _
+
+/-- The count-limb zero point is the identity of the curve group. -/
+theorem ct_point_zero_curveRegular : (ct_point_zero field.count).CurveRegular field b :=
+  Or.inl (ct_point_zero_normal_z (field := field))
+
+/-- Complete addition with the count-limb zero point on the left is the identity
+on curve group points. -/
+theorem ct_point_add_complete_curvePoint_zero_left (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) (hregp : p.CurveRegular field b) :
+    ct_point.curvePoint field b (ct_point_add_complete (ct_point_zero field.count) p field) =
+      ct_point.curvePoint field b p := by
+  rw [ct_point_curvePoint_add_complete hfield (ct_point_zero_inField hfield) hp
+    (ct_point_zero_curveRegular (field := field) (b := b)) hregp]
+  rw [ct_point_curvePoint_of_z_zero (ct_point_zero_normal_z (field := field))]
+  exact zero_add _
+
+/-- Complete addition with the count-limb zero point on the right is the identity
+on curve group points. -/
+theorem ct_point_add_complete_curvePoint_zero_right (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) (hregp : p.CurveRegular field b) :
+    ct_point.curvePoint field b (ct_point_add_complete p (ct_point_zero field.count) field) =
+      ct_point.curvePoint field b p := by
+  rw [ct_point_curvePoint_add_complete hfield hp (ct_point_zero_inField hfield)
+    hregp (ct_point_zero_curveRegular (field := field) (b := b))]
+  rw [ct_point_curvePoint_of_z_zero (ct_point_zero_normal_z (field := field))]
+  exact add_zero _
+
+/-- The negation is the group inverse on curve group points. -/
+theorem ct_point_curvePoint_neg (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    ct_point.curvePoint field b (ct_point_neg p field) =
+      -ct_point.curvePoint field b p := by
+  have hadd : ct_point.curvePoint field b p +
+      ct_point.curvePoint field b (ct_point_neg p field) = 0 := by
+    rw [← ct_point_curvePoint_add_complete hfield hp (ct_point_neg_inField hfield hp)
+      hreg (ct_point_neg_curveRegular hfield hp hreg)]
+    rw [ct_point_curvePoint_of_z_zero (ct_point_add_complete_neg_normal_z hfield hp)]
+  exact eq_neg_of_add_eq_zero_right hadd
+
+/-- Scalar multiplication computes the low `bits` bits of the scalar times the
+base in the Mathlib Weierstrass group: for a base point that is either at
+infinity or a nonsingular finite point of `y² = x³ - 3x + b`, the ladder result
+is `(scalar mod 2^bits) • base`. -/
+theorem ct_point_curvePoint_scalar_mul (hfield : field.WellFormed)
+    {scalar : List Nat} {base : ct_point} {bits : Nat}
+    (hbase : base.InField field) (hreg : base.CurveRegular field b)
+    (hscalar : ValidLimbs scalar) :
+    ct_point.curvePoint field b (ct_point_scalar_mul scalar base bits field) =
+      (limbValue scalar % 2 ^ bits) • ct_point.curvePoint field b base := by
+  apply ct_point_scalar_mul_eq_nsmul_of_pred
+    (sem := ct_point.curvePoint field b)
+    (S := fun p => p.InField field ∧ p.CurveRegular field b)
+    (scalar := scalar) (base := base) (bits := bits) (field := field)
+    hfield ⟨hbase, hreg⟩ hscalar
+  · intro p hp
+    exact hp.1
+  · exact ⟨ct_point_zero_inField hfield, ct_point_zero_curveRegular (field := field) (b := b)⟩
+  · intro p hp
+    exact ⟨ct_point_double_inField hfield hp.1, ct_point_double_curveRegular hfield hp.1 hp.2⟩
+  · intro p q hp hq
+    exact ⟨ct_point_add_complete_inField hfield hp.1 hq.1,
+      ct_point_add_complete_curveRegular hfield hp.1 hq.1 hp.2 hq.2⟩
+  · exact ct_point_curvePoint_of_z_zero (ct_point_zero_normal_z (field := field))
+  · intro p hp
+    exact ct_point_curvePoint_double hfield hp.1 hp.2
+  · intro p q hp hq
+    exact ct_point_curvePoint_add_complete hfield hp.1 hq.1 hp.2 hq.2
+
+/-- A finite point with zero Jacobian `z` converts to the zero affine pair. -/
+private theorem ct_point_to_affine_of_normal_z_zero (hfield : field.WellFormed)
+    {p : ct_point} (hp : p.InField field) (hz : ct_mont_normal field p.z = 0) :
+    ct_point_to_affine p field = (ct_zero field.count, ct_zero field.count) := by
+  have hspec := ct_point_to_affine_spec (point := p) (field := field) hfield hp
+  obtain ⟨hout1, hout2, hraw1, hraw2⟩ := hspec
+  have hx0 : (limbValue (ct_point_to_affine p field).1 : ZMod
+      (limbValue field.modulus)) = 0 := by
+    rw [hraw1]
+    rw [hz]
+    simp
+  have hy0 : (limbValue (ct_point_to_affine p field).2 : ZMod
+      (limbValue field.modulus)) = 0 := by
+    rw [hraw2]
+    rw [hz]
+    simp
+  have hxval : limbValue (ct_point_to_affine p field).1 = 0 := by
+    have hdvd : limbValue field.modulus ∣ limbValue (ct_point_to_affine p field).1 :=
+      (ZMod.natCast_eq_zero_iff (limbValue (ct_point_to_affine p field).1)
+        (limbValue field.modulus)).mp hx0
+    exact Nat.eq_zero_of_dvd_of_lt hdvd hout1.2.2
+  have hyval : limbValue (ct_point_to_affine p field).2 = 0 := by
+    have hdvd : limbValue field.modulus ∣ limbValue (ct_point_to_affine p field).2 :=
+      (ZMod.natCast_eq_zero_iff (limbValue (ct_point_to_affine p field).2)
+        (limbValue field.modulus)).mp hy0
+    exact Nat.eq_zero_of_dvd_of_lt hdvd hout2.2.2
+  have hxeq : (ct_point_to_affine p field).1 = ct_zero field.count :=
+    ct_limbValue_eq_of_length_eq hout1.2.1 (ct_zero_valid field.count)
+      (by rw [hout1.1, ct_zero_length])
+      (by rw [hxval, ct_zero_value])
+  have hyeq : (ct_point_to_affine p field).2 = ct_zero field.count :=
+    ct_limbValue_eq_of_length_eq hout2.2.1 (ct_zero_valid field.count)
+      (by rw [hout2.1, ct_zero_length])
+      (by rw [hyval, ct_zero_value])
+  exact Prod.ext hxeq hyeq
+
+/-- A regular point whose curve group element is zero has zero Jacobian `z`. -/
+private theorem ct_curve_normal_z_zero_of_curvePoint_eq_zero {p : ct_point}
+    (hreg : p.CurveRegular field b) (hzero : ct_point.curvePoint field b p = 0) :
+    ct_mont_normal field p.z = 0 := by
+  by_contra hz
+  have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field) := by
+    rcases hreg with h | hn
+    · exact absurd h hz
+    · exact hn
+  have hns_aff := ct_curve_affine_nonsingular hz hpns
+  have hP := ct_point_curvePoint_of_nonsingular hpns hz hns_aff
+  have hne : ct_point.curvePoint field b p ≠ 0 := by
+    rw [hP]
+    exact WeierstrassCurve.Affine.Point.some_ne_zero _
+  exact hne hzero
+
+/-- Regular points with the same curve group element are projectively
+equivalent. -/
+theorem ct_point_projectivelyEq_of_curvePoint_eq (hfield : field.WellFormed)
+    {p q : ct_point}
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b)
+    (h : ct_point.curvePoint field b p = ct_point.curvePoint field b q) :
+    p.ProjectivelyEq field q := by
+  by_cases hp0 : ct_point.curvePoint field b p = 0
+  · have hq0 : ct_point.curvePoint field b q = 0 := by
+      rw [← h]
+      exact hp0
+    exact Or.inl ⟨ct_curve_normal_z_zero_of_curvePoint_eq_zero hregp hp0,
+      ct_curve_normal_z_zero_of_curvePoint_eq_zero hregq hq0⟩
+  · have hq0 : ct_point.curvePoint field b q ≠ 0 := by
+      intro h0
+      exact hp0 (by rw [h, h0])
+    have hpn := ct_curve_nonsingular_of_curvePoint_ne_zero hp0
+    have hqn := ct_curve_nonsingular_of_curvePoint_ne_zero hq0
+    have hns_aff_p := ct_curve_affine_nonsingular hpn.1 hpn.2
+    have hns_aff_q := ct_curve_affine_nonsingular hqn.1 hqn.2
+    have hP := ct_point_curvePoint_of_nonsingular hpn.2 hpn.1 hns_aff_p
+    have hQ := ct_point_curvePoint_of_nonsingular hqn.2 hqn.1 hns_aff_q
+    have hsome : WeierstrassCurve.Affine.Point.some (ct_affine_x field p)
+          (ct_affine_y field p) hns_aff_p =
+        WeierstrassCurve.Affine.Point.some (ct_affine_x field q)
+          (ct_affine_y field q) hns_aff_q := by
+      rw [← hP, ← hQ]
+      exact h
+    have hxy := (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mp hsome
+    have hz_iff : (ct_mont_normal field p.z = 0) ↔ (ct_mont_normal field q.z = 0) :=
+      ⟨fun hpz => absurd hpz hpn.1, fun hqz => absurd hqz hqn.1⟩
+    exact ct_point_projectivelyEq_of_affine_eq hfield hz_iff hxy.1 hxy.2
+
+/-- Projective equivalence of curve-regular points is equivalent to equality of
+their Mathlib curve group elements. -/
+theorem ct_point_projectivelyEq_iff_curvePoint_eq (hfield : field.WellFormed)
+    {p q : ct_point}
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b) :
+    p.ProjectivelyEq field q ↔
+      ct_point.curvePoint field b p = ct_point.curvePoint field b q := by
+  constructor
+  · intro h
+    rcases h with ⟨hpz, hqz⟩ | ⟨hpz, hqz, hx, hy⟩
+    · rw [ct_point_curvePoint_of_z_zero hpz, ct_point_curvePoint_of_z_zero hqz]
+    · have hpns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (p.curveCoords field) := by
+        rcases hregp with h0 | hn
+        · exact absurd h0 hpz
+        · exact hn
+      have hqns : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+          (q.curveCoords field) := by
+        rcases hregq with h0 | hn
+        · exact absurd h0 hqz
+        · exact hn
+      have hns_aff_p := ct_curve_affine_nonsingular hpz hpns
+      have hns_aff_q := ct_curve_affine_nonsingular hqz hqns
+      have hP := ct_point_curvePoint_of_nonsingular hpns hpz hns_aff_p
+      have hQ := ct_point_curvePoint_of_nonsingular hqns hqz hns_aff_q
+      rw [hP, hQ]
+      apply (WeierstrassCurve.Affine.Point.some.injEq _ _ _ _ _ _).mpr
+      exact ⟨ct_affine_x_eq_of_cross hfield hpz hqz hx,
+        ct_affine_y_eq_of_cross hfield hpz hqz hy⟩
+  · exact ct_point_projectivelyEq_of_curvePoint_eq hfield hregp hregq
+
+/-- Complete addition commutes in the projective value semantics on
+curve-regular points. -/
+theorem ct_point_add_complete_projectivelyEq_comm_of_curve (hfield : field.WellFormed)
+    {p q : ct_point} (hp : p.InField field) (hq : q.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b) :
+    (ct_point_add_complete p q field).ProjectivelyEq field
+      (ct_point_add_complete q p field) := by
+  have hpq_reg := ct_point_add_complete_curveRegular hfield hp hq hregp hregq
+  have hqp_reg := ct_point_add_complete_curveRegular hfield hq hp hregq hregp
+  exact ct_point_projectivelyEq_of_curvePoint_eq hfield hpq_reg hqp_reg
+    (ct_point_add_complete_curvePoint_comm hfield hp hq hregp hregq)
+
+/-- Associativity of complete addition on curve-regular points, in the
+projective value semantics of the point model. -/
+theorem ct_point_add_complete_projectivelyEq_assoc_of_curve (hfield : field.WellFormed)
+    {p q r : ct_point}
+    (hp : p.InField field) (hq : q.InField field) (hr : r.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b)
+    (hregr : r.CurveRegular field b) :
+    (ct_point_add_complete (ct_point_add_complete p q field) r field).ProjectivelyEq field
+      (ct_point_add_complete p (ct_point_add_complete q r field) field) := by
+  have hpq_in := ct_point_add_complete_inField hfield hp hq
+  have hqr_in := ct_point_add_complete_inField hfield hq hr
+  have hpq_reg := ct_point_add_complete_curveRegular hfield hp hq hregp hregq
+  have hqr_reg := ct_point_add_complete_curveRegular hfield hq hr hregq hregr
+  have hL_in := ct_point_add_complete_inField hfield hpq_in hr
+  have hR_in := ct_point_add_complete_inField hfield hp hqr_in
+  have hL_reg := ct_point_add_complete_curveRegular hfield hpq_in hr hpq_reg hregr
+  have hR_reg := ct_point_add_complete_curveRegular hfield hp hqr_in hregp hqr_reg
+  exact ct_point_projectivelyEq_of_curvePoint_eq hfield hL_reg hR_reg
+    (ct_point_add_complete_curvePoint_assoc hfield hp hq hr hregp hregq hregr)
+
+/-- Associativity of complete addition on curve-regular points, in the affine
+conversion semantics of the point model. -/
+theorem ct_point_add_complete_affine_assoc_of_curve (hfield : field.WellFormed)
+    {p q r : ct_point}
+    (hp : p.InField field) (hq : q.InField field) (hr : r.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b)
+    (hregr : r.CurveRegular field b) :
+    ct_point_to_affine
+        (ct_point_add_complete (ct_point_add_complete p q field) r field) field =
+      ct_point_to_affine
+        (ct_point_add_complete p (ct_point_add_complete q r field) field) field := by
+  have hpq_in := ct_point_add_complete_inField hfield hp hq
+  have hqr_in := ct_point_add_complete_inField hfield hq hr
+  exact ct_point_to_affine_eq_of_projectivelyEq hfield
+    (ct_point_add_complete_inField hfield hpq_in hr)
+    (ct_point_add_complete_inField hfield hp hqr_in)
+    (ct_point_add_complete_projectivelyEq_assoc_of_curve hfield hp hq hr hregp hregq hregr)
+
+end CurveModel
+
+
+
+/-! ## Projective quotient of curve-regular points
+
+The predicate `ct_point.CurveRegular` selects the points that participate in the
+curve group law: points at infinity (`z = 0`) and nonsingular finite points of
+`y² = x³ - 3x + b`.  The type `ct_point.CurveProjectivePoint` is the quotient of
+those points by `ct_point.ProjectivelyEq`.  Complete addition, negation and the
+zero point descend to the quotient and form an `AddCommGroup` there; the group
+laws are transported from Mathlib's Weierstrass curve through the injective map
+`ct_point.CurveProjectivePoint.toCurvePointHom`.
+
+The quotient API below also records the boundary behaviour explicitly: zero
+normal `z` is the identity, `curvePoint` returns the identity for non-regular
+points (which are excluded from the quotient), and scalar multiplication by a
+base at infinity stays at infinity.  These statements are still value-level
+model results; they are not a C++ refinement or a constant-time claim. -/
+/-- Regular points of the curve model. -/
+abbrev ct_point.CurveRegularPoint (field : ct_mont_context)
+    (b : ZMod (limbValue field.modulus)) :=
+  {p : ct_point // p.InField field ∧ p.CurveRegular field b}
+
+/-- Projective equivalence setoid on regular curve points. -/
+def ct_point.curveRegularSetoid (field : ct_mont_context) (hfield : field.WellFormed)
+    (b : ZMod (limbValue field.modulus)) :
+    Setoid (ct_point.CurveRegularPoint field b) where
+  r p q := p.1.ProjectivelyEq field q.1
+  iseqv := ⟨fun p => ct_point_projectivelyEq_refl field p.1,
+    fun h => ct_point_projectivelyEq_symm h,
+    fun h1 h2 => ct_point_projectivelyEq_trans hfield h1 h2⟩
+
+/-- Quotient of regular points by projective equivalence. -/
+def ct_point.CurveProjectivePoint (field : ct_mont_context)
+    [Fact (Nat.Prime (limbValue field.modulus))] (hfield : field.WellFormed)
+    (b : ZMod (limbValue field.modulus)) : Type :=
+  Quotient (ct_point.curveRegularSetoid field hfield b)
+
+
+/-- A point is projectively equivalent to the count-limb zero point exactly
+when its normal Jacobian `z` coordinate is zero. -/
+theorem ct_point_projectivelyEq_zero_iff (field : ct_mont_context) (p : ct_point) :
+    p.ProjectivelyEq field (ct_point_zero field.count) ↔
+      ct_mont_normal field p.z = 0 := by
+  constructor
+  · intro h
+    rcases h with ⟨hp, _⟩ | ⟨_, hzero, _, _⟩
+    · exact hp
+    · simpa using hzero
+  · intro hp
+    exact Or.inl ⟨hp, ct_point_zero_normal_z (field := field)⟩
+
+section CurveProjectiveModel
+
+variable {field : ct_mont_context}
+variable [Fact (Nat.Prime (limbValue field.modulus))]
+variable {b : ZMod (limbValue field.modulus)}
+
+
+/-- Complete addition returns the left input when the right input has zero
+normal `z` (infinity). -/
+theorem ct_point_add_complete_of_z_zero_right (hfield : field.WellFormed)
+    {p q : ct_point} (hp : p.InField field) (hq : q.InField field)
+    (hz : ct_mont_normal field q.z = 0) :
+    ct_point_add_complete p q field = p := by
+  have hql : limbValue q.z = 0 :=
+    (ct_mont_normal_eq_zero_iff hfield hq.2.2).mp hz
+  have hspec := (ct_point_add_complete_spec (lhs := p) (rhs := q)
+    (field := field) hfield hp hq).2
+  simpa [hql] using hspec
+
+/-- Complete addition returns the right input when the left input has zero
+normal `z` (infinity) and the right input is finite. -/
+theorem ct_point_add_complete_of_z_zero_left (hfield : field.WellFormed)
+    {p q : ct_point} (hp : p.InField field) (hq : q.InField field)
+    (hzp : ct_mont_normal field p.z = 0) (hzq : ct_mont_normal field q.z ≠ 0) :
+    ct_point_add_complete p q field = q := by
+  have hpl : limbValue p.z = 0 :=
+    (ct_mont_normal_eq_zero_iff hfield hp.2.2).mp hzp
+  have hqln : limbValue q.z ≠ 0 := fun h =>
+    hzq ((ct_mont_normal_eq_zero_iff hfield hq.2.2).mpr h)
+  have hspec := (ct_point_add_complete_spec (lhs := p) (rhs := q)
+    (field := field) hfield hp hq).2
+  simpa [hpl, hqln] using hspec
+
+/-- Congruence of complete addition under projective equivalence on regular points. -/
+theorem ct_point_add_complete_projectivelyEq_congr (hfield : field.WellFormed)
+    {p p' q q' : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hp' : p'.InField field) (hq' : q'.InField field)
+    (hpr : p.CurveRegular field b) (hqr : q.CurveRegular field b)
+    (hpr' : p'.CurveRegular field b) (hqr' : q'.CurveRegular field b)
+    (hpp' : p.ProjectivelyEq field p') (hqq' : q.ProjectivelyEq field q') :
+    (ct_point_add_complete p q field).ProjectivelyEq field
+      (ct_point_add_complete p' q' field) := by
+  have h1 := (ct_point_projectivelyEq_iff_curvePoint_eq hfield hpr hpr').mp hpp'
+  have h2 := (ct_point_projectivelyEq_iff_curvePoint_eq hfield hqr hqr').mp hqq'
+  have hreg1 := ct_point_add_complete_curveRegular hfield hp hq hpr hqr
+  have hreg2 := ct_point_add_complete_curveRegular hfield hp' hq' hpr' hqr'
+  have hcp : ct_point.curvePoint field b (ct_point_add_complete p q field) =
+      ct_point.curvePoint field b (ct_point_add_complete p' q' field) := by
+    rw [ct_point_curvePoint_add_complete hfield hp hq hpr hqr,
+      ct_point_curvePoint_add_complete hfield hp' hq' hpr' hqr', h1, h2]
+  exact (ct_point_projectivelyEq_iff_curvePoint_eq hfield hreg1 hreg2).mpr hcp
+
+/-- Congruence of negation under projective equivalence on regular points. -/
+theorem ct_point_neg_projectivelyEq_congr (hfield : field.WellFormed)
+    {p p' : ct_point}
+    (hp : p.InField field) (hp' : p'.InField field)
+    (hreg : p.CurveRegular field b) (hreg' : p'.CurveRegular field b)
+    (h : p.ProjectivelyEq field p') :
+    (ct_point_neg p field).ProjectivelyEq field (ct_point_neg p' field) := by
+  have hneg1 := ct_point_neg_curveRegular hfield hp hreg
+  have hneg2 := ct_point_neg_curveRegular hfield hp' hreg'
+  have hcp : ct_point.curvePoint field b (ct_point_neg p field) =
+      ct_point.curvePoint field b (ct_point_neg p' field) := by
+    rw [ct_point_curvePoint_neg hfield hp hreg, ct_point_curvePoint_neg hfield hp' hreg',
+      (ct_point_projectivelyEq_iff_curvePoint_eq hfield hreg hreg').mp h]
+  exact (ct_point_projectivelyEq_iff_curvePoint_eq hfield hneg1 hneg2).mpr hcp
+
+
+/-- One ladder step at the count-limb zero point keeps the zero point. -/
+private theorem ct_point_scalar_mul_step_zero_zero (hfield : field.WellFormed)
+    {scalar : List Nat} (hscalar : ValidLimbs scalar) (bit : Nat) :
+    ct_point_scalar_mul_step bit scalar field (ct_point_zero field.count)
+        (ct_point_zero field.count) =
+      (ct_point_zero field.count, ct_point_zero field.count) := by
+  have hstep := ct_point_scalar_mul_step_eq_ite (bit := bit) (scalar := scalar)
+    (field := field) (accumulator := ct_point_zero field.count)
+    (candidate := ct_point_zero field.count) hfield (ct_point_zero_inField hfield)
+    (ct_point_zero_inField hfield) hscalar
+  rw [hstep]
+  by_cases hbit : Nat.testBit (limbValue scalar) bit = true
+  · simp only [hbit, if_true, ct_point_add_complete_zero_zero hfield,
+      ct_point_double_zero hfield]
+  · have hbit' : Nat.testBit (limbValue scalar) bit = false := by
+      cases h : Nat.testBit (limbValue scalar) bit <;> simp_all
+    simp only [hbit', Bool.false_eq_true, if_false, ct_point_add_complete_zero_zero hfield,
+      ct_point_double_zero hfield]
+
+/-- Every ladder iteration starting at the count-limb zero point stays there. -/
+private theorem ct_point_scalar_mul_loop_zero_zero (hfield : field.WellFormed)
+    {scalar : List Nat} (hscalar : ValidLimbs scalar) :
+    ∀ (bits : Nat),
+      ct_point_scalar_mul_loop scalar field bits (ct_point_zero field.count)
+          (ct_point_zero field.count) = ct_point_zero field.count := by
+  intro bits
+  induction bits with
+  | zero => rfl
+  | succ bit ih =>
+      rw [ct_point_scalar_mul_loop_succ,
+        ct_point_scalar_mul_step_zero_zero (hfield := hfield) hscalar bit]
+      exact ih
+
+/-- Scalar multiplication of the count-limb zero point stays at the zero
+point for every scalar and bit count. -/
+theorem ct_point_scalar_mul_zero_base (hfield : field.WellFormed) (scalar : List Nat)
+    (bits : Nat) (hscalar : ValidLimbs scalar) :
+    ct_point_scalar_mul scalar (ct_point_zero field.count) bits field =
+      ct_point_zero field.count := by
+  have hcopy : ct_point_copy field.count (ct_point_zero field.count) =
+      ct_point_zero field.count := ct_point_copy_eq (ct_point_zero_inField hfield)
+  rw [ct_point_scalar_mul, hcopy]
+  exact ct_point_scalar_mul_loop_zero_zero (hfield := hfield) hscalar bits
+
+/-- One scalar-multiplication ladder step preserves `CurveRegular`. -/
+theorem ct_point_scalar_mul_step_curveRegular (hfield : field.WellFormed)
+    {scalar : List Nat} {bit : Nat} {acc cand : ct_point}
+    (hacc : acc.InField field) (hcand : cand.InField field)
+    (hregacc : acc.CurveRegular field b) (hregcand : cand.CurveRegular field b)
+    (hscalar : ValidLimbs scalar) :
+    (ct_point_scalar_mul_step bit scalar field acc cand).1.CurveRegular field b ∧
+    (ct_point_scalar_mul_step bit scalar field acc cand).2.CurveRegular field b := by
+  have hstep := ct_point_scalar_mul_step_eq_ite (bit := bit) (scalar := scalar)
+    (field := field) (accumulator := acc) (candidate := cand) hfield hacc hcand hscalar
+  rw [hstep]
+  by_cases hbit : Nat.testBit (limbValue scalar) bit = true
+  · simp only [hbit, if_true]
+    exact ⟨ct_point_add_complete_curveRegular hfield hacc hcand hregacc hregcand,
+      ct_point_double_curveRegular hfield hcand hregcand⟩
+  · have hbit' : Nat.testBit (limbValue scalar) bit = false := by
+      cases h : Nat.testBit (limbValue scalar) bit <;> simp_all
+    simp only [hbit', Bool.false_eq_true, if_false]
+    exact ⟨ct_point_double_curveRegular hfield hacc hregacc,
+      ct_point_add_complete_curveRegular hfield hacc hcand hregacc hregcand⟩
+
+/-- Every scalar-multiplication loop iteration preserves `CurveRegular`. -/
+theorem ct_point_scalar_mul_loop_curveRegular (hfield : field.WellFormed)
+    {scalar : List Nat} (hscalar : ValidLimbs scalar) :
+    ∀ (bits : Nat) (acc cand : ct_point),
+      acc.InField field → cand.InField field →
+      acc.CurveRegular field b → cand.CurveRegular field b →
+      (ct_point_scalar_mul_loop scalar field bits acc cand).CurveRegular field b := by
+  intro bits
+  induction bits with
+  | zero =>
+      intro acc cand hacc _hcand hregacc _hregcand
+      simpa [ct_point_scalar_mul_loop] using hregacc
+  | succ bit ih =>
+      intro acc cand hacc hcand hregacc hregcand
+      have hstep_reg := ct_point_scalar_mul_step_curveRegular (hfield := hfield)
+        (scalar := scalar) (bit := bit) hacc hcand hregacc hregcand hscalar
+      have hstep_in := ct_point_scalar_mul_step_inField (bit := bit) (scalar := scalar)
+        (field := field) hfield hacc hcand
+      simpa [ct_point_scalar_mul_loop] using
+        ih (ct_point_scalar_mul_step bit scalar field acc cand).1
+          (ct_point_scalar_mul_step bit scalar field acc cand).2
+          hstep_in.1 hstep_in.2 hstep_reg.1 hstep_reg.2
+
+/-- Scalar multiplication preserves `CurveRegular`. -/
+theorem ct_point_scalar_mul_curveRegular (hfield : field.WellFormed)
+    {scalar : List Nat} {base : ct_point} {bits : Nat}
+    (hbase : base.InField field) (hreg : base.CurveRegular field b)
+    (hscalar : ValidLimbs scalar) :
+    (ct_point_scalar_mul scalar base bits field).CurveRegular field b := by
+  have hcopy : ct_point_copy field.count base = base := ct_point_copy_eq hbase
+  have hcand_reg : (ct_point_copy field.count base).CurveRegular field b := by
+    rw [hcopy]
+    exact hreg
+  exact ct_point_scalar_mul_loop_curveRegular (hfield := hfield) (b := b) hscalar
+    bits (ct_point_zero field.count) (ct_point_copy field.count base)
+    (ct_point_zero_inField hfield) (ct_point_copy_inField hbase)
+    (Or.inl (ct_point_zero_normal_z (field := field))) hcand_reg
+
+/-- On curve-regular points, the curve group element is zero exactly when the
+normal Jacobian `z` coordinate is zero. -/
+theorem ct_point_curvePoint_eq_zero_iff_of_curveRegular {p : ct_point}
+    (hreg : p.CurveRegular field b) :
+    ct_point.curvePoint field b p = 0 ↔ ct_mont_normal field p.z = 0 := by
+  constructor
+  · intro hzero
+    by_contra hz
+    have hn : WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+        (p.curveCoords field) := by
+      rcases hreg with h | hn
+      · exact absurd h hz
+      · exact hn
+    have hne : ct_point.curvePoint field b p ≠ 0 := by
+      unfold ct_point.curvePoint
+      rw [WeierstrassCurve.Jacobian.Point.toAffine_of_Z_ne_zero hn hz]
+      exact WeierstrassCurve.Affine.Point.some_ne_zero _
+    exact hne hzero
+  · intro hz
+    exact ct_point_curvePoint_of_z_zero hz
+
+/-- A non-regular point is mapped to the identity by `curvePoint`.  This is the
+non-curve/singular boundary of the model: such points are not in the group
+quotient and must not be used with the group-law theorems. -/
+theorem ct_point_curvePoint_eq_zero_of_not_curveRegular {p : ct_point}
+    (hreg : ¬ p.CurveRegular field b) :
+    ct_point.curvePoint field b p = 0 := by
+  have hz : ct_mont_normal field p.z ≠ 0 := fun h => hreg (Or.inl h)
+  have hn : ¬ WeierstrassCurve.Jacobian.Nonsingular (ct_weierstrass_curve field b)
+      (p.curveCoords field) := fun h => hreg (Or.inr h)
+  unfold ct_point.curvePoint
+  exact WeierstrassCurve.Jacobian.Point.toAffine_of_singular hn
+
+/-- A finite regular point lies on the short Weierstrass curve. -/
+theorem ct_point_onCurve_of_curveRegular_of_z_ne {p : ct_point}
+    (hreg : p.CurveRegular field b) (hz : ct_mont_normal field p.z ≠ 0) :
+    p.OnCurve field b := by
+  rcases hreg with h | hn
+  · exact absurd h hz
+  · exact hn.1
+
+/-- Scalar multiplication of a base at infinity yields the identity at every
+number of processed bits. -/
+theorem ct_point_curvePoint_scalar_mul_of_z_zero (hfield : field.WellFormed)
+    {scalar : List Nat} {base : ct_point} {bits : Nat}
+    (hbase : base.InField field) (hz : ct_mont_normal field base.z = 0)
+    (hscalar : ValidLimbs scalar) :
+    ct_point.curvePoint field b (ct_point_scalar_mul scalar base bits field) = 0 := by
+  rw [ct_point_curvePoint_scalar_mul hfield hbase (Or.inl hz) hscalar,
+    ct_point_curvePoint_of_z_zero hz]
+  simp
+
+/-- One ladder step preserves zero normal `z` when both input points have zero
+normal `z`. -/
+theorem ct_point_scalar_mul_step_normal_z_zero (hfield : field.WellFormed)
+    {scalar : List Nat} {bit : Nat} {acc cand : ct_point}
+    (hacc : acc.InField field) (hcand : cand.InField field)
+    (hza : ct_mont_normal field acc.z = 0) (hzc : ct_mont_normal field cand.z = 0)
+    (hscalar : ValidLimbs scalar) :
+    ct_mont_normal field (ct_point_scalar_mul_step bit scalar field acc cand).1.z = 0 ∧
+    ct_mont_normal field (ct_point_scalar_mul_step bit scalar field acc cand).2.z = 0 := by
+  have hstep := ct_point_scalar_mul_step_eq_ite (bit := bit) (scalar := scalar)
+    (field := field) (accumulator := acc) (candidate := cand) hfield hacc hcand hscalar
+  rw [hstep]
+  have hdbl_acc : ct_mont_normal field (ct_point_double acc field).z = 0 := by
+    rw [(ct_point_double_spec (point := acc) (field := field) hfield hacc).2.2.2, hza]
+    ring
+  have hdbl_cand : ct_mont_normal field (ct_point_double cand field).z = 0 := by
+    rw [(ct_point_double_spec (point := cand) (field := field) hfield hcand).2.2.2, hzc]
+    ring
+  have hsum : ct_mont_normal field (ct_point_add_complete acc cand field).z = 0 := by
+    rw [ct_point_add_complete_of_z_zero_right hfield hacc hcand hzc]
+    exact hza
+  by_cases hbit : Nat.testBit (limbValue scalar) bit = true
+  · simp only [hbit, if_true]
+    exact ⟨hsum, hdbl_cand⟩
+  · have hbit' : Nat.testBit (limbValue scalar) bit = false := by
+      cases h : Nat.testBit (limbValue scalar) bit <;> simp_all
+    simp only [hbit', Bool.false_eq_true, if_false]
+    exact ⟨hdbl_acc, hsum⟩
+
+/-- Every ladder iteration preserves zero normal `z`. -/
+theorem ct_point_scalar_mul_loop_normal_z_zero (hfield : field.WellFormed)
+    {scalar : List Nat} (hscalar : ValidLimbs scalar) :
+    ∀ (bits : Nat) (acc cand : ct_point),
+      acc.InField field → cand.InField field →
+      ct_mont_normal field acc.z = 0 → ct_mont_normal field cand.z = 0 →
+      ct_mont_normal field
+        (ct_point_scalar_mul_loop scalar field bits acc cand).z = 0 := by
+  intro bits
+  induction bits with
+  | zero =>
+      intro acc cand hacc _hcand hza _hzc
+      simpa [ct_point_scalar_mul_loop] using hza
+  | succ bit ih =>
+      intro acc cand hacc hcand hza hzc
+      have hstep := ct_point_scalar_mul_step_normal_z_zero (hfield := hfield)
+        (scalar := scalar) (bit := bit) hacc hcand hza hzc hscalar
+      have hstep_in := ct_point_scalar_mul_step_inField (bit := bit) (scalar := scalar)
+        (field := field) hfield hacc hcand
+      simpa [ct_point_scalar_mul_loop] using
+        ih (ct_point_scalar_mul_step bit scalar field acc cand).1
+          (ct_point_scalar_mul_step bit scalar field acc cand).2
+          hstep_in.1 hstep_in.2 hstep.1 hstep.2
+
+/-- Scalar multiplication of a base at infinity has zero normal `z`
+coordinate, independently of the curve parameter. -/
+theorem ct_point_scalar_mul_normal_z_zero_of_base_z_zero (hfield : field.WellFormed)
+    {scalar : List Nat} {base : ct_point} {bits : Nat}
+    (hbase : base.InField field) (hz : ct_mont_normal field base.z = 0)
+    (hscalar : ValidLimbs scalar) :
+    ct_mont_normal field (ct_point_scalar_mul scalar base bits field).z = 0 := by
+  have hcopy : ct_point_copy field.count base = base := ct_point_copy_eq hbase
+  have hcand_z : ct_mont_normal field (ct_point_copy field.count base).z = 0 := by
+    rw [hcopy]
+    exact hz
+  exact ct_point_scalar_mul_loop_normal_z_zero (hfield := hfield) (scalar := scalar)
+    hscalar bits (ct_point_zero field.count) (ct_point_copy field.count base)
+    (ct_point_zero_inField hfield) (ct_point_copy_inField hbase)
+    (ct_point_zero_normal_z (field := field)) hcand_z
+
+namespace ct_point.CurveRegularPoint
+
+/-- The count-limb zero point, as a regular curve point. -/
+def zero (hfield : field.WellFormed) : CurveRegularPoint field b :=
+  ⟨ct_point_zero field.count, ct_point_zero_inField hfield,
+    ct_point_zero_curveRegular (field := field) (b := b)⟩
+
+/-- Complete addition, as an operation on regular curve points. -/
+def add (hfield : field.WellFormed) (p q : CurveRegularPoint field b) :
+    CurveRegularPoint field b :=
+  ⟨ct_point_add_complete p.1 q.1 field,
+    ⟨ct_point_add_complete_inField hfield p.2.1 q.2.1,
+      ct_point_add_complete_curveRegular hfield p.2.1 q.2.1 p.2.2 q.2.2⟩⟩
+
+/-- Negation, as an operation on regular curve points. -/
+def neg (hfield : field.WellFormed) (p : CurveRegularPoint field b) :
+    CurveRegularPoint field b :=
+  ⟨ct_point_neg p.1 field,
+    ⟨ct_point_neg_inField hfield p.2.1,
+      ct_point_neg_curveRegular hfield p.2.1 p.2.2⟩⟩
+
+theorem add_congr (hfield : field.WellFormed) {p p' q q' : CurveRegularPoint field b}
+    (hpp' : p.1.ProjectivelyEq field p'.1) (hqq' : q.1.ProjectivelyEq field q'.1) :
+    (add hfield p q).1.ProjectivelyEq field (add hfield p' q').1 :=
+  ct_point_add_complete_projectivelyEq_congr hfield p.2.1 q.2.1 p'.2.1 q'.2.1
+    p.2.2 q.2.2 p'.2.2 q'.2.2 hpp' hqq'
+
+theorem neg_congr (hfield : field.WellFormed) {p p' : CurveRegularPoint field b}
+    (h : p.1.ProjectivelyEq field p'.1) :
+    (neg hfield p).1.ProjectivelyEq field (neg hfield p').1 :=
+  ct_point_neg_projectivelyEq_congr hfield p.2.1 p'.2.1 p.2.2 p'.2.2 h
+
+end ct_point.CurveRegularPoint
+
+
+namespace ct_point.CurveProjectivePoint
+
+/-- The class of a raw point that is known to be regular. -/
+def mk (hfield : field.WellFormed) (p : ct_point)
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    CurveProjectivePoint field hfield b :=
+  Quotient.mk _ ⟨p, hp, hreg⟩
+
+theorem addClass_congr (hfield : field.WellFormed) :
+    ∀ ⦃p p' : ct_point.CurveRegularPoint field b⦄,
+      p.1.ProjectivelyEq field p'.1 →
+      ∀ ⦃q q' : ct_point.CurveRegularPoint field b⦄,
+        q.1.ProjectivelyEq field q'.1 →
+        (ct_point.CurveRegularPoint.add hfield p q).1.ProjectivelyEq field
+          (ct_point.CurveRegularPoint.add hfield p' q').1 := by
+  intro p p' hpp' q q' hqq'
+  exact ct_point.CurveRegularPoint.add_congr hfield hpp' hqq'
+
+/-- Addition on the quotient. -/
+noncomputable def addClass (hfield : field.WellFormed) :
+    CurveProjectivePoint field hfield b → CurveProjectivePoint field hfield b →
+      CurveProjectivePoint field hfield b :=
+  Quotient.map₂ (fun p q => ct_point.CurveRegularPoint.add hfield p q)
+    (addClass_congr hfield)
+
+/-- Zero on the quotient. -/
+noncomputable def zeroClass (hfield : field.WellFormed) :
+    CurveProjectivePoint field hfield b :=
+  Quotient.mk _ (ct_point.CurveRegularPoint.zero hfield)
+
+/-- Negation on the quotient. -/
+noncomputable def negClass (hfield : field.WellFormed) :
+    CurveProjectivePoint field hfield b → CurveProjectivePoint field hfield b :=
+  Quotient.map (fun p => ct_point.CurveRegularPoint.neg hfield p)
+    (by
+      intro p p' h
+      exact ct_point.CurveRegularPoint.neg_congr hfield h)
+
+noncomputable instance instAdd (hfield : field.WellFormed) :
+    Add (CurveProjectivePoint field hfield b) :=
+  ⟨addClass hfield⟩
+
+noncomputable instance instZero (hfield : field.WellFormed) :
+    Zero (CurveProjectivePoint field hfield b) :=
+  ⟨zeroClass hfield⟩
+
+noncomputable instance instNeg (hfield : field.WellFormed) :
+    Neg (CurveProjectivePoint field hfield b) :=
+  ⟨negClass hfield⟩
+
+/-- The map from the quotient to Mathlib's affine Weierstrass group. -/
+noncomputable def toCurvePoint (hfield : field.WellFormed)
+    (b : ZMod (limbValue field.modulus)) :
+    CurveProjectivePoint field hfield b → (ct_weierstrass_curve field b).toAffine.Point :=
+  Quotient.lift (fun p : ct_point.CurveRegularPoint field b =>
+      ct_point.curvePoint field b p.1)
+    (fun p q h =>
+      (ct_point_projectivelyEq_iff_curvePoint_eq hfield p.2.2 q.2.2).mp h)
+
+@[simp] theorem toCurvePoint_mk (hfield : field.WellFormed) (p : ct_point)
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    toCurvePoint hfield b (mk hfield p hp hreg) =
+      ct_point.curvePoint field b p :=
+  rfl
+
+@[simp] theorem toCurvePoint_zero (hfield : field.WellFormed) :
+    toCurvePoint hfield b 0 = 0 := by
+  change ct_point.curvePoint field b (ct_point_zero field.count) = 0
+  exact ct_point_curvePoint_of_z_zero (ct_point_zero_normal_z (field := field))
+
+@[simp] theorem toCurvePoint_add (hfield : field.WellFormed)
+    (x y : CurveProjectivePoint field hfield b) :
+    toCurvePoint hfield b (x + y) = toCurvePoint hfield b x + toCurvePoint hfield b y := by
+  induction x using Quotient.inductionOn with
+  | h p =>
+    induction y using Quotient.inductionOn with
+    | h q =>
+      change ct_point.curvePoint field b
+          (ct_point_add_complete p.1 q.1 field) =
+        ct_point.curvePoint field b p.1 + ct_point.curvePoint field b q.1
+      exact ct_point_curvePoint_add_complete hfield p.2.1 q.2.1 p.2.2 q.2.2
+
+@[simp] theorem toCurvePoint_neg (hfield : field.WellFormed)
+    (x : CurveProjectivePoint field hfield b) :
+    toCurvePoint hfield b (-x) = -toCurvePoint hfield b x := by
+  induction x using Quotient.inductionOn with
+  | h p =>
+    change ct_point.curvePoint field b (ct_point_neg p.1 field) =
+      -ct_point.curvePoint field b p.1
+    exact ct_point_curvePoint_neg hfield p.2.1 p.2.2
+
+theorem toCurvePoint_injective (hfield : field.WellFormed) :
+    Function.Injective (toCurvePoint hfield b) := by
+  intro x y hxy
+  induction x using Quotient.inductionOn with
+  | h p =>
+    induction y using Quotient.inductionOn with
+    | h q =>
+      have hxy' : ct_point.curvePoint field b p.1 = ct_point.curvePoint field b q.1 := hxy
+      apply Quotient.sound
+      exact (ct_point_projectivelyEq_iff_curvePoint_eq hfield p.2.2 q.2.2).mpr hxy'
+
+noncomputable instance instAddCommGroup (hfield : field.WellFormed) :
+    AddCommGroup (CurveProjectivePoint field hfield b) where
+  nsmul := nsmulRec
+  zsmul := zsmulRec
+  add_assoc x y z := by
+    apply toCurvePoint_injective hfield
+    calc
+      toCurvePoint hfield b (x + y + z) =
+          toCurvePoint hfield b (x + y) + toCurvePoint hfield b z :=
+        toCurvePoint_add hfield _ _
+      _ = (toCurvePoint hfield b x + toCurvePoint hfield b y) + toCurvePoint hfield b z := by
+        rw [toCurvePoint_add]
+      _ = toCurvePoint hfield b x + (toCurvePoint hfield b y + toCurvePoint hfield b z) :=
+        add_assoc _ _ _
+      _ = toCurvePoint hfield b x + toCurvePoint hfield b (y + z) := by
+        rw [toCurvePoint_add]
+      _ = toCurvePoint hfield b (x + (y + z)) :=
+        (toCurvePoint_add hfield x (y + z)).symm
+  zero_add x := by
+    apply toCurvePoint_injective hfield
+    calc
+      toCurvePoint hfield b (0 + x) =
+          toCurvePoint hfield b 0 + toCurvePoint hfield b x :=
+        toCurvePoint_add hfield _ _
+      _ = toCurvePoint hfield b x := by rw [toCurvePoint_zero, zero_add]
+  add_zero x := by
+    apply toCurvePoint_injective hfield
+    calc
+      toCurvePoint hfield b (x + 0) =
+          toCurvePoint hfield b x + toCurvePoint hfield b 0 :=
+        toCurvePoint_add hfield _ _
+      _ = toCurvePoint hfield b x := by rw [toCurvePoint_zero, add_zero]
+  neg_add_cancel x := by
+    apply toCurvePoint_injective hfield
+    calc
+      toCurvePoint hfield b (-x + x) =
+          toCurvePoint hfield b (-x) + toCurvePoint hfield b x :=
+        toCurvePoint_add hfield _ _
+      _ = -toCurvePoint hfield b x + toCurvePoint hfield b x := by rw [toCurvePoint_neg]
+      _ = 0 := neg_add_cancel _
+      _ = toCurvePoint hfield b 0 := by rw [toCurvePoint_zero]
+  add_comm x y := by
+    apply toCurvePoint_injective hfield
+    rw [toCurvePoint_add, toCurvePoint_add, add_comm]
+
+
+/-- The quotient's map to the Mathlib Weierstrass group as an additive monoid hom. -/
+noncomputable def toCurvePointHom (hfield : field.WellFormed) (b : ZMod (limbValue field.modulus)) :
+    CurveProjectivePoint field hfield b →+ (ct_weierstrass_curve field b).toAffine.Point where
+  toFun := toCurvePoint hfield b
+  map_zero' := toCurvePoint_zero hfield
+  map_add' := toCurvePoint_add hfield
+
+theorem toCurvePointHom_injective (hfield : field.WellFormed) (b : ZMod (limbValue field.modulus)) :
+    Function.Injective (toCurvePointHom hfield b) :=
+  toCurvePoint_injective hfield
+
+theorem toCurvePoint_nsmul (hfield : field.WellFormed)
+    (n : Nat) (x : CurveProjectivePoint field hfield b) :
+    toCurvePoint hfield b (n • x) = n • toCurvePoint hfield b x := by
+  change (toCurvePointHom hfield b) (n • x) = n • (toCurvePointHom hfield b) x
+  exact map_nsmul _ n x
+
+/-- Classes of regular points are equal exactly for projectively equivalent
+points. -/
+theorem mk_eq_mk_iff (hfield : field.WellFormed) {p p' : ct_point}
+    (hp : p.InField field) (hp' : p'.InField field)
+    (hreg : p.CurveRegular field b) (hreg' : p'.CurveRegular field b) :
+    mk hfield p hp hreg = mk hfield p' hp' hreg' ↔
+      p.ProjectivelyEq field p' := by
+  constructor
+  · intro h
+    have hcp : ct_point.curvePoint field b p = ct_point.curvePoint field b p' := by
+      have := congrArg (toCurvePoint hfield b) h
+      simpa [toCurvePoint_mk] using this
+    exact (ct_point_projectivelyEq_iff_curvePoint_eq hfield hreg hreg').mpr hcp
+  · intro h
+    exact Quotient.sound h
+
+/-- The class of a regular point is zero exactly when the normal `z`
+coordinate is zero. -/
+theorem mk_eq_zero_iff (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    mk hfield p hp hreg = 0 ↔ ct_mont_normal field p.z = 0 := by
+  have hzero : (0 : CurveProjectivePoint field hfield b) =
+      mk hfield (ct_point_zero field.count) (ct_point_zero_inField hfield)
+        (ct_point_zero_curveRegular (field := field) (b := b)) := by
+    apply Quotient.sound
+    exact ct_point_projectivelyEq_refl field _
+  rw [hzero, mk_eq_mk_iff hfield hp (ct_point_zero_inField hfield) hreg
+    (ct_point_zero_curveRegular (field := field) (b := b)),
+    ct_point_projectivelyEq_zero_iff]
+
+/-- The class of complete addition is the sum of the classes. -/
+theorem mk_add (hfield : field.WellFormed) {p q : ct_point}
+    (hp : p.InField field) (hq : q.InField field)
+    (hregp : p.CurveRegular field b) (hregq : q.CurveRegular field b) :
+    mk hfield (ct_point_add_complete p q field)
+        (ct_point_add_complete_inField hfield hp hq)
+        (ct_point_add_complete_curveRegular hfield hp hq hregp hregq) =
+      mk hfield p hp hregp + mk hfield q hq hregq := by
+  apply toCurvePoint_injective hfield
+  rw [toCurvePoint_mk, toCurvePoint_add, toCurvePoint_mk, toCurvePoint_mk]
+  exact ct_point_curvePoint_add_complete hfield hp hq hregp hregq
+
+/-- The class of the negation is the negative class. -/
+theorem mk_neg (hfield : field.WellFormed) {p : ct_point}
+    (hp : p.InField field) (hreg : p.CurveRegular field b) :
+    mk hfield (ct_point_neg p field) (ct_point_neg_inField hfield hp)
+        (ct_point_neg_curveRegular hfield hp hreg) =
+      -mk hfield p hp hreg := by
+  apply toCurvePoint_injective hfield
+  rw [toCurvePoint_mk, toCurvePoint_neg, toCurvePoint_mk]
+  exact ct_point_curvePoint_neg hfield hp hreg
+
+/-- The class of the count-limb zero point is zero. -/
+theorem mk_zero (hfield : field.WellFormed) :
+    mk hfield (ct_point_zero field.count) (ct_point_zero_inField hfield)
+        (ct_point_zero_curveRegular (field := field) (b := b)) = 0 := by
+  apply toCurvePoint_injective hfield
+  rw [toCurvePoint_mk, toCurvePoint_zero]
+  exact ct_point_curvePoint_of_z_zero (ct_point_zero_normal_z (field := field))
+
+/-- The class of the result of scalar multiplication is the scalar multiple of
+the class of the base in the projective curve group. -/
+theorem mk_scalar_mul (hfield : field.WellFormed)
+    {scalar : List Nat} {base : ct_point} {bits : Nat}
+    (hbase : base.InField field) (hreg : base.CurveRegular field b)
+    (hscalar : ValidLimbs scalar) :
+    mk hfield (ct_point_scalar_mul scalar base bits field)
+        (ct_point_scalar_mul_inField hfield hbase)
+        (ct_point_scalar_mul_curveRegular hfield hbase hreg hscalar) =
+      (limbValue scalar % 2 ^ bits) • mk hfield base hbase hreg := by
+  apply toCurvePoint_injective hfield
+  rw [toCurvePoint_mk, toCurvePoint_nsmul, toCurvePoint_mk,
+    ct_point_curvePoint_scalar_mul hfield hbase hreg hscalar]
+
+end ct_point.CurveProjectivePoint
+
+end CurveProjectiveModel
 
 end NexusForce.Crypto

@@ -1,0 +1,144 @@
+name: "CTgrind Constant-Time Checks"
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'src/core/crypto/**'
+      - 'include/NeForce/core/crypto/**'
+      - 'src/core/numeric/random/**'
+      - 'include/NeForce/core/numeric/random/**'
+      - 'tests/integration/security/**'
+      - 'scripts/check_crypto_ct_patterns.py'
+      - '.github/workflows/ctgrind.yml'
+  pull_request:
+    branches: [ dev ]
+    paths:
+      - 'src/core/crypto/**'
+      - 'include/NeForce/core/crypto/**'
+      - 'src/core/numeric/random/**'
+      - 'include/NeForce/core/numeric/random/**'
+      - 'tests/integration/security/**'
+      - 'scripts/check_crypto_ct_patterns.py'
+      - '.github/workflows/ctgrind.yml'
+  workflow_dispatch:
+
+jobs:
+  ct-pattern-guard:
+    name: Crypto CT pattern guard
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check crypto CT patterns
+        run: python3 scripts/check_crypto_ct_patterns.py
+
+  ctgrind-debug:
+    name: CTgrind M1 (gcc, Debug)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind libtirpc-dev libc++abi-dev liburing-dev
+
+      - name: Configure and Build
+        run: |
+          cmake -S . -B build-ctgrind-debug \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DNEXUSFORCE_ENABLE_POSTGRESQL=OFF \
+            -DNEXUSFORCE_ENABLE_MYSQL=OFF \
+            -DNEXUSFORCE_ENABLE_SQLITE3=OFF \
+            -DNEXUSFORCE_ENABLE_REDIS=OFF \
+            -DNEXUSFORCE_ENABLE_ZLIB=OFF \
+            -DNEXUSFORCE_ENABLE_BROTLI=OFF \
+            -DNEXUSFORCE_ENABLE_LZ4=OFF \
+            -DNEXUSFORCE_ENABLE_ZSTD=OFF \
+            -DNEXUSFORCE_ENABLE_ICU=OFF \
+            -DNEXUSFORCE_ENABLE_LOCALE=OFF \
+            -DNEXUSFORCE_USING_SQLCIPHER=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_USING_VAES=OFF
+          # NexusForceCore is a static component target; the harness links the
+          # minimal shared NexusForce library built with all dependencies off.
+          cmake --build build-ctgrind-debug --target NexusForce --parallel "$(nproc)"
+          ln -sf libNexusForced.so build-ctgrind-debug/lib/Debug/libNexusForce.so
+
+      - name: Run M1 ctgrind
+        run: |
+          NEXUSFORCE_LIB_DIR="$PWD/build-ctgrind-debug/lib/Debug" \
+          CXX=g++ \
+          CTGRIND_OUT_DIR="$PWD/.tmp/ctgrind-ci-debug" \
+          tests/integration/security/run_ctgrind.sh --m1 --strict
+
+  ctgrind-release:
+    name: CTgrind M1 (${{ matrix.compiler }}, Release)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            cc: gcc
+            cxx: g++
+          - compiler: clang
+            cc: clang-19
+            cxx: clang++-19
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind libtirpc-dev libc++abi-dev liburing-dev clang-19 clang++-19
+
+      - name: Configure and Build
+        run: |
+          cmake -S . -B "build-ctgrind-${{ matrix.compiler }}" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=${{ matrix.cc }} \
+            -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} \
+            -DNEXUSFORCE_ENABLE_POSTGRESQL=OFF \
+            -DNEXUSFORCE_ENABLE_MYSQL=OFF \
+            -DNEXUSFORCE_ENABLE_SQLITE3=OFF \
+            -DNEXUSFORCE_ENABLE_REDIS=OFF \
+            -DNEXUSFORCE_ENABLE_ZLIB=OFF \
+            -DNEXUSFORCE_ENABLE_BROTLI=OFF \
+            -DNEXUSFORCE_ENABLE_LZ4=OFF \
+            -DNEXUSFORCE_ENABLE_ZSTD=OFF \
+            -DNEXUSFORCE_ENABLE_ICU=OFF \
+            -DNEXUSFORCE_ENABLE_LOCALE=OFF \
+            -DNEXUSFORCE_USING_SQLCIPHER=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_USING_VAES=OFF
+          cmake --build "build-ctgrind-${{ matrix.compiler }}" --target NexusForce --parallel "$(nproc)"
+
+      - name: Run M1 ctgrind (Release, O1/O3)
+        run: |
+          for opt in -O1 -O3; do
+            NEXUSFORCE_LIB_DIR="$PWD/build-ctgrind-${{ matrix.compiler }}/lib/Release" \
+            CXX=${{ matrix.cxx }} \
+            CTGRIND_OPT="$opt" \
+            CTGRIND_OUT_DIR="$PWD/.tmp/ctgrind-ci-${{ matrix.compiler }}-${opt#-}" \
+            tests/integration/security/run_ctgrind.sh --m1 --strict
+          done

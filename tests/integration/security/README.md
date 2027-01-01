@@ -38,7 +38,7 @@ and every result is made defined before its fixed-value check.
 It covers `mod_add`, `mod_sub`, `mod_mul` (both operand orders and the conditional reduction path), `compare`, `to_fixed_bytes`
 with a public fixed length, and `conditional_assign`/`conditional_assign_mask`.
 The M1 mode set is `bigint_mod_exp bigint_modular ct_arith_base ct_arith_mod ct_arith_mont ct_arith_bytes`;
-`--m1 --strict` is the gate used by `valgrind.yml`.
+`--m1 --strict` is the gate used by the dedicated `ctgrind.yml` workflow.
 
 `bigint_modular` deliberately does not cover `mod_inverse` (its inverse and precondition paths are variable-time and may throw)
 or `to_bytes` using a secret-derived length.
