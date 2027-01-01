@@ -53,6 +53,7 @@
 - 修复 ARM NEON XXH3 累积阶段将 32 位 lane 交叉相乘导致 ARM64 长输入哈希错误的问题。
 - 修复 FTP 异步命令封装对临时字符串生命周期的依赖，`CWD`/`MKD`/`RMD`/`DELE`/`RETR`/`STOR`/`REST` 等临时命令串在任务延迟恢复时已失效的问题。
 - 修复 FTP 异步服务端 TLS 握手完成后未设置 `tls_active_`，导致后续 `PROT P`/`CCC` 判断错误的问题，并清理异步 CCC 后残留的对端 close_notify。
+- 修复 FTP 异步数据通道 TLS 握手在非阻塞 socket 上偶发失败的问题，握手期间临时使用阻塞模式，完成后恢复非阻塞。
 - 修复 FTP 回复码分类器中的不可达短路分支，以及 `ftp_data_listener` 中多余的阻塞状态检查。
 - 修复 MSVC/clang-cl 下通用 `atomic` 的 volatile `store`/`load`/`exchange` 与浮点运算辅助函数指针限定不匹配导致的编译失败。
 - 修复 `ssl_socket` 继承 `tcp_socket` 的 `try_read_some` / `try_write_some` 快速路径绕过 TLS 加解密、导致 `async_read` / `async_write` 读取密文并使异步 DoT 查询失败的问题；SSL 激活时返回 `operation_not_supported` 以回退到 SSL 异步路径。

@@ -359,6 +359,8 @@ task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& c
     }
 
     const native_socket_type fd = socket_.release();
+    tcp_socket handshake_socket{fd};
+    handshake_socket.set_nonblocking(false);
     tls_.reset(ctx);
     tls_.set_fd(fd);
     tls_.bind_reactor(*reactor_ctx);
@@ -371,9 +373,12 @@ task<result<void>> ftp_data_channel::async_start_tls_client(const ssl_context& c
     const auto handshake = co_await tls_.async_handshake(slot);
     if (!handshake) {
         tls_.close();
+        (void) handshake_socket.release();
         tcp_socket reclaim{fd};
         co_return unexpected(handshake.error());
     }
+    handshake_socket.set_nonblocking(true);
+    (void) handshake_socket.release();
     tls_fd_ = fd;
     tls_active_ = true;
     open_ = true;
@@ -391,6 +396,8 @@ task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& c
     }
 
     const native_socket_type fd = socket_.release();
+    tcp_socket handshake_socket{fd};
+    handshake_socket.set_nonblocking(false);
     tls_.reset(ctx);
     tls_.set_fd(fd);
     tls_.bind_reactor(*reactor_ctx);
@@ -400,9 +407,12 @@ task<result<void>> ftp_data_channel::async_start_tls_server(const ssl_context& c
     const auto handshake = co_await tls_.async_handshake(slot);
     if (!handshake) {
         tls_.close();
+        (void) handshake_socket.release();
         tcp_socket reclaim{fd};
         co_return unexpected(handshake.error());
     }
+    handshake_socket.set_nonblocking(true);
+    (void) handshake_socket.release();
     tls_fd_ = fd;
     tls_active_ = true;
     open_ = true;

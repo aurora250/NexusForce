@@ -1810,12 +1810,9 @@ TEST_F(ProcessTest, IoCountersReflectStoppedChildProcValues) {
             io.close();
             const uint64_t expected = io_counter(text, "syscr:");
             if (expected > 0) {
-                const string digits = to_string(expected);
-                if (digits.find('0') != string::npos && digits.find('9') != string::npos) {
-                    const auto info = process::get_io_info(p.id());
-                    EXPECT_EQ(info.read_operations, expected);
-                    matched = true;
-                }
+                const auto info = process::get_io_info(p.id());
+                EXPECT_EQ(info.read_operations, expected);
+                matched = true;
             }
         }
         p.resume();

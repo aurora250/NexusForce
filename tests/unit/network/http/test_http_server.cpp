@@ -1086,9 +1086,9 @@ TEST_F(HttpSessionManagerCoverageTest, UnknownLookupWithoutCreateReturnsNull) {
 }
 
 TEST_F(HttpSessionManagerCoverageTest, InvalidSessionIsReplacedWithFreshId) {
-    http_server::session_manager manager;
     vector<session_event> events;
     mutex events_mutex;
+    http_server::session_manager manager;
     manager.set_event_handler([&](const session_event& event) {
         lock<mutex> lk(events_mutex);
         events.push_back(event);
@@ -1108,15 +1108,22 @@ TEST_F(HttpSessionManagerCoverageTest, InvalidSessionIsReplacedWithFreshId) {
     EXPECT_TRUE(manager.session_exists(replacement->session_id()));
 
     bool saw_invalidated = false;
-    {
-        lock<mutex> lk(events_mutex);
-        for (const auto& event: events) {
-            if (event.type == session_event_type::invalidated) {
-                saw_invalidated = true;
-                EXPECT_EQ(event.session_id, old_id);
-                EXPECT_TRUE(event.reason == "replaced invalid session" || event.reason == "invalidated");
+    const auto deadline = steady_clock::now() + milliseconds{2000};
+    for (;;) {
+        {
+            lock<mutex> lk(events_mutex);
+            for (const auto& event: events) {
+                if (event.type == session_event_type::invalidated) {
+                    saw_invalidated = true;
+                    EXPECT_EQ(event.session_id, old_id);
+                    EXPECT_TRUE(event.reason == "replaced invalid session" || event.reason == "invalidated");
+                }
             }
         }
+        if (saw_invalidated || steady_clock::now() >= deadline) {
+            break;
+        }
+        this_thread::sleep_for_ms(5);
     }
     EXPECT_TRUE(saw_invalidated);
 }
@@ -2448,9 +2455,9 @@ TEST_F(HttpServerCoreTest, ServerSettersAndConstAccessors) {
 }
 
 TEST_F(HttpSessionManagerCoverageTest, EvictsOldestSessionWhenLimitReached) {
-    http_server::session_manager manager;
     vector<session_event> events;
     mutex events_mutex;
+    http_server::session_manager manager;
     manager.set_event_handler([&](const session_event& event) {
         lock<mutex> lk(events_mutex);
         events.push_back(event);
@@ -2540,9 +2547,9 @@ TEST_F(HttpSessionManagerCoverageTest, SessionEventHandlerExceptionsAreContained
 }
 
 TEST_F(HttpSessionManagerCoverageTest, RemoveEmitsOnlyForExistingAndRegenerateRejectsForeignHandle) {
-    http_server::session_manager manager;
     vector<session_event> events;
     mutex events_mutex;
+    http_server::session_manager manager;
     manager.set_event_handler([&](const session_event& event) {
         lock<mutex> lk(events_mutex);
         events.push_back(event);
