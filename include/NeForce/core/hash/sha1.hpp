@@ -7,6 +7,8 @@
  *
  * 此文件提供了SHA-1安全哈希算法的实现。SHA-1产生160位（20字节）的哈希值，
  * 历史上广泛用于数字签名、证书验证和数据完整性检查。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

@@ -4,6 +4,8 @@
 /**
  * @file crl.hpp
  * @brief X.509 证书吊销列表解析、吊销查询与签名验证
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/asn1.hpp"

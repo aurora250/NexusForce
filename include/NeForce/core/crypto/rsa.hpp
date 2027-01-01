@@ -6,6 +6,8 @@
  * @brief RSA 公钥、私钥与签名验证
  *
  * 提供 PKCS#1 v1.5 与 RSASSA-PSS 的签名、验签，密钥解析（PKCS#1 与 PKCS#8/SPKI）以及密钥生成。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/bigint.hpp"

@@ -4,6 +4,8 @@
 /**
  * @file x509_store.hpp
  * @brief 信任库与证书链校验
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/crl.hpp"

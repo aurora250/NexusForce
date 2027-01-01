@@ -1,3 +1,4 @@
+#include "../../../src/core/crypto/ct_arith.hpp"
 #include <NeForce/core/crypto/bigint.hpp>
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/ecc.hpp>
@@ -68,6 +69,128 @@ namespace {
         if (!value.empty()) {
             VALGRIND_MAKE_MEM_DEFINED(value.data(), value.size());
         }
+    }
+
+    constexpr size_t p256_count = 8;
+    constexpr size_t p256_high_count = p256_count + 1;
+
+    constexpr uint32_t p256_modulus[p256_count] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U,
+                                                   0x00000000U, 0x00000000U, 0x00000001U, 0xFFFFFFFFU};
+    constexpr uint32_t p256_minus_two[p256_count] = {0xFFFFFFFDU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U,
+                                                     0x00000000U, 0x00000000U, 0x00000001U, 0xFFFFFFFFU};
+    constexpr uint32_t p256_r2[p256_count] = {0x00000003U, 0x00000000U, 0xFFFFFFFFU, 0xFFFFFFFBU,
+                                              0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFDU, 0x00000004U};
+    constexpr uint32_t p256_one_mont[p256_count] = {0x00000001U, 0x00000000U, 0x00000000U, 0xFFFFFFFFU,
+                                                    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFEU, 0x00000000U};
+    constexpr uint32_t p256_zero[p256_count] = {};
+    constexpr uint32_t p256_one[p256_count] = {1U};
+    constexpr uint32_t p256_two[p256_count] = {2U};
+    constexpr uint32_t p256_three[p256_count] = {3U};
+    constexpr uint32_t p256_five[p256_count] = {5U};
+    constexpr uint32_t p256_seven[p256_count] = {7U};
+    constexpr uint32_t p256_thirty_two[p256_count] = {0x20U};
+    constexpr uint32_t p256_p_minus_1[p256_count] = {0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U,
+                                                     0x00000000U, 0x00000000U, 0x00000001U, 0xFFFFFFFFU};
+    constexpr uint32_t p256_p_plus_7[p256_count] = {0x00000006U, 0x00000000U, 0x00000000U, 0x00000001U,
+                                                    0x00000000U, 0x00000000U, 0x00000001U, 0xFFFFFFFFU};
+    constexpr uint32_t p256_max[p256_count] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                               0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+    constexpr uint32_t p256_max_reduced[p256_count] = {0x00000000U, 0x00000000U, 0x00000000U, 0xFFFFFFFFU,
+                                                       0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFEU, 0x00000000U};
+    constexpr uint32_t p256_inv2[p256_count] = {0x00000000U, 0x00000000U, 0x80000000U, 0x00000000U,
+                                                0x00000000U, 0x80000000U, 0x80000000U, 0x7FFFFFFFU};
+    constexpr uint32_t p256_inv3[p256_count] = {0x55555555U, 0x55555555U, 0x55555555U, 0xAAAAAAABU,
+                                                0xAAAAAAAAU, 0xAAAAAAAAU, 0x00000000U, 0xAAAAAAAAU};
+    constexpr uint32_t p256_mont_2[p256_count] = {0x00000002U, 0x00000000U, 0x00000000U, 0xFFFFFFFEU,
+                                                  0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFDU, 0x00000001U};
+    constexpr uint32_t p256_mont_3[p256_count] = {0x00000003U, 0x00000000U, 0x00000000U, 0xFFFFFFFDU,
+                                                  0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFCU, 0x00000002U};
+    constexpr uint32_t p256_mont_6[p256_count] = {0x00000006U, 0x00000000U, 0x00000000U, 0xFFFFFFFAU,
+                                                  0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFF9U, 0x00000005U};
+    constexpr uint32_t p256_mont_32[p256_count] = {0x00000020U, 0x00000000U, 0x00000000U, 0xFFFFFFE0U,
+                                                   0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFDFU, 0x0000001FU};
+    constexpr uint32_t p256_mont_p_minus_1[p256_count] = {0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000001U,
+                                                          0x00000000U, 0x00000000U, 0x00000002U, 0xFFFFFFFEU};
+    constexpr uint32_t p256_mont_high[p256_count] = {0xB7391974U, 0x1190756DU, 0x60F8205EU, 0xCD514774U,
+                                                     0x7FBD8556U, 0x34548CF3U, 0x0BBFDA65U, 0xF55F9BA8U};
+    constexpr uint32_t p256_normal_high[p256_count] = {0x9BED71B6U, 0x7CA60AB9U, 0x4EC0ACA0U, 0x88891376U,
+                                                       0x4384A234U, 0x2ECE4AF6U, 0x667E625CU, 0xE104F265U};
+    constexpr uint32_t p256_exponent_high[p256_count] = {0x00000005U, 0x00000000U, 0x00000000U, 0x00000000U,
+                                                         0x00000000U, 0x00000000U, 0x00000000U, 0x80000000U};
+
+    constexpr uint32_t p256_zero_high[p256_high_count] = {};
+    constexpr uint32_t p256_seven_high[p256_high_count] = {7U};
+    constexpr uint32_t p256_p_minus_1_high[p256_high_count] = {0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                                               0x00000000U, 0x00000000U, 0x00000000U,
+                                                               0x00000001U, 0xFFFFFFFFU, 0x00000000U};
+    constexpr uint32_t p256_p_high[p256_high_count] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U, 0x00000000U,
+                                                       0x00000000U, 0x00000001U, 0xFFFFFFFFU, 0x00000000U};
+    constexpr uint32_t p256_p_plus_7_high[p256_high_count] = {0x00000006U, 0x00000000U, 0x00000000U,
+                                                              0x00000001U, 0x00000000U, 0x00000000U,
+                                                              0x00000001U, 0xFFFFFFFFU, 0x00000000U};
+    constexpr uint32_t p256_r[p256_high_count] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+                                                  0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U};
+    constexpr uint32_t p256_r_plus_p_minus_1[p256_high_count] = {0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                                                 0x00000000U, 0x00000000U, 0x00000000U,
+                                                                 0x00000001U, 0xFFFFFFFFU, 0x00000001U};
+    constexpr uint32_t p256_r_minus_1[p256_high_count] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                                          0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                                          0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U};
+    constexpr uint32_t p256_r_minus_p[p256_high_count] = {0x00000001U, 0x00000000U, 0x00000000U,
+                                                          0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU,
+                                                          0xFFFFFFFEU, 0x00000000U, 0x00000000U};
+
+    constexpr byte_t bytes_sequence[32] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A,
+                                           0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+                                           0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F};
+    constexpr uint32_t bytes_sequence_limbs[p256_count] = {0x1C1D1E1FU, 0x18191A1BU, 0x14151617U, 0x10111213U,
+                                                           0x0C0D0E0FU, 0x08090A0BU, 0x04050607U, 0x00010203U};
+    constexpr byte_t bytes_five[5] = {0x11, 0x22, 0x33, 0x44, 0x55};
+    constexpr uint32_t bytes_five_limbs[2] = {0x22334455U, 0x00000011U};
+    constexpr byte_t bytes_ten[10] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x01, 0x02, 0x03, 0x04};
+    constexpr uint32_t bytes_ten_limbs[2] = {0x01020304U, 0xCCDDEEFFU};
+    constexpr byte_t bytes_ten_out[10] = {0x00, 0x00, 0xCC, 0xDD, 0xEE, 0xFF, 0x01, 0x02, 0x03, 0x04};
+
+    void taint_memory(void* data, const size_t size) {
+        if (size != 0) {
+            VALGRIND_MAKE_MEM_UNDEFINED(data, size);
+        }
+    }
+
+    void define_memory(void* data, const size_t size) {
+        if (size != 0) {
+            VALGRIND_MAKE_MEM_DEFINED(data, size);
+        }
+    }
+
+    void load_words(uint32_t* destination, const uint32_t* source, const size_t count) {
+        for (size_t i = 0; i < count; ++i) {
+            destination[i] = source[i];
+        }
+    }
+
+    void load_bytes(byte_t* destination, const byte_t* source, const size_t count) {
+        for (size_t i = 0; i < count; ++i) {
+            destination[i] = source[i];
+        }
+    }
+
+    bool check_words(const uint32_t* actual, const uint32_t* expected, const size_t count, string_view what) {
+        for (size_t i = 0; i < count; ++i) {
+            if (actual[i] != expected[i]) {
+                return check(false, what);
+            }
+        }
+        return true;
+    }
+
+    bool check_bytes(const byte_t* actual, const byte_t* expected, const size_t count, string_view what) {
+        for (size_t i = 0; i < count; ++i) {
+            if (actual[i] != expected[i]) {
+                return check(false, what);
+            }
+        }
+        return true;
     }
 
     bool run_x25519() {
@@ -195,12 +318,601 @@ namespace {
         define_bigint(actual);
         return check(actual.compare(expected) == 0, "bigint mod_exp result mismatch");
     }
+
+    bool run_bigint_modular() {
+        const optional<rsa_private_key> parsed = load_rsa_key();
+        if (!check(parsed.has_value(), "rsa private key parse for modular")) {
+            return false;
+        }
+        const bigint modulus = parsed->modulus_;
+        const bigint prime1 = parsed->prime1_;
+        const bigint prime2 = parsed->prime2_;
+        const bigint exponent = parsed->private_exponent_;
+        const bigint near_modulus = modulus.sub(prime1);
+
+        // Reference values are computed before any secret operand is marked undefined.
+        const bigint expected_add = prime1.mod_add(prime2, modulus);
+        const bigint expected_add_reverse = prime2.mod_add(prime1, modulus);
+        const bigint expected_add_near = near_modulus.mod_add(prime1, modulus);
+        const bigint expected_sub = prime1.mod_sub(prime2, modulus);
+        const bigint expected_sub_reverse = prime2.mod_sub(prime1, modulus);
+        const bigint expected_sub_near = near_modulus.mod_sub(prime1, modulus);
+        const bigint expected_mul = prime1.mod_mul(prime2, modulus);
+        const bigint expected_mul_near = near_modulus.mod_mul(prime1, modulus);
+        const bigint expected_exponent_add = exponent.mod_add(prime1, modulus);
+        const bigint expected_exponent_sub = exponent.mod_sub(prime2, modulus);
+        const bigint expected_exponent_mul = exponent.mod_mul(prime2, modulus);
+        const int expected_compare = prime1.compare(prime2);
+        const int expected_compare_reverse = prime2.compare(prime1);
+        const int expected_compare_exponent = exponent.compare(prime1);
+        const byte_vector expected_fixed_narrow = prime1.to_fixed_bytes(256, true);
+        const byte_vector expected_fixed_full = exponent.to_fixed_bytes(256, true);
+
+        bigint secret_prime1 = prime1;
+        bigint secret_prime2 = prime2;
+        bigint secret_exponent = exponent;
+        bigint secret_near_modulus = near_modulus;
+        taint_bigint(secret_prime1);
+        taint_bigint(secret_prime2);
+        taint_bigint(secret_exponent);
+        taint_bigint(secret_near_modulus);
+
+        bigint actual_add = secret_prime1.mod_add(secret_prime2, modulus);
+        define_bigint(actual_add);
+        bigint actual_add_reverse = secret_prime2.mod_add(secret_prime1, modulus);
+        define_bigint(actual_add_reverse);
+        bigint actual_add_near = secret_near_modulus.mod_add(secret_prime1, modulus);
+        define_bigint(actual_add_near);
+        bigint actual_sub = secret_prime1.mod_sub(secret_prime2, modulus);
+        define_bigint(actual_sub);
+        bigint actual_sub_reverse = secret_prime2.mod_sub(secret_prime1, modulus);
+        define_bigint(actual_sub_reverse);
+        bigint actual_sub_near = secret_near_modulus.mod_sub(secret_prime1, modulus);
+        define_bigint(actual_sub_near);
+        bigint actual_mul = secret_prime1.mod_mul(secret_prime2, modulus);
+        define_bigint(actual_mul);
+        bigint actual_mul_near = secret_near_modulus.mod_mul(secret_prime1, modulus);
+        define_bigint(actual_mul_near);
+        bigint actual_exponent_add = secret_exponent.mod_add(secret_prime1, modulus);
+        define_bigint(actual_exponent_add);
+        bigint actual_exponent_sub = secret_exponent.mod_sub(secret_prime2, modulus);
+        define_bigint(actual_exponent_sub);
+        bigint actual_exponent_mul = secret_exponent.mod_mul(secret_prime2, modulus);
+        define_bigint(actual_exponent_mul);
+        int actual_compare = secret_prime1.compare(secret_prime2);
+        define_memory(&actual_compare, sizeof(actual_compare));
+        int actual_compare_reverse = secret_prime2.compare(secret_prime1);
+        define_memory(&actual_compare_reverse, sizeof(actual_compare_reverse));
+        int actual_compare_exponent = secret_exponent.compare(secret_prime1);
+        define_memory(&actual_compare_exponent, sizeof(actual_compare_exponent));
+
+        bool ok = true;
+        ok = check(actual_add.compare(expected_add) == 0, "bigint mod_add result mismatch") && ok;
+        ok = check(actual_add_reverse.compare(expected_add_reverse) == 0, "bigint mod_add reverse result mismatch") &&
+             ok;
+        ok = check(actual_add_near.compare(expected_add_near) == 0, "bigint mod_add near modulus result mismatch") &&
+             ok;
+        ok = check(actual_sub.compare(expected_sub) == 0, "bigint mod_sub result mismatch") && ok;
+        ok = check(actual_sub_reverse.compare(expected_sub_reverse) == 0, "bigint mod_sub reverse result mismatch") &&
+             ok;
+        ok = check(actual_sub_near.compare(expected_sub_near) == 0, "bigint mod_sub near modulus result mismatch") &&
+             ok;
+        ok = check(actual_mul.compare(expected_mul) == 0, "bigint mod_mul result mismatch") && ok;
+        ok = check(actual_mul_near.compare(expected_mul_near) == 0, "bigint mod_mul near modulus result mismatch") &&
+             ok;
+        ok = check(actual_exponent_add.compare(expected_exponent_add) == 0,
+                   "bigint exponent mod_add result mismatch") &&
+             ok;
+        ok = check(actual_exponent_sub.compare(expected_exponent_sub) == 0,
+                   "bigint exponent mod_sub result mismatch") &&
+             ok;
+        ok = check(actual_exponent_mul.compare(expected_exponent_mul) == 0,
+                   "bigint exponent mod_mul result mismatch") &&
+             ok;
+        ok = check(actual_compare == expected_compare, "bigint compare result mismatch") && ok;
+        ok = check(actual_compare_reverse == expected_compare_reverse, "bigint compare reverse result mismatch") && ok;
+        ok = check(actual_compare_exponent == expected_compare_exponent, "bigint compare exponent result mismatch") &&
+             ok;
+
+        byte_vector actual_fixed_narrow = secret_prime1.to_fixed_bytes(256, true);
+        define_bytes(actual_fixed_narrow);
+        ok = check(actual_fixed_narrow.size() == expected_fixed_narrow.size(), "bigint to_fixed_bytes narrow size") &&
+             ok;
+        ok = check_bytes(actual_fixed_narrow.data(), expected_fixed_narrow.data(), actual_fixed_narrow.size(),
+                         "bigint to_fixed_bytes narrow mismatch") &&
+             ok;
+
+        byte_vector actual_fixed_full = secret_exponent.to_fixed_bytes(256, true);
+        define_bytes(actual_fixed_full);
+        ok = check(actual_fixed_full.size() == expected_fixed_full.size(), "bigint to_fixed_bytes full size") && ok;
+        ok = check_bytes(actual_fixed_full.data(), expected_fixed_full.data(), actual_fixed_full.size(),
+                         "bigint to_fixed_bytes full mismatch") &&
+             ok;
+
+        bigint select_target = prime1;
+        bigint select_candidate = prime2;
+        taint_bigint(select_target);
+        taint_bigint(select_candidate);
+        uint32_t select_mask = 0x00000000U;
+        taint_memory(&select_mask, sizeof(select_mask));
+        select_target.conditional_assign_mask(select_candidate, select_mask);
+        define_bigint(select_target);
+        ok = check(select_target.compare(prime1) == 0, "bigint conditional_assign_mask zero") && ok;
+
+        select_target = prime1;
+        taint_bigint(select_target);
+        select_mask = 0xFFFFFFFFU;
+        taint_memory(&select_mask, sizeof(select_mask));
+        select_target.conditional_assign_mask(select_candidate, select_mask);
+        define_bigint(select_target);
+        ok = check(select_target.compare(prime2) == 0, "bigint conditional_assign_mask all ones") && ok;
+
+        bigint condition_target = prime1;
+        bigint condition_candidate = prime2;
+        taint_bigint(condition_target);
+        taint_bigint(condition_candidate);
+        bool secret_condition = true;
+        taint_memory(&secret_condition, sizeof(secret_condition));
+        condition_target.conditional_assign(condition_candidate, secret_condition);
+        define_bigint(condition_target);
+        ok = check(condition_target.compare(prime2) == 0, "bigint conditional_assign true") && ok;
+
+        condition_target = prime1;
+        taint_bigint(condition_target);
+        secret_condition = false;
+        taint_memory(&secret_condition, sizeof(secret_condition));
+        condition_target.conditional_assign(condition_candidate, secret_condition);
+        define_bigint(condition_target);
+        ok = check(condition_target.compare(prime1) == 0, "bigint conditional_assign false") && ok;
+        return ok;
+    }
+
+    bool initialize_p256_context(inner::ct_mont_context& context) {
+        // ct_mont_init is public test scaffolding; it is outside the M1 model scope.
+        inner::ct_mont_init(context, p256_modulus, p256_count, 256);
+        bool ok = true;
+        ok = check(context.count == p256_count, "p256 context count") && ok;
+        ok = check(context.bits == 256, "p256 context bits") && ok;
+        ok = check(context.n0 == 1U, "p256 context n0") && ok;
+        ok = check_words(context.modulus, p256_modulus, p256_count, "p256 context modulus") && ok;
+        ok = check_words(context.minus_two, p256_minus_two, p256_count, "p256 context minus_two") && ok;
+        ok = check_words(context.r2, p256_r2, p256_count, "p256 context r2") && ok;
+        ok = check_words(context.one_mont, p256_one_mont, p256_count, "p256 context one_mont") && ok;
+        return ok;
+    }
+
+    bool check_reduce_once(const inner::ct_mont_context& context, const uint32_t* value_source,
+                           const uint32_t* expected, string_view what) {
+        uint32_t value[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(value, value_source, p256_count);
+        taint_memory(value, sizeof(value));
+        inner::ct_reduce_once(result, value, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_mod_add(const inner::ct_mont_context& context, const uint32_t* lhs_source, const uint32_t* rhs_source,
+                       const uint32_t* expected, string_view what) {
+        uint32_t lhs[p256_count];
+        uint32_t rhs[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(lhs, lhs_source, p256_count);
+        load_words(rhs, rhs_source, p256_count);
+        taint_memory(lhs, sizeof(lhs));
+        taint_memory(rhs, sizeof(rhs));
+        inner::ct_mod_add(result, lhs, rhs, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_mod_sub(const inner::ct_mont_context& context, const uint32_t* lhs_source, const uint32_t* rhs_source,
+                       const uint32_t* expected, string_view what) {
+        uint32_t lhs[p256_count];
+        uint32_t rhs[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(lhs, lhs_source, p256_count);
+        load_words(rhs, rhs_source, p256_count);
+        taint_memory(lhs, sizeof(lhs));
+        taint_memory(rhs, sizeof(rhs));
+        inner::ct_mod_sub(result, lhs, rhs, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_cond_sub_high(const inner::ct_mont_context& context, const uint32_t* value_source,
+                             const uint32_t* expected, string_view what) {
+        uint32_t value[p256_high_count];
+        uint32_t result[p256_high_count] = {};
+        load_words(value, value_source, p256_high_count);
+        taint_memory(value, sizeof(value));
+        inner::ct_cond_sub_high(result, value, context.modulus, context.count);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_high_count, what);
+    }
+
+    bool check_mont_mul(const inner::ct_mont_context& context, const uint32_t* lhs_source, const uint32_t* rhs_source,
+                        const uint32_t* expected, string_view what) {
+        uint32_t lhs[p256_count];
+        uint32_t rhs[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(lhs, lhs_source, p256_count);
+        load_words(rhs, rhs_source, p256_count);
+        taint_memory(lhs, sizeof(lhs));
+        taint_memory(rhs, sizeof(rhs));
+        inner::ct_mont_mul(result, lhs, rhs, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_mont_pow(const inner::ct_mont_context& context, const uint32_t* base_source,
+                        const uint32_t* exponent_source, const uint32_t* expected, string_view what) {
+        uint32_t base[p256_count];
+        uint32_t exponent[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(base, base_source, p256_count);
+        load_words(exponent, exponent_source, p256_count);
+        taint_memory(base, sizeof(base));
+        taint_memory(exponent, sizeof(exponent));
+        inner::ct_mont_pow(result, base, exponent, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_mod_exp_normal(const inner::ct_mont_context& context, const uint32_t* base_source,
+                              const uint32_t* exponent_source, const uint32_t* expected, string_view what) {
+        uint32_t base[p256_count];
+        uint32_t exponent[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(base, base_source, p256_count);
+        load_words(exponent, exponent_source, p256_count);
+        taint_memory(base, sizeof(base));
+        taint_memory(exponent, sizeof(exponent));
+        inner::ct_mod_exp_normal(result, base, exponent, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool check_mod_inverse_prime(const inner::ct_mont_context& context, const uint32_t* value_source,
+                                 const uint32_t* expected, string_view what) {
+        uint32_t value[p256_count];
+        uint32_t result[p256_count] = {};
+        load_words(value, value_source, p256_count);
+        taint_memory(value, sizeof(value));
+        inner::ct_mod_inverse_prime(result, value, context);
+        define_memory(result, sizeof(result));
+        return check_words(result, expected, p256_count, what);
+    }
+
+    bool run_ct_arith_base() {
+        bool ok = true;
+        {
+            uint32_t lhs[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+            uint32_t rhs[4] = {0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t result[4] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            uint32_t carry = inner::ct_add(result, lhs, rhs, 4);
+            define_memory(&carry, sizeof(carry));
+            define_memory(result, sizeof(result));
+            const uint32_t expected[4] = {};
+            ok = check_words(result, expected, 4, "ct_add carry result") && ok;
+            ok = check(carry == 1U, "ct_add carry") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0x12345678U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t rhs[4] = {0x87654321U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t result[4] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            uint32_t carry = inner::ct_add(result, lhs, rhs, 4);
+            define_memory(&carry, sizeof(carry));
+            define_memory(result, sizeof(result));
+            const uint32_t expected[4] = {0x99999999U, 0x00000000U, 0x00000000U, 0x00000000U};
+            ok = check_words(result, expected, 4, "ct_add result") && ok;
+            ok = check(carry == 0U, "ct_add no carry") && ok;
+        }
+        {
+            uint32_t lhs[4] = {};
+            uint32_t rhs[4] = {0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t result[4] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            uint32_t borrow = inner::ct_sub(result, lhs, rhs, 4);
+            define_memory(&borrow, sizeof(borrow));
+            define_memory(result, sizeof(result));
+            const uint32_t expected[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+            ok = check_words(result, expected, 4, "ct_sub borrow result") && ok;
+            ok = check(borrow == 1U, "ct_sub borrow") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0x12345678U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t rhs[4] = {0x12345678U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t result[4] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            uint32_t borrow = inner::ct_sub(result, lhs, rhs, 4);
+            define_memory(&borrow, sizeof(borrow));
+            define_memory(result, sizeof(result));
+            const uint32_t expected[4] = {};
+            ok = check_words(result, expected, 4, "ct_sub equal result") && ok;
+            ok = check(borrow == 0U, "ct_sub no borrow") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+            uint32_t rhs[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+            uint32_t result[8] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            inner::ct_mul(result, lhs, rhs, 4);
+            define_memory(result, sizeof(result));
+            const uint32_t expected[8] = {0x00000001U, 0x00000000U, 0x00000000U, 0x00000000U,
+                                          0xFFFFFFFEU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU};
+            ok = check_words(result, expected, 8, "ct_mul max") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0x00000002U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t rhs[4] = {0x00000003U, 0x00000000U, 0x00000000U, 0x00000000U};
+            uint32_t result[8] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            inner::ct_mul(result, lhs, rhs, 4);
+            define_memory(result, sizeof(result));
+            const uint32_t expected[8] = {0x00000006U};
+            ok = check_words(result, expected, 8, "ct_mul small") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U};
+            uint32_t rhs[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            int ordering = inner::ct_compare(lhs, rhs, 4);
+            define_memory(&ordering, sizeof(ordering));
+            ok = check(ordering == 1, "ct_compare greater") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0x00000000U};
+            uint32_t rhs[4] = {0x00000000U, 0x00000000U, 0x00000000U, 0x00000001U};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            int ordering = inner::ct_compare(lhs, rhs, 4);
+            define_memory(&ordering, sizeof(ordering));
+            ok = check(ordering == -1, "ct_compare less") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U};
+            uint32_t rhs[4] = {0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            int ordering = inner::ct_compare(lhs, rhs, 4);
+            define_memory(&ordering, sizeof(ordering));
+            ok = check(ordering == 0, "ct_compare equal") && ok;
+        }
+        {
+            uint32_t value[4] = {};
+            taint_memory(value, sizeof(value));
+            uint32_t nonzero = inner::ct_nonzero(value, 4);
+            define_memory(&nonzero, sizeof(nonzero));
+            ok = check(nonzero == 0U, "ct_nonzero zero") && ok;
+        }
+        {
+            uint32_t value[4] = {0x00000000U, 0x00000000U, 0x00000001U, 0x00000000U};
+            taint_memory(value, sizeof(value));
+            uint32_t nonzero = inner::ct_nonzero(value, 4);
+            define_memory(&nonzero, sizeof(nonzero));
+            ok = check(nonzero == 1U, "ct_nonzero nonzero") && ok;
+        }
+        {
+            uint32_t lhs[4] = {0xAAAAAAAAU, 0xBBBBBBBBU, 0xCCCCCCCCU, 0xDDDDDDDDU};
+            uint32_t rhs[4] = {0x55555555U, 0x66666666U, 0x77777777U, 0x88888888U};
+            uint32_t result[4] = {};
+            taint_memory(lhs, sizeof(lhs));
+            taint_memory(rhs, sizeof(rhs));
+            uint32_t mask = 0x00000000U;
+            taint_memory(&mask, sizeof(mask));
+            inner::ct_select(result, lhs, rhs, mask, 4);
+            define_memory(result, sizeof(result));
+            const uint32_t expected[4] = {0xAAAAAAAAU, 0xBBBBBBBBU, 0xCCCCCCCCU, 0xDDDDDDDDU};
+            ok = check_words(result, expected, 4, "ct_select zero mask") && ok;
+            mask = 0xFFFFFFFFU;
+            taint_memory(&mask, sizeof(mask));
+            inner::ct_select(result, lhs, rhs, mask, 4);
+            define_memory(result, sizeof(result));
+            const uint32_t expected_ones[4] = {0x55555555U, 0x66666666U, 0x77777777U, 0x88888888U};
+            ok = check_words(result, expected_ones, 4, "ct_select all-ones mask") && ok;
+            mask = 0x0000FFFFU;
+            taint_memory(&mask, sizeof(mask));
+            inner::ct_select(result, lhs, rhs, mask, 4);
+            define_memory(result, sizeof(result));
+            const uint32_t expected_partial[4] = {0xAAAA5555U, 0xBBBB6666U, 0xCCCC7777U, 0xDDDD8888U};
+            ok = check_words(result, expected_partial, 4, "ct_select partial mask") && ok;
+        }
+        {
+            uint32_t value[4] = {0x00000001U, 0x80000000U, 0x00000000U, 0x00000001U};
+            taint_memory(value, sizeof(value));
+            uint32_t mask = inner::ct_bit_mask(value, 0);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0xFFFFFFFFU, "ct_bit_mask bit 0") && ok;
+            mask = inner::ct_bit_mask(value, 31);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0x00000000U, "ct_bit_mask bit 31") && ok;
+            mask = inner::ct_bit_mask(value, 32);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0x00000000U, "ct_bit_mask bit 32") && ok;
+            mask = inner::ct_bit_mask(value, 63);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0xFFFFFFFFU, "ct_bit_mask bit 63") && ok;
+            mask = inner::ct_bit_mask(value, 96);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0xFFFFFFFFU, "ct_bit_mask bit 96") && ok;
+            mask = inner::ct_bit_mask(value, 127);
+            define_memory(&mask, sizeof(mask));
+            ok = check(mask == 0x00000000U, "ct_bit_mask bit 127") && ok;
+        }
+        {
+            ok = check(inner::ct_mask_of(true) == 0xFFFFFFFFU, "ct_mask_of true") && ok;
+            ok = check(inner::ct_mask_of(false) == 0x00000000U, "ct_mask_of false") && ok;
+        }
+        {
+            uint32_t target[4] = {0x11111111U, 0x22222222U, 0x33333333U, 0x44444444U};
+            inner::ct_zero(target, 4);
+            const uint32_t expected[4] = {};
+            ok = check_words(target, expected, 4, "ct_zero") && ok;
+        }
+        {
+            uint32_t source[4] = {0x11111111U, 0x22222222U, 0x33333333U, 0x44444444U};
+            uint32_t destination[4] = {};
+            taint_memory(source, sizeof(source));
+            inner::ct_copy(destination, source, 4);
+            define_memory(destination, sizeof(destination));
+            const uint32_t expected[4] = {0x11111111U, 0x22222222U, 0x33333333U, 0x44444444U};
+            ok = check_words(destination, expected, 4, "ct_copy") && ok;
+        }
+        {
+            uint32_t value = 0x00000003U;
+            taint_memory(&value, sizeof(value));
+            uint32_t inverse = inner::ct_inverse_mod_2_32(value);
+            define_memory(&inverse, sizeof(inverse));
+            ok = check(inverse == 0xAAAAAAABU, "ct_inverse_mod_2_32 3") && ok;
+        }
+        {
+            uint32_t value = 0x00000001U;
+            taint_memory(&value, sizeof(value));
+            uint32_t inverse = inner::ct_inverse_mod_2_32(value);
+            define_memory(&inverse, sizeof(inverse));
+            ok = check(inverse == 0x00000001U, "ct_inverse_mod_2_32 1") && ok;
+        }
+        {
+            uint32_t value = 0xFFFFFFFFU;
+            taint_memory(&value, sizeof(value));
+            uint32_t inverse = inner::ct_inverse_mod_2_32(value);
+            define_memory(&inverse, sizeof(inverse));
+            ok = check(inverse == 0xFFFFFFFFU, "ct_inverse_mod_2_32 max") && ok;
+        }
+        return ok;
+    }
+
+    bool run_ct_arith_mod() {
+        inner::ct_mont_context context;
+        if (!initialize_p256_context(context)) {
+            return false;
+        }
+        bool ok = true;
+        ok = check_reduce_once(context, p256_modulus, p256_zero, "ct_reduce_once p") && ok;
+        ok = check_reduce_once(context, p256_p_plus_7, p256_seven, "ct_reduce_once p+7") && ok;
+        ok = check_reduce_once(context, p256_max, p256_max_reduced, "ct_reduce_once max") && ok;
+        ok = check_reduce_once(context, p256_p_minus_1, p256_p_minus_1, "ct_reduce_once p-1") && ok;
+        ok = check_mod_add(context, p256_p_minus_1, p256_two, p256_one, "ct_mod_add p-1 plus 2") && ok;
+        ok = check_mod_add(context, p256_p_minus_1, p256_p_minus_1, p256_minus_two, "ct_mod_add p-1 plus p-1") && ok;
+        ok = check_mod_add(context, p256_one, p256_two, p256_three, "ct_mod_add 1 plus 2") && ok;
+        ok = check_mod_add(context, p256_p_minus_1, p256_one, p256_zero, "ct_mod_add p-1 plus 1") && ok;
+        ok = check_mod_sub(context, p256_one, p256_two, p256_p_minus_1, "ct_mod_sub 1 minus 2") && ok;
+        ok = check_mod_sub(context, p256_zero, p256_p_minus_1, p256_one, "ct_mod_sub 0 minus p-1") && ok;
+        ok = check_mod_sub(context, p256_p_minus_1, p256_zero, p256_p_minus_1, "ct_mod_sub p-1 minus 0") && ok;
+        ok = check_mod_sub(context, p256_five, p256_three, p256_two, "ct_mod_sub 5 minus 3") && ok;
+        ok = check_cond_sub_high(context, p256_p_minus_1_high, p256_p_minus_1_high, "ct_cond_sub_high p-1") && ok;
+        ok = check_cond_sub_high(context, p256_p_high, p256_zero_high, "ct_cond_sub_high p") && ok;
+        ok = check_cond_sub_high(context, p256_p_plus_7_high, p256_seven_high, "ct_cond_sub_high p+7") && ok;
+        ok = check_cond_sub_high(context, p256_r_plus_p_minus_1, p256_r_minus_1, "ct_cond_sub_high r plus p-1") && ok;
+        ok = check_cond_sub_high(context, p256_r, p256_r_minus_p, "ct_cond_sub_high r") && ok;
+        return ok;
+    }
+
+    bool run_ct_arith_mont() {
+        inner::ct_mont_context context;
+        if (!initialize_p256_context(context)) {
+            return false;
+        }
+        bool ok = true;
+        ok = check_mont_mul(context, p256_mont_2, p256_mont_3, p256_mont_6, "ct_mont_mul mont(2) mont(3)") && ok;
+        ok = check_mont_mul(context, p256_mont_p_minus_1, p256_mont_p_minus_1, p256_one_mont,
+                            "ct_mont_mul mont(p-1) squared") &&
+             ok;
+        ok = check_mont_pow(context, p256_mont_2, p256_five, p256_mont_32, "ct_mont_pow exponent 5") && ok;
+        ok = check_mont_pow(context, p256_mont_2, p256_exponent_high, p256_mont_high, "ct_mont_pow high exponent") &&
+             ok;
+        ok = check_mont_pow(context, p256_mont_2, p256_zero, p256_one_mont, "ct_mont_pow exponent 0") && ok;
+        ok = check_mod_exp_normal(context, p256_two, p256_five, p256_thirty_two, "ct_mod_exp_normal 2^5") && ok;
+        ok = check_mod_exp_normal(context, p256_p_minus_1, p256_two, p256_one, "ct_mod_exp_normal (p-1)^2") && ok;
+        ok = check_mod_exp_normal(context, p256_five, p256_zero, p256_one, "ct_mod_exp_normal 5^0") && ok;
+        ok = check_mod_exp_normal(context, p256_two, p256_exponent_high, p256_normal_high,
+                                  "ct_mod_exp_normal high exponent") &&
+             ok;
+        ok = check_mod_exp_normal(context, p256_zero, p256_five, p256_zero, "ct_mod_exp_normal 0^5") && ok;
+        ok = check_mod_inverse_prime(context, p256_two, p256_inv2, "ct_mod_inverse_prime 2") && ok;
+        ok = check_mod_inverse_prime(context, p256_three, p256_inv3, "ct_mod_inverse_prime 3") && ok;
+        ok = check_mod_inverse_prime(context, p256_one, p256_one, "ct_mod_inverse_prime 1") && ok;
+        ok = check_mod_inverse_prime(context, p256_p_minus_1, p256_p_minus_1, "ct_mod_inverse_prime p-1") && ok;
+        ok = check_mod_inverse_prime(context, p256_zero, p256_zero, "ct_mod_inverse_prime 0") && ok;
+        return ok;
+    }
+
+    bool run_ct_arith_bytes() {
+        bool ok = true;
+        {
+            byte_t input[32];
+            uint32_t result[p256_count] = {};
+            load_bytes(input, bytes_sequence, 32);
+            taint_memory(input, sizeof(input));
+            inner::ct_from_bytes(result, p256_count, input, 32);
+            define_memory(result, sizeof(result));
+            ok = check_words(result, bytes_sequence_limbs, p256_count, "ct_from_bytes 32 bytes") && ok;
+        }
+        {
+            byte_t input[5];
+            uint32_t result[2] = {};
+            load_bytes(input, bytes_five, 5);
+            taint_memory(input, sizeof(input));
+            inner::ct_from_bytes(result, 2, input, 5);
+            define_memory(result, sizeof(result));
+            ok = check_words(result, bytes_five_limbs, 2, "ct_from_bytes 5 bytes") && ok;
+        }
+        {
+            byte_t input[10];
+            uint32_t result[2] = {};
+            load_bytes(input, bytes_ten, 10);
+            taint_memory(input, sizeof(input));
+            inner::ct_from_bytes(result, 2, input, 10);
+            define_memory(result, sizeof(result));
+            ok = check_words(result, bytes_ten_limbs, 2, "ct_from_bytes 10 bytes truncation") && ok;
+        }
+        {
+            uint32_t value[p256_count];
+            byte_t output[32] = {};
+            load_words(value, bytes_sequence_limbs, p256_count);
+            taint_memory(value, sizeof(value));
+            inner::ct_to_bytes(output, 32, value, p256_count);
+            define_memory(output, sizeof(output));
+            ok = check_bytes(output, bytes_sequence, 32, "ct_to_bytes 32 bytes") && ok;
+        }
+        {
+            uint32_t value[2];
+            byte_t output[5] = {};
+            load_words(value, bytes_five_limbs, 2);
+            taint_memory(value, sizeof(value));
+            inner::ct_to_bytes(output, 5, value, 2);
+            define_memory(output, sizeof(output));
+            ok = check_bytes(output, bytes_five, 5, "ct_to_bytes 5 bytes") && ok;
+        }
+        {
+            uint32_t value[2];
+            byte_t output[10] = {};
+            load_words(value, bytes_ten_limbs, 2);
+            taint_memory(value, sizeof(value));
+            inner::ct_to_bytes(output, 10, value, 2);
+            define_memory(output, sizeof(output));
+            ok = check_bytes(output, bytes_ten_out, 10, "ct_to_bytes 10 bytes padding") && ok;
+        }
+        return ok;
+    }
 } // namespace
 
 
 int main(const int argc, char** argv) {
     if (argc != 2) {
-        eprintln("usage: {} <x25519|ecdh|ecdsa|bigint_mod_exp|rsa_pkcs1|rsa_pss>", argv[0]);
+        eprintln("usage: {} <x25519|ecdh|ecdsa|bigint_mod_exp|bigint_modular|rsa_pkcs1|rsa_pss|"
+                 "ct_arith_base|ct_arith_mod|ct_arith_mont|ct_arith_bytes>",
+                 argv[0]);
         return 2;
     }
     if (RUNNING_ON_VALGRIND) {
@@ -215,10 +927,20 @@ int main(const int argc, char** argv) {
         ok = run_ecdsa();
     } else if (string_compare(argv[1], "bigint_mod_exp") == 0) {
         ok = run_bigint_mod_exp();
+    } else if (string_compare(argv[1], "bigint_modular") == 0) {
+        ok = run_bigint_modular();
     } else if (string_compare(argv[1], "rsa_pkcs1") == 0) {
         ok = run_rsa_pkcs1();
     } else if (string_compare(argv[1], "rsa_pss") == 0) {
         ok = run_rsa_pss();
+    } else if (string_compare(argv[1], "ct_arith_base") == 0) {
+        ok = run_ct_arith_base();
+    } else if (string_compare(argv[1], "ct_arith_mod") == 0) {
+        ok = run_ct_arith_mod();
+    } else if (string_compare(argv[1], "ct_arith_mont") == 0) {
+        ok = run_ct_arith_mont();
+    } else if (string_compare(argv[1], "ct_arith_bytes") == 0) {
+        ok = run_ct_arith_bytes();
     } else {
         eprintln("unknown mode: {}", argv[1]);
         return 2;

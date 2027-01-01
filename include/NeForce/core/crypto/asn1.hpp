@@ -6,6 +6,8 @@
  * @brief ASN.1 DER 编解码
  *
  * 提供 DER 格式的 TLV 读取器与写入器，以及对象标识符的解析与格式化。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/bigint.hpp"
@@ -145,6 +147,7 @@ public:
      * @brief 写入非负 INTEGER
      * @param value 大整数值
      * @note 输出最短补码；最高位为 1 时自动补一个 0x00 前导字节
+     * @note 最短编码长度依赖数值的 bit length，若该长度必须对观察者保密，不得用本接口序列化该秘密值
      */
     void write_integer(const bigint& value);
 

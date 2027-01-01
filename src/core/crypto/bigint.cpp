@@ -112,8 +112,9 @@ namespace {
 
     void ct_select_n(uint32_t* result, const uint32_t* lhs, const uint32_t* rhs, const uint32_t mask,
                      const size_t count) noexcept {
+        const uint32_t opaque_mask = inner::ct_opaque_mask(mask);
         for (size_t i = 0; i < count; ++i) {
-            result[i] = (lhs[i] & ~mask) | (rhs[i] & mask);
+            result[i] = (lhs[i] & ~opaque_mask) | (rhs[i] & opaque_mask);
         }
     }
 
@@ -346,7 +347,7 @@ namespace {
     }
 
     void ct_halve_mod(uint32_t* value, const uint32_t* modulus, const size_t count, const uint32_t active) noexcept {
-        const uint32_t add_mask = ct_mask(((value[0] & 1U) & active) != 0);
+        const uint32_t add_mask = inner::ct_opaque_mask(ct_mask(((value[0] & 1U) & active) != 0));
         uint32_t sum[max_limbs + 1];
         zero_n(sum, count + 1);
         uint64_t carry = 0;
@@ -368,7 +369,7 @@ namespace {
         uint32_t difference[max_limbs];
         const uint32_t borrow = ct_sub_n(difference, lhs, rhs, count);
         uint32_t addend[max_limbs];
-        const uint32_t add_mask = ct_mask(borrow != 0) & ct_mask(active != 0);
+        const uint32_t add_mask = inner::ct_opaque_mask(ct_mask(borrow != 0) & ct_mask(active != 0));
         for (size_t i = 0; i < count; ++i) {
             addend[i] = modulus[i] & add_mask;
         }
@@ -919,7 +920,7 @@ bigint bigint::mod_sub(const bigint& other, const bigint& modulus) const {
     uint32_t difference[max_limbs];
     const uint32_t borrow = ct_sub_n(difference, lhs, rhs, count);
     uint32_t addend[max_limbs];
-    const uint32_t add_mask = ct_mask(borrow != 0);
+    const uint32_t add_mask = inner::ct_opaque_mask(ct_mask(borrow != 0));
     for (size_t i = 0; i < count; ++i) {
         addend[i] = modulus_fixed[i] & add_mask;
     }
@@ -1119,7 +1120,7 @@ bigint bigint::mod_sub_secret(const bigint& other, const secret_modulus_context&
     div_remainder_fixed(lhs, limbs_.data(), limbs_.size(), context.modulus, count);
     div_remainder_fixed(rhs, other.limbs_.data(), other.limbs_.size(), context.modulus, count);
     const uint32_t borrow = ct_sub_n(difference, lhs, rhs, count);
-    const uint32_t add_mask = ct_mask(borrow != 0);
+    const uint32_t add_mask = inner::ct_opaque_mask(ct_mask(borrow != 0));
     for (size_t i = 0; i < count; ++i) {
         addend[i] = context.modulus[i] & add_mask;
     }

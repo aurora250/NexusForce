@@ -86,8 +86,8 @@ namespace {
         const size_t order_count = (cp.n.bit_length() + 31) / 32;
         context.field_bytes = cp.field_bytes;
         context.order_bytes = (cp.n.bit_length() + 7) / 8;
-        const byte_vector field_bytes = cp.p.to_bytes(cp.field_bytes);
-        const byte_vector order_bytes = cp.n.to_bytes(context.order_bytes);
+        const byte_vector field_bytes = cp.p.to_fixed_bytes(cp.field_bytes);
+        const byte_vector order_bytes = cp.n.to_fixed_bytes(context.order_bytes);
         uint32_t field_modulus[ct_limbs] = {};
         uint32_t order_modulus[ct_limbs] = {};
         inner::ct_from_bytes(field_modulus, field_count, field_bytes.data(), field_bytes.size());
@@ -96,11 +96,11 @@ namespace {
         inner::ct_mont_init(context.order, order_modulus, order_count, cp.n.bit_length());
 
         uint32_t fixed[ct_limbs] = {};
-        const byte_vector curve_b = cp.b.to_bytes(cp.field_bytes);
+        const byte_vector curve_b = cp.b.to_fixed_bytes(cp.field_bytes);
         inner::ct_from_bytes(fixed, field_count, curve_b.data(), curve_b.size());
         inner::ct_mont_mul(context.curve_b, fixed, context.field.r2, context.field);
-        const byte_vector generator_x = cp.gx.to_bytes(cp.field_bytes);
-        const byte_vector generator_y = cp.gy.to_bytes(cp.field_bytes);
+        const byte_vector generator_x = cp.gx.to_fixed_bytes(cp.field_bytes);
+        const byte_vector generator_y = cp.gy.to_fixed_bytes(cp.field_bytes);
         uint32_t x[ct_limbs] = {};
         uint32_t y[ct_limbs] = {};
         inner::ct_from_bytes(x, field_count, generator_x.data(), generator_x.size());

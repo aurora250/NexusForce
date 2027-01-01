@@ -1,0 +1,36 @@
+name: "CBMC Bounded Checks"
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'src/core/crypto/ct_arith.hpp'
+      - 'formal/cbmc/**'
+      - '.github/workflows/cbmc.yml'
+  pull_request:
+    branches: [ dev ]
+    paths:
+      - 'src/core/crypto/ct_arith.hpp'
+      - 'formal/cbmc/**'
+      - '.github/workflows/cbmc.yml'
+  workflow_dispatch:
+
+jobs:
+  cbmc:
+    name: Bounded C++ functional checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install CBMC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cbmc z3
+
+      - name: Run bounded CBMC checks
+        run: ./formal/cbmc/run.sh

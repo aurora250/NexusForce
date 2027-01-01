@@ -4,6 +4,8 @@
 /**
  * @file x509.hpp
  * @brief X.509 证书解析与签名验证
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

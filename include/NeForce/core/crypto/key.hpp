@@ -7,6 +7,8 @@
  *
  * 将 RSA、ECDSA 与 Ed25519 的公私钥封装为统一类型，
  * 并提供 SubjectPublicKeyInfo 解析、签名算法分派与签名验证。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/curve25519.hpp"

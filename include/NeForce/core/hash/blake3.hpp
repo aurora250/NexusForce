@@ -6,6 +6,8 @@
  * @brief BLAKE3 哈希算法实现
  *
  * 此文件提供 BLAKE3 密码学哈希的实现，支持 256 位固定输出、可扩展输出（XOF）、密钥化哈希与密钥派生模式。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

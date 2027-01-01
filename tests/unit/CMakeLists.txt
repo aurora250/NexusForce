@@ -118,7 +118,9 @@ add_executable(NexusForceUnitTests
         core/container/test_unordered_set.cpp
         core/container/test_vector.cpp
         core/crypto/test_asn1.cpp
+        core/crypto/test_ct_arith.cpp
         core/crypto/test_bigint.cpp
+        core/crypto/test_bigint_conformance.cpp
         core/crypto/test_curve25519.cpp
         core/crypto/test_digest.cpp
         core/crypto/test_ecc.cpp

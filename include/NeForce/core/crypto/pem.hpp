@@ -4,6 +4,8 @@
 /**
  * @file pem.hpp
  * @brief PEM 编解码
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

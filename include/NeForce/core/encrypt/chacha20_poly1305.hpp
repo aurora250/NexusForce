@@ -7,6 +7,8 @@
  *
  * 此文件提供了 ChaCha20-Poly1305 认证加密（AEAD）算法的实现，
  * 结合 ChaCha20 流密码和 Poly1305 一次性认证器提供机密性和完整性保护。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

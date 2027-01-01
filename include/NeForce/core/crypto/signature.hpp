@@ -4,6 +4,8 @@
 /**
  * @file signature.hpp
  * @brief 签名算法标识与元数据
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/digest.hpp"

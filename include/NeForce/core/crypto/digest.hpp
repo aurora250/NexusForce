@@ -6,6 +6,8 @@
  * @brief 摘要算法标识
  *
  * 摘要算法枚举与元数据查询。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string_view.hpp"

@@ -4,6 +4,8 @@
 /**
  * @file ecc.hpp
  * @brief NIST 素数曲线、ECDSA 与 ECDH
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/bigint.hpp"

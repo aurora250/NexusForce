@@ -14,6 +14,12 @@ NEFORCE_BEGIN_INNER__
 
 constexpr size_t ct_max_limbs = 17;
 
+
+inline uint32_t ct_opaque_mask(const uint32_t mask) noexcept {
+    volatile uint32_t opaque = mask;
+    return opaque;
+}
+
 inline uint32_t ct_mask_of(const bool condition) noexcept {
     return static_cast<uint32_t>(-static_cast<int32_t>(condition));
 }
@@ -75,8 +81,9 @@ inline uint32_t ct_bit_mask(const uint32_t* value, const size_t bit) noexcept {
 
 inline void ct_select(uint32_t* result, const uint32_t* lhs, const uint32_t* rhs, const uint32_t mask,
                       const size_t count) noexcept {
+    const uint32_t opaque_mask = ct_opaque_mask(mask);
     for (size_t i = 0; i < count; ++i) {
-        result[i] = (lhs[i] & ~mask) | (rhs[i] & mask);
+        result[i] = (lhs[i] & ~opaque_mask) | (rhs[i] & opaque_mask);
     }
 }
 
@@ -234,7 +241,7 @@ inline void ct_mod_sub(uint32_t* result, const uint32_t* lhs, const uint32_t* rh
     uint32_t difference[ct_max_limbs];
     const uint32_t borrow = ct_sub(difference, lhs, rhs, count);
     uint32_t addend[ct_max_limbs];
-    const uint32_t mask = ct_mask_of(borrow != 0);
+    const uint32_t mask = ct_opaque_mask(ct_mask_of(borrow != 0));
     for (size_t i = 0; i < count; ++i) {
         addend[i] = context.modulus[i] & mask;
     }

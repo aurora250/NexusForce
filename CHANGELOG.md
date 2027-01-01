@@ -24,6 +24,8 @@
 
 - 移除基于 `system_clock` 且会抛异常的 `click`/`scoped_click`，作用域计时由 `scope_timer` 提供。
 - 重构 `ssl_option` 为库内连续位值，`no_ssl_2`/`no_ssl_3`/`no_tls_1`/`no_tls_1_1`，`no_tls_1_2`/`no_tls_1_3` 仅从当前版本范围移除对应协议，不再隐式启用另一版本。
+- 新增 `ct_arith`/`bigint` 的 Lean→C++ 一致性向量桥、`ct_arith_{base,mod,mont,bytes}`/`bigint_modular` ctgrind 模式、M1R CT 规格/风险登记和 g++/clang O1/O3 ctgrind 矩阵。
+- 将 ECC 曲线常量初始化与 RSA PKCS#1/PSS 验签中的 `bigint` 字节编码切换为公开定长 `to_fixed_bytes`，减少 R-05 secret bit-length 分支在密码学路径中的暴露。
 - 新增通用的 `inner::callback_operation` 桥接助手与 `current_cancellation_slot`，将回调式异步操作统一桥接为任务。
 - `task` 取消状态沿 await 链共享并按需创建，去掉每层 await 的取消节点与取消源分配，`cancellation_state` 的取消状态与原因同时考虑自身取消源。
 - `stream` 新增 `try_read_some` / `try_write_some` 同步快速路径，`tcp_socket` 实现非阻塞一次读写，async_read` / `async_write` 优先尝试快速路径，遇到 `would_block` 或未实现的流回退到异步路径。
@@ -34,6 +36,8 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 clang Release 优化把 `ct_arith`/`bigint` 的掩码选择折叠为秘密相关指针选择/`memcpy` 的常数时间风险，为 `ct_select`/`ct_mod_sub` 引入不透明掩码屏障。
+- 为 `bigint.cpp` 的 `ct_halve_mod`、`ct_subtract_modifier`、`mod_sub_secret` 掩码加法循环补充 `ct_opaque_mask` 屏障。
 - 修复 macOS/FreeBSD 上 `mutex`/`shared_mutex` 析构时未调用对应 pthread destroy、导致复用的 rwlock 残留状态阻塞 HTTP/2 测试的问题。
 - 修复 macOS 上 DTLS 大块应用数据写入因 UDP 默认 maxdgram 9216 发送 16 KiB 记录失败的问题，按 8 KiB 记录分片；修复相关 macOS ICMP 统计与代理空闲池测试的时序假设，并跳过 macOS arm64 上请求超时后会阻塞后续测试的 HTTP/2 重定向测试。
 - 修复 vcpkg 缓存旧 generation 长期占用 Actions cache 配额的问题：保存新 binary archive cache 后删除同一 ABI namespace 的旧 generation，并将 vcpkg baseline 纳入 tool tree cache key。

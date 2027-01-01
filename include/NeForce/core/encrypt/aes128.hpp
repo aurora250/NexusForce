@@ -6,6 +6,8 @@
  * @brief AES-128 分组加密算法
  *
  * 提供 128 位密钥的 AES 分组加解密。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

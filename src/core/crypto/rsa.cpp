@@ -566,7 +566,7 @@ bool rsa_public_key::verify_pkcs1(const digest_algorithm algorithm, const const_
             return false;
         }
         const bigint message = signature_value.mod_exp_public(exponent_, modulus_);
-        const byte_vector encoded = message.to_bytes(modulus_bytes);
+        const byte_vector encoded = message.to_fixed_bytes(modulus_bytes);
         if (encoded.size() < 11 || encoded[0] != 0x00 || encoded[1] != 0x01) {
             return false;
         }
@@ -618,7 +618,7 @@ bool rsa_public_key::verify_pss(const digest_algorithm algorithm, const digest_a
         if (message.bit_length() > encoded_bits) {
             return false;
         }
-        const byte_vector encoded = message.to_bytes(encoded_length);
+        const byte_vector encoded = message.to_fixed_bytes(encoded_length);
         const size_t db_length = encoded_length - hash_length - 1;
         const const_byte_view masked_db(encoded.data(), db_length);
         const const_byte_view encoded_hash(encoded.data() + db_length, hash_length);

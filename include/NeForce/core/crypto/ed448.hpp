@@ -6,6 +6,8 @@
  * @brief RFC 8032 Ed448 签名
  *
  * 提供基于 edwards448 曲线的 Ed448（PureEdDSA）签名算法实现。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/memory/memory_view.hpp"

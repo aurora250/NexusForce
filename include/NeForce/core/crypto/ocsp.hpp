@@ -4,6 +4,8 @@
 /**
  * @file ocsp.hpp
  * @brief OCSP 响应解析、CertID 匹配与签名验证
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/crypto/asn1.hpp"

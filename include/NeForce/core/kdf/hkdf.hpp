@@ -7,6 +7,8 @@
  *
  * 此文件提供 RFC 5869 定义的 HKDF-Extract、HKDF-Expand 与组合派生接口，
  * 支持 HMAC-SHA256 与 HMAC-SHA512 两种底层哈希。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

@@ -1,0 +1,76 @@
+name: "Formal Verification"
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'formal/**'
+      - 'docs/design/**'
+      - 'scripts/check_formal.py'
+      - 'scripts/check_formal_axioms.py'
+      - 'scripts/update_formal_registry.py'
+      - 'scripts/generate_ct_arith_vectors.py'
+      - 'scripts/generate_bigint_vectors.py'
+      - 'formal/registry/**'
+      - 'tests/unit/core/crypto/test_ct_arith.cpp'
+      - 'tests/unit/core/crypto/test_ct_arith_vectors.hpp'
+      - 'tests/unit/core/crypto/test_bigint_conformance.cpp'
+      - 'tests/unit/core/crypto/test_bigint_conformance_vectors.hpp'
+      - '.github/workflows/formal.yml'
+  pull_request:
+    branches: [ dev ]
+    paths:
+      - 'formal/**'
+      - 'docs/design/**'
+      - 'scripts/check_formal.py'
+      - 'scripts/check_formal_axioms.py'
+      - 'scripts/update_formal_registry.py'
+      - 'scripts/generate_ct_arith_vectors.py'
+      - 'scripts/generate_bigint_vectors.py'
+      - 'formal/registry/**'
+      - 'tests/unit/core/crypto/test_ct_arith.cpp'
+      - 'tests/unit/core/crypto/test_ct_arith_vectors.hpp'
+      - 'tests/unit/core/crypto/test_bigint_conformance.cpp'
+      - 'tests/unit/core/crypto/test_bigint_conformance_vectors.hpp'
+      - '.github/workflows/formal.yml'
+  workflow_dispatch:
+
+jobs:
+  formal:
+    name: Lean build and proof policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check formal proof policy
+        run: python3 scripts/check_formal.py
+
+      - name: Check formal theorem registry
+        run: python3 scripts/update_formal_registry.py --check
+
+      - name: Install elan and Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+
+      - name: Build Lean project
+        working-directory: formal
+        run: lake build
+
+      - name: Audit transitive proof axioms
+        run: python3 scripts/check_formal_axioms.py
+
+      - name: Check ct_arith conformance vectors
+        run: python3 scripts/generate_ct_arith_vectors.py --check
+
+      - name: Check bigint conformance vectors
+        run: python3 scripts/generate_bigint_vectors.py --check

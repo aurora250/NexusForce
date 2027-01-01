@@ -7,6 +7,8 @@
  *
  * SHA-384 属于 SHA-2 家族，采用 1024 位分组与 80 轮压缩函数，
  * 输出截断为 384 位，用于 TLS 1.2/1.3 与证书签名。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"

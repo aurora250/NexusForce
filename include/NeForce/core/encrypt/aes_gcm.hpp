@@ -6,6 +6,8 @@
  * @brief AES-128/192/256-GCM 认证加密算法实现
  *
  * 支持 128/192/256 位密钥、任意长度 nonce 以及任意长度附加认证数据 AAD。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

@@ -7,6 +7,8 @@
  *
  * 此文件提供了AES-256对称加密算法的实现，支持 ECB、CBC 和 GCM 工作模式，
  * 以及 PKCS#7 填充方案。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"

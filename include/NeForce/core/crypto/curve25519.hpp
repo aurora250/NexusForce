@@ -4,6 +4,8 @@
 /**
  * @file curve25519.hpp
  * @brief X25519 密钥交换与 Ed25519 签名
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/memory/memory_view.hpp"

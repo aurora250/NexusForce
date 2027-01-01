@@ -8,6 +8,8 @@
  * 提供任意精度无符号整数、模加/模减/模乘/模幂/模逆，
  * 内部表示宽度由公开输入长度/操作宽度决定并保持不变，所有运算使用固定循环与掩码选择。
  * 适用于 ECDSA/ECDH、EdDSA 与 RSA 私钥运算。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/container/vector.hpp"
@@ -74,6 +76,7 @@ public:
      * @param big_endian 是否大端
      * @return 字节序列，0 在最短表示下输出单字节 0x00
      * @throws value_exception 目标长度不足以容纳数值时抛出
+     * @note 最短长度和“长度不足”判断使用数值的 bit length，输出秘密值时必须使用公开定长的 to_fixed_bytes，或将长度/异常路径作为公开信息处理
      */
     NEFORCE_NODISCARD byte_vector to_bytes(size_t length = 0, bool big_endian = true) const;
 
@@ -224,6 +227,7 @@ public:
      * @param modulus 模数，必须是公开值
      * @return 逆元，不存在时返回空
      * @throws value_exception 模数为 0 时抛出
+     * @note 本接口的逆元计算是变量时间路径，不得用于秘密输入，秘密模数运算必须使用专用 secret modulus 路径
      */
     NEFORCE_NODISCARD optional<bigint> mod_inverse(const bigint& modulus) const;
 

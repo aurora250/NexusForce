@@ -8,6 +8,8 @@
  * 此文件提供了 FIPS 202 定义的 SHAKE256 可扩展输出函数。
  * SHAKE256 基于 Keccak-f[1600] 海绵结构，安全强度与 SHA3-256 相同，
  * 但输出长度可在计算时任意指定，适用于 Ed448 签名、后量子算法与掩码派生等场景。
+ *
+ * @note 本模块尚未完成形式化验证
  */
 
 #include "NeForce/core/string/string.hpp"
