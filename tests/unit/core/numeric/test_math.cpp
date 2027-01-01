@@ -13,19 +13,19 @@ namespace {
 
     template <typename T>
     void verify_absolute_negative_zero() {
-        EXPECT_FALSE(signbit(absolute(-T(0))));
-        EXPECT_TRUE(signbit(absolute(T(0))));
+        EXPECT_FALSE(neforce::signbit(absolute(-T(0))));
+        EXPECT_FALSE(neforce::signbit(absolute(T(0))));
     }
 
     template <typename T>
     void verify_rounding_boundaries() {
         const T zero = T(0);
         const T negative_zero = -T(0);
-        EXPECT_FALSE(signbit(neforce::floor(zero)));
-        EXPECT_FALSE(signbit(neforce::floor(negative_zero)));
-        EXPECT_FALSE(signbit(neforce::ceil(zero)));
-        EXPECT_FALSE(signbit(neforce::ceil(negative_zero)));
-        EXPECT_FALSE(signbit(round_bit(zero, 0)));
+        EXPECT_FALSE(neforce::signbit(neforce::floor(zero)));
+        EXPECT_FALSE(neforce::signbit(neforce::floor(negative_zero)));
+        EXPECT_FALSE(neforce::signbit(neforce::ceil(zero)));
+        EXPECT_FALSE(neforce::signbit(neforce::ceil(negative_zero)));
+        EXPECT_FALSE(neforce::signbit(round_bit(zero, 0)));
 
         const T two_pow_64 = static_cast<T>(numeric_traits<uint64_t>::max());
         EXPECT_EQ(neforce::floor(two_pow_64), two_pow_64);
@@ -780,12 +780,12 @@ TEST(RoundTest, DoubleHalfwayValues) {
 }
 
 TEST(TrigonometryTest, ZeroArgumentSigns) {
-    EXPECT_FALSE(signbit(sine(0.0F)));
-    EXPECT_FALSE(signbit(sine(0.0)));
-    EXPECT_FALSE(signbit(sine(0.0L)));
-    EXPECT_FALSE(signbit(tangent(0.0F)));
-    EXPECT_FALSE(signbit(tangent(0.0)));
-    EXPECT_FALSE(signbit(tangent(0.0L)));
+    EXPECT_FALSE(neforce::signbit(sine(0.0F)));
+    EXPECT_FALSE(neforce::signbit(sine(0.0)));
+    EXPECT_FALSE(neforce::signbit(sine(0.0L)));
+    EXPECT_FALSE(neforce::signbit(tangent(0.0F)));
+    EXPECT_FALSE(neforce::signbit(tangent(0.0)));
+    EXPECT_FALSE(neforce::signbit(tangent(0.0L)));
 }
 
 TEST(TrigonometryTest, ThirdQuadrantAsymptote) {
@@ -834,7 +834,7 @@ TEST(AroundZeroTest, ZeroToleranceBoundary) {
 }
 
 TEST(RoundTest, ZeroSigns) {
-    EXPECT_FALSE(signbit(neforce::round(0.0F)));
-    EXPECT_FALSE(signbit(neforce::round(0.0)));
-    EXPECT_FALSE(signbit(neforce::round(0.0L)));
+    EXPECT_FALSE(neforce::signbit(neforce::round(0.0F)));
+    EXPECT_FALSE(neforce::signbit(neforce::round(0.0)));
+    EXPECT_FALSE(neforce::signbit(neforce::round(0.0L)));
 }

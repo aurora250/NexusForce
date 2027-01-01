@@ -122,3 +122,18 @@ if(NEXUSFORCE_MEMORY_POOL_GLOBAL_OVERRIDE)
     add_test(NAME NexusForceAllocatorOverrideTest COMMAND NexusForceAllocatorOverrideTest)
     set_target_properties(NexusForceAllocatorOverrideTest PROPERTIES FOLDER "tests")
 endif()
+
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(TARGET NexusLift AND Python3_Interpreter_FOUND)
+    message(STATUS "Registering NexusLiftFixtureTest (requires Python3 jsonschema, clang++ 21.1.8, Lean 4.37.1 and NexusForceProofs)")
+    add_test(NAME NexusLiftFixtureTest
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/NexusLift/tests/run_p1_fixtures.py
+                    --tool $<TARGET_FILE:NexusLift>
+                    --out ${CMAKE_SOURCE_DIR}/.tmp/nexuslift-ctest
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+    set_tests_properties(NexusLiftFixtureTest PROPERTIES
+            TIMEOUT 2400
+            LABELS "nexuslift;tool")
+else()
+    message(STATUS "Skipping NexusLiftFixtureTest: Python3 or NexusLift target is unavailable")
+endif()

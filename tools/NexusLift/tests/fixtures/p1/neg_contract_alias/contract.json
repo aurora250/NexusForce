@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "profile": {
+    "id": "p1",
+    "version": "1.0.0",
+    "sha256": "257ca71f33ede32637da2149fbebca73bfe91a6ce1c72505e32c3be860ae94f7"
+  },
+  "function": {
+    "qualified_name": "nl_fixture::copy",
+    "source_file": "tools/NexusLift/tests/fixtures/p1/neg_contract_alias/tu.cpp",
+    "source_sha256": "78cf6e96767b4c6b7124c32285df331df4ea2452283752abcf0f6b71be8153c5"
+  },
+  "regions": [
+    {
+      "pointer_parameter": "destination",
+      "element_type": "uint32",
+      "access": "write",
+      "length": {
+        "kind": "parameter",
+        "name": "count"
+      },
+      "null_when_length_zero": true,
+      "alignment": "natural"
+    },
+    {
+      "pointer_parameter": "source",
+      "element_type": "uint32",
+      "access": "read",
+      "length": {
+        "kind": "parameter",
+        "name": "count"
+      },
+      "null_when_length_zero": true,
+      "alignment": "natural"
+    }
+  ],
+  "aliasing": [
+    {
+      "left": "destination",
+      "right": "source",
+      "relation": "may_alias"
+    }
+  ],
+  "loops": []
+}

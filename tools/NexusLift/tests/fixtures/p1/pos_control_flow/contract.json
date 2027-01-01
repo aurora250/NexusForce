@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "profile": {
+    "id": "p1",
+    "version": "1.0.0",
+    "sha256": "257ca71f33ede32637da2149fbebca73bfe91a6ce1c72505e32c3be860ae94f7"
+  },
+  "function": {
+    "qualified_name": "nl_fixture::pos_control_flow",
+    "source_file": "tools/NexusLift/tests/fixtures/p1/pos_control_flow/tu.cpp",
+    "source_sha256": "33951f30a9e38e2a1de6aacec3d601037b504b4a394ad5617a804c101816e6a7"
+  },
+  "regions": [],
+  "aliasing": [],
+  "loops": [
+    {
+      "loop_id": "loop-1",
+      "source_span": {
+        "begin_column": 9,
+        "begin_line": 7,
+        "end_column": 9,
+        "end_line": 16,
+        "file": "tools/NexusLift/tests/fixtures/p1/pos_control_flow/tu.cpp"
+      },
+      "measure": {
+        "kind": "sub",
+        "left": {
+          "kind": "parameter",
+          "name": "limit"
+        },
+        "right": {
+          "kind": "local",
+          "name": "i"
+        }
+      }
+    },
+    {
+      "loop_id": "loop-2",
+      "source_span": {
+        "begin_column": 9,
+        "begin_line": 18,
+        "end_column": 9,
+        "end_line": 21,
+        "file": "tools/NexusLift/tests/fixtures/p1/pos_control_flow/tu.cpp"
+      },
+      "measure": {
+        "kind": "sub",
+        "left": {
+          "kind": "local",
+          "name": "counter"
+        },
+        "right": {
+          "kind": "literal",
+          "value": 0
+        }
+      }
+    },
+    {
+      "loop_id": "loop-3",
+      "source_span": {
+        "begin_column": 9,
+        "begin_line": 23,
+        "end_column": 27,
+        "end_line": 26,
+        "file": "tools/NexusLift/tests/fixtures/p1/pos_control_flow/tu.cpp"
+      },
+      "measure": {
+        "kind": "add",
+        "left": {
+          "kind": "local",
+          "name": "down"
+        },
+        "right": {
+          "kind": "literal",
+          "value": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "profile": {
+    "id": "p1",
+    "version": "1.0.0",
+    "sha256": "257ca71f33ede32637da2149fbebca73bfe91a6ce1c72505e32c3be860ae94f7"
+  },
+  "function": {
+    "qualified_name": "neforce::inner::ct_add",
+    "source_file": "src/core/crypto/ct_arith.hpp",
+    "source_sha256": "15a15c9218db7fe3c64b008a9da5cec3fa61d187aa851a19ab848702caab0521"
+  },
+  "regions": [
+    {
+      "pointer_parameter": "result",
+      "element_type": "uint32",
+      "access": "write",
+      "length": {
+        "kind": "parameter",
+        "name": "count"
+      },
+      "null_when_length_zero": true,
+      "alignment": "natural"
+    },
+    {
+      "pointer_parameter": "lhs",
+      "element_type": "uint32",
+      "access": "read",
+      "length": {
+        "kind": "parameter",
+        "name": "count"
+      },
+      "null_when_length_zero": true,
+      "alignment": "natural"
+    },
+    {
+      "pointer_parameter": "rhs",
+      "element_type": "uint32",
+      "access": "read",
+      "length": {
+        "kind": "parameter",
+        "name": "count"
+      },
+      "null_when_length_zero": true,
+      "alignment": "natural"
+    }
+  ],
+  "aliasing": [
+    {
+      "left": "result",
+      "right": "lhs",
+      "relation": "disjoint"
+    },
+    {
+      "left": "result",
+      "right": "rhs",
+      "relation": "disjoint"
+    },
+    {
+      "left": "lhs",
+      "right": "rhs",
+      "relation": "may_alias"
+    }
+  ],
+  "loops": [
+    {
+      "loop_id": "loop-1",
+      "source_span": {
+        "file": "src/core/crypto/ct_arith.hpp",
+        "begin_line": 43,
+        "begin_column": 5,
+        "end_line": 47,
+        "end_column": 5
+      },
+      "measure": {
+        "kind": "sub",
+        "left": {
+          "kind": "parameter",
+          "name": "count"
+        },
+        "right": {
+          "kind": "local",
+          "name": "i"
+        }
+      }
+    }
+  ]
+}

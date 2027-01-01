@@ -1,0 +1,743 @@
+{
+  "profile_id": "p1",
+  "profile_version": "1.0.0",
+  "profile_name": "NexusLift P1 v1.0",
+  "profile_schema_version": "1.0.0",
+  "status": "lead-approved-frozen",
+  "authorization": {
+    "date": "2027-01-01",
+    "user_decisions": [
+      "version gate approved: v1.0/P1 acceptance unlocks official L2 only for functions covered by the accepted P1 feature matrix",
+      "simple fixed-size struct is included in v1.0/P1",
+      "team-owned P1 formal semantics",
+      "translator untrusted; Lean kernel and an independent gate check proofs",
+      "residual TCB accepted: Clang front end, canonical AST normalizer, P1 formal semantics, and human-reviewed specifications",
+      "Clang 21.1.8; Linux x86-64; C++20",
+      "source project and buildable CLI under tools/NexusLift; no prebuilt binary in version control; no Clang/LLVM/Lean linkage"
+    ],
+    "stage0_review": "lead-approved-frozen",
+    "stage0_review_details": {
+      "reviewer": "lead",
+      "review_date": "2027-01-01",
+      "reviewed_profile_sha256": "66e904016aa81950e3dd88c0527e8d37376278350ebae4a61eacb54a0ef8d147",
+      "decision": "stage 0 design frozen for implementation",
+      "scope": "STAGE0_CHECKLIST section 3 freeze items",
+      "authority": "lead, within the user-approved version gate and v1.0/P1 scope",
+      "user_approval_limit": "not item-by-item user approval of the detailed P1 limits; future scope expansion requires a later version",
+      "validation_status": "pending implementation-stage validation; stage 5 tool acceptance not started",
+      "finalization_note": "Only status/review metadata was changed after lead review; the approved rule content is unchanged and integrity.sha256 was recomputed over the metadata-frozen profile."
+    }
+  },
+  "reference_files": {
+    "canonical_ast_schema": "canonical-ast.schema.json",
+    "contract_schema": "contract.schema.json",
+    "manifest_schema": "manifest.schema.json",
+    "diagnostics_schema": "diagnostics.schema.json",
+    "profile_doc": "../docs/P1_PROFILE.md",
+    "canonical_ast_doc": "../docs/CANONICAL_AST.md",
+    "cli_manifest_doc": "../docs/CLI_AND_MANIFEST.md",
+    "tool_acceptance_doc": "../docs/TOOL_ACCEPTANCE.md",
+    "lean_interface_doc": "../docs/LEAN_INTERFACE.md",
+    "stage0_checklist": "../docs/STAGE0_CHECKLIST.md"
+  },
+  "scope": {
+    "applies_to": "the selected function and every function in its P1 call closure, plus the simple structs, type aliases, and compile-time constants they use",
+    "selection": "one function is selected per command invocation; multi-function links are outside P1 v1.0",
+    "pilot_function": {
+      "qualified_name": "neforce::inner::ct_add",
+      "source_file": "src/core/crypto/ct_arith.hpp",
+      "in_p1": true,
+      "expected_loop_id": "loop-1",
+      "requirements": [
+        "contract sidecar with regions for result, lhs, and rhs",
+        "alias declarations for every region pair",
+        "loop-1 termination measure count - i"
+      ],
+      "role": "tool acceptance fixture only; it is not an official M1R L2 claim"
+    }
+  },
+  "target": {
+    "platform": "linux",
+    "architecture": "x86_64",
+    "target_triple": "x86_64-unknown-linux-gnu",
+    "abi": "LP64",
+    "cxx_standard": "c++20",
+    "clang_version": "21.1.8",
+    "clang_version_match": "exact",
+    "byte_bits": 8,
+    "endianness": "little",
+    "pointer_bits": 64,
+    "size_t_bits": 64,
+    "scalar_width_bits": {
+      "uint8": 8,
+      "uint16": 16,
+      "uint32": 32,
+      "uint64": 64
+    },
+    "bool_object_size_bytes": 1,
+    "natural_alignment_bits": {
+      "bool": 8,
+      "uint8": 8,
+      "uint16": 16,
+      "uint32": 32,
+      "uint64": 64
+    },
+    "required_clang_arguments": [
+      "-std=c++20",
+      "-target",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "forbidden_clang_arguments": [
+      "-m32",
+      "-mx32",
+      "-fshort-enums",
+      "-fpack-struct",
+      "-ffast-math",
+      "-Ofast",
+      "-fms-extensions",
+      "-fgnu-keywords",
+      "-std=gnu++20"
+    ],
+    "forbidden_clang_argument_prefixes": [
+      "-fsanitize=",
+      "-fno-sanitize-recover="
+    ],
+    "compiler_flag_policy": "Effective Clang arguments and defines are recorded in the canonical AST and manifest. Any flag that changes the target ABI, type layout, language dialect, signedness rules, or semantics of the selected function is forbidden, including the listed examples and any option outside the recorded compile recipe. Optimization flags are allowed only as recorded and may not be relied on for semantics."
+  },
+  "type_system": {
+    "canonical_scalar_types": [
+      "bool",
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint64"
+    ],
+    "canonicalization": "Clang resolves typedef names; canonical types use target widths. Source typedef spellings are recorded in canonical type nodes but do not change the canonical type.",
+    "size_t": {
+      "canonical_type": "uint64",
+      "width_bits": 64,
+      "note": "standard size_t and the project size_t alias must resolve to uint64 on the pinned target"
+    },
+    "source_type_spelling": {
+      "allowed_object_types": [
+        "bool",
+        "typedef names resolving to an allowed canonical unsigned scalar type",
+        "simple struct type names or namespace-scope aliases resolving to them"
+      ],
+      "raw_builtin_integer_type_spellings_in_selected_declarations": "rejected; raw builtin spellings may appear only inside namespace-scope alias definitions outside selected function definitions",
+      "namespace_scope_type_aliases": "allowed if they resolve to an allowed scalar or simple struct type; aliases resolving to pointers, arrays, or unsupported types are rejected; a typedef resolving to unsigned char is treated as uint8",
+      "function_local_type_aliases": "rejected",
+      "signed_integer_types": "rejected",
+      "floating_point_types": "rejected",
+      "character_types": "char, wchar_t, char8_t, char16_t, char32_t, and signed char are rejected; unsigned char is reachable only through a typedef resolving to uint8",
+      "void": "allowed only as a function return type"
+    },
+    "const_qualification": {
+      "allowed": [
+        "top-level const on by-value scalar function parameters",
+        "const on local scalar variables",
+        "const on pointer pointee types"
+      ],
+      "rejected": [
+        "top-level const on pointer parameters",
+        "const on simple struct objects, fields, or parameters",
+        "const on local arrays",
+        "const on return types",
+        "volatile or mutable qualification"
+      ]
+    }
+  },
+  "struct_policy": {
+    "definition": {
+      "scope": "named namespace scope only; anonymous namespaces containing selected functions or used struct definitions are rejected",
+      "keyword": "struct only; class is rejected",
+      "named": true,
+      "members": "at least one field",
+      "nesting": "nested struct definitions and nested struct fields are rejected"
+    },
+    "fields": {
+      "allowed_types": [
+        "bool",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "one-dimensional fixed-size array of uint8, uint16, uint32, or uint64"
+      ],
+      "pointer_field": "rejected",
+      "reference_field": "rejected",
+      "array_of_struct": "rejected",
+      "array_of_bool": "rejected",
+      "array_of_pointer": "rejected",
+      "multidimensional_array": "rejected",
+      "bitfield": "rejected",
+      "const_field": "rejected",
+      "default_member_initializer": "required on every field; scalar fields require a compile-time constant of the field type; array fields require the empty initializer {} (zero initialization); constructor calls, function calls, and non-constant initializers are rejected",
+      "attributes": "rejected on structs and fields",
+      "access_specifiers": "rejected"
+    },
+    "members": {
+      "member_functions": "rejected",
+      "constructors": "rejected",
+      "destructors": "rejected",
+      "operator_functions": "rejected",
+      "static_data_members": "rejected",
+      "base_classes": "rejected",
+      "virtual_functions": "rejected",
+      "nested_types": "rejected",
+      "templates": "rejected"
+    },
+    "properties": [
+      "trivially copyable",
+      "no user-provided special member functions",
+      "every field has a required default member initializer"
+    ],
+    "usage": {
+      "local_variable": "allowed: default initialization (all fields initialized by required defaults) or copy initialization from the same struct type",
+      "by_value_parameter": "allowed",
+      "by_value_return": "allowed",
+      "whole_object_assignment": "allowed for the same struct type",
+      "field_and_array_element_assignment": "allowed; array fields are assigned element by element",
+      "aggregate_or_list_initialization_with_values": "rejected",
+      "pointer_or_reference_to_struct": "rejected",
+      "array_of_struct": "rejected",
+      "nested_struct": "rejected",
+      "const_struct": "rejected",
+      "empty_struct": "rejected",
+      "struct_layout_or_size_observation": "rejected; P1 has no pointer/reference to structs and no sizeof"
+    }
+  },
+  "array_policy": {
+    "allowed_where": [
+      "local variable",
+      "struct field"
+    ],
+    "dimensions": 1,
+    "allowed_element_types": [
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint64"
+    ],
+    "length": "positive compile-time integer constant; canonical integer length is recorded; variable-length arrays are rejected",
+    "local_initializer": "required empty initializer {} (zero initialization); no other initializer form is accepted",
+    "struct_field_initializer": "required empty initializer {} as its default member initializer; no other form is accepted",
+    "bool_elements": "rejected",
+    "struct_elements": "rejected",
+    "pointer_elements": "rejected",
+    "array_function_parameters": "rejected; pointer parameters plus contract sidecar are used instead",
+    "array_return_types": "rejected",
+    "array_decay": "rejected; pointer arguments to function calls are not allowed in P1 v1.0",
+    "array_whole_assignment": "rejected; element assignments are allowed",
+    "multidimensional_arrays": "rejected",
+    "variable_length_arrays": "rejected"
+  },
+  "constant_policy": {
+    "namespace_scope_constexpr_scalars": "allowed when the type resolves to an allowed scalar type and the initializer is a compile-time constant; the object must not be address-taken; arrays and structs are rejected",
+    "namespace_scope_other_objects": "rejected",
+    "local_const_scalars": "allowed, with a required initializer; immutable after initialization",
+    "local_constexpr_scalars": "allowed, with a required constant initializer; immutable after initialization",
+    "local_const_arrays_or_structs": "rejected",
+    "static_storage_duration": "rejected except namespace-scope constexpr scalars",
+    "thread_local": "rejected",
+    "extern_declarations": "rejected"
+  },
+  "initialization_policy": {
+    "local_scalars": "an initializer is required at declaration; top-level const scalar locals are allowed",
+    "local_arrays": "zero-initializer {} is required at declaration",
+    "local_structs": "default initialization (all fields receive their required default member initializers) or copy initialization from the same struct type is required; aggregate/list initialization with values is rejected",
+    "uninitialized_local_variables": "rejected",
+    "pointer_region_initialization": "pointer regions supplied by the caller are assumed valid and initialized at function entry as declared by the contract; write-only regions must not be read",
+    "read_before_write": "a read of a write-only region or a read outside the declared access is rejected"
+  },
+  "function_policy": {
+    "allowed_functions": "non-template, non-overloaded, non-variadic free functions in named namespaces with a complete definition in the verification translation unit",
+    "excluded_functions": [
+      "member functions",
+      "constructors and destructors",
+      "conversion functions and operator overloads",
+      "lambdas",
+      "function templates",
+      "overloads",
+      "variadic functions",
+      "functions with default arguments",
+      "functions declared extern \"C\"",
+      "functions in anonymous namespaces"
+    ],
+    "noexcept": "required; only noexcept and noexcept(true) are accepted",
+    "specifiers_allowed": [
+      "inline",
+      "static"
+    ],
+    "specifiers_rejected": [
+      "constexpr",
+      "consteval",
+      "virtual",
+      "explicit",
+      "friend",
+      "extern",
+      "register",
+      "thread_local",
+      "volatile"
+    ],
+    "parameters": {
+      "names_required": true,
+      "allowed_types": "bool, allowed unsigned scalar, simple struct by value, or pointer to allowed unsigned scalar",
+      "references": "rejected",
+      "array_parameters": "rejected",
+      "function_pointer_parameters": "rejected",
+      "pointer_to_struct_parameters": "rejected",
+      "const_rules": "top-level const is allowed only on by-value scalar parameters; top-level const on pointer parameters is rejected; const pointee types are allowed; const on structs, references, and arrays is rejected",
+      "default_arguments": "rejected"
+    },
+    "return_types": [
+      "void",
+      "bool",
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint64",
+      "simple struct by value"
+    ],
+    "attributes": "see attribute_policy",
+    "target_and_environment": "single verification translation unit; no multi-translation-unit linking; no global mutable state; no external calls",
+    "call_graph": "every callee is a P1 function in the closure; the call graph is acyclic; see call_policy"
+  },
+  "object_lifetime_and_storage": {
+    "automatic_storage": "local scalars, local arrays, and local structs only",
+    "namespace_scope_storage": "only constexpr scalar constants are allowed",
+    "object_lifetime": "objects live for their block or the call; no pointers to local objects; no lifetime extension, placement new, or object reuse",
+    "concurrency": "no threads, atomics, mutexes, or data races; calls are single-threaded",
+    "external_regions": "caller-own memory regions are valid for the call; alignment is natural for the element type; no concurrent modification is assumed",
+    "excluded": [
+      "dynamic allocation and deallocation",
+      "global or namespace-scope mutable objects",
+      "static or thread_local locals",
+      "volatile objects",
+      "references",
+      "unions",
+      "bitfields",
+      "flexible array members",
+      "placement allocation",
+      "destructors and RAII objects"
+    ]
+  },
+  "statement_policy": {
+    "allowed": [
+      "block",
+      "local variable declaration with required initializer",
+      "assignment and compound assignment",
+      "increment and decrement as statements",
+      "if/else",
+      "for",
+      "while",
+      "do-while",
+      "break and continue",
+      "return",
+      "expression statement containing a P1 function call"
+    ],
+    "rejected": [
+      "switch",
+      "goto",
+      "labels",
+      "try/catch/throw",
+      "inline assembly",
+      "static local declarations",
+      "empty statements",
+      "declarations without required initializers",
+      "conditions with calls, assignments, or side effects"
+    ],
+    "conditions": "must be pure bool expressions; no implicit integer-to-bool conversion; no function calls in conditions",
+    "for_loop": {
+      "init": "optional initialized scalar local declaration, assignment, increment/decrement, or omitted",
+      "condition": "optional pure bool expression; omission means true and requires a termination proof",
+      "step": "assignment or increment/decrement; no function call directly as a step expression",
+      "body": "block",
+      "termination": "a contract loop entry is required for every for loop"
+    },
+    "while_loop": "pure bool condition; block body; contract loop entry required",
+    "do_while_loop": "block body; pure bool condition; contract loop entry required",
+    "assignments": {
+      "targets": "non-const scalar local or parameter, array element, or struct field; whole struct assignment for same struct type; no pointer assignment; no array assignment",
+      "compound_assignments": "allowed only for allowed unsigned scalar lvalues; not bool",
+      "assignment_as_expression": "rejected; assignment is a statement only",
+      "increment_decrement": "allowed only for allowed unsigned scalar lvalues; standalone statements and for-step"
+    },
+    "return": "void return or an expression convertible to the declared return type; every non-void path must return; missing return is a proof obligation and cannot be accepted without discharge",
+    "block_scope": "variables are block scoped; shadowing and redeclaration of the same name in one function are rejected",
+    "function_calls": "see call_policy",
+    "switch_goto_labels": "rejected",
+    "exceptions": "rejected"
+  },
+  "expression_policy": {
+    "allowed": [
+      "bool and nonnegative integer literals",
+      "non-const/const scalar locals, by-value parameters, and namespace-scope constexpr scalars as values",
+      "pointer indexing p[i]",
+      "local array and struct array indexing",
+      "struct member access",
+      "unary ! on bool, and unary ~, -, + on allowed unsigned scalars",
+      "binary +, -, *, /, %, <<, >>, <, <=, >, >=, ==, !=, &, |, ^, &&, || with allowed operand/result types",
+      "conditional ?: with a bool condition and allowed scalar branches",
+      "explicit static_cast between allowed scalar types",
+      "P1 function calls in the restricted positions defined by call_policy"
+    ],
+    "rejected": [
+      "pointer arithmetic",
+      "pointer comparison",
+      "pointer casts or pointer-to-integer casts",
+      "dereference of a pointer except through p[i]",
+      "address-of operator",
+      "arrow member access",
+      "assignment used as a value",
+      "comma operator",
+      "sizeof, alignof, typeid, noexcept operator, decltype, and type traits",
+      "new and delete",
+      "lambdas and function pointers",
+      "null pointer literals",
+      "string, character, and floating literals",
+      "throw expressions",
+      "all other operators and constructs"
+    ],
+    "conditions": "must have canonical type bool; integer-to-bool conversions are rejected except an explicit static_cast<bool>",
+    "integer_literals": "nonnegative integer literals whose value fits the canonical destination or operation type; C++ literal typing and conversions must be resolved by the front end; arithmetic operations whose promoted operand or result type is signed are rejected",
+    "integral_promotions": "C++20 integral promotions and usual arithmetic conversions apply for eligibility checks; any arithmetic, bitwise, shift, comparison, or conditional operation that is performed with a signed promoted type is rejected; narrow unsigned operands must be explicitly cast to uint32 or uint64 before arithmetic/comparison",
+    "narrow_types": "uint8 and uint16 values may be read, stored, copied, and explicitly converted; arithmetic and comparisons on them require an explicit cast to an allowed wider unsigned type",
+    "shifts": "left and right operands must satisfy P1 unsigned rules; an integer literal shift count must be nonnegative; shift counts outside [0,width) are undefined behavior obligations and must be discharged",
+    "division_and_modulo": "unsigned operands only; division or modulo by zero is an undefined behavior obligation and must be discharged",
+    "casts": "only explicit static_cast between allowed canonical scalar types (including bool) is allowed; target type spellings must resolve to allowed scalar types; no cast of structs, pointers, arrays, or void",
+    "evaluation_order": "pure expressions have no side effects; function calls are restricted to the positions in call_policy; C++20 sequencing applies to the allowed statement forms; no unsequenced side effects are permitted",
+    "bool_policy": "bool expressions are produced by comparisons, logical operators, bool literals, and bool parameters/locals; arithmetic on bool is rejected; explicit static_cast between bool and allowed unsigned scalars is allowed"
+  },
+  "call_policy": {
+    "closure": "all callees must be defined P1 functions in the same selected verification closure; unresolved and non-P1 callees are rejected",
+    "callees": "a callee must have no pointer parameters and no contract regions; all P1 function contracts are still required",
+    "arguments": "must be pure expressions of allowed scalar or simple struct by-value type; pointer arguments are rejected; argument types must match the callee parameters after allowed P1 conversions",
+    "placement": "calls may appear only as the complete right-hand side of a local initializer or assignment, or as a standalone expression statement; calls are rejected in conditions, indices, operands of other operators, and nested call arguments",
+    "return": "a call may return void, an allowed scalar, or a simple struct by value; a void call is valid only as an expression statement",
+    "external": "calls to standard library functions, OS functions, compiler builtins, intrinsics, or functions outside the closure are rejected",
+    "indirect": "function pointers, virtual calls, callbacks, and operator-call expressions are rejected",
+    "recursion": "direct and mutual recursion are rejected; the call graph must be acyclic",
+    "effects": "P1 callees have no pointer parameters, no global mutable state, and no allocation; their only observable result is their return value, subject to termination and undefined-behavior obligations",
+    "noexcept": "all P1 functions and callees are noexcept; no throwing path is permitted",
+    "evaluation": "argument expressions are pure, so evaluation order does not affect semantics; the call result is sequenced as a single statement or initializer"
+  },
+  "pointer_policy": {
+    "allowed_where": "function parameters only",
+    "allowed_pointee_types": [
+      "uint8",
+      "uint16",
+      "uint32",
+      "uint64"
+    ],
+    "pointee_const": "allowed; const pointee is read-only",
+    "top_level_pointer_const": "rejected",
+    "pointer_return": "rejected",
+    "pointer_local": "rejected",
+    "pointer_member": "rejected",
+    "pointer_to_bool": "rejected",
+    "pointer_to_struct": "rejected",
+    "pointer_to_pointer": "rejected",
+    "function_pointer": "rejected",
+    "pointer_arithmetic": "rejected",
+    "pointer_comparison": "rejected",
+    "pointer_cast": "rejected",
+    "null_pointer_literal": "rejected",
+    "allowed_operation": "p[i] where p is a pointer parameter and i is an allowed index expression",
+    "index_expression": "allowed unsigned scalar or nonnegative integer literal; no calls, assignments, or pointer expressions; narrow index types require an explicit cast",
+    "pointer_arguments_to_calls": "rejected",
+    "pointer_to_local_object": "rejected",
+    "pointer_deref": "only through p[i]; no * operator",
+    "contract_requirement": "every pointer parameter must have exactly one region entry and every unordered pair of pointer parameters must have an alias declaration; see memory_contract"
+  },
+  "memory_contract": {
+    "representation": "human-authored JSON sidecar supplied with --contract; C++ comments, macros, and in-source annotations are not used in v1.0",
+    "requirement": "a contract sidecar is required for every P1 function, even when regions and loops are empty",
+    "binding": "the contract must bind the profile id/version/hash, function qualified name, source file, and source file SHA-256; the tool rejects mismatches",
+    "region_entries": "every pointer parameter must have exactly one region entry; extra regions and missing regions are rejected",
+    "region_fields": {
+      "element_type": "must equal the canonical pointee type",
+      "access": "read, write, or read_write; const pointers must be read",
+      "length": "either a parameter of canonical type uint64 or a nonnegative integer constant; no arithmetic expressions in v1.0",
+      "null_policy": "never null when length is greater than zero; null is allowed for length zero only when null_when_length_zero is true",
+      "alignment": "natural alignment for the element type; over-alignment is rejected"
+    },
+    "alias_entries": "every unordered pair of pointer parameters must have exactly one relation: disjoint or may_alias",
+    "alias_rules": "only a pair of read-only regions may be may_alias; every region with write or read_write access must be disjoint from every other region; in-place writes are rejected in v1.0",
+    "local_objects": "local arrays, local structs, and pointer region memory are distinct objects; pointers to local objects are rejected",
+    "initial_state": "caller-supplied regions are assumed valid and initialized; write-only regions must not be read; the tool rejects access that exceeds the declared access",
+    "read_write_region": "a single region may be both read and written by the function, but must not alias any other region",
+    "ownership": "the contract is human-authored and reviewed; the tool checks completeness and consistency but does not prove the contract is the intended specification"
+  },
+  "loop_policy": {
+    "allowed_loops": [
+      "for",
+      "while",
+      "do-while"
+    ],
+    "condition": "pure bool expression; no function calls, assignments, or increments in the condition",
+    "termination_requirement": "every loop must have exactly one matching contract loop entry; missing, extra, mismatched, or malformed entries are rejected",
+    "loop_ids": "canonicalizer assigns loop-1, loop-2, ... per function in source pre-order over loop statements; contract entries must use these ids and source spans",
+    "measure_language": "contract measure expressions use only literal, parameter, local, add, and sub nodes, evaluated as natural numbers over unsigned values; parameter and local names must be in scope and of allowed unsigned scalar type",
+    "termination_obligation": "the proof must show the measure strictly decreases on every backedge while the loop condition holds, including continue paths and break/return paths as required; no fixed fuel or unrolling is accepted as proof",
+    "no_implicit_measure": "the tool does not infer or supply a default termination measure",
+    "recursion": "loops are allowed; recursion is rejected by call_policy"
+  },
+  "attribute_policy": {
+    "function_specifiers": {
+      "required": [
+        "noexcept"
+      ],
+      "allowed": [
+        "inline",
+        "static"
+      ],
+      "noexcept_form": "noexcept or noexcept(true) only",
+      "rejected": [
+        "constexpr",
+        "consteval",
+        "virtual",
+        "explicit",
+        "friend",
+        "extern",
+        "register",
+        "thread_local",
+        "volatile",
+        "alignas"
+      ]
+    },
+    "allowed_direct_attributes": [
+      {
+        "attribute": "nodiscard",
+        "on": "function"
+      },
+      {
+        "attribute": "maybe_unused",
+        "on": "function, parameter, or local variable"
+      }
+    ],
+    "rejected_attributes": "all other attributes, including alignment, packing, noinline, always_inline, noreturn, deprecated, clang::*, gnu::*, and __attribute__; attributes on structs and fields are rejected",
+    "attribute_macros": "attribute macros in the selected function declaration/definition are rejected; only direct C++ attributes from the allowlist are accepted",
+    "const_qualifiers": "type-level const rules are defined in type_system and pointer_policy; const is not an attribute"
+  },
+  "macro_policy": {
+    "selected_function_range": "no preprocessor directive and no macro invocation may occur in the selected function's declaration or definition token range, except that direct allowed attributes and the noexcept specifier may appear as written C++",
+    "file_scope": "include directives, include guards, namespace scaffolding, type alias definitions, and constexpr scalar definitions outside the selected function range may use preprocessor constructs; the compiled translation unit and effective flags are recorded",
+    "attribute_macros": "rejected in selected function declarations/definitions",
+    "type_alias_macros": "only affect resolved types and compile environment; the canonical AST records resolved types and source spellings and binds all source files by SHA-256",
+    "forbidden_effects": "the selected function's semantics must not depend on macros whose expansion is not captured by the source and compile recipe; conditional compilation inside the selected function is rejected"
+  },
+  "spec_sidecar": {
+    "decision": "use a machine-readable sidecar JSON contract, not C++ comments or in-source macros",
+    "reason": "avoids modifying production C++, keeps the P1 source subset free of annotations, supports region length and alias facts that C++ types cannot express, and can be hashed and reviewed",
+    "profile_hash_required": true,
+    "contract_schema": "contract.schema.json",
+    "contract_schema_version": "1.0.0",
+    "contract_required": true,
+    "human_owned": "the contract is a specification artifact; it is not generated by NexusLift and requires review",
+    "proposed_path_convention": "formal/proofs/contracts/<function-id>.contract.json; the function-id must match [A-Za-z0-9._-]+; the exact mapping from qualified function names to function-id is pending L2 layout review; tool acceptance fixtures use their own fixture paths",
+    "file_hash": "the contract file's SHA-256 is recorded in the canonical AST contract reference and in manifests"
+  },
+  "tool_acceptance": {
+    "feature_matrix_reference": "../docs/TOOL_ACCEPTANCE.md",
+    "pilot_fixture": "ct_add",
+    "official_l2_allowed_before_acceptance": false,
+    "official_l2_after_acceptance": "only for functions covered by the accepted P1 feature matrix, subject to the L2 proof gate",
+    "not_l2_artifacts": [
+      "bootstrap CLI output",
+      "manifest",
+      "diagnostics",
+      "generated Lean model",
+      "translation obligations without a kernel-checked proof",
+      "differential tests",
+      "prebuilt binaries"
+    ]
+  },
+  "hard_rejections": [
+    {
+      "code": "NL-P1-TYPE",
+      "items": [
+        "signed integer object types",
+        "floating point types",
+        "raw builtin integer type spellings in selected declarations",
+        "references",
+        "character types other than typedef-resolved unsigned char",
+        "void outside function return",
+        "type aliases not resolving to an allowed scalar or simple struct type"
+      ]
+    },
+    {
+      "code": "NL-P1-STRUCT",
+      "items": [
+        "non-struct or class/union definitions",
+        "nested structs",
+        "pointer or reference fields",
+        "arrays of structs, pointers, or bool",
+        "multidimensional or bitfield fields",
+        "member functions, constructors, destructors, operators, static members, bases, virtual functions, access specifiers, nested types, templates, or attributes",
+        "missing or non-constant default member initializers",
+        "aggregate/list initialization with values",
+        "pointer or reference to struct",
+        "const structs and empty structs"
+      ]
+    },
+    {
+      "code": "NL-P1-ARRAY",
+      "items": [
+        "arrays outside local variables and struct fields",
+        "bool, struct, pointer, or multidimensional array elements",
+        "array parameters, array returns, array decay, array-to-pointer conversion, and pointer arguments to calls",
+        "variable-length arrays",
+        "local array initializers other than {}",
+        "struct field array defaults other than {}",
+        "whole-array assignment"
+      ]
+    },
+    {
+      "code": "NL-P1-FUNCTION",
+      "items": [
+        "templates, overloads, variadic functions, default arguments, extern C, anonymous namespaces",
+        "member functions, lambdas, operator functions",
+        "missing noexcept or conditional noexcept",
+        "unsupported specifiers",
+        "pointer, array, reference, or function-pointer return or parameter forms outside P1",
+        "incomplete definitions"
+      ]
+    },
+    {
+      "code": "NL-P1-POINTER",
+      "items": [
+        "pointers outside function parameters",
+        "pointers to struct or bool, pointer-to-pointer, function pointers",
+        "pointer arithmetic, comparison, casts, address-of, dereference outside p[i], arrow access, null literals",
+        "top-level const pointer parameters",
+        "pointer arguments to calls"
+      ]
+    },
+    {
+      "code": "NL-P1-STATEMENT",
+      "items": [
+        "switch, goto, labels, inline assembly, try/catch/throw, static locals, empty statements",
+        "conditions with side effects or calls",
+        "for/while/do forms outside the P1 grammar",
+        "assignment used as a value",
+        "shadowing or redeclaration of a name within a function"
+      ]
+    },
+    {
+      "code": "NL-P1-EXPR",
+      "items": [
+        "signed arithmetic or signed promoted results",
+        "narrow arithmetic without explicit cast",
+        "unsupported operators, literals, and casts",
+        "calls in conditions, indices, operands, or nested argument positions",
+        "unsequenced side effects"
+      ]
+    },
+    {
+      "code": "NL-P1-CALL",
+      "items": [
+        "calls to non-P1, external, standard library, builtin, or unresolved functions",
+        "calls to functions with pointer parameters or regions",
+        "pointer arguments",
+        "recursion and call cycles",
+        "indirect and virtual calls"
+      ]
+    },
+    {
+      "code": "NL-P1-INIT",
+      "items": [
+        "uninitialized scalar locals",
+        "local arrays without {}",
+        "struct aggregate/list initialization",
+        "default member initializer violations"
+      ]
+    },
+    {
+      "code": "NL-P1-STORAGE",
+      "items": [
+        "namespace-scope mutable objects",
+        "static storage duration except constexpr scalars",
+        "extern declarations",
+        "dynamic allocation or deallocation",
+        "unions and bitfields",
+        "global mutable state"
+      ]
+    },
+    {
+      "code": "NL-P1-VOLATILE",
+      "items": [
+        "volatile objects and volatile operations"
+      ]
+    },
+    {
+      "code": "NL-P1-THREAD-LOCAL",
+      "items": [
+        "thread_local objects and thread-local storage"
+      ]
+    },
+    {
+      "code": "NL-P1-EXCEPTION",
+      "items": [
+        "throw expressions, try/catch, exception specifications other than required noexcept"
+      ]
+    },
+    {
+      "code": "NL-P1-CAST",
+      "items": [
+        "non-static casts, pointer casts, casts involving structs or arrays, casts to signed types"
+      ]
+    },
+    {
+      "code": "NL-P1-MACRO",
+      "items": [
+        "preprocessor directives and macro invocations inside the selected function declaration or definition"
+      ]
+    },
+    {
+      "code": "NL-P1-ATTRIBUTE",
+      "items": [
+        "attributes not in the direct allowlist, attribute macros, struct/field attributes"
+      ]
+    },
+    {
+      "code": "NL-REGION",
+      "items": [
+        "missing or extra pointer region entries",
+        "invalid region length expression or length parameter type",
+        "invalid access, nullability, or alignment"
+      ]
+    },
+    {
+      "code": "NL-ALIAS",
+      "items": [
+        "missing or extra region alias pairs",
+        "duplicate aliases",
+        "write or read_write region aliasing another region",
+        "in-place writes"
+      ]
+    },
+    {
+      "code": "NL-LOOP-CONTRACT",
+      "items": [
+        "missing or extra loop entries",
+        "mismatched loop ids or source spans",
+        "invalid or non-decreasing measure expressions"
+      ]
+    },
+    {
+      "code": "NL-TOOLCHAIN",
+      "items": [
+        "Clang version mismatch",
+        "target or C++ standard mismatch",
+        "forbidden Clang flags"
+      ]
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "RFC8785-JCS",
+    "covers": "all top-level members of this profile except integrity",
+    "sha256": "257ca71f33ede32637da2149fbebca73bfe91a6ce1c72505e32c3be860ae94f7"
+  }
+}

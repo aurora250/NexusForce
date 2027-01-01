@@ -82,7 +82,7 @@ jobs:
           NEXUSFORCE_LIB_DIR="$PWD/build-ctgrind-debug/lib/Debug" \
           CXX=g++ \
           CTGRIND_OUT_DIR="$PWD/.tmp/ctgrind-ci-debug" \
-          tests/integration/security/run_ctgrind.sh --m1 --strict
+          bash tests/integration/security/run_ctgrind.sh --m1 --strict
 
   ctgrind-release:
     name: CTgrind M1 (${{ matrix.compiler }}, Release)
@@ -140,5 +140,5 @@ jobs:
             CXX=${{ matrix.cxx }} \
             CTGRIND_OPT="$opt" \
             CTGRIND_OUT_DIR="$PWD/.tmp/ctgrind-ci-${{ matrix.compiler }}-${opt#-}" \
-            tests/integration/security/run_ctgrind.sh --m1 --strict
+            bash tests/integration/security/run_ctgrind.sh --m1 --strict
           done

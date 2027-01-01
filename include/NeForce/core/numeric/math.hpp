@@ -109,7 +109,7 @@ NEFORCE_BEGIN_NAMESPACE__
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr int64_t safe_truncate(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x) || is_infinity(x)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_infinity(x)) {
         return 0;
     }
 
@@ -197,7 +197,10 @@ NEFORCE_PURE_FUNCTION constexpr T radian2angular(const T radian) noexcept {
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr enable_if_t<is_signed_v<T>, T> absolute(const T x) noexcept {
-    return x > T(0) ? x : -x;
+    if (x < T(0)) {
+        return -x;
+    }
+    return x == T(0) ? T(0) : x;
 }
 
 /**
@@ -368,7 +371,7 @@ NEFORCE_CONST_FUNCTION constexpr T power(const T& x, uint32_t n) noexcept {
 template <typename T = decimal_t>
 NEFORCE_PURE_FUNCTION constexpr T exponential(const uint32_t n) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    return power(constants::e_v<T>, n);
+    return _NEFORCE power(constants::e_v<T>, n);
 }
 
 /**
@@ -446,10 +449,10 @@ constexpr int64_t normalize_power2(T& value) noexcept {
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T exponential_e(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x)) {
+    if (_NEFORCE is_nan(x)) {
         return x;
     }
-    if (is_infinity(x)) {
+    if (_NEFORCE is_infinity(x)) {
         return x > T(0) ? x : T(0);
     }
     if (x == T(0)) {
@@ -473,7 +476,7 @@ NEFORCE_PURE_FUNCTION constexpr T exponential_e(const T x) noexcept {
     }
 
     const T nearest = x * constants::log2e_v<T>;
-    int64_t k = safe_truncate(nearest);
+    int64_t k = _NEFORCE safe_truncate(nearest);
     if (nearest - static_cast<T>(k) > T(0.5)) {
         ++k;
     } else if (nearest - static_cast<T>(k) < T(-0.5)) {
@@ -499,7 +502,7 @@ NEFORCE_PURE_FUNCTION constexpr T exponential_e(const T x) noexcept {
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T logarithm_e(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x)) {
+    if (_NEFORCE is_nan(x)) {
         return x;
     }
     if (x < T(0)) {
@@ -508,15 +511,15 @@ NEFORCE_PURE_FUNCTION constexpr T logarithm_e(const T x) noexcept {
     if (x == T(0)) {
         return static_cast<T>(-numeric_traits<T>::infinity());
     }
-    if (is_infinity(x) && x > T(0)) {
+    if (_NEFORCE is_infinity(x) && x > T(0)) {
         return x;
     }
     if (x < T(1)) {
-        return -logarithm_e(T(1) / x);
+        return -_NEFORCE logarithm_e(T(1) / x);
     }
 
     T m = x;
-    int64_t k = normalize_power2(m);
+    int64_t k = _NEFORCE normalize_power2(m);
 
     if (m > constants::sqrt2_v<T>) {
         m *= T(0.5);
@@ -552,7 +555,7 @@ NEFORCE_NODISCARD constexpr T power(const T& x, const T& y) noexcept {
     if (x <= T(0)) {
         return numeric_traits<T>::quiet_nan();
     }
-    return exponential_e(y * logarithm_e(x));
+    return _NEFORCE exponential_e(y * _NEFORCE logarithm_e(x));
 }
 
 /**
@@ -564,13 +567,13 @@ NEFORCE_NODISCARD constexpr T power(const T& x, const T& y) noexcept {
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T logarithm_1p(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x) || x < T(-1)) {
+    if (_NEFORCE is_nan(x) || x < T(-1)) {
         return numeric_traits<T>::quiet_nan();
     }
     if (x == T(-1)) {
         return static_cast<T>(-numeric_traits<T>::infinity());
     }
-    if (is_infinity(x)) {
+    if (_NEFORCE is_infinity(x)) {
         return x;
     }
     if (x == T(0)) {
@@ -588,7 +591,7 @@ NEFORCE_PURE_FUNCTION constexpr T logarithm_1p(const T x) noexcept {
         }
         return total;
     }
-    return logarithm_e(T(1) + x);
+    return _NEFORCE logarithm_e(T(1) + x);
 }
 
 /**
@@ -602,11 +605,11 @@ NEFORCE_PURE_FUNCTION constexpr T logarithm_1p(const T x) noexcept {
 template <typename T>
 constexpr T logarithm(const T x, const uint32_t base) {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T under = logarithm_e(static_cast<T>(base));
+    const T under = _NEFORCE logarithm_e(static_cast<T>(base));
     if (under == T(0)) {
         NEFORCE_THROW_EXCEPTION(math_exception("zero can not be dividend."));
     }
-    return logarithm_e(x) / under;
+    return _NEFORCE logarithm_e(x) / under;
 }
 
 /**
@@ -617,7 +620,7 @@ constexpr T logarithm(const T x, const uint32_t base) {
  */
 template <typename T>
 constexpr T logarithm_2(const T x) {
-    return logarithm(x, 2);
+    return _NEFORCE logarithm(x, 2);
 }
 
 /**
@@ -628,7 +631,7 @@ constexpr T logarithm_2(const T x) {
  */
 template <typename T>
 constexpr T logarithm_10(const T x) {
-    return logarithm(x, 10);
+    return _NEFORCE logarithm(x, 10);
 }
 
 /**
@@ -642,7 +645,7 @@ template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T
 square_root(const T x, const type_identity_t<T> precise = constants::default_tolerance_v<T>) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x)) {
+    if (_NEFORCE is_nan(x)) {
         return x;
     }
     if (x < T(0)) {
@@ -651,12 +654,12 @@ square_root(const T x, const type_identity_t<T> precise = constants::default_tol
     if (x == T(0)) {
         return x;
     }
-    if (is_infinity(x) && x > T(0)) {
+    if (_NEFORCE is_infinity(x) && x > T(0)) {
         return x;
     }
 
     T m = x;
-    int64_t k = normalize_power2(m);
+    int64_t k = _NEFORCE normalize_power2(m);
     if ((k & 1) != 0) {
         m *= T(2);
         --k;
@@ -665,7 +668,7 @@ square_root(const T x, const type_identity_t<T> precise = constants::default_tol
     T guess = T(1) + (m - T(1)) / T(3);
     for (uint32_t iteration = 0; iteration < 64; ++iteration) {
         const T next = (guess + m / guess) * T(0.5);
-        const bool converged = absolute(next - guess) <= precise * absolute(next);
+        const bool converged = _NEFORCE absolute(next - guess) <= precise * _NEFORCE absolute(next);
         guess = next;
         if (converged) {
             break;
@@ -687,10 +690,7 @@ template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T
 cube_root(const T x, const type_identity_t<T> precise = constants::default_tolerance_v<T>) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x)) {
-        return x;
-    }
-    if (is_infinity(x)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_infinity(x)) {
         return x;
     }
     if (x == T(0)) {
@@ -700,7 +700,7 @@ cube_root(const T x, const type_identity_t<T> precise = constants::default_toler
     const bool negative = x < T(0);
     T m = negative ? -x : x;
 
-    int64_t k = normalize_power2(m);
+    int64_t k = _NEFORCE normalize_power2(m);
     while (k % 3 != 0) {
         m *= T(2);
         --k;
@@ -709,7 +709,7 @@ cube_root(const T x, const type_identity_t<T> precise = constants::default_toler
     T guess = T(1) + (m - T(1)) / T(3);
     for (uint32_t iteration = 0; iteration < 64; ++iteration) {
         const T next = (T(2) * guess + m / (guess * guess)) / T(3);
-        const bool converged = absolute(next - guess) <= precise * absolute(next);
+        const bool converged = _NEFORCE absolute(next - guess) <= precise * _NEFORCE absolute(next);
         guess = next;
         if (converged) {
             break;
@@ -753,7 +753,7 @@ NEFORCE_PURE_FUNCTION constexpr T logarithm_factorial(const uint64_t n) noexcept
     const T correction =
             T(1) / T(12) + inverse2 * (T(-1) / T(360) + inverse2 * (T(1) / T(1260) + inverse2 * (T(-1) / T(1680))));
 
-    return (value + T(0.5)) * logarithm_e(value) - value + T(0.91893853320467274178032973640561763986L) +
+    return (value + T(0.5)) * _NEFORCE logarithm_e(value) - value + T(0.91893853320467274178032973640561763986L) +
            inverse * correction;
 }
 
@@ -766,23 +766,23 @@ NEFORCE_PURE_FUNCTION constexpr T logarithm_factorial(const uint64_t n) noexcept
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T floor(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (!is_finite(x)) {
+    if (!_NEFORCE is_finite(x)) {
         return x;
     }
 
-    constexpr auto TWO_POW_64 = static_cast<T>(numeric_traits<uint64_t>::max());
+    constexpr auto two_pow_64 = static_cast<T>(numeric_traits<uint64_t>::max());
     if (x >= T(0)) {
-        if (x >= TWO_POW_64) {
+        if (x >= two_pow_64) {
             return x;
         }
-        return static_cast<T>(safe_decimal_to_uint64(x));
+        return static_cast<T>(_NEFORCE safe_decimal_to_uint64(x));
     } else {
         const T pos = -x;
-        if (pos >= TWO_POW_64) {
+        if (pos >= two_pow_64) {
             return x;
         }
-        const auto floor_pos = static_cast<T>(safe_decimal_to_uint64(pos));
-        if (absolute(pos - floor_pos) < constants::machine_epsilon_v<T>) {
+        const auto floor_pos = static_cast<T>(_NEFORCE safe_decimal_to_uint64(pos));
+        if (_NEFORCE absolute(pos - floor_pos) < constants::machine_epsilon_v<T>) {
             return -floor_pos;
         } else {
             return -(floor_pos + T(1));
@@ -800,15 +800,15 @@ NEFORCE_CONST_FUNCTION constexpr T floor(const T x) noexcept {
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T floor(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), bit);
-    return floor(x * factor) / factor;
+    const T factor = _NEFORCE power(T(10), bit);
+    return _NEFORCE floor(x * factor) / factor;
 }
 
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr bool is_even_integer(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
     const T half = x * T(0.5);
-    return absolute(half - floor(half)) < constants::machine_epsilon_v<T>;
+    return _NEFORCE absolute(half - floor(half)) < constants::machine_epsilon_v<T>;
 }
 
 /**
@@ -820,7 +820,7 @@ NEFORCE_CONST_FUNCTION constexpr bool is_even_integer(const T x) noexcept {
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T ceil(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (!is_finite(x)) {
+    if (!_NEFORCE is_finite(x)) {
         return x;
     }
 
@@ -829,8 +829,8 @@ NEFORCE_CONST_FUNCTION constexpr T ceil(const T x) noexcept {
         if (x >= two_pow_64) {
             return x;
         }
-        const auto floor_x = static_cast<T>(safe_decimal_to_uint64(x));
-        if (absolute(x - floor_x) < constants::machine_epsilon_v<T>) {
+        const auto floor_x = static_cast<T>(_NEFORCE safe_decimal_to_uint64(x));
+        if (_NEFORCE absolute(x - floor_x) < constants::machine_epsilon_v<T>) {
             return floor_x;
         } else {
             return floor_x + T(1);
@@ -840,7 +840,7 @@ NEFORCE_CONST_FUNCTION constexpr T ceil(const T x) noexcept {
         if (pos >= two_pow_64) {
             return x;
         }
-        const uint64_t floor_pos = safe_decimal_to_uint64(pos);
+        const uint64_t floor_pos = _NEFORCE safe_decimal_to_uint64(pos);
         return -static_cast<T>(floor_pos);
     }
 }
@@ -855,8 +855,8 @@ NEFORCE_CONST_FUNCTION constexpr T ceil(const T x) noexcept {
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T ceil(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), bit);
-    return ceil(x * factor) / factor;
+    const T factor = _NEFORCE power(T(10), bit);
+    return _NEFORCE ceil(x * factor) / factor;
 }
 
 /**
@@ -868,12 +868,12 @@ NEFORCE_CONST_FUNCTION constexpr T ceil(const T x, const uint32_t bit) noexcept 
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T round(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (!is_finite(x)) {
+    if (!_NEFORCE is_finite(x)) {
         return x;
     }
 
-    const T abs_x = absolute(x);
-    const T int_part = floor(abs_x);
+    const T abs_x = _NEFORCE absolute(x);
+    const T int_part = _NEFORCE floor(abs_x);
     const T frac = abs_x - int_part;
 
     if (frac < T(0.5)) {
@@ -883,7 +883,7 @@ NEFORCE_CONST_FUNCTION constexpr T round(const T x) noexcept {
         return (x < T(0)) ? -(int_part + T(1)) : (int_part + T(1));
     }
 
-    if (is_even_integer(int_part)) {
+    if (_NEFORCE is_even_integer(int_part)) {
         return (x < T(0)) ? -int_part : int_part;
     } else {
         return (x < T(0)) ? -(int_part + T(1)) : (int_part + T(1));
@@ -900,8 +900,8 @@ NEFORCE_CONST_FUNCTION constexpr T round(const T x) noexcept {
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T floor_bit(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), bit);
-    return floor(x * factor) / factor;
+    const T factor = _NEFORCE power(T(10), bit);
+    return _NEFORCE floor(x * factor) / factor;
 }
 
 /**
@@ -914,8 +914,8 @@ NEFORCE_CONST_FUNCTION constexpr T floor_bit(const T x, const uint32_t bit) noex
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T ceil_bit(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), bit);
-    return ceil(x * factor) / factor;
+    const T factor = _NEFORCE power(T(10), bit);
+    return _NEFORCE ceil(x * factor) / factor;
 }
 
 /**
@@ -928,7 +928,8 @@ NEFORCE_CONST_FUNCTION constexpr T ceil_bit(const T x, const uint32_t bit) noexc
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T round_bit(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    return x < T(0) ? ceil_bit(x - T(0.5) / power(T(10), bit), bit) : floor_bit(x + T(0.5) / power(T(10), bit), bit);
+    return x < T(0) ? _NEFORCE ceil_bit(x - T(0.5) / _NEFORCE power(T(10), bit), bit)
+                    : _NEFORCE floor_bit(x + T(0.5) / _NEFORCE power(T(10), bit), bit);
 }
 
 /**
@@ -941,7 +942,7 @@ NEFORCE_CONST_FUNCTION constexpr T round_bit(const T x, const uint32_t bit) noex
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T truncate_bit(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    return x < T(0) ? ceil_bit(x, bit) : floor_bit(x, bit);
+    return x < T(0) ? _NEFORCE ceil_bit(x, bit) : _NEFORCE floor_bit(x, bit);
 }
 
 /**
@@ -954,8 +955,8 @@ NEFORCE_CONST_FUNCTION constexpr T truncate_bit(const T x, const uint32_t bit) n
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T round(const T x, const uint32_t bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), bit);
-    return round(x * factor) / factor;
+    const T factor = _NEFORCE power(T(10), bit);
+    return _NEFORCE round(x * factor) / factor;
 }
 
 /**
@@ -968,8 +969,8 @@ NEFORCE_CONST_FUNCTION constexpr T round(const T x, const uint32_t bit) noexcept
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T truncate(const T x, const int bit) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    const T factor = power(T(10), static_cast<uint32_t>(absolute(bit)));
-    return (x < T(0) ? ceil(x * factor, 0) : floor(x * factor, 0)) / factor;
+    const T factor = _NEFORCE power(T(10), static_cast<uint32_t>(absolute(bit)));
+    return (x < T(0) ? _NEFORCE ceil(x * factor, 0) : _NEFORCE floor(x * factor, 0)) / factor;
 }
 
 /**
@@ -981,10 +982,10 @@ NEFORCE_CONST_FUNCTION constexpr T truncate(const T x, const int bit) noexcept {
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T truncate(const T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (!is_finite(x)) {
+    if (!_NEFORCE is_finite(x)) {
         return x;
     }
-    return static_cast<T>(safe_truncate(x));
+    return static_cast<T>(_NEFORCE safe_truncate(x));
 }
 
 /**
@@ -1000,11 +1001,11 @@ template <typename T>
 constexpr bool around_multiple(const T x, const type_identity_t<T> axis,
                                const type_identity_t<T> toler = constants::default_tolerance_v<T>) {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (absolute(axis) < constants::machine_epsilon_v<T>) {
+    if (_NEFORCE absolute(axis) < constants::machine_epsilon_v<T>) {
         NEFORCE_THROW_EXCEPTION(math_exception("Axis Cannot be 0"));
     }
-    const T multi = round(x / axis) * axis;
-    return absolute(x - multi) < toler;
+    const T multi = _NEFORCE round(x / axis) * axis;
+    return _NEFORCE absolute(x - multi) < toler;
 }
 
 /**
@@ -1016,7 +1017,7 @@ constexpr bool around_multiple(const T x, const type_identity_t<T> axis,
  */
 template <typename T>
 constexpr bool around_pi(const T x, const type_identity_t<T> toler = constants::loose_tolerance_v<T>) {
-    return around_multiple(x, constants::pi_v<T>, toler);
+    return _NEFORCE around_multiple(x, constants::pi_v<T>, toler);
 }
 
 /**
@@ -1028,7 +1029,7 @@ constexpr bool around_pi(const T x, const type_identity_t<T> toler = constants::
  */
 template <typename T>
 constexpr bool around_zero(const T x, const type_identity_t<T> toler = constants::loose_tolerance_v<T>) noexcept {
-    return absolute(x) < toler;
+    return _NEFORCE absolute(x) < toler;
 }
 
 /**
@@ -1040,10 +1041,10 @@ constexpr bool around_zero(const T x, const type_identity_t<T> toler = constants
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T remainder(const T x, const type_identity_t<T> y) noexcept {
-    if (is_nan(x) || is_nan(y) || is_infinity(x) || y == T(0)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_nan(y) || _NEFORCE is_infinity(x) || _NEFORCE is_infinity(y) || y == T(0)) {
         return numeric_traits<T>::quiet_nan();
     }
-    return x - y * round(x / y);
+    return x - y * _NEFORCE round(x / y);
 }
 
 /**
@@ -1054,7 +1055,7 @@ NEFORCE_CONST_FUNCTION constexpr T remainder(const T x, const type_identity_t<T>
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T float_part(const T x) noexcept {
-    return x - static_cast<T>(safe_truncate(x));
+    return x - static_cast<T>(_NEFORCE safe_truncate(x));
 }
 
 /**
@@ -1066,7 +1067,7 @@ NEFORCE_CONST_FUNCTION constexpr T float_part(const T x) noexcept {
  */
 template <typename T>
 NEFORCE_CONST_FUNCTION constexpr T float_apart(T x, int64_t* int_ptr) noexcept {
-    *int_ptr = safe_truncate(x);
+    *int_ptr = _NEFORCE safe_truncate(x);
     return x - static_cast<T>(*int_ptr);
 }
 
@@ -1079,8 +1080,8 @@ constexpr void reduce_arg_sincos(T& x, int& quadrant) noexcept {
     constexpr T half_pi_lo = static_cast<T>(6.123233995736766035868820147291983023e-17L);
     constexpr T inv_half_pi = static_cast<T>(0.636619772367581343075535053490057448L);
 
-    const T kd = round(x * inv_half_pi);
-    const auto k = safe_truncate(kd);
+    const T kd = _NEFORCE round(x * inv_half_pi);
+    const auto k = _NEFORCE safe_truncate(kd);
     quadrant = static_cast<int>(k & 3);
 
     T t = kd * half_pi_hi;
@@ -1106,14 +1107,14 @@ constexpr void sincos_taylor(const T x, T& sin_val, T& cos_val) noexcept {
         if (!sin_done) {
             term_sin = -term_sin * x2 / ((i + T(1)) * (i + T(2)));
             sum_sin += term_sin;
-            if (absolute(term_sin) <= constants::machine_epsilon_v<T> * absolute(sum_sin)) {
+            if (_NEFORCE absolute(term_sin) <= constants::machine_epsilon_v<T> * _NEFORCE absolute(sum_sin)) {
                 sin_done = true;
             }
         }
         if (!cos_done) {
             term_cos = -term_cos * x2 / (i * (i + T(1)));
             sum_cos += term_cos;
-            if (absolute(term_cos) <= constants::machine_epsilon_v<T> * absolute(sum_cos)) {
+            if (_NEFORCE absolute(term_cos) <= constants::machine_epsilon_v<T> * _NEFORCE absolute(sum_cos)) {
                 cos_done = true;
             }
         }
@@ -1136,7 +1137,7 @@ NEFORCE_END_INNER__
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T sine(T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x) || is_infinity(x)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_infinity(x)) {
         return numeric_traits<T>::quiet_nan();
     }
 
@@ -1178,7 +1179,7 @@ NEFORCE_PURE_FUNCTION constexpr T sine(T x) noexcept {
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T cosine(T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x) || is_infinity(x)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_infinity(x)) {
         return numeric_traits<T>::quiet_nan();
     }
 
@@ -1213,7 +1214,7 @@ NEFORCE_PURE_FUNCTION constexpr T cosine(T x) noexcept {
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T tangent(T x) noexcept {
     static_assert(is_floating_point_v<T>, "floating point required");
-    if (is_nan(x) || is_infinity(x)) {
+    if (_NEFORCE is_nan(x) || _NEFORCE is_infinity(x)) {
         return numeric_traits<T>::quiet_nan();
     }
 
@@ -1248,7 +1249,7 @@ NEFORCE_PURE_FUNCTION constexpr T tangent(T x) noexcept {
     }
 
     T result(0);
-    if (around_zero(c, constants::loose_tolerance_v<T>)) {
+    if (_NEFORCE around_zero(c, constants::loose_tolerance_v<T>)) {
         constexpr auto inf = static_cast<T>(numeric_traits<T>::infinity());
         result = (s > T(0)) ? inf : -inf;
     } else {
@@ -1266,7 +1267,7 @@ NEFORCE_PURE_FUNCTION constexpr T tangent(T x) noexcept {
  */
 template <typename T>
 NEFORCE_PURE_FUNCTION constexpr T cotangent(const T x) noexcept {
-    return T(1) / tangent(x);
+    return T(1) / _NEFORCE tangent(x);
 }
 
 /**
@@ -1296,12 +1297,12 @@ NEFORCE_PURE_FUNCTION constexpr T arctangent(T x) noexcept {
         recip = true;
     }
 
-    x = x / (T(1) + square_root(T(1) + x * x));
-    x = x / (T(1) + square_root(T(1) + x * x));
+    x = x / (T(1) + _NEFORCE square_root(T(1) + x * x));
+    x = x / (T(1) + _NEFORCE square_root(T(1) + x * x));
 
     const T x2 = x * x;
     T term = x, s = x, n = T(1);
-    while (absolute(term) > constants::machine_epsilon_v<T> * absolute(s)) {
+    while (_NEFORCE absolute(term) > constants::machine_epsilon_v<T> * _NEFORCE absolute(s)) {
         term *= -x2;
         n += T(2);
         s += term / n;
@@ -1338,7 +1339,7 @@ NEFORCE_PURE_FUNCTION constexpr T arcsine(const T x) noexcept {
     if (x == T(-1)) {
         return -constants::pi_v<T> / T(2);
     }
-    return arctangent(x / square_root(T(1) - x * x));
+    return _NEFORCE arctangent(x / _NEFORCE square_root(T(1) - x * x));
 }
 
 /**
@@ -1353,7 +1354,7 @@ NEFORCE_PURE_FUNCTION constexpr T arccosine(const T x) noexcept {
     if (is_nan(x)) {
         return x;
     }
-    if (absolute(x) > T(1)) {
+    if (_NEFORCE absolute(x) > T(1)) {
         return numeric_traits<T>::quiet_nan();
     }
     if (x == T(1)) {
@@ -1362,7 +1363,7 @@ NEFORCE_PURE_FUNCTION constexpr T arccosine(const T x) noexcept {
     if (x == T(-1)) {
         return constants::pi_v<T>;
     }
-    return constants::pi_v<T> / T(2) - arcsine(x);
+    return constants::pi_v<T> / T(2) - _NEFORCE arcsine(x);
 }
 
 /** @} */ // MathFunctions

@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexusforce:nexuslift:diagnostics:1.0.0",
+  "title": "NexusLift diagnostics document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "diagnostics",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tool": {
+      "$ref": "#/$defs/tool_ref"
+    },
+    "profile": {
+      "$ref": "#/$defs/profile_ref"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_file": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "errors",
+        "warnings",
+        "notes"
+      ],
+      "properties": {
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "begin_line",
+        "begin_column",
+        "end_line",
+        "end_column"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "begin_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "begin_column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "profile_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "tool_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source_commit"
+      ],
+      "properties": {
+        "name": {
+          "const": "NexusLift"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "compile_recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clang_version",
+        "target_triple",
+        "cxx_standard",
+        "flags",
+        "defines"
+      ],
+      "properties": {
+        "clang_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_triple": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cxx_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "translation_unit",
+        "files",
+        "compile"
+      ],
+      "properties": {
+        "translation_unit": {
+          "$ref": "#/$defs/source_file"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source_file"
+          }
+        },
+        "compile": {
+          "$ref": "#/$defs/compile_recipe"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "canonicalization",
+        "sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "canonicalization": {
+          "const": "RFC8785-JCS"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "code": {
+      "enum": [
+        "NL-USAGE",
+        "NL-INPUT",
+        "NL-INTERNAL",
+        "NL-TOOLCHAIN",
+        "NL-PROFILE",
+        "NL-CONTRACT",
+        "NL-REGION",
+        "NL-ALIAS",
+        "NL-LOOP-CONTRACT",
+        "NL-P1-TYPE",
+        "NL-P1-ARRAY",
+        "NL-P1-STRUCT",
+        "NL-P1-FUNCTION",
+        "NL-P1-STATEMENT",
+        "NL-P1-EXPR",
+        "NL-P1-STORAGE",
+        "NL-P1-CALL",
+        "NL-P1-MACRO",
+        "NL-P1-ATTRIBUTE",
+        "NL-P1-INIT",
+        "NL-P1-POINTER",
+        "NL-P1-CAST",
+        "NL-P1-VOLATILE",
+        "NL-P1-THREAD-LOCAL",
+        "NL-P1-EXCEPTION",
+        "NL-P1-UNSUPPORTED",
+        "NL-AST",
+        "NL-MANIFEST",
+        "NL-VALIDATION",
+        "NL-CHECK",
+        "NL-NOT-IMPLEMENTED"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "error",
+        "warning",
+        "note"
+      ]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        }
+      }
+    },
+    "error_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/diagnostic"
+        },
+        {
+          "properties": {
+            "severity": {
+              "const": "error"
+            }
+          },
+          "required": [
+            "severity"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1821 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexusforce:nexuslift:canonical-ast:1.0.0",
+  "title": "NexusLift P1 canonical AST document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "profile",
+    "tool",
+    "source",
+    "contract",
+    "ast",
+    "diagnostics",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ]
+    },
+    "profile": {
+      "$ref": "#/$defs/profile_ref"
+    },
+    "tool": {
+      "$ref": "#/$defs/tool_ref"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "ast": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ast"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "integrity": {
+      "$ref": "#/$defs/integrity"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ast": {
+            "$ref": "#/$defs/ast"
+          },
+          "diagnostics": {
+            "type": "array",
+            "not": {
+              "contains": {
+                "$ref": "#/$defs/error_diagnostic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ast": {
+            "type": "null"
+          },
+          "diagnostics": {
+            "type": "array",
+            "contains": {
+              "$ref": "#/$defs/error_diagnostic"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "begin_line",
+        "begin_column",
+        "end_line",
+        "end_column"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "begin_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "begin_column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "profile_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "tool_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source_commit"
+      ],
+      "properties": {
+        "name": {
+          "const": "NexusLift"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "compile_recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clang_version",
+        "target_triple",
+        "cxx_standard",
+        "flags",
+        "defines"
+      ],
+      "properties": {
+        "clang_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_triple": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cxx_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "translation_unit",
+        "files",
+        "compile"
+      ],
+      "properties": {
+        "translation_unit": {
+          "$ref": "#/$defs/source_file"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source_file"
+          }
+        },
+        "compile": {
+          "$ref": "#/$defs/compile_recipe"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "canonicalization",
+        "sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "canonicalization": {
+          "const": "RFC8785-JCS"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "code": {
+      "enum": [
+        "NL-USAGE",
+        "NL-INPUT",
+        "NL-INTERNAL",
+        "NL-TOOLCHAIN",
+        "NL-PROFILE",
+        "NL-CONTRACT",
+        "NL-REGION",
+        "NL-ALIAS",
+        "NL-LOOP-CONTRACT",
+        "NL-P1-TYPE",
+        "NL-P1-ARRAY",
+        "NL-P1-STRUCT",
+        "NL-P1-FUNCTION",
+        "NL-P1-STATEMENT",
+        "NL-P1-EXPR",
+        "NL-P1-STORAGE",
+        "NL-P1-CALL",
+        "NL-P1-MACRO",
+        "NL-P1-ATTRIBUTE",
+        "NL-P1-INIT",
+        "NL-P1-POINTER",
+        "NL-P1-CAST",
+        "NL-P1-VOLATILE",
+        "NL-P1-THREAD-LOCAL",
+        "NL-P1-EXCEPTION",
+        "NL-P1-UNSUPPORTED",
+        "NL-AST",
+        "NL-MANIFEST",
+        "NL-VALIDATION",
+        "NL-CHECK",
+        "NL-NOT-IMPLEMENTED"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "error",
+        "warning",
+        "note"
+      ]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        }
+      }
+    },
+    "error_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/diagnostic"
+        },
+        {
+          "properties": {
+            "severity": {
+              "const": "error"
+            }
+          },
+          "required": [
+            "severity"
+          ]
+        }
+      ]
+    },
+    "ast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_function",
+        "functions",
+        "structs",
+        "constants"
+      ],
+      "properties": {
+        "entry_function": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "functions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/function"
+          }
+        },
+        "structs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/struct_def"
+          }
+        },
+        "constants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constant_def"
+          }
+        }
+      }
+    },
+    "function": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualified_name",
+        "name",
+        "namespace",
+        "return_type",
+        "parameters",
+        "is_noexcept",
+        "specifiers",
+        "attributes",
+        "body",
+        "span"
+      ],
+      "properties": {
+        "qualified_name": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "return_type": {
+          "$ref": "#/$defs/return_type"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "is_noexcept": {
+          "const": true
+        },
+        "specifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "inline",
+              "static"
+            ]
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "nodiscard",
+              "maybe_unused"
+            ]
+          }
+        },
+        "body": {
+          "$ref": "#/$defs/block"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "is_const",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/param_type"
+        },
+        "is_const": {
+          "type": "boolean"
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "maybe_unused"
+            ]
+          }
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "scalar_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "scalar"
+        },
+        "name": {
+          "enum": [
+            "bool",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64"
+          ]
+        },
+        "spelling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "uint_scalar_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "scalar"
+        },
+        "name": {
+          "enum": [
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64"
+          ]
+        },
+        "spelling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "struct_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "struct"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spelling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "void_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "const": "void"
+        }
+      }
+    },
+    "pointer_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "pointee",
+        "is_const"
+      ],
+      "properties": {
+        "kind": {
+          "const": "pointer"
+        },
+        "pointee": {
+          "$ref": "#/$defs/uint_scalar_type"
+        },
+        "is_const": {
+          "type": "boolean"
+        },
+        "spelling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "array_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "element",
+        "length"
+      ],
+      "properties": {
+        "kind": {
+          "const": "array"
+        },
+        "element": {
+          "$ref": "#/$defs/uint_scalar_type"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spelling": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "value_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/struct_type"
+        }
+      ]
+    },
+    "field_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/array_type"
+        }
+      ]
+    },
+    "local_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/struct_type"
+        },
+        {
+          "$ref": "#/$defs/array_type"
+        }
+      ]
+    },
+    "param_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/struct_type"
+        },
+        {
+          "$ref": "#/$defs/pointer_type"
+        }
+      ]
+    },
+    "return_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/struct_type"
+        },
+        {
+          "$ref": "#/$defs/void_type"
+        }
+      ]
+    },
+    "expr_type": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_type"
+        },
+        {
+          "$ref": "#/$defs/struct_type"
+        },
+        {
+          "$ref": "#/$defs/array_type"
+        },
+        {
+          "$ref": "#/$defs/void_type"
+        }
+      ]
+    },
+    "struct_def": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "qualified_name",
+        "namespace",
+        "fields",
+        "span"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualified_name": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "namespace": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "default_initializer",
+        "span"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/field_type"
+        },
+        "default_initializer": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/zero_initializer"
+            },
+            {
+              "$ref": "#/$defs/constant_initializer"
+            }
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "zero_initializer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "const": "zero"
+        }
+      }
+    },
+    "constant_initializer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "constant"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^(true|false|[0-9]+)$"
+        }
+      }
+    },
+    "constant_def": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "qualified_name",
+        "namespace",
+        "type",
+        "value",
+        "is_constexpr",
+        "span"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualified_name": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "namespace": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^(true|false|[0-9]+)$"
+        },
+        "is_constexpr": {
+          "const": true
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "statements",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "block"
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statement"
+          }
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "initializer": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/expr_initializer"
+        },
+        {
+          "$ref": "#/$defs/zero_initializer"
+        },
+        {
+          "$ref": "#/$defs/default_initializer"
+        }
+      ]
+    },
+    "expr_initializer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "expr"
+      ],
+      "properties": {
+        "kind": {
+          "const": "expression"
+        },
+        "expr": {
+          "$ref": "#/$defs/expr"
+        }
+      }
+    },
+    "default_initializer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "const": "default"
+        }
+      }
+    },
+    "local_decl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "is_const",
+        "is_constexpr",
+        "initializer",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/local_type"
+        },
+        "is_const": {
+          "type": "boolean"
+        },
+        "is_constexpr": {
+          "type": "boolean"
+        },
+        "initializer": {
+          "$ref": "#/$defs/initializer"
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "maybe_unused"
+            ]
+          }
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "var_decl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "declarations",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "var_decl"
+        },
+        "declarations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/local_decl"
+          }
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "lvalue_expr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/name_expr"
+        },
+        {
+          "$ref": "#/$defs/member_expr"
+        },
+        {
+          "$ref": "#/$defs/index_array_expr"
+        },
+        {
+          "$ref": "#/$defs/index_pointer_expr"
+        }
+      ]
+    },
+    "assign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target",
+        "op",
+        "value",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "assign"
+        },
+        "target": {
+          "$ref": "#/$defs/lvalue_expr"
+        },
+        "op": {
+          "enum": [
+            "=",
+            "+=",
+            "-=",
+            "*=",
+            "/=",
+            "%=",
+            "<<=",
+            ">>=",
+            "&=",
+            "|=",
+            "^="
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/expr"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "inc_dec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target",
+        "op",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "inc_dec"
+        },
+        "target": {
+          "$ref": "#/$defs/lvalue_expr"
+        },
+        "op": {
+          "enum": [
+            "increment",
+            "decrement"
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "if_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "condition",
+        "then",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "if"
+        },
+        "condition": {
+          "$ref": "#/$defs/expr"
+        },
+        "then": {
+          "$ref": "#/$defs/block"
+        },
+        "else": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "for_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "init",
+        "condition",
+        "step",
+        "body",
+        "loop_id",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "for"
+        },
+        "init": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/var_decl"
+            },
+            {
+              "$ref": "#/$defs/assign"
+            },
+            {
+              "$ref": "#/$defs/inc_dec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/assign"
+            },
+            {
+              "$ref": "#/$defs/inc_dec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "body": {
+          "$ref": "#/$defs/block"
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "while_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "condition",
+        "body",
+        "loop_id",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "while"
+        },
+        "condition": {
+          "$ref": "#/$defs/expr"
+        },
+        "body": {
+          "$ref": "#/$defs/block"
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "do_while_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "body",
+        "condition",
+        "loop_id",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "do_while"
+        },
+        "body": {
+          "$ref": "#/$defs/block"
+        },
+        "condition": {
+          "$ref": "#/$defs/expr"
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "break_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "break"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "continue_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "continue"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "return_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "return"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "expr_stmt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "expr",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "expr_stmt"
+        },
+        "expr": {
+          "$ref": "#/$defs/expr"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "statement": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/block"
+        },
+        {
+          "$ref": "#/$defs/var_decl"
+        },
+        {
+          "$ref": "#/$defs/assign"
+        },
+        {
+          "$ref": "#/$defs/inc_dec"
+        },
+        {
+          "$ref": "#/$defs/if_stmt"
+        },
+        {
+          "$ref": "#/$defs/for_stmt"
+        },
+        {
+          "$ref": "#/$defs/while_stmt"
+        },
+        {
+          "$ref": "#/$defs/do_while_stmt"
+        },
+        {
+          "$ref": "#/$defs/break_stmt"
+        },
+        {
+          "$ref": "#/$defs/continue_stmt"
+        },
+        {
+          "$ref": "#/$defs/return_stmt"
+        },
+        {
+          "$ref": "#/$defs/expr_stmt"
+        }
+      ]
+    },
+    "name_binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "local"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "parameter"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "qualified_name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "constant"
+            },
+            "qualified_name": {
+              "type": "string",
+              "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+            }
+          }
+        }
+      ]
+    },
+    "literal_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "type",
+        "value",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^(true|false|[0-9]+)$"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "name_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "binding",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "name"
+        },
+        "binding": {
+          "$ref": "#/$defs/name_binding"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/scalar_type"
+            },
+            {
+              "$ref": "#/$defs/struct_type"
+            },
+            {
+              "$ref": "#/$defs/array_type"
+            }
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "member_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "base",
+        "field",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "member"
+        },
+        "base": {
+          "$ref": "#/$defs/expr"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/field_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "index_array_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "base",
+        "index",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "index_array"
+        },
+        "base": {
+          "$ref": "#/$defs/expr"
+        },
+        "index": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/uint_scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "index_pointer_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "pointer_parameter",
+        "index",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "index_pointer"
+        },
+        "pointer_parameter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "index": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/uint_scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "unary_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "op",
+        "operand",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "unary"
+        },
+        "op": {
+          "enum": [
+            "!",
+            "~",
+            "-",
+            "+"
+          ]
+        },
+        "operand": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "binary_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "op",
+        "left",
+        "right",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "binary"
+        },
+        "op": {
+          "enum": [
+            "+",
+            "-",
+            "*",
+            "/",
+            "%",
+            "<<",
+            ">>",
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "==",
+            "!=",
+            "&",
+            "|",
+            "^",
+            "&&",
+            "||"
+          ]
+        },
+        "left": {
+          "$ref": "#/$defs/expr"
+        },
+        "right": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "cast_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target_type",
+        "operand",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cast"
+        },
+        "target_type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "operand": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "call_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "callee",
+        "arguments",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "call"
+        },
+        "callee": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expr"
+          }
+        },
+        "type": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/scalar_type"
+            },
+            {
+              "$ref": "#/$defs/struct_type"
+            },
+            {
+              "$ref": "#/$defs/void_type"
+            }
+          ]
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "conditional_expr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "condition",
+        "then",
+        "else",
+        "type",
+        "span"
+      ],
+      "properties": {
+        "kind": {
+          "const": "conditional"
+        },
+        "condition": {
+          "$ref": "#/$defs/expr"
+        },
+        "then": {
+          "$ref": "#/$defs/expr"
+        },
+        "else": {
+          "$ref": "#/$defs/expr"
+        },
+        "type": {
+          "$ref": "#/$defs/scalar_type"
+        },
+        "span": {
+          "$ref": "#/$defs/source_span"
+        }
+      }
+    },
+    "expr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literal_expr"
+        },
+        {
+          "$ref": "#/$defs/name_expr"
+        },
+        {
+          "$ref": "#/$defs/member_expr"
+        },
+        {
+          "$ref": "#/$defs/index_array_expr"
+        },
+        {
+          "$ref": "#/$defs/index_pointer_expr"
+        },
+        {
+          "$ref": "#/$defs/unary_expr"
+        },
+        {
+          "$ref": "#/$defs/binary_expr"
+        },
+        {
+          "$ref": "#/$defs/cast_expr"
+        },
+        {
+          "$ref": "#/$defs/call_expr"
+        },
+        {
+          "$ref": "#/$defs/conditional_expr"
+        }
+      ]
+    }
+  }
+}

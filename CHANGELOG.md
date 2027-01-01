@@ -37,6 +37,7 @@
 
 ### 🐛 Bug Fixes
 
+- 修复 `absolute` 对 `+0.0` 返回 `-0.0` 的问题。
 - 修复 Lean 映射 C++ conformance 向量 `--check` 在 clang-format 后因排版和长字符串拆分误报的问题，现在按生成内容比较，忽略注释与排版。
 - 修复 clang Release 优化把 `ct_arith`/`bigint` 的掩码选择折叠为秘密相关指针选择/`memcpy` 的常数时间风险，为 `ct_select`/`ct_mod_sub` 引入不透明掩码屏障。
 - 为 `bigint.cpp` 的 `ct_halve_mod`、`ct_subtract_modifier`、`mod_sub_secret` 掩码加法循环补充 `ct_opaque_mask` 屏障。

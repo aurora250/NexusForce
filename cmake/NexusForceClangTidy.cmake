@@ -26,8 +26,10 @@ file(GLOB_RECURSE TIDY_SOURCES
         "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/*.hpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/tools/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/NexusLift/src/*.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/NexusLift/src/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/NexusRsvp/src/*.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/NexusRsvp/src/*.cpp"
 )
 
 list(FILTER TIDY_SOURCES EXCLUDE REGEX ".*/(build|vcpkg_installed)/.*")

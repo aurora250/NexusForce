@@ -1,0 +1,127 @@
+name: "NexusLift"
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'tools/NexusLift/**'
+      - 'formal/**'
+      - 'tests/integration/CMakeLists.txt'
+      - 'src/core/crypto/ct_arith.hpp'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'config.json'
+      - '.github/workflows/nexuslift.yml'
+  pull_request:
+    branches: [ dev ]
+    paths:
+      - 'tools/NexusLift/**'
+      - 'formal/**'
+      - 'tests/integration/CMakeLists.txt'
+      - 'src/core/crypto/ct_arith.hpp'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'config.json'
+      - '.github/workflows/nexuslift.yml'
+  workflow_dispatch:
+
+jobs:
+  nexuslift:
+    name: "NexusLift standard target and CTest"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang 21.1.8
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget gnupg ca-certificates
+          wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
+          chmod +x /tmp/llvm.sh
+          sudo /tmp/llvm.sh 21
+          clang-21 --version
+          clang++-21 --version
+          if ! clang++-21 --version | grep -q 'clang version 21.1.8'; then
+            echo "::error::apt.llvm.org did not provide Clang 21.1.8"
+            exit 1
+          fi
+          sudo ln -sf /usr/bin/clang-21 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/clang++-21 /usr/local/bin/clang++
+          clang++ --version
+          if ! clang++ --version | grep -q 'clang version 21.1.8'; then
+            echo "::error::clang++ on PATH is not Clang 21.1.8"
+            exit 1
+          fi
+
+      - name: Install base dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build \
+            libgtest-dev libtirpc-dev libc++abi-dev liburing-dev \
+            python3 python3-jsonschema
+
+      - name: Install elan and Lean 4.37.1
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+
+      - name: Build NexusForceProofs
+        working-directory: formal
+        run: lake build NexusForceProofs
+
+      - name: Configure standard target
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=/usr/bin/clang-21 \
+            -DCMAKE_CXX_COMPILER=/usr/bin/clang++-21 \
+            -DCMAKE_TOOLCHAIN_FILE= \
+            -DNEXUSFORCE_BUILD_TESTS=ON \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_ENABLE_POSTGRESQL=OFF \
+            -DNEXUSFORCE_ENABLE_MYSQL=OFF \
+            -DNEXUSFORCE_ENABLE_SQLITE3=OFF \
+            -DNEXUSFORCE_ENABLE_REDIS=OFF \
+            -DNEXUSFORCE_ENABLE_ZLIB=OFF \
+            -DNEXUSFORCE_ENABLE_BROTLI=OFF \
+            -DNEXUSFORCE_ENABLE_LZ4=OFF \
+            -DNEXUSFORCE_ENABLE_ZSTD=OFF \
+            -DNEXUSFORCE_ENABLE_ICU=OFF \
+            -DNEXUSFORCE_ENABLE_LOCALE=OFF \
+            -DNEXUSFORCE_USING_SQLCIPHER=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF
+
+      - name: Build NexusLift target
+        run: cmake --build build --target NexusLift --parallel 2
+
+      - name: Verify NexusLift CTest registration
+        run: |
+          ctest --test-dir build/tests/integration -N -R '^NexusLiftFixtureTest$' | tee ctest-list.txt
+          grep -q 'NexusLiftFixtureTest' ctest-list.txt
+
+      - name: Run NexusLift CTest
+        run: ctest --test-dir build/tests/integration -R '^NexusLiftFixtureTest$' --output-on-failure --timeout 2400
+
+      - name: Upload NexusLift test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexuslift-test-artifacts
+          path: |
+            .tmp/nexuslift-ctest
+            build/Testing/Temporary
+          retention-days: 7
+          if-no-files-found: ignore

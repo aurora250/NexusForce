@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexusforce:nexuslift:contract:1.0.0",
+  "title": "NexusLift P1 contract sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile",
+    "function",
+    "regions",
+    "aliasing",
+    "loops"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "profile": {
+      "$ref": "#/$defs/profile_ref"
+    },
+    "function": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualified_name",
+        "source_file",
+        "source_sha256"
+      ],
+      "properties": {
+        "qualified_name": {
+          "type": "string",
+          "pattern": "^(::)?[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "source_file": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "aliasing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alias_pair"
+      }
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/loop_contract"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "begin_line",
+        "begin_column",
+        "end_line",
+        "end_column"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+          "minLength": 1
+        },
+        "begin_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "begin_column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "profile_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)[A-Za-z0-9._+@=/-]+$",
+      "minLength": 1
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pointer_parameter",
+        "element_type",
+        "access",
+        "length",
+        "null_when_length_zero",
+        "alignment"
+      ],
+      "properties": {
+        "pointer_parameter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element_type": {
+          "enum": [
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64"
+          ]
+        },
+        "access": {
+          "enum": [
+            "read",
+            "write",
+            "read_write"
+          ]
+        },
+        "length": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/length_parameter"
+            },
+            {
+              "$ref": "#/$defs/length_constant"
+            }
+          ]
+        },
+        "null_when_length_zero": {
+          "type": "boolean"
+        },
+        "alignment": {
+          "const": "natural"
+        }
+      }
+    },
+    "length_parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "parameter"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "length_constant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "constant"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "alias_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right",
+        "relation"
+      ],
+      "properties": {
+        "left": {
+          "type": "string",
+          "minLength": 1
+        },
+        "right": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "enum": [
+            "disjoint",
+            "may_alias"
+          ]
+        }
+      }
+    },
+    "loop_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loop_id",
+        "source_span",
+        "measure"
+      ],
+      "properties": {
+        "loop_id": {
+          "type": "string",
+          "pattern": "^loop-[1-9][0-9]*$"
+        },
+        "source_span": {
+          "$ref": "#/$defs/source_span"
+        },
+        "measure": {
+          "$ref": "#/$defs/measure"
+        }
+      }
+    },
+    "measure": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/measure_literal"
+        },
+        {
+          "$ref": "#/$defs/measure_parameter"
+        },
+        {
+          "$ref": "#/$defs/measure_local"
+        },
+        {
+          "$ref": "#/$defs/measure_add"
+        },
+        {
+          "$ref": "#/$defs/measure_sub"
+        }
+      ]
+    },
+    "measure_literal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "measure_parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "parameter"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "measure_local": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "const": "local"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "measure_add": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "kind": {
+          "const": "add"
+        },
+        "left": {
+          "$ref": "#/$defs/measure"
+        },
+        "right": {
+          "$ref": "#/$defs/measure"
+        }
+      }
+    },
+    "measure_sub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "kind": {
+          "const": "sub"
+        },
+        "left": {
+          "$ref": "#/$defs/measure"
+        },
+        "right": {
+          "$ref": "#/$defs/measure"
+        }
+      }
+    }
+  }
+}
