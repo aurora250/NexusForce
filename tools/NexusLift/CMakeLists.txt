@@ -30,7 +30,7 @@ target_link_libraries(NexusLift PRIVATE NexusForce::NexusForce)
 nexusforce_compiler_options(NexusLift)
 
 set_target_properties(NexusLift PROPERTIES
-    INSTALL_RPATH "$ORIGIN/../../${CMAKE_INSTALL_LIBDIR}"
+    INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}"
 )
 set_target_properties(NexusLift PROPERTIES FOLDER "toolkits")
 

@@ -61,12 +61,12 @@ namespace {
     void verify_nonfinite_remainders() {
         const T nan = numeric_traits<T>::quiet_nan();
         const T infinity = numeric_traits<T>::infinity();
-        EXPECT_TRUE(is_nan(mod(infinity, T(2))));
-        EXPECT_TRUE(is_nan(mod(T(2), infinity)));
-        EXPECT_TRUE(is_nan(mod(infinity, infinity)));
-        EXPECT_TRUE(is_nan(remainder(infinity, T(2))));
-        EXPECT_TRUE(is_nan(remainder(T(2), infinity)));
-        EXPECT_TRUE(is_nan(remainder(T(2), nan)));
+        EXPECT_TRUE(is_nan(neforce::mod(infinity, T(2))));
+        EXPECT_TRUE(is_nan(neforce::mod(T(2), infinity)));
+        EXPECT_TRUE(is_nan(neforce::mod(infinity, infinity)));
+        EXPECT_TRUE(is_nan(neforce::remainder(infinity, T(2))));
+        EXPECT_TRUE(is_nan(neforce::remainder(T(2), infinity)));
+        EXPECT_TRUE(is_nan(neforce::remainder(T(2), nan)));
     }
 
     template <typename T>

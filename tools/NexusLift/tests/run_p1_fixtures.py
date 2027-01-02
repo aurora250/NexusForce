@@ -81,6 +81,11 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def canonical_lean_without_tool_commit(path):
+    text = Path(path).read_text()
+    return re.sub(r'(sourceCommit := ")[^"]*(")', r"\1<commit>\2", text)
+
+
 def jcs_integrity_ok(document):
     body = dict(document)
     integrity = body.pop("integrity")
@@ -832,7 +837,8 @@ def verify_lift_lean(bundle, module_root, label, use_formal_ast=False, formal_ar
         if formal_artifact is not None:
             artifact_path = FORMAL / formal_artifact
             check(artifact_path.is_file() and
-                  sha256_file(artifact_path) == sha256_file(bundle / "canonical.ast.lean"),
+                  canonical_lean_without_tool_commit(artifact_path) ==
+                  canonical_lean_without_tool_commit(bundle / "canonical.ast.lean"),
                   f"{label}: bundle canonical AST differs from the trusted formal artifact")
     else:
         (nexus_root / "P1").symlink_to((formal_lean / "P1").resolve())

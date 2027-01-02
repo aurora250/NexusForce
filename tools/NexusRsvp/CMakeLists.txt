@@ -6,7 +6,7 @@ target_link_libraries(NexusRsvp PRIVATE NexusForce::NexusForce)
 nexusforce_compiler_options(NexusRsvp)
 
 set_target_properties(NexusRsvp PROPERTIES
-    INSTALL_RPATH "$ORIGIN/../../${CMAKE_INSTALL_LIBDIR}"
+    INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}"
 )
 set_target_properties(NexusRsvp PROPERTIES FOLDER "toolkits")
 
