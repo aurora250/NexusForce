@@ -207,7 +207,9 @@ void ssl_stream::set_sni_hostname(const string& hostname) {
 }
 
 void ssl_stream::set_peer_identity(const string& identity) {
-    if (connection_) {
+    if (dtls_) {
+        dtls_->set_peer_identity(identity);
+    } else if (connection_) {
         connection_->set_peer_identity(identity);
     }
 }

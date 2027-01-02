@@ -21,6 +21,7 @@ NEFORCE_BEGIN_NAMESPACE__
 
 class NEFORCE_API rsa_public_key;
 class NEFORCE_API rsa_private_key;
+struct rsa_keygen_access;
 
 
 /**
@@ -188,6 +189,8 @@ public:
                                            size_t salt_length) const;
 
 private:
+    friend struct rsa_keygen_access;
+
     rsa_private_key(bigint modulus, bigint exponent, bigint private_exponent, bigint prime1, bigint prime2,
                     bigint exponent1, bigint exponent2, bigint coefficient, bool has_crt) noexcept;
 

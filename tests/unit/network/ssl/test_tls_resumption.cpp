@@ -9,6 +9,7 @@
 #include <gtest/gtest.h>
 using namespace neforce;
 using neforce::test::append_extension;
+using neforce::test::resource_path;
 
 namespace {
     class loopback_server {
@@ -104,6 +105,20 @@ namespace {
         message_writer.write_be24(static_cast<uint32_t>(body.size()));
         message_writer.write_bytes(body);
         return message;
+    }
+
+    shared_ptr<tls_session> without_verification_metadata(const shared_ptr<tls_session>& session) {
+        if (session == nullptr) {
+            return nullptr;
+        }
+        const optional<tls_session> stripped = tls_session::create(
+                session->version(), session->cipher_suite(), session->id(), session->secret(), session->ticket(),
+                session->created(), session->lifetime(), session->extended_master_secret(), session->age_add(),
+                session->client_certificate_fingerprint());
+        if (!stripped) {
+            return nullptr;
+        }
+        return make_shared<tls_session>(*stripped);
     }
 } // namespace
 
@@ -259,6 +274,7 @@ TEST(TlsClientCertificateTest, Tls13MutualAuthenticationSucceeds) {
     ASSERT_TRUE(server_ctx.load_certificate(server_certificate, server_private_key));
     ASSERT_TRUE(server_ctx.load_verify_locations(ca_certificate, path()));
     server_ctx.require_client_certificate();
+    server_ctx.set_revocation_policy(ssl_revocation_policy::strict);
 
     loopback_server server;
     thread server_thread([&]() {
@@ -301,6 +317,7 @@ TEST(TlsClientCertificateTest, Tls12MutualAuthenticationSucceeds) {
     ASSERT_TRUE(server_ctx.load_verify_locations(ca_certificate, path()));
     server_ctx.set_max_version(tls_version::tls_1_2);
     server_ctx.require_client_certificate();
+    server_ctx.set_revocation_policy(ssl_revocation_policy::strict);
 
     loopback_server server;
     thread server_thread([&]() {
@@ -758,4 +775,246 @@ TEST(TlsResumptionTest, Tls12ServerResumesWithoutClientCertificate) {
     EXPECT_TRUE(second_reused.load());
     EXPECT_FALSE(first_has_peer_certificate.load());
     EXPECT_FALSE(second_has_peer_certificate.load());
+}
+
+TEST(TlsResumptionTest, Tls13CachedVerificationMismatchFallsBack) {
+    const path test_cert = resource_path("test-server.crt");
+    const path test_key = resource_path("test-server.key");
+    if (!test_cert.exists() || !test_key.exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(test_cert, test_key));
+    server_ctx.enable_session_reuse(true);
+
+    loopback_server server;
+    thread server_thread([&]() {
+        server.run(4, [&](auto client) {
+            try {
+                ssl_socket socket(move(client));
+                socket.init_server_ssl(server_ctx);
+                echo(socket);
+                socket.close();
+            } catch (...) {
+            }
+        });
+    });
+
+    ssl_context client_ctx(ssl_method::tls_client);
+    client_ctx.set_verify_mode(ssl_verify::peer);
+    ASSERT_TRUE(client_ctx.load_verify_locations(test_cert, path()));
+    client_ctx.enable_session_reuse(true);
+    client_ctx.set_revocation_policy(ssl_revocation_policy::strict);
+
+    shared_ptr<tls_session> exported;
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "localhost");
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        exported = client.get_ssl_stream().session();
+        ASSERT_TRUE(exported != nullptr);
+        client.close();
+    }
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "127.0.0.1", exported);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    {
+        const shared_ptr<tls_session> stripped = without_verification_metadata(exported);
+        ASSERT_TRUE(stripped != nullptr);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "localhost", stripped);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    {
+        ssl_context required_ctx(ssl_method::tls_client);
+        required_ctx.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(required_ctx.load_verify_locations(test_cert, path()));
+        required_ctx.enable_session_reuse(true);
+        required_ctx.set_revocation_policy(ssl_revocation_policy::required);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(required_ctx, "localhost", exported);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    server_thread.join();
+}
+
+TEST(TlsResumptionTest, Tls12CachedVerificationMismatchFallsBack) {
+    const path test_cert = resource_path("test-server.crt");
+    const path test_key = resource_path("test-server.key");
+    if (!test_cert.exists() || !test_key.exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(test_cert, test_key));
+    server_ctx.set_max_version(tls_version::tls_1_2);
+    server_ctx.enable_tls12_short_connection_acceleration(true);
+    server_ctx.enable_session_reuse(true);
+
+    loopback_server server;
+    thread server_thread([&]() {
+        server.run(4, [&](auto client) {
+            try {
+                ssl_socket socket(move(client));
+                socket.init_server_ssl(server_ctx);
+                echo(socket);
+                socket.close();
+            } catch (...) {
+            }
+        });
+    });
+
+    ssl_context client_ctx(ssl_method::tls_client);
+    client_ctx.set_verify_mode(ssl_verify::peer);
+    ASSERT_TRUE(client_ctx.load_verify_locations(test_cert, path()));
+    client_ctx.set_max_version(tls_version::tls_1_2);
+    client_ctx.enable_tls12_short_connection_acceleration(true);
+    client_ctx.enable_session_reuse(true);
+    client_ctx.set_revocation_policy(ssl_revocation_policy::strict);
+
+    shared_ptr<tls_session> exported;
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "localhost");
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        exported = client.get_ssl_stream().session();
+        ASSERT_TRUE(exported != nullptr);
+        client.close();
+    }
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "127.0.0.1", exported);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    {
+        const shared_ptr<tls_session> stripped = without_verification_metadata(exported);
+        ASSERT_TRUE(stripped != nullptr);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(client_ctx, "localhost", stripped);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    {
+        ssl_context required_ctx(ssl_method::tls_client);
+        required_ctx.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(required_ctx.load_verify_locations(test_cert, path()));
+        required_ctx.set_max_version(tls_version::tls_1_2);
+        required_ctx.enable_tls12_short_connection_acceleration(true);
+        required_ctx.enable_session_reuse(true);
+        required_ctx.set_revocation_policy(ssl_revocation_policy::required);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(required_ctx, "localhost", exported);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    server_thread.join();
+}
+
+TEST(TlsResumptionTest, Tls13ClientCertificateChangeFallsBack) {
+    const path test_cert = resource_path("test-server.crt");
+    const path test_key = resource_path("test-server.key");
+    const path ca_path = resource_path("crypto/ecc-dtls/ca.crt");
+    const path first_cert = resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path first_key = resource_path("crypto/ecc-dtls/client-rsa.key");
+    const path second_cert = resource_path("crypto/ecc-dtls/client-ec.crt");
+    const path second_key = resource_path("crypto/ecc-dtls/client-ec.key");
+    if (!test_cert.exists() || !test_key.exists() || !ca_path.exists() || !first_cert.exists() || !first_key.exists() ||
+        !second_cert.exists() || !second_key.exists()) {
+        GTEST_SKIP() << "mTLS fixtures are missing";
+    }
+    ssl_context server_ctx(ssl_method::tls_server);
+    ASSERT_TRUE(server_ctx.load_certificate(test_cert, test_key));
+    ASSERT_TRUE(server_ctx.load_verify_locations(ca_path, path()));
+    server_ctx.require_client_certificate();
+    server_ctx.set_revocation_policy(ssl_revocation_policy::strict);
+
+    loopback_server server;
+    thread server_thread([&]() {
+        server.run(2, [&](auto client) {
+            try {
+                ssl_socket socket(move(client));
+                socket.init_server_ssl(server_ctx);
+                echo(socket);
+                socket.close();
+            } catch (...) {
+            }
+        });
+    });
+
+    ssl_context first_ctx(ssl_method::tls_client);
+    first_ctx.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(first_ctx.load_certificate(first_cert, first_key));
+    shared_ptr<tls_session> exported;
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(first_ctx, "localhost");
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        exported = client.get_ssl_stream().session();
+        ASSERT_TRUE(exported != nullptr);
+        EXPECT_EQ(exported->client_certificate_fingerprint().size(), 32u);
+        client.close();
+    }
+
+    ssl_context second_ctx(ssl_method::tls_client);
+    second_ctx.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(second_ctx.load_certificate(second_cert, second_key));
+    {
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(server.endpoint(), milliseconds(5000)));
+        client.init_client_ssl(second_ctx, "localhost", exported);
+        EXPECT_FALSE(client.get_ssl_stream().session_reused());
+        client.send_all({"ping", 4});
+        char buffer[16];
+        ASSERT_EQ(client.receive({buffer, sizeof(buffer)}), 4);
+        client.close();
+    }
+    server_thread.join();
 }

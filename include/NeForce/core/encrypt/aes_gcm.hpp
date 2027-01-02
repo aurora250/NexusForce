@@ -28,6 +28,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **NIST SP 800-38D:2007**：Galois/Counter Mode (GCM) 推荐
  *   https://csrc.nist.gov/pubs/sp/800/38/d/final
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性            | 规范参数                                              |
  * |-----------------|-------------------------------------------------------|

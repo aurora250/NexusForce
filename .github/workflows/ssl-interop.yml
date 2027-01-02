@@ -1,0 +1,355 @@
+name: "SSL Interop"
+
+permissions:
+  contents: read
+  actions: write
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'src/**'
+      - 'include/**'
+      - 'tests/integration/ssl/**'
+      - 'tests/resource/crypto/ecc-dtls/**'
+      - 'tests/resource/vectors/x509/**'
+      - 'tools/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - 'NexusForceConfig.cmake.in'
+      - 'config.json'
+      - 'vcpkg.json'
+      - '.github/workflows/ssl-interop.yml'
+      - '.github/actions/setup-vcpkg/**'
+      - '.github/actions/save-vcpkg-cache/**'
+  pull_request:
+    branches: [ dev ]
+  workflow_dispatch:
+  schedule:
+    # Weekly full matrix with both external peers.
+    - cron: '0 4 * * 1'
+
+jobs:
+  interop-ssl-pr:
+    name: interop-ssl-pr
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      REQUIRE_BORINGSSL: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchain and peer build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            ninja-build \
+            pkg-config \
+            libtirpc-dev \
+            liburing-dev \
+            patchelf \
+            clang-19 \
+            clang++-19 \
+            curl \
+            zip \
+            unzip \
+            tar
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 100
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-19 100
+          clang++ --version
+
+      - name: Setup vcpkg
+        id: vcpkg
+        uses: ./.github/actions/setup-vcpkg
+        with:
+          triplet: x64-linux
+          image: ubuntu-24.04
+
+      # Keep the PR and scheduled peer version deterministic and match the locally
+      # verified matrix; do not depend on the Ubuntu system OpenSSL version.
+      - name: Install isolated OpenSSL peer
+        working-directory: tests/integration/ssl/peers/openssl
+        run: |
+          set -euo pipefail
+          "$VCPKG_ROOT/vcpkg" install --triplet x64-linux \
+            --x-install-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/openssl" \
+            --x-buildtrees-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/build-openssl" \
+            --x-packages-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/packages-openssl" \
+            --downloads-root="$GITHUB_WORKSPACE/.tmp/vcpkg-downloads"
+
+      - name: Configure NexusForce for installation
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp
+          cmake -B build-interop -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            2>&1 | tee .tmp/interop-pr-configure.log
+
+      - name: Build and install NexusForce package
+        run: |
+          set -euo pipefail
+          cmake --build build-interop --parallel 2 2>&1 | tee .tmp/interop-pr-build.log
+          cmake --install build-interop --prefix .tmp/nf-interop-prefix 2>&1 | tee -a .tmp/interop-pr-build.log
+
+      - name: Resolve isolated peer paths
+        run: |
+          set -euo pipefail
+          openssl_bin="$(find "$GITHUB_WORKSPACE/.tmp/ssl-peers/openssl" -type f \
+            -path '*/tools/openssl/openssl' -perm -u+x -print -quit)"
+          if [ -z "$openssl_bin" ]; then
+            echo "::error::isolated OpenSSL peer was not installed"
+            exit 1
+          fi
+          echo "NEXUSFORCE_OPENSSL=$openssl_bin" >> "$GITHUB_ENV"
+          if [ "${REQUIRE_BORINGSSL:-false}" = "true" ]; then
+            bssl_bin="$(find "$GITHUB_WORKSPACE/.tmp/ssl-peers/boringssl" -type f \
+              -path '*/tools/boringssl/bssl' -perm -u+x -print -quit)"
+            if [ -z "$bssl_bin" ]; then
+              echo "::error::isolated BoringSSL peer was not installed"
+              exit 1
+            fi
+            echo "NEXUSFORCE_BSSL=$bssl_bin" >> "$GITHUB_ENV"
+          fi
+
+      - name: Discover and verify peers
+        run: |
+          set -euo pipefail
+          python3 tests/integration/ssl/find_peers.py --json | tee .tmp/interop-pr-peers.json
+          python3 - <<'PY'
+          import json, os, sys
+          peers = json.load(open(".tmp/interop-pr-peers.json", encoding="utf-8"))
+          if not peers.get("openssl"):
+              print("::error::OpenSSL peer not found", file=sys.stderr)
+              sys.exit(1)
+          if os.environ.get("REQUIRE_BORINGSSL") == "true" and not peers.get("boringssl"):
+              print("::error::BoringSSL peer not found", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Build interop probe against installed package
+        run: |
+          set -euo pipefail
+          : > .tmp/interop-pr.log
+          python3 tests/integration/ssl/build_probe.py \
+            --prefix .tmp/nf-interop-prefix \
+            --vcpkg-root build-interop/vcpkg_installed/x64-linux \
+            --build-dir .tmp/ssl-interop-cmake \
+            2>&1 | tee -a .tmp/interop-pr.log
+
+      - name: Run OpenSSL PR subset
+        run: |
+          set -euo pipefail
+          python3 tests/integration/ssl/run_interop.py \
+            --probe .tmp/ssl-interop-cmake/bin/interop_probe \
+            --filter openssl \
+            --fail-on-defect \
+            2>&1 | tee -a .tmp/interop-pr.log
+
+      - name: Upload interop PR artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interop-ssl-pr-artifacts
+          path: |
+            .tmp/interop-pr-configure.log
+            .tmp/interop-pr-build.log
+            .tmp/interop-pr.log
+            .tmp/interop-pr-peers.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save vcpkg binary cache
+        if: always() && steps.vcpkg.outputs.cache-key != ''
+        uses: ./.github/actions/save-vcpkg-cache
+        with:
+          cache-key: ${{ steps.vcpkg.outputs.cache-key }}
+          archive-fingerprint: ${{ steps.vcpkg.outputs.archive-fingerprint }}
+          binary-cache: ${{ steps.vcpkg.outputs.binary-cache }}
+          tool-cache-key: ${{ steps.vcpkg.outputs.tool-cache-key }}
+          tool-cache-hit: ${{ steps.vcpkg.outputs.tool-cache-hit }}
+          vcpkg-tool-cache-path: ${{ steps.vcpkg.outputs.vcpkg-tool-cache-path }}
+
+  interop-ssl-full:
+    name: interop-ssl-full
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      REQUIRE_BORINGSSL: "true"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchain and peer build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            ninja-build \
+            pkg-config \
+            libtirpc-dev \
+            liburing-dev \
+            patchelf \
+            nasm \
+            clang-19 \
+            clang++-19 \
+            curl \
+            zip \
+            unzip \
+            tar
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 100
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-19 100
+          clang++ --version
+
+      # The isolated BoringSSL 2025-08 port requires Go 1.24; do not rely on
+      # the runner image or Ubuntu's older golang-go package.
+      - name: Setup Go for BoringSSL tools
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+
+      - name: Setup vcpkg
+        id: vcpkg
+        uses: ./.github/actions/setup-vcpkg
+        with:
+          triplet: x64-linux
+          image: ubuntu-24.04
+
+      # Peer archives are stored in the same vcpkg binary cache restored by
+      # setup-vcpkg and saved after the build, so recurring BoringSSL builds are
+      # cached. A failed peer install fails this job; it is never converted to SKIP.
+      - name: Install isolated OpenSSL peer
+        working-directory: tests/integration/ssl/peers/openssl
+        run: |
+          set -euo pipefail
+          "$VCPKG_ROOT/vcpkg" install --triplet x64-linux \
+            --x-install-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/openssl" \
+            --x-buildtrees-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/build-openssl" \
+            --x-packages-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/packages-openssl" \
+            --downloads-root="$GITHUB_WORKSPACE/.tmp/vcpkg-downloads"
+
+      - name: Install isolated BoringSSL peer
+        working-directory: tests/integration/ssl/peers/boringssl
+        run: |
+          set -euo pipefail
+          "$VCPKG_ROOT/vcpkg" install --triplet x64-linux \
+            --x-install-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/boringssl" \
+            --x-buildtrees-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/build-boringssl" \
+            --x-packages-root="$GITHUB_WORKSPACE/.tmp/ssl-peers/packages-boringssl" \
+            --downloads-root="$GITHUB_WORKSPACE/.tmp/vcpkg-downloads"
+
+      - name: Configure NexusForce for installation
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp
+          cmake -B build-interop -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            2>&1 | tee .tmp/interop-full-configure.log
+
+      - name: Build and install NexusForce package
+        run: |
+          set -euo pipefail
+          cmake --build build-interop --parallel 2 2>&1 | tee .tmp/interop-full-build.log
+          cmake --install build-interop --prefix .tmp/nf-interop-prefix 2>&1 | tee -a .tmp/interop-full-build.log
+
+      - name: Resolve isolated peer paths
+        run: |
+          set -euo pipefail
+          openssl_bin="$(find "$GITHUB_WORKSPACE/.tmp/ssl-peers/openssl" -type f \
+            -path '*/tools/openssl/openssl' -perm -u+x -print -quit)"
+          if [ -z "$openssl_bin" ]; then
+            echo "::error::isolated OpenSSL peer was not installed"
+            exit 1
+          fi
+          echo "NEXUSFORCE_OPENSSL=$openssl_bin" >> "$GITHUB_ENV"
+          bssl_bin="$(find "$GITHUB_WORKSPACE/.tmp/ssl-peers/boringssl" -type f \
+            -path '*/tools/boringssl/bssl' -perm -u+x -print -quit)"
+          if [ -z "$bssl_bin" ]; then
+            echo "::error::isolated BoringSSL peer was not installed"
+            exit 1
+          fi
+          echo "NEXUSFORCE_BSSL=$bssl_bin" >> "$GITHUB_ENV"
+
+      - name: Discover and verify peers
+        run: |
+          set -euo pipefail
+          python3 tests/integration/ssl/find_peers.py --json | tee .tmp/interop-full-peers.json
+          python3 - <<'PY'
+          import json, sys
+          peers = json.load(open(".tmp/interop-full-peers.json", encoding="utf-8"))
+          missing = [name for name in ("openssl", "boringssl") if not peers.get(name)]
+          if missing:
+              print("::error::missing required external peer(s): " + ", ".join(missing), file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Build interop probe against installed package
+        run: |
+          set -euo pipefail
+          : > .tmp/interop-full.log
+          python3 tests/integration/ssl/build_probe.py \
+            --prefix .tmp/nf-interop-prefix \
+            --vcpkg-root build-interop/vcpkg_installed/x64-linux \
+            --build-dir .tmp/ssl-interop-cmake \
+            2>&1 | tee -a .tmp/interop-full.log
+
+      - name: Run full OpenSSL + BoringSSL matrix
+        run: |
+          set -euo pipefail
+          python3 tests/integration/ssl/run_interop.py \
+            --probe .tmp/ssl-interop-cmake/bin/interop_probe \
+            --require-boringssl \
+            --fail-on-defect \
+            2>&1 | tee -a .tmp/interop-full.log
+
+      - name: Upload interop full artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interop-ssl-full-artifacts
+          path: |
+            .tmp/interop-full-configure.log
+            .tmp/interop-full-build.log
+            .tmp/interop-full.log
+            .tmp/interop-full-peers.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save vcpkg binary cache
+        if: always() && steps.vcpkg.outputs.cache-key != ''
+        uses: ./.github/actions/save-vcpkg-cache
+        with:
+          cache-key: ${{ steps.vcpkg.outputs.cache-key }}
+          archive-fingerprint: ${{ steps.vcpkg.outputs.archive-fingerprint }}
+          binary-cache: ${{ steps.vcpkg.outputs.binary-cache }}
+          tool-cache-key: ${{ steps.vcpkg.outputs.tool-cache-key }}
+          tool-cache-hit: ${{ steps.vcpkg.outputs.tool-cache-hit }}
+          vcpkg-tool-cache-path: ${{ steps.vcpkg.outputs.vcpkg-tool-cache-path }}

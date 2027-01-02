@@ -317,6 +317,7 @@ byte_vector dtls_serialize_handshake(const uint8_t type, const uint16_t sequence
 void dtls_handshake_reassembler::reset() noexcept {
     entries_.clear();
     next_sequence_ = 0;
+    buffered_bytes_ = 0;
 }
 
 dtls_handshake_reassembler::feed_result dtls_handshake_reassembler::feed(const const_byte_view message) {
@@ -359,12 +360,20 @@ dtls_handshake_reassembler::feed_result dtls_handshake_reassembler::feed(const c
         }
     }
     if (entry == nullptr) {
+        if (entries_.size() >= dtls_max_reassembly_messages) {
+            return feed_result::invalid;
+        }
+        const size_t allocation = static_cast<size_t>(length) * 2;
+        if (allocation > dtls_max_reassembly_buffer.bytes() - buffered_bytes_) {
+            return feed_result::invalid;
+        }
         reassembly_entry fresh;
         fresh.type = type;
         fresh.sequence = sequence;
         fresh.length = static_cast<uint16_t>(length);
         fresh.body.resize(length);
         fresh.coverage.resize(length, 0);
+        buffered_bytes_ += allocation;
         entries_.push_back(move(fresh));
         entry = &entries_.back();
     } else if (entry->type != type || entry->length != length) {
@@ -391,14 +400,31 @@ optional<dtls_handshake_message> dtls_handshake_reassembler::next() {
         dtls_handshake_message message;
         message.type = entry.type;
         message.sequence = entry.sequence;
+        const size_t released = entry.body.size() + entry.coverage.size();
         message.body = move(entry.body);
         entries_.erase(entries_.begin() + static_cast<vector<reassembly_entry>::difference_type>(index));
+        buffered_bytes_ -= released;
         ++next_sequence_;
         return message;
     }
     return none;
 }
 
+void dtls_handshake_reassembler::discard_out_of_order() noexcept {
+    size_t index = 0;
+    while (index < entries_.size()) {
+        reassembly_entry& entry = entries_[index];
+        if (entry.sequence == next_sequence_) {
+            ++index;
+            continue;
+        }
+        buffered_bytes_ -= entry.body.size() + entry.coverage.size();
+        entries_.erase(entries_.begin() + static_cast<vector<reassembly_entry>::difference_type>(index));
+    }
+}
+
 uint16_t dtls_handshake_reassembler::next_sequence() const noexcept { return next_sequence_; }
+
+size_t dtls_handshake_reassembler::buffered_bytes() const noexcept { return buffered_bytes_; }
 
 NEFORCE_END_NAMESPACE__

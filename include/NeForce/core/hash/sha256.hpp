@@ -22,8 +22,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * @ingroup HashCrypto
  * @brief SHA-256安全哈希算法实现。
  *
- * @section standards 遵循的国际标准
- * 本实现严格遵循以下标准规范：
+ * @section standards 算法规范参考
+ * 以下标准作为 SHA-256 算法规格参考：
  *
  * **SHA-2 算法规范：**
  * - **NIST FIPS PUB 180-4:2015**：安全哈希标准 (SHS)
@@ -35,11 +35,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **ISO/IEC 10118-3:2018**：信息技术 — 安全技术 — 哈希函数 — 第3部分：专用哈希函数
  *   https://www.iso.org/standard/67116.html
  *
- * **密码模块验证标准：**
- * - **NIST FIPS PUB 140-3:2019**：密码模块安全要求
- *   https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-3.pdf
- * - **ISO/IEC 19790:2012**：信息技术 — 安全技术 — 密码模块安全要求
- *   https://www.iso.org/standard/52906.html
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
  *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
@@ -76,7 +72,6 @@ NEFORCE_BEGIN_NAMESPACE__
  *
  * @see https://csrc.nist.gov/projects/hash-functions
  * @see https://www.rfc-editor.org/rfc/rfc6234
- * @see https://csrc.nist.gov/projects/cryptographic-module-validation-program
  * @{
  */
 

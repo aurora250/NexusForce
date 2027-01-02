@@ -28,6 +28,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **NIST SP 800-38A:2001**：分组密码工作模式推荐 (ECB)
  *   https://csrc.nist.gov/pubs/sp/800/38/a/final
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性     | 规范参数                 |
  * |----------|--------------------------|

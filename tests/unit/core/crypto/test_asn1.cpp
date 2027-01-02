@@ -1620,7 +1620,7 @@ TEST(CryptoInternalTest, CrlDistributionPointsParsing) {
     const byte_vector relative_dp = make_sequence({relative_name_field});
     EXPECT_TRUE(inner::parse_crl_distribution_points(view_of(make_sequence({relative_dp})), points, missing, duplicate,
                                                      unsupported));
-    EXPECT_TRUE(unsupported);
+    EXPECT_FALSE(unsupported);
     ASSERT_EQ(points.size(), 1u);
     EXPECT_EQ(points[0].kind, distribution_point_name_kind::relative_name);
 
@@ -1738,6 +1738,18 @@ TEST(CryptoInternalTest, ReadDecimalAndParseTime) {
     EXPECT_FALSE(inner::parse_time(make_element(asn1_tag::utc_time, text_bytes("240101250000Z"))).has_value());
     EXPECT_FALSE(
             inner::parse_time(make_element(asn1_tag::generalized_time, text_bytes("2024X101000000Z"))).has_value());
+}
+
+TEST(CryptoInternalTest, ParseTimeRejectsUnrepresentableInstants) {
+    EXPECT_FALSE(
+            inner::parse_time(make_element(asn1_tag::generalized_time, text_bytes("99991231235959Z"))).has_value());
+    const optional<system_clock::time_point> last_representable =
+            inner::parse_time(make_element(asn1_tag::generalized_time, text_bytes("22620411234716Z")));
+    ASSERT_TRUE(last_representable.has_value());
+    EXPECT_EQ(system_clock::to_seconds(*last_representable).count(), 9223372036);
+    EXPECT_FALSE(
+            inner::parse_time(make_element(asn1_tag::generalized_time, text_bytes("22620411234717Z"))).has_value());
+    EXPECT_TRUE(inner::parse_time(make_element(asn1_tag::generalized_time, text_bytes("19000101000000Z"))).has_value());
 }
 
 TEST(CryptoInternalTest, ParsePssParametersVariants) {

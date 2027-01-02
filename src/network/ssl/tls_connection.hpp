@@ -24,6 +24,10 @@ struct ssl_context::tls_context_config {
         private_key certificate_key;
         vector<byte_vector> ocsp_responses;
     };
+    struct early_data_replay_entry {
+        steady_clock::time_point recorded;
+        system_clock::time_point expires;
+    };
 
     tls_version min_version{tls_version::tls_1_2};
     tls_version max_version{tls_version::tls_1_3};
@@ -38,13 +42,21 @@ struct ssl_context::tls_context_config {
     private_key certificate_key;
     vector<credential> additional_certificates;
     x509_store trust_store;
+    vector<crl> crls;
+    vector<ocsp_response> trust_store_ocsp_responses;
     byte_vector ticket_key;
     string sni;
     bool session_reuse{true};
     bool ocsp_stapling{false};
+    bool require_ocsp_stapling{false};
+    ssl_revocation_policy revocation_policy{ssl_revocation_policy::required};
+    bool early_data_enabled{false};
     bool tls12_short_connection_acceleration{false};
     seconds session_timeout{300};
     byte_size session_cache_size{4_KB};
+    flat_unordered_map<string, early_data_replay_entry> early_data_replay_used;
+    mutex early_data_replay_mutex;
+    size_t early_data_replay_capacity{4096};
     mutex session_mutex;
     flat_unordered_map<string, shared_ptr<tls_session>> session_ids;
 };
@@ -117,6 +129,12 @@ private:
     void append_transcript(const_byte_view message);
     void append_transcript(const byte_vector& message);
     NEFORCE_NODISCARD byte_vector transcript_hash() const;
+    NEFORCE_NODISCARD const string& verification_identity() const noexcept;
+    NEFORCE_NODISCARD byte_vector current_client_certificate_fingerprint() const;
+    NEFORCE_NODISCARD bool verify_server_certificate();
+    NEFORCE_NODISCARD bool cached_session_usable() const;
+    NEFORCE_NODISCARD tls_session attach_session_metadata(tls_session session) const;
+    NEFORCE_NODISCARD bool validate_server_ocsp_responses() const;
     NEFORCE_NODISCARD bool send_handshake(byte_t type, const_byte_view body, bool encrypted);
     NEFORCE_NODISCARD bool send_post_handshake(byte_t type, const_byte_view body);
     NEFORCE_NODISCARD bool fail(string_view message, uint8_t alert = 0);
@@ -132,7 +150,8 @@ private:
     void send_alert(uint8_t level, uint8_t description) noexcept;
     NEFORCE_NODISCARD bool issue_session_ticket();
     NEFORCE_NODISCARD byte_vector seal_ticket(const byte_vector& psk, uint32_t age_add,
-                                              const_byte_view client_certificate_fingerprint) const;
+                                              const_byte_view client_certificate_fingerprint,
+                                              const vector<x509_cert>& client_chain) const;
     NEFORCE_NODISCARD optional<tls_session> open_ticket(const_byte_view ticket) const;
     void store_tls12_session(const_byte_view id, const_byte_view master_secret, bool extended_master_secret,
                              const_byte_view client_certificate_fingerprint, const vector<x509_cert>& peer_chain);

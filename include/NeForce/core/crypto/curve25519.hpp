@@ -16,6 +16,9 @@ NEFORCE_BEGIN_NAMESPACE__
  * @{
  */
 
+class public_key;
+
+
 /**
  * @brief X25519 私钥
  */
@@ -87,6 +90,15 @@ public:
     NEFORCE_NODISCARD static bool is_valid_private_key(const ed25519_private_key& private_key) noexcept;
 
     /**
+     * @brief 判断公钥是否合法
+     * @param public_key 32 字节压缩公钥
+     * @return 规范编码、非 identity 且属于素数阶子群时返回 true
+     *
+     * Ed25519 群阶为 8L。只拒绝小阶点不足以接受所有合法公钥，校验要求 [L]A 为单位元。
+     */
+    NEFORCE_NODISCARD static bool is_valid_public_key(const ed25519_public_key& public_key);
+
+    /**
      * @brief 从私钥种子计算公钥
      * @param private_key 32 字节种子
      * @return 32 字节压缩公钥
@@ -112,6 +124,12 @@ public:
      */
     NEFORCE_NODISCARD static bool verify(const ed25519_public_key& public_key, const_byte_view message,
                                          const_byte_view signature);
+
+private:
+    friend class public_key;
+
+    NEFORCE_NODISCARD static bool verify_validated(const ed25519_public_key& public_key, const_byte_view message,
+                                                   const_byte_view signature);
 };
 
 /** @} */ // Crypto

@@ -1171,6 +1171,36 @@ optional<bigint> bigint::mod_inverse(const bigint& modulus) const {
     return from_fixed(result, count);
 }
 
+optional<bigint> bigint::mod_inverse_secret(const bigint& modulus, const bool modulus_is_odd) const {
+    const size_t count = modulus.limbs_.size();
+    uint32_t modulus_fixed[max_limbs];
+    copy_n(modulus_fixed, modulus.limbs_.data(), count);
+    uint32_t value[max_limbs];
+    div_remainder_fixed(value, limbs_.data(), limbs_.size(), modulus_fixed, count);
+    uint32_t result[max_limbs];
+    uint32_t invertible = 0;
+    if (modulus_is_odd) {
+        invertible = ct_inverse_odd_fixed(result, value, modulus_fixed, count);
+    } else {
+        invertible = ct_inverse_even_fixed(result, value, modulus_fixed, count);
+    }
+    const uint32_t modulus_is_one = ct_is_one_n(modulus_fixed, count);
+    invertible &= ~modulus_is_one;
+    if (invertible == 0) {
+        return none;
+    }
+    return from_fixed(result, count);
+}
+
+bigint bigint::mod_secret(const bigint& modulus) const {
+    const size_t count = modulus.limbs_.size();
+    uint32_t modulus_fixed[max_limbs];
+    copy_n(modulus_fixed, modulus.limbs_.data(), count);
+    uint32_t remainder[max_limbs];
+    div_remainder_fixed(remainder, limbs_.data(), limbs_.size(), modulus_fixed, count);
+    return from_fixed(remainder, count);
+}
+
 void bigint::conditional_assign_mask(const bigint& other, const uint32_t mask) {
     const size_t lhs_width = limbs_.size();
     const size_t rhs_width = other.limbs_.size();

@@ -30,6 +30,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **ISO/IEC 10118-3:2018**：专用哈希函数
  *   https://www.iso.org/standard/67116.html
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
  * |-------------------|-------------------------------------------|

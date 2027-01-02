@@ -193,6 +193,28 @@ namespace {
         return true;
     }
 
+    volatile uint32_t positive_control_sink = 0;
+
+    bool run_positive_control_branch(const uint32_t seed) {
+        volatile uint32_t secret = seed;
+        VALGRIND_MAKE_MEM_UNDEFINED(const_cast<uint32_t*>(&secret), sizeof(secret));
+        if (secret != 0) {
+            positive_control_sink += 1;
+        }
+        VALGRIND_MAKE_MEM_DEFINED(const_cast<uint32_t*>(&secret), sizeof(secret));
+        return true;
+    }
+
+    bool run_positive_control_address(const uint32_t seed) {
+        volatile uint32_t secret_index = seed & 1U;
+        const uint32_t table[4] = {11U, 22U, 33U, 44U};
+        VALGRIND_MAKE_MEM_UNDEFINED(const_cast<uint32_t*>(&secret_index), sizeof(secret_index));
+        volatile uint32_t value = table[secret_index];
+        VALGRIND_MAKE_MEM_DEFINED(const_cast<uint32_t*>(&secret_index), sizeof(secret_index));
+        VALGRIND_MAKE_MEM_DEFINED(const_cast<uint32_t*>(&value), sizeof(value));
+        return check(value <= 44U, "positive control address value");
+    }
+
     bool run_x25519() {
         const byte_vector private_bytes = hex_bytes(x25519_private_hex);
         const byte_vector peer_bytes = hex_bytes(x25519_peer_hex);
@@ -302,6 +324,99 @@ namespace {
         define_bytes(signature);
         return check(public_key.verify_pss(digest_algorithm::sha256, digest.view(), signature.view(), 32),
                      "rsa pss signature verify");
+    }
+
+    bool run_rsa_keygen() {
+        const rsa_private_key generated = rsa_private_key::generate(2048);
+        if (!check(generated.is_valid(), "rsa keygen result validity")) {
+            return false;
+        }
+        if (!check(!bigint::montgomery_cache_contains(generated.prime1_) &&
+                           !bigint::montgomery_cache_contains(generated.prime2_) &&
+                           !bigint::montgomery_cache_contains(generated.modulus_),
+                   "rsa keygen secret primes entered the public Montgomery cache")) {
+            return false;
+        }
+
+        const bigint public_exponent(65537);
+        const bigint prime1 = generated.prime1_;
+        const bigint prime2 = generated.prime2_;
+        const bigint prime1_minus_one = prime1.sub(bigint(1));
+        const bigint prime2_minus_one = prime2.sub(bigint(1));
+        const bigint phi = prime1_minus_one.mul(prime2_minus_one);
+
+        // Exercise the keygen secret-inverse path with secret modulus operands.
+        bigint tainted_phi = phi;
+        taint_bigint(tainted_phi);
+        const optional<bigint> secret_exponent = public_exponent.mod_inverse_secret(tainted_phi, false);
+        if (!check(secret_exponent.has_value(), "rsa keygen even inverse")) {
+            return false;
+        }
+        bigint derived_exponent = *secret_exponent;
+        define_bigint(derived_exponent);
+        if (!check(derived_exponent.compare(generated.private_exponent_) == 0,
+                   "rsa keygen even inverse result mismatch")) {
+            return false;
+        }
+
+        bigint tainted_prime1 = prime1;
+        bigint tainted_prime2 = prime2;
+        taint_bigint(tainted_prime1);
+        taint_bigint(tainted_prime2);
+        const optional<bigint> secret_coefficient = tainted_prime2.mod_inverse_secret(tainted_prime1, true);
+        if (!check(secret_coefficient.has_value(), "rsa keygen odd inverse")) {
+            return false;
+        }
+        bigint derived_coefficient = *secret_coefficient;
+        define_bigint(derived_coefficient);
+        if (!check(derived_coefficient.compare(generated.coefficient_) == 0,
+                   "rsa keygen odd inverse result mismatch")) {
+            return false;
+        }
+
+        bigint tainted_exponent = generated.private_exponent_;
+        bigint tainted_prime1_order = prime1_minus_one;
+        bigint tainted_prime2_order = prime2_minus_one;
+        taint_bigint(tainted_exponent);
+        taint_bigint(tainted_prime1_order);
+        taint_bigint(tainted_prime2_order);
+        bigint derived_exponent1 = tainted_exponent.mod_secret(tainted_prime1_order);
+        bigint derived_exponent2 = tainted_exponent.mod_secret(tainted_prime2_order);
+        define_bigint(derived_exponent1);
+        define_bigint(derived_exponent2);
+        if (!check(derived_exponent1.compare(generated.exponent1_) == 0 &&
+                           derived_exponent2.compare(generated.exponent2_) == 0,
+                   "rsa keygen mod_secret result mismatch")) {
+            return false;
+        }
+
+        // Exercise the secret-modulus arithmetic used by Miller-Rabin with a secret modulus.
+        // Keep the expected values independent of the secret modulus so that no public-modulus API
+        // receives the generated prime during the reference calculation.
+        bigint base(2);
+        bigint modulus = prime1;
+        const bigint exponent(1);
+        taint_bigint(base);
+        taint_bigint(modulus);
+        const bigint::secret_modulus_context context = bigint::secret_modulus_prepare(modulus);
+        bigint derived = base.mod_exp_secret(exponent, context);
+        define_bigint(derived);
+        if (!check(derived.compare(bigint(2)) == 0, "rsa keygen secret modulus exponent mismatch")) {
+            return false;
+        }
+        bigint secret_product = base.mod_mul_secret(base, context);
+        define_bigint(secret_product);
+        if (!check(secret_product.compare(bigint(4)) == 0, "rsa keygen secret modulus multiply mismatch")) {
+            return false;
+        }
+
+        if (!check(!bigint::montgomery_cache_contains(generated.prime1_) &&
+                           !bigint::montgomery_cache_contains(generated.prime2_),
+                   "rsa keygen secret primes entered the public Montgomery cache after tainted operations")) {
+            return false;
+        }
+        eprintln("rsa_keygen: generated_2048=yes public_cache_clean=yes secret_modulus_exp=yes secret_modulus_mul=yes");
+        return true;
     }
 
     bool run_bigint_mod_exp() {
@@ -910,14 +1025,17 @@ namespace {
 
 int main(const int argc, char** argv) {
     if (argc != 2) {
-        eprintln("usage: {} <x25519|ecdh|ecdsa|bigint_mod_exp|bigint_modular|rsa_pkcs1|rsa_pss|"
-                 "ct_arith_base|ct_arith_mod|ct_arith_mont|ct_arith_bytes>",
+        eprintln("usage: {} <x25519|ecdh|ecdsa|rsa_keygen|bigint_mod_exp|bigint_modular|rsa_pkcs1|rsa_pss|"
+                 "ct_arith_base|ct_arith_mod|ct_arith_mont|ct_arith_bytes|"
+                 "positive_control_branch|positive_control_address>",
                  argv[0]);
         return 2;
     }
-    if (RUNNING_ON_VALGRIND) {
-        eprintln("ctgrind: running under Valgrind");
+    if (!RUNNING_ON_VALGRIND) {
+        eprintln("ctgrind: must run under Valgrind (use run_ctgrind.sh)");
+        return 125;
     }
+    eprintln("ctgrind: running under Valgrind");
     bool ok = false;
     if (string_compare(argv[1], "x25519") == 0) {
         ok = run_x25519();
@@ -925,6 +1043,12 @@ int main(const int argc, char** argv) {
         ok = run_ecdh();
     } else if (string_compare(argv[1], "ecdsa") == 0) {
         ok = run_ecdsa();
+    } else if (string_compare(argv[1], "rsa_keygen") == 0) {
+        ok = run_rsa_keygen();
+    } else if (string_compare(argv[1], "positive_control_branch") == 0) {
+        ok = run_positive_control_branch(static_cast<uint32_t>(argc));
+    } else if (string_compare(argv[1], "positive_control_address") == 0) {
+        ok = run_positive_control_address(static_cast<uint32_t>(argc));
     } else if (string_compare(argv[1], "bigint_mod_exp") == 0) {
         ok = run_bigint_mod_exp();
     } else if (string_compare(argv[1], "bigint_modular") == 0) {

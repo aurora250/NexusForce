@@ -1,4 +1,5 @@
 #include "../../../../src/network/ssl/ssl_internal.hpp"
+#include "../../../../src/network/ssl/ssl_revocation.hpp"
 #include "../../../../src/network/ssl/tls_crypto.hpp"
 #include <NeForce/core/crypto/curve25519.hpp>
 #include <NeForce/core/crypto/key.hpp>
@@ -3442,7 +3443,9 @@ namespace {
     };
 
     bool run_tls12_ocsp_handshake(const bool verify_peer, const bool enable_stapling, const bool capture_alert,
-                                  const byte_vector& response, tls_ocsp_handshake_result& result) {
+                                  const byte_vector& response, tls_ocsp_handshake_result& result,
+                                  const bool require_stapling = false,
+                                  const ssl_revocation_policy policy = ssl_revocation_policy::strict) {
         const path cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
         const path key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
         const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
@@ -3460,9 +3463,12 @@ namespace {
             return false;
         }
         client_context.set_max_version(tls_version::tls_1_2);
-        if (enable_stapling) {
+        if (require_stapling) {
+            client_context.require_ocsp_stapling();
+        } else if (enable_stapling) {
             client_context.enable_ocsp_stapling();
         }
+        client_context.set_revocation_policy(policy);
         fake_tls12_server_options options;
         options.send_certificate_status = !response.empty();
         if (options.send_certificate_status) {
@@ -3506,7 +3512,9 @@ namespace {
     }
 
     bool run_tls13_ocsp_handshake(const bool verify_peer, const bool enable_stapling, const bool capture_alert,
-                                  const byte_vector& response, tls_ocsp_handshake_result& result) {
+                                  const byte_vector& response, tls_ocsp_handshake_result& result,
+                                  const bool require_stapling = false,
+                                  const ssl_revocation_policy policy = ssl_revocation_policy::strict) {
         const path cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
         const path key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
         const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
@@ -3527,9 +3535,12 @@ namespace {
         }
         client_context.set_min_version(tls_version::tls_1_3);
         client_context.set_max_version(tls_version::tls_1_3);
-        if (enable_stapling) {
+        if (require_stapling) {
+            client_context.require_ocsp_stapling();
+        } else if (enable_stapling) {
             client_context.enable_ocsp_stapling();
         }
+        client_context.set_revocation_policy(policy);
         tcp_acceptor acceptor;
         acceptor.open(ip_address::loopback());
         acceptor.set_nonblocking(true);
@@ -3875,6 +3886,7 @@ TEST(TlsResidualTest, Tls13MutualAuthTicketBindsClientCertificate) {
     ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
     ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     server_context.require_client_certificate();
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
     server_context.enable_session_reuse(true);
 
     tcp_acceptor acceptor;
@@ -3955,6 +3967,7 @@ TEST(TlsResidualTest, Tls12MutualAuthSessionIsNotResumed) {
     server_context.set_max_version(tls_version::tls_1_2);
     server_context.enable_tls12_short_connection_acceleration(true);
     server_context.require_client_certificate();
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
 
     tcp_acceptor acceptor;
     acceptor.open(ip_address::loopback());
@@ -4031,6 +4044,7 @@ TEST(TlsResidualTest, Tls13TicketIssuedWithoutClientCertificateFallsBackToFullHa
     ssl_context server_context(ssl_method::tls_server);
     ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
     ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
     server_context.enable_session_reuse(true);
 
     tcp_acceptor acceptor;
@@ -4895,6 +4909,7 @@ TEST(TlsResidualTest, Tls13ServerRequiresClientAuthentication) {
         ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
         ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
         server_context.require_client_certificate();
+        server_context.set_revocation_policy(ssl_revocation_policy::strict);
         tcp_acceptor acceptor;
         acceptor.open(ip_address::loopback());
         const optional<ip_address> endpoint = acceptor.local_endpoint();
@@ -5575,20 +5590,27 @@ TEST(TlsResidualTest, Tls12ExporterMatchesDirectPrf) {
 }
 
 TEST(TlsResidualTest, Tls13ServerSendsIndexedOcspStaplingResponses) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
-    const byte_vector revoked = read_file("tests/resource/crypto/ocsp_revoked_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
+    const byte_vector revoked = server_rsa_ocsp_revoked();
     ASSERT_FALSE(good.empty());
     ASSERT_FALSE(revoked.empty());
     string cert_pem;
     string key_pem;
-    ASSERT_TRUE(read_text_file(server_cert, cert_pem));
-    ASSERT_TRUE(read_text_file(server_key, key_pem));
+    ASSERT_TRUE(read_text_file(rsa_cert_path, cert_pem));
+    ASSERT_TRUE(read_text_file(rsa_key_path, key_pem));
 
     string chain_pem = cert_pem;
     chain_pem.append("\n");
     chain_pem.append(cert_pem);
     ssl_context server_context(ssl_method::tls_server);
     ASSERT_NO_THROW(server_context.load_certificate_memory(chain_pem, key_pem));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_stapling_responses({good, revoked}));
     server_context.set_min_version(tls_version::tls_1_3);
     ssl_context server_clone = server_context.clone();
@@ -5635,10 +5657,17 @@ TEST(TlsResidualTest, Tls13ServerSendsIndexedOcspStaplingResponses) {
 }
 
 TEST(TlsResidualTest, Tls13ServerOmitsOcspStaplingWhenClientDoesNotRequest) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     ssl_context server_context(ssl_method::tls_server);
-    ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(server_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_response(const_byte_view(good.data(), good.size())));
     server_context.set_min_version(tls_version::tls_1_3);
     atomic<bool> server_done{false};
@@ -5704,10 +5733,17 @@ TEST(TlsResidualTest, Tls13OcspStaplingIsOptionalWhenServerHasNoResponse) {
 }
 
 TEST(TlsResidualTest, Tls12ServerSendsOcspCertificateStatus) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     ssl_context server_context(ssl_method::tls_server);
-    ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(server_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_response(const_byte_view(good.data(), good.size())));
     server_context.set_max_version(tls_version::tls_1_2);
     atomic<bool> server_done{false};
@@ -5744,11 +5780,18 @@ TEST(TlsResidualTest, Tls12ServerSendsOcspCertificateStatus) {
 }
 
 TEST(TlsResidualTest, Tls12OcspStaplingIsNotSentWhenClientDoesNotRequestOrServerHasNoResponse) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     for (int mode = 0; mode < 2; ++mode) {
         ssl_context server_context(ssl_method::tls_server);
-        ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+        ASSERT_TRUE(server_context.load_certificate(rsa_cert_path, rsa_key_path));
+        ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
         if (mode == 0) {
             ASSERT_NO_THROW(server_context.set_ocsp_response(const_byte_view(good.data(), good.size())));
         }
@@ -5786,12 +5829,20 @@ TEST(TlsResidualTest, Tls12OcspStaplingIsNotSentWhenClientDoesNotRequestOrServer
 }
 
 TEST(TlsResidualTest, Tls13OcspStaplingUsesSniSelectedCredentials) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     ssl_context default_context(ssl_method::tls_server);
-    ASSERT_TRUE(default_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(default_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(default_context.load_verify_locations(ca_path, path()));
     ssl_context special_context(ssl_method::tls_server);
-    ASSERT_TRUE(special_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(special_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(special_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(special_context.set_ocsp_response(const_byte_view(good.data(), good.size())));
     special_context.set_min_version(tls_version::tls_1_3);
     auto sni = make_shared<sni_manager>();
@@ -5973,17 +6024,26 @@ TEST(TlsResidualTest, Tls12ClientRejectsMalformedCertificateStatus) {
 }
 
 TEST(TlsResidualTest, Tls13OcspStaplingKeepsChainIndexPlaceholders) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_ca_good();
     ASSERT_FALSE(good.empty());
     string cert_pem;
     string key_pem;
-    ASSERT_TRUE(read_text_file(server_cert, cert_pem));
-    ASSERT_TRUE(read_text_file(server_key, key_pem));
+    string ca_pem;
+    ASSERT_TRUE(read_text_file(rsa_cert_path, cert_pem));
+    ASSERT_TRUE(read_text_file(rsa_key_path, key_pem));
+    ASSERT_TRUE(read_text_file(ca_path, ca_pem));
     string chain_pem = cert_pem;
     chain_pem.append("\n");
-    chain_pem.append(cert_pem);
+    chain_pem.append(ca_pem);
     ssl_context server_context(ssl_method::tls_server);
     ASSERT_NO_THROW(server_context.load_certificate_memory(chain_pem, key_pem));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_stapling_responses({byte_vector(), good}));
     server_context.set_min_version(tls_version::tls_1_3);
     atomic<bool> server_done{false};
@@ -6239,17 +6299,22 @@ TEST(TlsResidualTest, Tls13ServerRejectsUnmatchedCertificateSignatureAlgorithms)
 }
 
 TEST(TlsResidualTest, Tls13AdditionalCredentialDoesNotStaplePrimaryOcsp) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     const path ec_cert_path = test::resource_path("crypto/ecc-dtls/server-ec.crt");
     const path ec_key_path = test::resource_path("crypto/ecc-dtls/server-ec.key");
-    if (!ec_cert_path.exists() || !ec_key_path.exists()) {
+    if (!ec_cert_path.exists() || !ec_key_path.exists() || !rsa_cert_path.exists() || !rsa_key_path.exists() ||
+        !ca_path.exists()) {
         GTEST_SKIP() << "EC certificate fixtures are missing";
     }
     byte_vector ec_der;
     ASSERT_TRUE(load_certificate_der(ec_cert_path, ec_der));
     ssl_context server_context(ssl_method::tls_server);
-    ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(server_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_stapling_responses({good}));
     ASSERT_TRUE(server_context.add_certificate(ec_cert_path, ec_key_path));
     tcp_acceptor acceptor;
@@ -6397,17 +6462,22 @@ TEST(TlsResidualTest, Tls12ServerRejectsUnmatchedSignatureAlgorithms) {
 }
 
 TEST(TlsResidualTest, Tls12AdditionalCredentialDoesNotStaplePrimaryOcsp) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     const path ec_cert_path = test::resource_path("crypto/ecc-dtls/server-ec.crt");
     const path ec_key_path = test::resource_path("crypto/ecc-dtls/server-ec.key");
-    if (!ec_cert_path.exists() || !ec_key_path.exists()) {
+    if (!ec_cert_path.exists() || !ec_key_path.exists() || !rsa_cert_path.exists() || !rsa_key_path.exists() ||
+        !ca_path.exists()) {
         GTEST_SKIP() << "EC certificate fixtures are missing";
     }
     byte_vector ec_der;
     ASSERT_TRUE(load_certificate_der(ec_cert_path, ec_der));
     ssl_context server_context(ssl_method::tls_server);
-    ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(server_context.load_certificate(rsa_cert_path, rsa_key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_stapling_responses({good}));
     ASSERT_TRUE(server_context.add_certificate(ec_cert_path, ec_key_path));
     server_context.set_max_version(tls_version::tls_1_2);
@@ -7278,6 +7348,7 @@ TEST(TlsResidualTest, Tls12AndTls13MutualAuthWithResourceCertificates) {
         ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
         ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
         server_context.require_client_certificate();
+        server_context.set_revocation_policy(ssl_revocation_policy::strict);
         if (version == tls_version::tls_1_2) {
             server_context.set_max_version(tls_version::tls_1_2);
         }
@@ -7301,6 +7372,7 @@ TEST(TlsResidualTest, Tls12AndTls13MutualAuthWithResourceCertificates) {
             }
         });
         ssl_context client_context(ssl_method::tls_client);
+        client_context.set_revocation_policy(ssl_revocation_policy::strict);
         client_context.load_verify_locations(ca_path, path());
         if (version == tls_version::tls_1_2) {
             client_context.set_max_version(tls_version::tls_1_2);
@@ -8004,6 +8076,7 @@ TEST(TlsResidualTest, Tls12ServerRejectsMalformedClientFlight) {
             ASSERT_TRUE(context.load_verify_locations(ca_path, path()));
             context.set_max_version(tls_version::tls_1_2);
             context.require_client_certificate();
+            context.set_revocation_policy(ssl_revocation_policy::strict);
             tls12_server_raw_flight_result result;
             probe_tls12_server_raw_flight(context, hello, {tls12_handshake_record(11, item.body)}, result);
             EXPECT_TRUE(result.reached_server_hello_done) << item.name;
@@ -8017,6 +8090,7 @@ TEST(TlsResidualTest, Tls12ServerRejectsMalformedClientFlight) {
         ASSERT_TRUE(context.load_verify_locations(ca_path, path()));
         context.set_max_version(tls_version::tls_1_2);
         context.require_client_certificate();
+        context.set_revocation_policy(ssl_revocation_policy::strict);
         tls12_server_raw_flight_result result;
         probe_tls12_server_raw_flight(context, hello,
                                       {tls12_handshake_record(16, make_tls12_client_key_exchange_body())}, result);
@@ -8048,6 +8122,7 @@ TEST(TlsResidualTest, Tls12ServerRejectsMalformedClientFlight) {
             ASSERT_TRUE(context.load_verify_locations(ca_path, path()));
             context.set_max_version(tls_version::tls_1_2);
             context.require_client_certificate();
+            context.set_revocation_policy(ssl_revocation_policy::strict);
             tls12_server_raw_flight_result result;
             probe_tls12_server_raw_flight(context, hello, {cert_record, cke_record, item.final_record}, result);
             EXPECT_TRUE(result.reached_server_hello_done) << item.name;
@@ -8297,6 +8372,7 @@ TEST(TlsResidualTest, Tls13ServerRejectsMalformedClientAuthenticationFlight) {
         server_context.load_certificate(server_cert_path, server_key_path);
         server_context.load_verify_locations(ca_path, path());
         server_context.require_client_certificate();
+        server_context.set_revocation_policy(ssl_revocation_policy::strict);
         tcp_acceptor acceptor;
         acceptor.open(ip_address::loopback());
         const optional<ip_address> endpoint = acceptor.local_endpoint();
@@ -8732,17 +8808,26 @@ TEST(TlsResidualTest, Tls12ServerSessionCacheEvictsOldSessions) {
 }
 
 TEST(TlsResidualTest, Tls13OcspStaplingFillsTrailingChainPlaceholders) {
-    const byte_vector good = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    const path rsa_cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path rsa_key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!rsa_cert_path.exists() || !rsa_key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector good = server_rsa_ocsp_good();
     ASSERT_FALSE(good.empty());
     string cert_pem;
     string key_pem;
-    ASSERT_TRUE(read_text_file(server_cert, cert_pem));
-    ASSERT_TRUE(read_text_file(server_key, key_pem));
+    string ca_pem;
+    ASSERT_TRUE(read_text_file(rsa_cert_path, cert_pem));
+    ASSERT_TRUE(read_text_file(rsa_key_path, key_pem));
+    ASSERT_TRUE(read_text_file(ca_path, ca_pem));
     string chain_pem = cert_pem;
     chain_pem.append("\n");
-    chain_pem.append(cert_pem);
+    chain_pem.append(ca_pem);
     ssl_context server_context(ssl_method::tls_server);
     ASSERT_NO_THROW(server_context.load_certificate_memory(chain_pem, key_pem));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(server_context.set_ocsp_stapling_responses({good, byte_vector()}));
     server_context.set_min_version(tls_version::tls_1_3);
     tcp_acceptor acceptor;
@@ -8977,6 +9062,7 @@ TEST(TlsResidualTest, Tls13ServerRejectsResumedTicketWithDifferentClientCertific
     ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
     ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     server_context.require_client_certificate();
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
     server_context.enable_session_reuse(true);
     tcp_acceptor acceptor;
     acceptor.open(ip_address::loopback());
@@ -9027,9 +9113,10 @@ TEST(TlsResidualTest, Tls13ServerRejectsResumedTicketWithDifferentClientCertific
     second.open();
     ASSERT_TRUE(second.connect(*endpoint, milliseconds(5000)));
     EXPECT_NO_THROW(second.init_client_ssl(client_ec, "localhost", exported, handshake_timeout));
+    EXPECT_FALSE(second.get_ssl_stream().session_reused());
     second.close();
     server_thread.join();
-    EXPECT_EQ(served.load(), 1);
+    EXPECT_EQ(served.load(), 2);
 }
 
 TEST(TlsResidualTest, Tls13ClientRejectsMalformedPskSelectionLengths) {
@@ -9231,6 +9318,7 @@ TEST(TlsResidualTest, Tls12ServerRejectsResumedSessionBoundToClientCertificate) 
     ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
     ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
     server_context.set_verify_mode(ssl_verify::peer);
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
     server_context.set_max_version(tls_version::tls_1_2);
     server_context.enable_tls12_short_connection_acceleration(true);
     tcp_acceptor acceptor;
@@ -11305,6 +11393,7 @@ TEST(TlsResidualTest, Tls13ClientAcceptsStapledOcspWithChainIndexPlaceholders) {
     ssl_context client_context(ssl_method::tls_client);
     client_context.set_verify_mode(ssl_verify::peer);
     ASSERT_TRUE(client_context.load_verify_locations(ca_path, path()));
+    client_context.set_revocation_policy(ssl_revocation_policy::strict);
     client_context.set_min_version(tls_version::tls_1_3);
     client_context.set_max_version(tls_version::tls_1_3);
     client_context.enable_ocsp_stapling();
@@ -11332,10 +11421,12 @@ TEST(TlsResidualTest, Tls13ClientValidatesStapledOcspFromSniSelectedCredential) 
     }
     ssl_context default_context(ssl_method::tls_server);
     ASSERT_TRUE(default_context.load_certificate(cert_path, key_path));
+    ASSERT_TRUE(default_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(default_context.set_ocsp_response(server_rsa_ocsp_revoked().view()));
     default_context.set_min_version(tls_version::tls_1_3);
     ssl_context special_context(ssl_method::tls_server);
     ASSERT_TRUE(special_context.load_certificate(cert_path, key_path));
+    ASSERT_TRUE(special_context.load_verify_locations(ca_path, path()));
     ASSERT_NO_THROW(special_context.set_ocsp_response(server_rsa_ocsp_good().view()));
     special_context.set_min_version(tls_version::tls_1_3);
     auto sni = make_shared<sni_manager>();
@@ -11421,4 +11512,345 @@ TEST(TlsResidualTest, Tls12ClientClampsAcceleratedSessionLifetime) {
         client.close();
     }
     server_thread.join();
+}
+
+TEST(TlsResidualTest, TlsServerEnforcesClientCertificateRevocation) {
+    const path test_cert = test::resource_path("test-server.crt");
+    const path test_key = test::resource_path("test-server.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    const path client_cert = test::resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path client_key = test::resource_path("crypto/ecc-dtls/client-rsa.key");
+    if (!test_cert.exists() || !test_key.exists() || !ca_path.exists() || !client_cert.exists() ||
+        !client_key.exists()) {
+        GTEST_SKIP() << "revocation fixtures are missing";
+    }
+    {
+        ssl_context server_context(ssl_method::tls_server);
+        ASSERT_TRUE(server_context.load_certificate(test_cert, test_key));
+        ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
+        server_context.require_client_certificate();
+        server_context.set_revocation_policy(ssl_revocation_policy::required);
+        tcp_acceptor acceptor;
+        acceptor.open(ip_address::loopback());
+        const optional<ip_address> endpoint = acceptor.local_endpoint();
+        ASSERT_TRUE(endpoint.has_value());
+        bool server_ok = false;
+        thread server_thread([&]() {
+            auto pending = acceptor.accept();
+            try {
+                ssl_socket socket(move(pending));
+                socket.init_server_ssl(server_context, milliseconds(3000));
+                server_ok = true;
+            } catch (...) {
+            }
+        });
+        ssl_context client_context(ssl_method::tls_client);
+        client_context.set_verify_mode(ssl_verify::none);
+        ASSERT_TRUE(client_context.load_certificate(client_cert, client_key));
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+        try {
+            client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000));
+        } catch (...) {
+        }
+        server_thread.join();
+        EXPECT_FALSE(server_ok);
+        client.close();
+    }
+    {
+        ssl_context server_context(ssl_method::tls_server);
+        ASSERT_TRUE(server_context.load_certificate(test_cert, test_key));
+        ASSERT_TRUE(server_context.load_verify_locations(test_cert, path()));
+        server_context.require_client_certificate();
+        server_context.set_revocation_policy(ssl_revocation_policy::required);
+        tcp_acceptor acceptor;
+        acceptor.open(ip_address::loopback());
+        const optional<ip_address> endpoint = acceptor.local_endpoint();
+        ASSERT_TRUE(endpoint.has_value());
+        bool server_ok = false;
+        thread server_thread([&]() {
+            auto pending = acceptor.accept();
+            try {
+                ssl_socket socket(move(pending));
+                socket.init_server_ssl(server_context, milliseconds(3000));
+                server_ok = true;
+            } catch (...) {
+            }
+        });
+        ssl_context client_context(ssl_method::tls_client);
+        client_context.set_verify_mode(ssl_verify::none);
+        ASSERT_TRUE(client_context.load_certificate(test_cert, test_key));
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+        ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)));
+        server_thread.join();
+        EXPECT_TRUE(server_ok);
+        client.close();
+    }
+}
+
+TEST(TlsResidualTest, Tls13ClientEnforcesRequiredOcspAndRevocation) {
+    tls_ocsp_handshake_result missing;
+    ASSERT_TRUE(
+            run_tls13_ocsp_handshake(true, true, true, byte_vector(), missing, true, ssl_revocation_policy::required));
+    ASSERT_TRUE(missing.connected);
+    EXPECT_FALSE(missing.established);
+    EXPECT_TRUE(missing.tls13_server.received_alert);
+    EXPECT_EQ(static_cast<int>(missing.tls13_server.alert_description),
+              static_cast<int>(tls_alert::bad_certificate_status_response));
+    EXPECT_NE(missing.error.find("required OCSP"), string::npos) << missing.error.data();
+
+    tls_ocsp_handshake_result good;
+    ASSERT_TRUE(run_tls13_ocsp_handshake(true, true, false, server_rsa_ocsp_good(), good, true,
+                                         ssl_revocation_policy::required));
+    ASSERT_TRUE(good.connected);
+    EXPECT_TRUE(good.established);
+    EXPECT_TRUE(good.verified);
+    EXPECT_EQ(good.peer_ocsp_response_count, 1u);
+
+    tls_ocsp_handshake_result missing_revocation;
+    ASSERT_TRUE(run_tls13_ocsp_handshake(true, true, true, byte_vector(), missing_revocation, false,
+                                         ssl_revocation_policy::required));
+    ASSERT_TRUE(missing_revocation.connected);
+    EXPECT_FALSE(missing_revocation.established);
+    EXPECT_TRUE(missing_revocation.tls13_server.received_alert);
+    EXPECT_EQ(static_cast<int>(missing_revocation.tls13_server.alert_description),
+              static_cast<int>(tls_alert::bad_certificate_status_response));
+    EXPECT_NE(missing_revocation.error.find("revocation"), string::npos) << missing_revocation.error.data();
+}
+
+TEST(TlsResidualTest, Tls12ClientEnforcesRequiredOcspAndRevocation) {
+    tls_ocsp_handshake_result missing;
+    ASSERT_TRUE(
+            run_tls12_ocsp_handshake(true, true, true, byte_vector(), missing, true, ssl_revocation_policy::required));
+    ASSERT_TRUE(missing.connected);
+    EXPECT_FALSE(missing.established);
+    EXPECT_TRUE(missing.tls12_server.client_alert_received);
+    EXPECT_EQ(static_cast<int>(missing.tls12_server.client_alert_description),
+              static_cast<int>(tls_alert::bad_certificate_status_response));
+    EXPECT_NE(missing.error.find("required OCSP"), string::npos) << missing.error.data();
+
+    tls_ocsp_handshake_result good;
+    ASSERT_TRUE(run_tls12_ocsp_handshake(true, true, false, server_rsa_ocsp_good(), good, true,
+                                         ssl_revocation_policy::required));
+    ASSERT_TRUE(good.connected);
+    EXPECT_TRUE(good.established);
+    EXPECT_TRUE(good.verified);
+    EXPECT_EQ(good.peer_ocsp_response_count, 1u);
+
+    tls_ocsp_handshake_result missing_revocation;
+    ASSERT_TRUE(run_tls12_ocsp_handshake(true, true, true, byte_vector(), missing_revocation, false,
+                                         ssl_revocation_policy::required));
+    ASSERT_TRUE(missing_revocation.connected);
+    EXPECT_FALSE(missing_revocation.established);
+    EXPECT_TRUE(missing_revocation.tls12_server.client_alert_received);
+    EXPECT_EQ(static_cast<int>(missing_revocation.tls12_server.client_alert_description),
+              static_cast<int>(tls_alert::bad_certificate_status_response));
+    EXPECT_NE(missing_revocation.error.find("revocation"), string::npos) << missing_revocation.error.data();
+}
+
+TEST(TlsResidualTest, RevocationHelperRequiresValidNonRevokedStatus) {
+    string root_pem;
+    string good_pem;
+    string revoked_pem;
+    string crl_pem;
+    string expired_crl_pem;
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/revocation_root.crt"), root_pem));
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/revocation_leaf_direct.crt"), good_pem));
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/revocation_leaf_direct_revoked.crt"), revoked_pem));
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/revocation_root.crl"), crl_pem));
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/revocation_root_expired.crl"), expired_crl_pem));
+    const optional<x509_cert> root = x509_cert::parse_pem(root_pem.view());
+    const optional<x509_cert> good = x509_cert::parse_pem(good_pem.view());
+    const optional<x509_cert> revoked = x509_cert::parse_pem(revoked_pem.view());
+    const optional<crl> list = crl::parse_pem(crl_pem.view());
+    const optional<crl> expired = crl::parse_pem(expired_crl_pem.view());
+    ASSERT_TRUE(root.has_value());
+    ASSERT_TRUE(good.has_value());
+    ASSERT_TRUE(revoked.has_value());
+    ASSERT_TRUE(list.has_value());
+    ASSERT_TRUE(expired.has_value());
+    x509_store store;
+    store.add_certificate(*root);
+    const vector<x509_cert> good_chain{*good, *root};
+    const vector<x509_cert> revoked_chain{*revoked, *root};
+    const system_clock::time_point now = system_clock::now();
+
+    const inner::revocation_result accepted =
+            inner::evaluate_leaf_revocation(*good, good_chain, store, {*list}, {}, {}, true, false, now);
+    EXPECT_EQ(accepted.verdict, inner::revocation_verdict::good);
+    const inner::revocation_result rejected =
+            inner::evaluate_leaf_revocation(*revoked, revoked_chain, store, {*list}, {}, {}, true, false, now);
+    EXPECT_EQ(rejected.verdict, inner::revocation_verdict::revoked);
+    const inner::revocation_result missing =
+            inner::evaluate_leaf_revocation(*good, good_chain, store, {}, {}, {}, true, false, now);
+    EXPECT_EQ(missing.verdict, inner::revocation_verdict::invalid);
+    const inner::revocation_result expired_result =
+            inner::evaluate_leaf_revocation(*good, good_chain, store, {*expired}, {}, {}, true, false, now);
+    EXPECT_EQ(expired_result.verdict, inner::revocation_verdict::invalid);
+    const inner::revocation_result missing_staple =
+            inner::evaluate_leaf_revocation(*good, good_chain, store, {*list}, {}, {}, false, true, now);
+    EXPECT_EQ(missing_staple.verdict, inner::revocation_verdict::invalid);
+}
+
+TEST(TlsResidualTest, MustStapleCertificateForcesOcspStapling) {
+    const char* must_staple_pem = R"NEFORCE_CERT(-----BEGIN CERTIFICATE-----
+MIICxTCCAmugAwIBAgIULdzuWVUKY1emMOxQxlY0ccantkcwCgYIKoZIzj0EAwIw
+HzEdMBsGA1UEAwwUTmVGb3JjZSBEVExTIFRlc3QgQ0EwHhcNMjcwMTAyMTIzMzI2
+WhcNMzYxMjMwMTIzMzI2WjAUMRIwEAYDVQQDDAlsb2NhbGhvc3QwggEiMA0GCSqG
+SIb3DQEBAQUAA4IBDwAwggEKAoIBAQDe9QS658ho3fkoAPrtwJqlbs5AwvRGgMLj
+CptRkRJhmCzR7T3o7WDvUSbpVxDgBCf6cJEdSWj+9GJZ2jwNU9z7vccCrm7056x2
+MSuJv/dDYayHO3qSmmGZ9+9WYLpUNAAEyXM5nvZcURk2wpUyye+sIJXrTj82eVB3
+3Vp2kJWFYNup1HPOtfmAb8T5rxBID9IMWBFdVjktTdyZQ7lOAxSFXmjY2m7w9Nyy
+YnJoDuwC+Pd0sH3gUJRFkseW+BLemDTasFhvJswOb5RRQpsA38cjnDGsnRQvtnVz
+SUBizNnRpXVUG9tPcT1wcWsFctWekBxlDiZTjTNg1Yg8IgLkKfLNAgMBAAGjgcQw
+gcEwCQYDVR0TBAIwADALBgNVHQ8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEw
+GgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMBEGCCsGAQUFBwEYBAUwAwIBBTAd
+BgNVHQ4EFgQUzh63xokgkkkJztl9LNK9ZQ6VW34wRAYDVR0jBD0wO6EjpCEwHzEd
+MBsGA1UEAwwUTmVGb3JjZSBEVExTIFRlc3QgQ0GCFF4t1Ghbxaf40xdXTgSbRPUb
+pwCLMAoGCCqGSM49BAMCA0gAMEUCIBHUn+puzsGLGktyDOr82j87QNcNVVd/dLG4
+XsFR+cjLAiEAnVnuiM8xLytJZdK+L3dPTI6aLNt7IkpCW1N0e4jIBXQ=
+-----END CERTIFICATE-----
+)NEFORCE_CERT";
+    const optional<x509_cert> parsed = x509_cert::parse_pem(string_view(must_staple_pem));
+    ASSERT_TRUE(parsed.has_value());
+    EXPECT_TRUE(inner::certificate_requires_ocsp_stapling(*parsed));
+
+    string key_pem;
+    ASSERT_TRUE(read_text_file(test::resource_path("crypto/ecc-dtls/server-rsa.key"), key_pem));
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_NO_THROW(server_context.load_certificate_memory(must_staple_pem, key_pem));
+    tcp_acceptor acceptor;
+    acceptor.open(ip_address::loopback());
+    const optional<ip_address> endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    bool server_ok = false;
+    thread server_thread([&]() {
+        auto pending = acceptor.accept();
+        try {
+            ssl_socket socket(move(pending));
+            socket.init_server_ssl(server_context, milliseconds(3000));
+            server_ok = true;
+        } catch (...) {
+        }
+    });
+    ssl_context client_context(ssl_method::tls_client);
+    client_context.set_verify_mode(ssl_verify::peer);
+    ASSERT_TRUE(client_context.load_verify_locations(test::resource_path("crypto/ecc-dtls/ca.crt"), path()));
+    ssl_socket client;
+    client.open();
+    ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+    bool rejected = false;
+    try {
+        client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000));
+    } catch (...) {
+        rejected = true;
+    }
+    server_thread.join();
+    EXPECT_TRUE(rejected);
+    EXPECT_FALSE(server_ok);
+    client.close();
+}
+
+TEST(TlsResidualTest, ServerRejectsInvalidOcspStaplingConfiguration) {
+    const path cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!cert_path.exists() || !key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    const byte_vector mismatched = read_file("tests/resource/crypto/ocsp_good_sha256.der");
+    ASSERT_FALSE(mismatched.empty());
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_TRUE(server_context.load_certificate(cert_path, key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
+    EXPECT_NO_THROW(server_context.set_ocsp_stapling_responses({server_rsa_ocsp_good()}));
+    EXPECT_THROW(server_context.set_ocsp_stapling_responses({server_rsa_ocsp_expired()}), value_exception);
+    EXPECT_THROW(server_context.set_ocsp_stapling_responses({server_rsa_ocsp_unknown()}), value_exception);
+    EXPECT_THROW(server_context.set_ocsp_stapling_responses({mismatched}), value_exception);
+}
+
+TEST(TlsResidualTest, DefaultRevocationPolicyRequiresEvidence) {
+    const path cert_path = test::resource_path("crypto/ecc-dtls/server-rsa.crt");
+    const path key_path = test::resource_path("crypto/ecc-dtls/server-rsa.key");
+    const path ca_path = test::resource_path("crypto/ecc-dtls/ca.crt");
+    if (!cert_path.exists() || !key_path.exists() || !ca_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    ssl_context server_context(ssl_method::tls_server);
+    ASSERT_TRUE(server_context.load_certificate(cert_path, key_path));
+    tcp_acceptor acceptor;
+    acceptor.open(ip_address::loopback());
+    const optional<ip_address> endpoint = acceptor.local_endpoint();
+    ASSERT_TRUE(endpoint.has_value());
+    thread server_thread([&]() {
+        for (int index = 0; index < 2; ++index) {
+            auto pending = acceptor.accept();
+            try {
+                ssl_socket socket(move(pending));
+                socket.init_server_ssl(server_context, milliseconds(3000));
+            } catch (...) {
+            }
+        }
+    });
+    {
+        ssl_context client_context(ssl_method::tls_client);
+        client_context.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(client_context.load_verify_locations(ca_path, path()));
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+        EXPECT_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)), ssl_exception);
+        client.close();
+    }
+    {
+        ssl_context client_context(ssl_method::tls_client);
+        client_context.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(client_context.load_verify_locations(ca_path, path()));
+        client_context.set_revocation_policy(ssl_revocation_policy::strict);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+        ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)));
+        client.close();
+    }
+    server_thread.join();
+}
+
+TEST(TlsResidualTest, ExplicitTrustAnchorExemptFromRevocationProof) {
+    const path cert_path = test::resource_path("test-server.crt");
+    const path key_path = test::resource_path("test-server.key");
+    if (!cert_path.exists() || !key_path.exists()) {
+        GTEST_SKIP() << "server fixtures are missing";
+    }
+    for (const tls_version version: {tls_version::tls_1_2, tls_version::tls_1_3}) {
+        SCOPED_TRACE(version == tls_version::tls_1_2 ? "TLS 1.2" : "TLS 1.3");
+        ssl_context server_context(ssl_method::tls_server);
+        ASSERT_TRUE(server_context.load_certificate(cert_path, key_path));
+        server_context.set_max_version(version);
+        tcp_acceptor acceptor;
+        acceptor.open(ip_address::loopback());
+        const optional<ip_address> endpoint = acceptor.local_endpoint();
+        ASSERT_TRUE(endpoint.has_value());
+        thread server_thread([&]() {
+            auto pending = acceptor.accept();
+            try {
+                ssl_socket socket(move(pending));
+                socket.init_server_ssl(server_context, milliseconds(3000));
+            } catch (...) {
+            }
+        });
+        ssl_context client_context(ssl_method::tls_client);
+        client_context.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(client_context.load_verify_locations(cert_path, path()));
+        client_context.set_max_version(version);
+        ssl_socket client;
+        client.open();
+        ASSERT_TRUE(client.connect(*endpoint, milliseconds(5000)));
+        ASSERT_NO_THROW(client.init_client_ssl(client_context, "localhost", nullptr, milliseconds(3000)));
+        client.close();
+        server_thread.join();
+    }
 }

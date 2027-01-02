@@ -83,7 +83,10 @@ def sha256_file(path):
 
 def canonical_lean_without_tool_commit(path):
     text = Path(path).read_text()
-    return re.sub(r'(sourceCommit := ")[^"]*(")', r"\1<commit>\2", text)
+    text = re.sub(r'(sourceCommit := ")[^"]*(")', r"\1<commit>\2", text)
+    text = re.sub(r'(canonicalization := "RFC8785-JCS", sha256 := ")[^"]*(")',
+                  r"\1<integrity>\2", text)
+    return re.sub(r'(canonicalAstJsonSha256 := ")[^"]*(")', r"\1<integrity>\2", text)
 
 
 def jcs_integrity_ok(document):

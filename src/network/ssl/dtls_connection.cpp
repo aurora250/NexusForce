@@ -4,6 +4,7 @@
 #include <NeForce/network/socket_base.hpp>
 #include "dtls_connection.hpp"
 #include "dtls_io.hpp"
+#include "ssl_revocation.hpp"
 #include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -20,6 +21,8 @@ namespace {
     using inner::contains_suite;
     using inner::dtls10_version;
     using inner::dtls_datagram_buffer_size;
+    using inner::dtls_max_pending_buffer;
+    using inner::dtls_max_pending_records;
     using inner::dtls_suites;
     using inner::ec_point_formats_allow_uncompressed;
     using inner::extension_alpn;
@@ -159,6 +162,7 @@ void ssl_context::dtls_connection::reset(shared_ptr<tls_context_config> config, 
     version_ = tls_version::tls_1_2;
     suite_ = tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256;
     sni_hostname_.clear();
+    peer_identity_.clear();
     alpn_.clear();
     last_error_.clear();
     peer_chain_.clear();
@@ -179,6 +183,7 @@ void ssl_context::dtls_connection::reset(shared_ptr<tls_context_config> config, 
     write_keys_ready_ = false;
     peer_ccs_received_ = false;
     pending_secure_records_.clear();
+    pending_secure_buffer_bytes_ = 0;
     reassembler_.reset();
     next_send_sequence_ = 0;
     flight_.clear();
@@ -196,6 +201,8 @@ void ssl_context::dtls_connection::reset(shared_ptr<tls_context_config> config, 
 }
 
 void ssl_context::dtls_connection::set_sni_hostname(const string& hostname) { sni_hostname_ = hostname; }
+
+void ssl_context::dtls_connection::set_peer_identity(const string& identity) { peer_identity_ = identity; }
 
 void ssl_context::dtls_connection::set_retransmit_timeout(const milliseconds ms) {
     retransmit_initial_ = ms.count() == 0 ? 1 : ms;
@@ -482,6 +489,7 @@ bool ssl_context::dtls_connection::process_datagram(const const_byte_view datagr
         }
     }
     while (read_keys_ready_ && peer_ccs_received_ && !pending_secure_records_.empty()) {
+        pending_secure_buffer_bytes_ -= pending_secure_records_.front().size();
         byte_vector raw = move(pending_secure_records_.front());
         pending_secure_records_.erase(pending_secure_records_.begin());
         const optional<dtls_record_header> parsed = dtls_parse_record_header(raw.view());
@@ -506,7 +514,14 @@ bool ssl_context::dtls_connection::process_record(const dtls_record_header& head
         return true;
     }
     if (header.epoch == 1 && (!read_keys_ready_ || !peer_ccs_received_)) {
+        if (pending_secure_records_.size() >= dtls_max_pending_records ||
+            raw_record.size() > dtls_max_pending_buffer.bytes() ||
+            pending_secure_buffer_bytes_ > dtls_max_pending_buffer.bytes() - raw_record.size()) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+            return fail("DTLS pending record limit exceeded");
+        }
         pending_secure_records_.push_back(raw_record);
+        pending_secure_buffer_bytes_ += raw_record.size();
         return true;
     }
     tls_content_type type = tls_content_type::application_data;
@@ -731,6 +746,7 @@ void ssl_context::dtls_connection::close() noexcept {
     flight_active_ = false;
     read_buffer_.clear();
     pending_secure_records_.clear();
+    pending_secure_buffer_bytes_ = 0;
     reassembler_.reset();
 }
 
@@ -1013,6 +1029,12 @@ bool ssl_context::dtls_connection::verify_client_certificate(const vector<x509_c
     const x509_verify_result result =
             config_->trust_store.verify(chain, string_view(), config_->verify_depth, x509_purpose::client_auth);
     if (!result) {
+        if (result.error == x509_verify_error::revoked) {
+            return fail("client certificate has been revoked");
+        }
+        if (result.message.contains("revocation")) {
+            return fail("client certificate revocation verification failed");
+        }
         return fail("client certificate verification failed");
     }
     requested_chain_ = chain;
@@ -1024,7 +1046,16 @@ bool ssl_context::dtls_connection::connect() {
         return fail("connection is not initialized");
     }
     is_server_ = false;
-    return handshake_client();
+    if (config_->verify_peer && peer_identity_.empty() && sni_hostname_.empty() && config_->sni.empty()) {
+        return fail("server certificate identity is required");
+    }
+    if (!handshake_client()) {
+        pending_secure_records_.clear();
+        pending_secure_buffer_bytes_ = 0;
+        reassembler_.reset();
+        return false;
+    }
+    return true;
 }
 
 void ssl_context::dtls_connection::accept() {
@@ -1035,6 +1066,9 @@ void ssl_context::dtls_connection::accept() {
     is_server_ = true;
     if (!handshake_server()) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
+        pending_secure_records_.clear();
+        pending_secure_buffer_bytes_ = 0;
+        reassembler_.reset();
     }
 }
 
@@ -1289,17 +1323,29 @@ bool ssl_context::dtls_connection::handshake_client() {
         if (peer_chain_.empty()) {
             return fail("server certificate is missing");
         }
-        const x509_verify_result result = config_->trust_store.verify(
-                peer_chain_, sni_hostname_.empty() ? config_->sni.view() : sni_hostname_.view(), config_->verify_depth,
-                x509_purpose::server_auth);
+        const string& identity =
+                !peer_identity_.empty() ? peer_identity_ : (!sni_hostname_.empty() ? sni_hostname_ : config_->sni);
+        const x509_verify_result result = config_->trust_store.verify(peer_chain_, identity.view(),
+                                                                      config_->verify_depth, x509_purpose::server_auth);
+        if (inner::certificate_requires_ocsp_stapling(peer_chain_.front())) {
+            (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate_status_response));
+            return fail("server certificate requires OCSP stapling which DTLS does not support");
+        }
         if (!result) {
-            (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate));
-            return fail("server certificate verification failed");
+            const bool revocation_error = result.message.contains("revocation");
+            (void) send_alert(
+                    2, static_cast<uint8_t>(result.error == x509_verify_error::revoked
+                                                    ? tls_alert::certificate_revoked
+                                                    : (revocation_error ? tls_alert::bad_certificate_status_response
+                                                                        : tls_alert::bad_certificate)));
+            return fail(revocation_error ? "server certificate revocation verification failed"
+                                         : "server certificate verification failed");
         }
     }
     peer_verified_ = true;
     established_ = true;
     flight_timed_ = false;
+    reassembler_.discard_out_of_order();
     return true;
 }
 
@@ -1702,6 +1748,7 @@ bool ssl_context::dtls_connection::handshake_server() {
     flight_timed_ = false;
     established_ = true;
     peer_verified_ = true;
+    reassembler_.discard_out_of_order();
     return true;
 }
 

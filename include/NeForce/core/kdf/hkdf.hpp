@@ -6,7 +6,7 @@
  * @brief HKDF 基于 HMAC 的密钥派生函数
  *
  * 此文件提供 RFC 5869 定义的 HKDF-Extract、HKDF-Expand 与组合派生接口，
- * 支持 HMAC-SHA256 与 HMAC-SHA512 两种底层哈希。
+ * 支持 HMAC-SHA256、HMAC-SHA384 与 HMAC-SHA512 三种底层哈希。
  */
 
 #include "NeForce/core/container/vector.hpp"
@@ -23,11 +23,11 @@ NEFORCE_BEGIN_NAMESPACE__
  * @ingroup KDF
  * @brief 基于 HMAC 的密钥派生函数
  *
- * @section standards 遵循的国际标准
+ * @section standards 参考规范
  * - **IETF RFC 5869**：基于 HMAC 的提取-扩展密钥派生函数 (HKDF)
  *   https://www.rfc-editor.org/rfc/rfc5869.html
- * - **NIST SP 800-56C Rev. 2**：密钥派生方法
- *   https://csrc.nist.gov/pubs/sp/800/56/c/r2/final
+ *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
  *
  * @section implementation_details 实现细节
  * | 阶段     | 公式                                             |

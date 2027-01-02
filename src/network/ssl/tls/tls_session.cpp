@@ -39,6 +39,13 @@ struct tls_session::data {
     milliseconds age_add{0};
     byte_vector client_certificate_fingerprint;
     vector<byte_vector> peer_certificates;
+    bool has_verification{false};
+    string verification_identity;
+    bool verification_verify_peer{false};
+    bool verification_ocsp_stapling{false};
+    bool verification_require_ocsp_stapling{false};
+    size_t verification_depth{0};
+    ssl_revocation_policy revocation_policy{ssl_revocation_policy::required};
 };
 
 tls_session::tls_session() noexcept = default;
@@ -137,6 +144,40 @@ tls_session tls_session::with_peer_certificates(const vector<byte_vector>& certi
     return tls_session(shared_ptr<const data>(move(value)));
 }
 
+optional<tls_session_verification> tls_session::verification() const {
+    if (data_ == nullptr || !data_->has_verification) {
+        return none;
+    }
+    tls_session_verification value;
+    value.identity = data_->verification_identity;
+    value.verify_peer = data_->verification_verify_peer;
+    value.ocsp_stapling = data_->verification_ocsp_stapling;
+    value.require_ocsp_stapling = data_->verification_require_ocsp_stapling;
+    value.verify_depth = data_->verification_depth;
+    value.revocation_policy = data_->revocation_policy;
+    return value;
+}
+
+tls_session tls_session::with_verification(const tls_session_verification& value) const {
+    if (data_ == nullptr || value.identity.size() > 255 || value.verify_depth > 0xFFFFFFFFULL) {
+        return tls_session();
+    }
+    if (value.revocation_policy != ssl_revocation_policy::best_effort &&
+        value.revocation_policy != ssl_revocation_policy::strict &&
+        value.revocation_policy != ssl_revocation_policy::required) {
+        return tls_session();
+    }
+    shared_ptr<data> copy(new data(*data_));
+    copy->has_verification = true;
+    copy->verification_identity = value.identity;
+    copy->verification_verify_peer = value.verify_peer;
+    copy->verification_ocsp_stapling = value.ocsp_stapling;
+    copy->verification_require_ocsp_stapling = value.require_ocsp_stapling;
+    copy->verification_depth = value.verify_depth;
+    copy->revocation_policy = value.revocation_policy;
+    return tls_session(shared_ptr<const data>(move(copy)));
+}
+
 system_clock::time_point tls_session::created() const {
     return data_ != nullptr ? data_->created : system_clock::time_point();
 }
@@ -154,7 +195,8 @@ byte_vector tls_session::serialize() const {
         return {};
     }
     byte_writer writer;
-    const uint8_t format = data_->peer_certificates.empty() ? session_format_version : 4;
+    const uint8_t format =
+            data_->has_verification ? 5 : (data_->peer_certificates.empty() ? session_format_version : 4);
     writer.write_u8(format);
     writer.write_be16(static_cast<uint16_t>(data_->version));
     writer.write_be16(static_cast<uint16_t>(data_->suite));
@@ -177,6 +219,24 @@ byte_vector tls_session::serialize() const {
             writer.write_be32(static_cast<uint32_t>(certificate.size()));
             writer.write_bytes(certificate.view());
         }
+    }
+    if (format >= 5) {
+        writer.write_u8(static_cast<uint8_t>(data_->verification_identity.size()));
+        writer.write_bytes(const_byte_view(reinterpret_cast<const byte_t*>(data_->verification_identity.data()),
+                                           data_->verification_identity.size()));
+        uint8_t flags = 0;
+        if (data_->verification_verify_peer) {
+            flags |= 0x01U;
+        }
+        if (data_->verification_ocsp_stapling) {
+            flags |= 0x02U;
+        }
+        if (data_->verification_require_ocsp_stapling) {
+            flags |= 0x04U;
+        }
+        writer.write_u8(flags);
+        writer.write_u8(static_cast<uint8_t>(data_->revocation_policy));
+        writer.write_be32(static_cast<uint32_t>(data_->verification_depth));
     }
 
     const byte_vector digest = SHA256::hash(writer.view());
@@ -201,7 +261,8 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
 
     byte_reader reader(data.data(), body_size);
     const optional<uint8_t> format = reader.read_u8();
-    if (!format || (*format != 1 && *format != 2 && *format != session_format_version && *format != 4)) {
+    if (!format ||
+        (*format != 1 && *format != 2 && *format != session_format_version && *format != 4 && *format != 5)) {
         return none;
     }
     const bool has_ems_field = *format >= 2;
@@ -265,9 +326,12 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
         fingerprint = *stored_fingerprint;
     }
     vector<byte_vector> peer_certificates;
+    bool has_verification = false;
+    tls_session_verification verification;
     if (*format >= 4) {
         const optional<uint8_t> certificate_count = reader.read_u8();
-        if (!certificate_count || *certificate_count == 0 || *certificate_count > max_peer_certificate_count) {
+        if (!certificate_count || *certificate_count > max_peer_certificate_count ||
+            (*format == 4 && *certificate_count == 0)) {
             return none;
         }
         size_t total = 0;
@@ -286,6 +350,30 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
             peer_certificates.emplace_back(certificate->data(), certificate->data() + certificate->size());
         }
     }
+    if (*format >= 5) {
+        const optional<uint8_t> identity_length = reader.read_u8();
+        if (!identity_length || *identity_length > 255) {
+            return none;
+        }
+        const optional<const_byte_view> identity = reader.read_bytes(*identity_length);
+        if (!identity) {
+            return none;
+        }
+        const optional<uint8_t> flags = reader.read_u8();
+        const optional<uint8_t> policy_raw = reader.read_u8();
+        const optional<uint32_t> depth = reader.read_be32();
+        if (!flags || !policy_raw || !depth || (*flags & ~0x07U) != 0 ||
+            *policy_raw > static_cast<uint8_t>(ssl_revocation_policy::required)) {
+            return none;
+        }
+        has_verification = true;
+        verification.identity = string(reinterpret_cast<const char*>(identity->data()), identity->size());
+        verification.verify_peer = (*flags & 0x01U) != 0;
+        verification.ocsp_stapling = (*flags & 0x02U) != 0;
+        verification.require_ocsp_stapling = (*flags & 0x04U) != 0;
+        verification.verify_depth = *depth;
+        verification.revocation_policy = static_cast<ssl_revocation_policy>(*policy_raw);
+    }
     if (!reader.exhausted()) {
         return none;
     }
@@ -299,7 +387,14 @@ optional<tls_session> tls_session::deserialize(const const_byte_view data) {
         if (!with_chain.is_valid()) {
             return none;
         }
-        return with_chain;
+        session = with_chain;
+    }
+    if (has_verification) {
+        tls_session with_verification = session->with_verification(verification);
+        if (!with_verification.is_valid()) {
+            return none;
+        }
+        session = with_verification;
     }
     return session;
 }

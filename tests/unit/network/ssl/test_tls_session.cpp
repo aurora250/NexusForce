@@ -507,3 +507,45 @@ TEST(TlsSessionTest, DeserializeRestoresMultiplePeerCertificates) {
     ASSERT_EQ(restored->peer_certificates().size(), 2u);
     EXPECT_EQ(restored->peer_certificates().front(), der);
 }
+
+TEST(TlsSessionTest, RoundTripsVerificationMetadata) {
+    const optional<tls_session> session = make_session();
+    ASSERT_TRUE(session.has_value());
+    tls_session_verification verification;
+    verification.identity = "localhost";
+    verification.verify_peer = true;
+    verification.ocsp_stapling = true;
+    verification.require_ocsp_stapling = false;
+    verification.verify_depth = 5;
+    verification.revocation_policy = ssl_revocation_policy::required;
+    tls_session attached = session->with_verification(verification);
+    ASSERT_TRUE(attached.is_valid());
+    const byte_vector serialized = attached.serialize();
+    ASSERT_FALSE(serialized.empty());
+    EXPECT_EQ(serialized.front(), 5U);
+    const optional<tls_session> restored = tls_session::deserialize(serialized.view());
+    ASSERT_TRUE(restored.has_value());
+    const optional<tls_session_verification> round_tripped = restored->verification();
+    ASSERT_TRUE(round_tripped.has_value());
+    EXPECT_EQ(round_tripped->identity, "localhost");
+    EXPECT_TRUE(round_tripped->verify_peer);
+    EXPECT_TRUE(round_tripped->ocsp_stapling);
+    EXPECT_FALSE(round_tripped->require_ocsp_stapling);
+    EXPECT_EQ(round_tripped->verify_depth, 5u);
+    EXPECT_EQ(round_tripped->revocation_policy, ssl_revocation_policy::required);
+
+    const byte_vector pem = read_file("tests/resource/test-server.crt");
+    const optional<x509_cert> certificate =
+            x509_cert::parse_pem(string_view(reinterpret_cast<const char*>(pem.data()), pem.size()));
+    ASSERT_TRUE(certificate.has_value());
+    const tls_session with_chain = attached.with_peer_certificates({certificate->der()});
+    ASSERT_TRUE(with_chain.is_valid());
+    const optional<tls_session> restored_chain = tls_session::deserialize(with_chain.serialize().view());
+    ASSERT_TRUE(restored_chain.has_value());
+    EXPECT_EQ(restored_chain->peer_certificates().size(), 1u);
+    EXPECT_TRUE(restored_chain->verification().has_value());
+
+    tls_session_verification too_long;
+    too_long.identity = string(256, 'a');
+    EXPECT_FALSE(session->with_verification(too_long).is_valid());
+}

@@ -1,0 +1,85 @@
+{
+  "source": "NIST Cryptographic Algorithm Validation Program (CAVP)",
+  "retrieved": "2027-01-02",
+  "license": "NIST public-service notice / U.S. Government work; see LICENSE",
+  "source_archives": [
+    {
+      "name": "shabytetestvectors.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8"
+    },
+    {
+      "name": "KAT_AES.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/KAT_AES.zip",
+      "sha256": "a203b16c9246b2ebae31dee5de21a606be80cf78ceabaca37150236fa098eb60"
+    },
+    {
+      "name": "aesmmt.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/aesmmt.zip",
+      "sha256": "12d1616f7a713e807714055973f04efc402f46a14e3d81869717c7ace4ecbaf0"
+    },
+    {
+      "name": "aesmct.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/aesmct.zip",
+      "sha256": "6a2a72c00b1daacb9a7d20ab92617d322fa1c5dee493968660990e3f4571426b"
+    }
+  ],
+  "references_not_imported": [
+    {
+      "name": "AESAVS.pdf",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/AESAVS.pdf",
+      "sha256": "40294008c768fc6a9df0e530431b841b331c23b58f31b268dcff1e9a36db7411"
+    },
+    {
+      "name": "gcmtestvectors.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+      "sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023"
+    }
+  ],
+  "selected": {
+    "sha": {
+      "files": 12,
+      "test_records": 1172,
+      "hashes": [
+        "SHA-1",
+        "SHA-256",
+        "SHA-384",
+        "SHA-512"
+      ],
+      "test_types": [
+        "ShortMsg",
+        "LongMsg",
+        "Monte"
+      ],
+      "monte_method": "SHAVS Monte Carlo: 100 counts, 1000 hashes over the three previous digests per count; .rsp final MD values are used."
+    },
+    "aes": {
+      "files": 18,
+      "test_records": 2848,
+      "categories": [
+        "KAT",
+        "MMT",
+        "MCT"
+      ],
+      "modes": [
+        "ECB-128",
+        "ECB-256",
+        "CBC-256"
+      ],
+      "mct_method": "AESAVS section 6.4.1/6.4.2 chained Monte Carlo: 100 counts x 1000 block operations, validating KEY/IV/PT/CT state transitions; decryption swaps PT/CT. Not independent KAT records."
+    }
+  },
+  "excluded": {
+    "sha": [
+      "SHA-224 / SHA-512/224 / SHA-512/256 (no public API)",
+      "SHA Monte .txt intermediate files (runner implements the published SHAVS Monte loop from the .rsp expected results)"
+    ],
+    "aes": [
+      "AES-192 (not exposed by the raw ECB/CBC public API)",
+      "AES-128 CBC (not exposed by the public API)",
+      "CFB1/CFB8/CFB128/OFB KAT, MMT and MCT (not exposed by the public API)",
+      "CAVP AES-GCM legacy archive (ACVP AES-GCM is covered offline; CAVP GCM failure categories remain VEC-05 P1)"
+    ],
+    "other_cavp": "CAVP HMAC/DSA/RSA/ECC legacy archives were not imported in this VEC-03 increment; ACVP covers the corresponding algorithms where exposed by the public API."
+  }
+}

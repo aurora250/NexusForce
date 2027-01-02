@@ -26,6 +26,8 @@ NEFORCE_BEGIN_NAMESPACE__
  *   https://www.rfc-editor.org/rfc/rfc2104.html
  * - **NIST FIPS PUB 198-1**：The Keyed-Hash Message Authentication Code (HMAC)
  *   https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.198-1.pdf
+ *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
  * @{
  */
 

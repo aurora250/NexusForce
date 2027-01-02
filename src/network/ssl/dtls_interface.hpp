@@ -11,6 +11,7 @@ class ssl_context::dtls_interface {
 public:
     virtual ~dtls_interface() = default;
     virtual void set_sni_hostname(const string& hostname) = 0;
+    virtual void set_peer_identity(const string& identity) = 0;
     virtual void accept() = 0;
     NEFORCE_NODISCARD virtual bool connect() = 0;
     virtual ssize_t read(void* buffer, size_t size) = 0;

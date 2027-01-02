@@ -939,8 +939,9 @@ TEST_F(AES256Test, RejectsInvalidPkcs7Padding) {
                  value_exception);
     EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc_pkcs7(cipher_large.view(), key_32.view(), iv_16.view())),
                  value_exception);
-    EXPECT_TRUE(AES256::decrypt_ecb_pkcs7(const_byte_view{}, key_32.view()).empty());
-    EXPECT_TRUE(AES256::decrypt_cbc_pkcs7(const_byte_view{}, key_32.view(), iv_16.view()).empty());
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_ecb_pkcs7(const_byte_view{}, key_32.view())), value_exception);
+    EXPECT_THROW(static_cast<void>(AES256::decrypt_cbc_pkcs7(const_byte_view{}, key_32.view(), iv_16.view())),
+                 value_exception);
 }
 
 TEST_F(AES256Test, RejectsInvalidGcmParametersAndContextLifecycle) {

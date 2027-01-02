@@ -18,6 +18,7 @@ public:
 
     void reset(shared_ptr<tls_context_config> config, native_fd_type fd);
     void set_sni_hostname(const string& hostname) override;
+    void set_peer_identity(const string& identity) override;
     void accept() override;
     NEFORCE_NODISCARD bool connect() override;
     NEFORCE_NODISCARD ssize_t read(void* buffer, size_t size) override;
@@ -58,7 +59,7 @@ private:
         byte_vector payload;
     };
 
-    NEFORCE_NODISCARD bool fail(const char* message);
+    NEFORCE_NODISCARD bool fail(string_view message);
     NEFORCE_NODISCARD bool handshake_client();
     NEFORCE_NODISCARD bool handshake_server();
     NEFORCE_NODISCARD bool receive_handshake(uint8_t& type, uint16_t& sequence, byte_vector& body);
@@ -81,7 +82,8 @@ private:
     NEFORCE_NODISCARD bool install_epoch(uint16_t epoch, const byte_vector& secret, dtls13_record_layer& layer);
     NEFORCE_NODISCARD bool apply_psk_binder(byte_vector& hello);
     NEFORCE_NODISCARD shared_ptr<tls_session> lookup_ticket(const_byte_view ticket);
-    void store_ticket(const_byte_view ticket, const byte_vector& psk, uint32_t age_add, uint32_t lifetime);
+    void store_ticket(const_byte_view ticket, const byte_vector& psk, uint32_t age_add, uint32_t lifetime,
+                      const_byte_view client_certificate_fingerprint, const vector<x509_cert>& client_chain);
     NEFORCE_NODISCARD bool send_new_session_ticket();
     void collect_session_ticket(milliseconds timeout);
     NEFORCE_NODISCARD bool parse_new_session_ticket(const_byte_view body);
@@ -90,6 +92,11 @@ private:
     NEFORCE_NODISCARD bool send_key_update(uint8_t request_update);
     NEFORCE_NODISCARD bool update_application_keys(bool write_side);
     NEFORCE_NODISCARD vector<tls_cipher_suite> configured_suites() const;
+    NEFORCE_NODISCARD const string& verification_identity() const noexcept;
+    NEFORCE_NODISCARD byte_vector current_client_certificate_fingerprint() const;
+    NEFORCE_NODISCARD bool cached_session_usable() const;
+    NEFORCE_NODISCARD tls_session attach_session_metadata(tls_session session) const;
+    NEFORCE_NODISCARD bool verify_server_certificate();
 
     NEFORCE_NODISCARD byte_vector make_client_hello();
     NEFORCE_NODISCARD byte_vector make_server_hello() const;
@@ -111,9 +118,11 @@ private:
     tls_version version_{tls_version::tls_1_3};
     tls_cipher_suite suite_{tls_cipher_suite::tls_aes_128_gcm_sha256};
     string sni_hostname_;
+    string peer_identity_;
     string alpn_;
     string last_error_;
     vector<x509_cert> peer_chain_;
+    byte_vector resumed_client_cert_fingerprint_;
     byte_vector transcript_;
     byte_vector read_buffer_;
     byte_vector client_random_;
@@ -141,6 +150,7 @@ private:
     bool early_data_accepted_{false};
     bool early_keys_ready_{false};
     vector<byte_vector> pending_early_records_;
+    size_t pending_early_buffer_bytes_{0};
     bool early_candidate_{false};
     milliseconds early_offer_age_{0};
     byte_vector early_offer_ticket_;
@@ -152,6 +162,7 @@ private:
     milliseconds early_data_age_tolerance_{60000};
     milliseconds early_data_age_offset_{0};
     bool client_certificate_requested_{false};
+    bool client_certificate_sent_{false};
     byte_vector client_certificate_context_;
     bool early_data_sent_{false};
     bool handshake_keys_ready_{false};

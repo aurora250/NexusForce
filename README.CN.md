@@ -106,7 +106,7 @@ v1.0.0 开始承诺：**次版本号更新保持 API 兼容，主版本号更新
 
 ## ✨ 工程质量
 
-NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化检查确保代码健壮性与可读性。
+NexusForce 遵循现代 C++ 工程最佳实践，通过多层次自动化检查确保代码健壮性与可读性。
 
 | 指标                         | 状态         | 说明                                     |
 |------------------------------|--------------|------------------------------------------|
@@ -125,7 +125,11 @@ NexusForce 严格遵循现代 C++ 工程最佳实践，通过多层次自动化�
 
 ## 📡 标准合规
 
-NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，确保行为可预测、互操作性强且安全可靠。以下为关键组件的标准映射：
+NexusForce 的核心组件按相关国际标准与行业规范实现，以提供可预测的行为与互操作性。以下为关键组件与规范的映射。
+
+> NexusForce 采用 **FIPS-aligned self-validation**
+> 
+> NexusForce 不宣称 FIPS 140-3 验证、CAVP/ACVP 验证、CMVP 验证、FIPS mode、FIPS Inside 状态、FIPS TLS/SP 800-52r2 合规或任何 FIPS 认证
 
 ### 🌐 网络协议与互联网标准
 
@@ -208,7 +212,7 @@ NexusForce 的核心组件实现严格遵循相关国际标准与行业规范，
 | **RGB 颜色模型**   | [W3C CSS Color Level 4](https://www.w3.org/TR/css-color-4/), [Compositing Level 1](https://www.w3.org/TR/compositing-1/)          | 直通 Alpha 合成、十六进制格式与 ANSI 256 色调色板 |
 | **灰度转换**       | [ITU-R BT.709](https://www.itu.int/rec/R-REC-BT.709/) / [IEC 61966-2-1 (sRGB)](https://webstore.iec.ch/publication/6169)          | 人眼感知加权（0.299R + 0.587G + 0.114B）          |
 | **数学函数与常量** | [IEEE 754-2019](https://standards.ieee.org/ieee/754/6210/), [ISO/IEC 10967 (LIA)](https://www.iso.org/standard/24417.html)        | 三角函数归约、牛顿迭代法与机器精度容差            |
-| **随机数生成**     | [ISO/IEC 18031:2011](https://www.iso.org/standard/54945.html), [NIST SP 800-90A](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | 梅森旋转 (MT19937) 与操作系统熵源真随机数         |
+| **随机数生成**     | [ISO/IEC 18031:2011](https://www.iso.org/standard/54945.html), [NIST SP 800-90A](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final)| 梅森旋转 (MT19937) 与操作系统熵源 |
 
 > 所有涉及上述标准的组 (group)，均在其注释中标注了具体的标准章节号与官方链接，开发者可随时溯源验证。
 

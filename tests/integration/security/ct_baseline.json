@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "name": "ctgrind-full-keygen-baseline",
+  "created": "2027-01-02",
+  "expires": "2027-04-30",
+  "owner": "ct-audit",
+  "approval": "local M1R decision; independent security sign-off remains open (CT-05/CRY-03)",
+  "environment": {
+    "compiler": "clang++-21 21.1.8 (library and primary harness); g++ 15.2.0 harness verified",
+    "valgrind": "3.26.0",
+    "library": "Release, x86_64, AVX2, C++20, thin LTO",
+    "harness": "C++20, -O2, -mavx2",
+    "note": "Function-level signatures are for the pinned local Release build; source lines are from a matching Debug build. CI must pin an equivalent toolchain or regenerate this baseline."
+  },
+  "notes": [
+    "R-04, R-06 and R-03 are protocol-rejection / self-check declassifications recorded in CRYPTO_M1R_CT_SPECIFICATION.md; independent security sign-off remains open.",
+    "F-04 (ECDSA scalar validity guard) is an open residual, not hidden by the baseline.",
+    "R-07 keygen even-modulus inverse findings are open residuals; the keygen mode also verifies generated primes never enter the public Montgomery cache and secret-modulus exponent/multiply paths produce no findings.",
+    "rsa_keygen candidate-search/primality branches (generate_prime/is_probable_prime) remain source-audited R-07 residuals because the internal symbol is not exported to the harness."
+  ],
+  "modes": {
+    "x25519": [
+      {
+        "category": "conditional",
+        "function": "neforce::x25519::exchange",
+        "count": 1,
+        "classification": "R-06 X25519 all-zero shared secret protocol rejection",
+        "status": "accepted",
+        "source": "src/core/crypto/curve25519.cpp:447",
+        "expires": "2027-04-30",
+        "rationale": "Low-order peer points produce the all-zero shared secret for any clamped scalar; the rejection is retained as a protocol safety event."
+      }
+    ],
+    "ecdh": [],
+    "ecdsa": [
+      {
+        "category": "conditional",
+        "function": "neforce::ec_private_key::sign",
+        "count": 4,
+        "classification": "F-04 open ECDSA validity guard plus R-04 accepted rejection branches",
+        "status": "open-residual",
+        "source": "src/core/crypto/ecc.cpp:691,721,311,764",
+        "expires": "2027-04-30",
+        "rationale": "Release inlines is_valid and RFC6979 into sign, so four findings share the sign top frame. Debug line mapping separates two F-04 validity guards (691,721) from two R-04 rejection branches (311,764). F-04 is not accepted here and remains open.",
+        "details": [
+          {
+            "source": "src/core/crypto/ecc.cpp:691",
+            "classification": "F-04 ec_private_key::is_valid scalar zero/range guard (inlined into sign in Release)",
+            "status": "open-residual"
+          },
+          {
+            "source": "src/core/crypto/ecc.cpp:721",
+            "classification": "F-04 ec_private_key::sign entry validity guard",
+            "status": "open-residual"
+          },
+          {
+            "source": "src/core/crypto/ecc.cpp:311",
+            "classification": "R-04 RFC6979 candidate rejection",
+            "status": "accepted"
+          },
+          {
+            "source": "src/core/crypto/ecc.cpp:764",
+            "classification": "R-04 r/s zero rejection",
+            "status": "accepted"
+          }
+        ]
+      }
+    ],
+    "rsa_pkcs1": [
+      {
+        "category": "conditional",
+        "function": "neforce::rsa_private_key::sign_encoded",
+        "count": 1,
+        "classification": "R-03 RSA signature self-check (fault-injection detection)",
+        "status": "accepted",
+        "source": "src/core/crypto/rsa.cpp:881",
+        "expires": "2027-04-30",
+        "rationale": "The result is fixed for a correct key and operation; the branch is retained for fault detection."
+      }
+    ],
+    "rsa_pss": [
+      {
+        "category": "conditional",
+        "function": "neforce::rsa_private_key::sign_encoded",
+        "count": 1,
+        "classification": "R-03 RSA signature self-check (fault-injection detection)",
+        "status": "accepted",
+        "source": "src/core/crypto/rsa.cpp:881",
+        "expires": "2027-04-30",
+        "rationale": "The result is fixed for a correct key and operation; the branch is retained for fault detection."
+      }
+    ],
+    "rsa_keygen": [
+      {
+        "category": "conditional",
+        "function": "neforce::(anonymous namespace)::ct_inverse_even_fixed",
+        "count": 6,
+        "classification": "R-07 keygen even-modulus inverse secret branches",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:497-541",
+        "expires": "2027-04-30",
+        "rationale": "The keygen d = e^-1 mod phi path uses even modulus. trailing-zero detection, secret-width shifts and Newton steps depend on the even modulus values."
+      },
+      {
+        "category": "uninitialised",
+        "function": "neforce::(anonymous namespace)::ct_inverse_even_fixed",
+        "count": 3,
+        "classification": "R-07 keygen even-modulus inverse secret address/index",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:497-541",
+        "expires": "2027-04-30",
+        "rationale": "Tainted modulus bits reach ct_shift_right/ct_newton_inverse addressed calculations."
+      },
+      {
+        "category": "conditional",
+        "function": "neforce::(anonymous namespace)::ct_newton_inverse",
+        "count": 6,
+        "classification": "R-07 keygen even-modulus Newton inverse secret branches",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:472-490",
+        "expires": "2027-04-30",
+        "rationale": "ct_newton_inverse receives secret-derived inverse widths (bits) for the even inverse path."
+      },
+      {
+        "category": "uninitialised",
+        "function": "neforce::(anonymous namespace)::ct_newton_inverse",
+        "count": 2,
+        "classification": "R-07 keygen even-modulus Newton inverse secret address/index",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:472-490",
+        "expires": "2027-04-30",
+        "rationale": "Secret width feeds the Newton loop and mask operations."
+      },
+      {
+        "category": "conditional",
+        "function": "memset",
+        "count": 24,
+        "classification": "R-07 keygen even-modulus inverse compiler-lowered memset branches",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:449-457 (ct_mask_high_bits inlined into memset)",
+        "expires": "2027-04-30",
+        "rationale": "The compiler lowers fixed loops whose bounds/indices are secret-derived to memset; this is the even-inverse residual reported by crypto-review."
+      },
+      {
+        "category": "uninitialised",
+        "function": "memset",
+        "count": 9,
+        "classification": "R-07 keygen even-modulus inverse memset address/secret access",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:449-457 (ct_mask_high_bits inlined into memset)",
+        "expires": "2027-04-30",
+        "rationale": "Tainted even-inverse values reach memset address/size computations."
+      },
+      {
+        "category": "conditional",
+        "function": "neforce::bigint::mod_inverse_secret",
+        "count": 2,
+        "classification": "R-07 keygen secret inverse rejection branch",
+        "status": "open-residual",
+        "source": "src/core/crypto/bigint.cpp:1189",
+        "expires": "2027-04-30",
+        "rationale": "The invertible == 0 branch depends on the secret modulus/value. Both keygen inverse calls are expected to succeed, but the branch is not removed."
+      }
+    ],
+    "bigint_mod_exp": [],
+    "bigint_modular": [],
+    "ct_arith_base": [],
+    "ct_arith_mod": [],
+    "ct_arith_mont": [],
+    "ct_arith_bytes": []
+  }
+}

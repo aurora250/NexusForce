@@ -2,6 +2,8 @@
 """Run real TLS/DTLS interoperability probes against OpenSSL and BoringSSL peers."""
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -85,17 +87,50 @@ def count_conn_ok(output, role, connection):
     return f"HANDSHAKE role={role} conn={connection} ok=1" in output
 
 
+def handshake_line(output, role, connection):
+    marker = f"HANDSHAKE role={role} conn={connection} ok=1"
+    match = re.search(rf"^{re.escape(marker)}.*$", output, re.MULTILINE)
+    return match.group(0) if match else None
+
+
+def protocol_of(version):
+    return "tls1.3" if version.endswith("1.3") else "tls1.2"
+
+
 def data_bytes(output, connection):
     match = re.search(rf"^DATA conn={connection} bytes=(\d+)", output, re.MULTILINE)
     return int(match.group(1)) if match else 0
 
 
-def client_ok(output, connections, expect_alpn=None, require_reused=None):
+def data_sha256(output, connection):
+    match = re.search(rf"^DATA conn={connection} bytes=(\d+).*?sha256=([0-9a-f]{{64}})\s*$",
+                      output, re.MULTILINE)
+    return match.group(2) if match else None
+
+
+def data_matches(output, connection, expected_text):
+    expected = hashlib.sha256(expected_text.encode()).hexdigest()
+    return data_sha256(output, connection) == expected
+
+
+def echo_ok(output, connection):
+    return f"ECHO conn={connection} ok=1" in output
+
+
+def client_ok(output, connections, expect_alpn=None, require_reused=None, expect_protocol=None,
+              expect_data=None):
     for connection in range(1, connections + 1):
         if not count_conn_ok(output, "client", connection):
             return False
         if data_bytes(output, connection) <= 0:
             return False
+        if expect_protocol:
+            line = handshake_line(output, "client", connection)
+            if line is None or f" protocol={expect_protocol} " not in line:
+                return False
+        if expect_data is not None:
+            if connection > len(expect_data) or not data_matches(output, connection, expect_data[connection - 1]):
+                return False
     if expect_alpn and f" alpn={expect_alpn} " not in output:
         return False
     if require_reused is not None:
@@ -106,12 +141,22 @@ def client_ok(output, connections, expect_alpn=None, require_reused=None):
     return True
 
 
-def server_ok(output, connections, expect_alpn=None, require_reused=None):
+def server_ok(output, connections, expect_alpn=None, require_reused=None, expect_protocol=None,
+              require_echo=False, expect_data=None):
     for connection in range(1, connections + 1):
         if not count_conn_ok(output, "server", connection):
             return False
         if data_bytes(output, connection) <= 0:
             return False
+        if expect_protocol:
+            line = handshake_line(output, "server", connection)
+            if line is None or f" protocol={expect_protocol} " not in line:
+                return False
+        if require_echo and not echo_ok(output, connection):
+            return False
+        if expect_data is not None:
+            if connection > len(expect_data) or not data_matches(output, connection, expect_data[connection - 1]):
+                return False
     if expect_alpn and f" alpn={expect_alpn} " not in output:
         return False
     if require_reused is not None:
@@ -176,6 +221,15 @@ class Harness:
             return
         self.result(name, "SKIP", reason)
 
+    def peer_available(self, tool, name):
+        if tool == "openssl" and self.openssl is None:
+            self.skip(name, "OpenSSL executable not found")
+            return False
+        if tool == "boringssl" and self.bssl is None:
+            self.skip(name, "BoringSSL bssl tool not found")
+            return False
+        return True
+
     def openssl_server_command(self, tool, port, version, server_extra, connections, transport, quiet):
         if tool == "openssl":
             command = [str(self.openssl), "s_server", "-accept", str(port),
@@ -210,6 +264,8 @@ class Harness:
                              server_version=None, client_version=None):
         if self.filter and self.filter not in name:
             return
+        if not self.peer_available(tool, name):
+            return
         server_extra = list(server_extra)
         client_extra = list(client_extra or [])
         server_version = server_version or version
@@ -234,13 +290,14 @@ class Harness:
         server_rc, server_output = finish_process(process)
         detail = f"probe_rc={rc} server_rc={server_rc}"
         if expected == "success":
-            ok = rc == 0 and client_ok(output, connections, expect_alpn, require_reused)
-            if expect_client_contains:
-                ok = ok and all(marker in output for marker in expect_client_contains)
-            if expect_server_contains:
-                ok = ok and all(marker in server_output for marker in expect_server_contains)
+            ok = rc == 0 and client_ok(output, connections, expect_alpn, require_reused,
+                                       expect_protocol=protocol_of(client_version))
         else:
             ok = not (rc != 0 and "ok=0" in output)
+        if expect_client_contains:
+            ok = ok and all(marker in output for marker in expect_client_contains)
+        if expect_server_contains:
+            ok = ok and all(marker in server_output for marker in expect_server_contains)
         if not ok:
             detail += " " + client_error(output)
         self.classify(name, expected, ok, known_defect, detail,
@@ -252,6 +309,8 @@ class Harness:
                              client_version=None, expect_server_contains=None,
                              expect_client_contains=None, client_ca=None):
         if self.filter and self.filter not in name:
+            return
+        if not self.peer_available(tool, name):
             return
         server_extra = list(server_extra)
         client_extra = list(client_extra or [])
@@ -285,16 +344,18 @@ class Harness:
         server_rc, server_output = finish_process(process)
         detail = f"client_rc={rc} server_rc={server_rc}"
         if expected == "success":
-            ok = server_rc == 0 and server_ok(server_output, 1, expect_alpn, require_reused)
+            ok = server_rc == 0 and server_ok(server_output, 1, expect_alpn, require_reused,
+                                              expect_protocol=protocol_of(version), require_echo=True,
+                                              expect_data=[message])
             if rc != 0:
                 ok = False
-            if expect_server_contains:
-                ok = ok and all(marker in server_output for marker in expect_server_contains)
-            if expect_client_contains:
-                ok = ok and all(marker in output for marker in expect_client_contains)
         else:
             failed = rc != 0 or "ok=0" in server_output
             ok = not failed
+        if expect_server_contains:
+            ok = ok and all(marker in server_output for marker in expect_server_contains)
+        if expect_client_contains:
+            ok = ok and all(marker in output for marker in expect_client_contains)
         if not ok:
             detail += " " + client_error(output) + " " + server_error(server_output)
         self.classify(name, expected, ok, known_defect, detail,
@@ -321,6 +382,8 @@ class Harness:
     def resumption_server_case(self, name, tool, version, *, known_defect=False, tls12_legacy=False):
         if self.filter and self.filter not in name:
             return
+        if not self.peer_available(tool, name):
+            return
         port = tcp_port()
         server_extra = ["-www"]
         if tool == "openssl":
@@ -337,13 +400,15 @@ class Harness:
         server_rc, server_output = finish_process(process)
         detail = f"probe_rc={rc} server_rc={server_rc}"
         if known_defect:
-            reused = rc == 0 and client_ok(output, 2, require_reused=2)
+            reused = rc == 0 and client_ok(output, 2, require_reused=2,
+                                           expect_protocol=protocol_of(version))
             if not reused:
                 detail += " " + client_error(output)
             self.classify(name, "success", reused, True, detail,
                           [("probe", output), ("peer", server_output)])
         else:
-            ok = rc == 0 and client_ok(output, 2, require_reused=2)
+            ok = rc == 0 and client_ok(output, 2, require_reused=2,
+                                       expect_protocol=protocol_of(version))
             if not ok:
                 detail += " " + client_error(output)
             self.classify(name, "success", ok, False, detail,
@@ -351,6 +416,8 @@ class Harness:
 
     def resumption_client_case(self, name, tool, version, *, known_defect=False):
         if self.filter and self.filter not in name:
+            return
+        if not self.peer_available(tool, name):
             return
         port = tcp_port()
         server_command = [
@@ -389,7 +456,9 @@ class Harness:
             self.classify(name, "success", rc1 == 0 and rc2 == 0 and reused, True, detail,
                           [("peer1", out1), ("peer2", out2), ("probe", server_output)])
         else:
-            ok = rc1 == 0 and rc2 == 0 and reused
+            ok = rc1 == 0 and rc2 == 0 and reused and server_rc == 0
+            ok = ok and server_ok(server_output, 2, expect_protocol=protocol_of(version),
+                                  require_echo=True, expect_data=["first\n", "second\n"])
             if tool == "openssl" and version == "tls1.2":
                 ok = ok and "session_reused=1" in server_output
             if not ok:
@@ -432,8 +501,13 @@ class Harness:
         client_command = client_command_base + client_extra
         rc, output = run_command(client_command, self.timeout, env=self.env)
         server_rc, server_output = finish_process(process)
-        ok = rc == 0 and client_ok(output, 2 if session else 1, require_reused=2 if session else None)
-        ok = ok and server_rc == 0 and server_ok(server_output, 2 if session else 1)
+        connections = 2 if session else 1
+        expected_data = [CLIENT_MSG] * connections
+        ok = rc == 0 and client_ok(output, connections, require_reused=2 if session else None,
+                                   expect_protocol=protocol_of(version), expect_data=expected_data)
+        ok = ok and server_rc == 0 and server_ok(server_output, connections,
+                                                  expect_protocol=protocol_of(version), require_echo=True,
+                                                  expect_data=expected_data)
         if check_server_reused:
             marker = "HANDSHAKE role=server conn=2 ok=1"
             match = re.search(rf"^{re.escape(marker)}.*$", server_output, re.MULTILINE)
@@ -499,11 +573,20 @@ def build_cases(harness):
         message=HTTP_MSG)
     h.external_server_case(
         "openssl-tls13-server-nexus-client-wrong-ca", "openssl", "tls1.3",
-        ["-www"], ["--ca", str(TMP / "wrong-ca.crt")], message=HTTP_MSG, expected="failure")
+        ["-www"], ["--ca", str(TMP / "wrong-ca.crt")], message=HTTP_MSG, expected="failure",
+        expect_client_contains=["server certificate verification failed"])
+    h.external_server_case(
+        "openssl-tls13-server-nexus-client-required-revocation", "openssl", "tls1.3",
+        ["-www"], ["--revocation-policy", "required"], message=HTTP_MSG, expected="failure",
+        expect_client_contains=["revocation"])
+    h.external_server_case(
+        "openssl-tls12-server-nexus-client-required-revocation", "openssl", "tls1.2",
+        ["-www"], ["--revocation-policy", "required"], message=HTTP_MSG, expected="failure",
+        expect_client_contains=["revocation"])
     h.external_server_case(
         "openssl-tls13-server-nexus-client-wrong-hostname", "openssl", "tls1.3",
         ["-www"], ["--identity", "wrong.example", "--sni", "localhost"], message=HTTP_MSG,
-        expected="failure")
+        expected="failure", expect_client_contains=["server certificate verification failed"])
     h.external_server_case(
         "openssl-tls13-server-nexus-client-alpn-mismatch", "openssl", "tls1.3",
         ["-www", "-alpn", "http/1.1"], ["--alpn", "h2"], message=HTTP_MSG, expected="failure")
@@ -545,17 +628,25 @@ def build_cases(harness):
                                     "-key", str(FIX / "client-rsa.key")], message=CLIENT_MSG + "\n")
     h.external_client_case(
         "openssl-tls13-client-nexus-server-missing-client-cert", "openssl", "tls1.3",
-        ["--require-client-cert"], [], message=CLIENT_MSG + "\n", expected="failure")
+        ["--require-client-cert"], [], message=CLIENT_MSG + "\n", expected="failure",
+        expect_server_contains=["client certificate is required"])
+    h.external_client_case(
+        "openssl-tls13-client-nexus-server-required-revocation", "openssl", "tls1.3",
+        ["--revocation-policy", "required", "--require-client-cert"],
+        ["-cert", str(TMP / "client-rsa-chain.pem"), "-key", str(FIX / "client-rsa.key")],
+        message=CLIENT_MSG + "\n", expected="failure", expect_server_contains=["revocation"])
     h.external_client_case(
         "openssl-tls13-client-nexus-server-wrong-ca", "openssl", "tls1.3",
-        [], [], message=CLIENT_MSG + "\n", expected="failure", client_ca=str(TMP / "wrong-ca.crt"))
+        [], [], message=CLIENT_MSG + "\n", expected="failure", client_ca=str(TMP / "wrong-ca.crt"),
+        expect_client_contains=["Verification error"])
     h.external_client_case(
         "openssl-tls13-client-nexus-server-version-mismatch", "openssl", "tls1.2",
-        [], [], message=CLIENT_MSG + "\n", expected="failure", client_version="tls1.3")
+        [], [], message=CLIENT_MSG + "\n", expected="failure", client_version="tls1.3",
+        expect_server_contains=["no common TLS"])
     h.external_client_case(
         "openssl-tls13-client-nexus-server-alpn-mismatch", "openssl", "tls1.3",
         ["--alpn", "http/1.1"], ["-alpn", "h2"], message=CLIENT_MSG + "\n",
-        expected="failure")
+        expected="failure", expect_server_contains=["no application protocol"])
     h.external_client_case(
         "openssl-dtls12-client-nexus-server", "openssl", "dtls1.2",
         ["--alpn", "h2,http/1.1"], ["-alpn", "h2"], transport="udp",
@@ -652,6 +743,8 @@ def main():
     parser.add_argument("--filter", default=None, help="only run cases containing this text")
     parser.add_argument("--fail-on-defect", action="store_true",
                         help="return nonzero when known interop defects are reproduced")
+    parser.add_argument("--require-boringssl", action="store_true",
+                        help="return nonzero when the BoringSSL bssl tool is unavailable")
     args = parser.parse_args()
 
     probe = Path(args.probe) if args.probe else DEFAULT_PROBE
@@ -663,6 +756,14 @@ def main():
     if not peers["openssl"]:
         print("error: OpenSSL executable not found (use --openssl)", file=sys.stderr)
         return 2
+    if args.require_boringssl and not peers["boringssl"]:
+        print("error: BoringSSL bssl tool not found (use --bssl)", file=sys.stderr)
+        return 2
+    for peer_name, info in peers.items():
+        if info:
+            print(f"PEER {peer_name} {json.dumps(info, sort_keys=True)}", flush=True)
+        else:
+            print(f"PEER {peer_name} unavailable", flush=True)
     prepare(peers["openssl"]["path"])
     env = probe_env(probe)
     harness = Harness(probe, peers, args.timeout, args.verbose, env, args.filter)

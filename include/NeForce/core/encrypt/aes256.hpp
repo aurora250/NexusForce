@@ -47,6 +47,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **IETF RFC 8018**：基于密码的加密规范 (PKCS#5 v2.1)
  *   https://www.rfc-editor.org/rfc/rfc8018.html
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
  * |-------------------|-------------------------------------------|

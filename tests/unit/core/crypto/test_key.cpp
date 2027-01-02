@@ -57,6 +57,24 @@ namespace {
 
     byte_vector oid_ed25519() { return from_hex("2b6570").value(); }
 
+    ed25519_public_key valid_ed25519_public_key() {
+        ed25519_public_key key{};
+        const byte_vector bytes = from_hex("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a").value();
+        for (size_t i = 0; i < key.size(); ++i) {
+            key[i] = bytes[i];
+        }
+        return key;
+    }
+
+    ed25519_public_key ed25519_public_key_from_hex(const char* hex) {
+        ed25519_public_key key{};
+        const byte_vector bytes = from_hex(hex).value();
+        for (size_t i = 0; i < key.size(); ++i) {
+            key[i] = bytes[i];
+        }
+        return key;
+    }
+
     byte_vector rsa_oid_value() { return from_hex("2a864886f70d010101").value(); }
 
     byte_vector seq_of(const vector<byte_vector>& parts) { return tlv(0x30, concat(parts)); }
@@ -332,6 +350,31 @@ TEST(KeyTest, RejectsAllZeroEd25519PrivateKey) {
     EXPECT_THROW(ignore = key->sign(signature_algorithm::ed25519, const_byte_view()), value_exception);
 }
 
+TEST(KeyTest, RejectsInvalidEd25519PublicKeysAndSpki) {
+    const ed25519_public_key identity =
+            ed25519_public_key_from_hex("0100000000000000000000000000000000000000000000000000000000000000");
+    const ed25519_public_key order_two =
+            ed25519_public_key_from_hex("ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f");
+    const ed25519_public_key mixed_order =
+            ed25519_public_key_from_hex("9599999999999999999999999999999999999999999999999999999999999999");
+    const ed25519_public_key valid = valid_ed25519_public_key();
+    const byte_vector ed_algorithm = seq_of({tlv(0x06, oid_ed25519())});
+    const auto spki = [&ed_algorithm](const ed25519_public_key& key) {
+        byte_vector payload{0x00};
+        for (size_t i = 0; i < key.size(); ++i) {
+            payload.push_back(key[i]);
+        }
+        return seq_of({ed_algorithm, tlv(0x03, payload)});
+    };
+
+    for (const ed25519_public_key* key: {&identity, &order_two, &mixed_order}) {
+        EXPECT_FALSE(public_key::from_ed25519(*key).has_value());
+        EXPECT_FALSE(public_key::parse(spki(*key).view()).has_value());
+    }
+    EXPECT_TRUE(public_key::from_ed25519(valid).has_value());
+    EXPECT_TRUE(public_key::parse(spki(valid).view()).has_value());
+}
+
 TEST(KeyTest, VerifyRejectsUnknownAlgorithmEnumeration) {
     const byte_vector key_pem = read_file("tests/resource/test-server.key");
     const byte_vector cert_pem = read_file("tests/resource/test-server.crt");
@@ -380,6 +423,8 @@ TEST(KeyTest, DefaultConstructedKeysAreInvalid) {
     EXPECT_FALSE(public_key::from_rsa(invalid_rsa).has_value());
     EXPECT_FALSE(public_key::from_ec(invalid_ec).has_value());
     ed25519_public_key ed_key{};
+    EXPECT_FALSE(public_key::from_ed25519(ed_key).has_value());
+    ed_key = valid_ed25519_public_key();
     const optional<public_key> ed_public = public_key::from_ed25519(ed_key);
     ASSERT_TRUE(ed_public.has_value());
     EXPECT_TRUE(ed_public->is_valid());
@@ -494,7 +539,11 @@ TEST(KeyTest, CoversSpkiParserErrorBranches) {
     EXPECT_FALSE(public_key::parse(concat({seq_of({ec_alg, ec_bits}), null_der()}).view()).has_value());
 
     const byte_vector ed_alg = seq_of({tlv(0x06, oid_ed25519())});
-    const byte_vector ed_payload = concat({byte_vector{0x00}, byte_vector(32, 0x01)});
+    const ed25519_public_key valid_ed_key = valid_ed25519_public_key();
+    byte_vector ed_payload{0x00};
+    for (size_t i = 0; i < valid_ed_key.size(); ++i) {
+        ed_payload.push_back(valid_ed_key[i]);
+    }
     const byte_vector ed_bits = tlv(0x03, ed_payload);
     EXPECT_TRUE(public_key::parse(seq_of({ed_alg, ed_bits}).view()).has_value());
     EXPECT_FALSE(
@@ -603,6 +652,46 @@ TEST(KeyTest, CoversMalformedEcdsaSignatureBranches) {
     rejects(concat({seq_of({tlv(0x02, {0x01}), tlv(0x02, {0x01})}), null_der()}));
 }
 
+TEST(KeyTest, RejectsNonMinimalAndOversizedEcdsaSignatureIntegers) {
+    const byte_vector sec1 = sec1_scalar_one();
+    const optional<private_key> ec_key = private_key::parse(sec1.view());
+    ASSERT_TRUE(ec_key.has_value());
+    const public_key ec_public = ec_key->corresponding_public_key();
+    ASSERT_TRUE(ec_public.is_valid());
+    const byte_t message_bytes[] = {9, 8, 7};
+    const const_byte_view message(message_bytes, sizeof(message_bytes));
+    const byte_vector valid_signature = ec_key->sign(signature_algorithm::ecdsa_secp256r1_sha256, message);
+    EXPECT_TRUE(ec_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, message, valid_signature.view()));
+
+    der_reader reader(valid_signature.view());
+    asn1_element top;
+    asn1_element r;
+    asn1_element s;
+    ASSERT_TRUE(reader.next(top));
+    ASSERT_TRUE(reader.enter(top));
+    ASSERT_TRUE(reader.next(r));
+    ASSERT_TRUE(reader.next(s));
+    const byte_vector r_content(r.value.data(), r.value.size());
+    const byte_vector s_content(s.value.data(), s.value.size());
+    auto verify_components = [&](const byte_vector& r_bytes, const byte_vector& s_bytes) {
+        const byte_vector signature = seq_of({tlv(0x02, r_bytes), tlv(0x02, s_bytes)});
+        return ec_public.verify(signature_algorithm::ecdsa_secp256r1_sha256, message, signature.view());
+    };
+
+    byte_vector non_minimal_r{0x00};
+    for (byte_t byte: r_content) {
+        non_minimal_r.push_back(byte);
+    }
+    EXPECT_FALSE(verify_components(non_minimal_r, s_content));
+    byte_vector non_minimal_s{0x00};
+    for (byte_t byte: s_content) {
+        non_minimal_s.push_back(byte);
+    }
+    EXPECT_FALSE(verify_components(r_content, non_minimal_s));
+    const byte_vector oversized_r(2049, 0x01);
+    EXPECT_FALSE(verify_components(oversized_r, s_content));
+}
+
 TEST(KeyTest, CoversKeyObjectMethodBranches) {
     const byte_vector rsa_der = read_file("tests/resource/crypto/rsa_pkcs1_private.der");
     ASSERT_FALSE(rsa_der.empty());
@@ -635,6 +724,7 @@ TEST(KeyTest, CoversKeyObjectMethodBranches) {
     EXPECT_FALSE(ec_public.verify(signature_algorithm::ed25519, message, const_byte_view(dummy, 1)));
 
     ed25519_public_key ed_raw{};
+    ed_raw = valid_ed25519_public_key();
     const optional<public_key> ed_public = public_key::from_ed25519(ed_raw);
     ASSERT_TRUE(ed_public.has_value());
     EXPECT_FALSE(ed_public->verify(signature_algorithm::rsa_pkcs1_sha256, message, const_byte_view(dummy, 1)));

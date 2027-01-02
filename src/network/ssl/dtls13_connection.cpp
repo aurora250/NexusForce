@@ -1,4 +1,5 @@
 #include <NeForce/core/crypto/curve25519.hpp>
+#include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/memory/byte_reader.hpp>
 #include <NeForce/core/memory/byte_writer.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
@@ -8,6 +9,7 @@
 #include <NeForce/network/socket_base.hpp>
 #include "dtls13_connection.hpp"
 #include "dtls_io.hpp"
+#include "ssl_session_helpers.hpp"
 #include "ssl_internal.hpp"
 #include "tls_crypto.hpp"
 #ifdef NEFORCE_PLATFORM_WINDOWS
@@ -23,6 +25,8 @@ namespace {
     using inner::contains_suite;
     using inner::dtls13_version;
     using inner::dtls_datagram_buffer_size;
+    using inner::dtls_max_pending_buffer;
+    using inner::dtls_max_pending_records;
     using inner::extension_alpn;
     using inner::extension_cookie;
     using inner::extension_early_data;
@@ -49,8 +53,47 @@ namespace {
     using inner::make_certificate13;
     using inner::make_certificate_verify_content;
     using inner::make_extension;
+    using inner::max_ticket_lifetime;
     using inner::preferred_signature_code;
     using inner::random_fill;
+
+    vector<byte_vector> peer_chain_to_der(const vector<x509_cert>& chain) {
+        vector<byte_vector> encoded;
+        encoded.reserve(chain.size());
+        for (const x509_cert& certificate: chain) {
+            byte_vector der = certificate.der();
+            if (der.empty()) {
+                return {};
+            }
+            encoded.push_back(move(der));
+        }
+        return encoded;
+    }
+
+    tls_session attach_peer_certificates(tls_session session, const vector<x509_cert>& chain) {
+        if (!session.is_valid() || chain.empty()) {
+            return session;
+        }
+        const vector<byte_vector> encoded = peer_chain_to_der(chain);
+        if (encoded.empty()) {
+            return tls_session();
+        }
+        return session.with_peer_certificates(encoded);
+    }
+
+    bool parse_peer_chain_der(const vector<byte_vector>& encoded, vector<x509_cert>& chain) {
+        vector<x509_cert> parsed;
+        parsed.reserve(encoded.size());
+        for (const byte_vector& der: encoded) {
+            const optional<x509_cert> certificate = x509_cert::parse(const_byte_view(der.data(), der.size()));
+            if (!certificate) {
+                return false;
+            }
+            parsed.push_back(*certificate);
+        }
+        chain = move(parsed);
+        return true;
+    }
 
     bool supported_dtls13_suite(const tls_cipher_suite suite) noexcept {
         return suite == tls_cipher_suite::tls_aes_128_gcm_sha256 || suite == tls_cipher_suite::tls_aes_256_gcm_sha384;
@@ -206,46 +249,6 @@ namespace {
         return key;
     }
 
-    constexpr size_t early_replay_limit = 4096;
-
-    // Expiry mirrors tls_session::expires() on the system clock so an entry is never dropped
-    // while the cached ticket is still resumable;
-    // insertion order uses the steady clock only to choose eviction victims without depending on wall-clock adjustments.
-    struct early_replay_entry {
-        steady_clock::time_point recorded;
-        system_clock::time_point expires;
-    };
-
-    mutex early_replay_mutex;
-    flat_unordered_map<string, early_replay_entry> early_replay_used;
-
-    // The replay table is process-wide and guarded by early_replay_mutex.
-    // Entries expire at the same instant the cached session stops being resumable,
-    // and the table is capped so an attacker cannot grow it without bound.
-    void purge_expired_early_replay_locked(const system_clock::time_point now) {
-        auto iter = early_replay_used.begin();
-        while (iter != early_replay_used.end()) {
-            if (iter->second.expires <= now) {
-                iter = early_replay_used.erase(iter);
-            } else {
-                ++iter;
-            }
-        }
-    }
-
-    void evict_oldest_early_replay_locked() {
-        if (early_replay_used.empty()) {
-            return;
-        }
-        auto oldest = early_replay_used.begin();
-        for (auto iter = early_replay_used.begin(); iter != early_replay_used.end(); ++iter) {
-            if (iter->second.recorded < oldest->second.recorded) {
-                oldest = iter;
-            }
-        }
-        early_replay_used.erase(oldest);
-    }
-
     byte_vector message_hash_transcript(const tls_hash hash, const byte_vector& transcript) {
         const byte_vector digest = tls_hash_digest(hash, transcript.view());
         byte_vector out;
@@ -273,9 +276,11 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     version_ = tls_version::tls_1_3;
     suite_ = tls_cipher_suite::tls_aes_128_gcm_sha256;
     sni_hostname_.clear();
+    peer_identity_.clear();
     alpn_.clear();
     last_error_.clear();
     peer_chain_.clear();
+    resumed_client_cert_fingerprint_.clear();
     transcript_.clear();
     read_buffer_.clear();
     client_random_.clear();
@@ -313,6 +318,7 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     client_early_secret_.clear();
     early_bytes_ = 0;
     pending_early_records_.clear();
+    pending_early_buffer_bytes_ = 0;
     reassembler_.reset();
     next_send_sequence_ = 0;
     plain_sequence_ = 0;
@@ -327,6 +333,9 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
     close_notify_sent_ = false;
     hrr_sent_ = false;
     hrr_received_ = false;
+    client_certificate_requested_ = false;
+    client_certificate_sent_ = false;
+    client_certificate_context_.clear();
     acked_ = false;
     pending_acks_.clear();
     session_.reset();
@@ -342,6 +351,90 @@ void ssl_context::dtls13_connection::reset(shared_ptr<tls_context_config> config
 }
 
 void ssl_context::dtls13_connection::set_sni_hostname(const string& hostname) { sni_hostname_ = hostname; }
+
+void ssl_context::dtls13_connection::set_peer_identity(const string& identity) { peer_identity_ = identity; }
+
+const string& ssl_context::dtls13_connection::verification_identity() const noexcept {
+    if (!peer_identity_.empty()) {
+        return peer_identity_;
+    }
+    if (!sni_hostname_.empty()) {
+        return sni_hostname_;
+    }
+    return config_ ? config_->sni : peer_identity_;
+}
+
+byte_vector ssl_context::dtls13_connection::current_client_certificate_fingerprint() const {
+    if (config_ == nullptr || config_->certificate_chain.empty() || !config_->certificate_key.is_valid()) {
+        return {};
+    }
+    const byte_vector der = config_->certificate_chain.front().der();
+    if (der.empty()) {
+        return {};
+    }
+    return SHA256::hash(der.view());
+}
+
+tls_session ssl_context::dtls13_connection::attach_session_metadata(tls_session session) const {
+    if (!session.is_valid() || config_ == nullptr) {
+        return session;
+    }
+    return inner::attach_session_verification(session, verification_identity().view(), config_->verify_peer,
+                                              config_->verify_depth, config_->revocation_policy, config_->ocsp_stapling,
+                                              config_->require_ocsp_stapling);
+}
+
+bool ssl_context::dtls13_connection::cached_session_usable() const {
+    if (config_ == nullptr || !config_->session_reuse || session_ == nullptr || !session_->resumable()) {
+        return false;
+    }
+    const string& identity = verification_identity();
+    if (config_->verify_peer && identity.empty()) {
+        return false;
+    }
+    if (!inner::session_verification_usable(*session_, identity.view(), config_->verify_peer, config_->verify_depth,
+                                            config_->revocation_policy, config_->ocsp_stapling,
+                                            config_->require_ocsp_stapling, config_->trust_store)) {
+        return false;
+    }
+    if (!session_->client_certificate_fingerprint().empty()) {
+        const byte_vector current = current_client_certificate_fingerprint();
+        if (current.size() != session_->client_certificate_fingerprint().size() ||
+            !constant_time_equal(current.view(), session_->client_certificate_fingerprint())) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool ssl_context::dtls13_connection::verify_server_certificate() {
+    if (config_ == nullptr || peer_chain_.empty()) {
+        return fail("server certificate is missing");
+    }
+    const string& identity = verification_identity();
+    if (config_->verify_peer && identity.empty()) {
+        return fail("server certificate identity is required");
+    }
+    const x509_verify_result verified =
+            config_->trust_store.verify(peer_chain_, identity.view(), config_->verify_depth, x509_purpose::server_auth);
+    if (inner::certificate_requires_ocsp_stapling(peer_chain_.front())) {
+        (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate_status_response));
+        return fail("server certificate requires OCSP stapling which DTLS does not support");
+    }
+    if (!verified) {
+        const bool revocation_error = verified.message.find("revocation") != string::npos;
+        (void) send_alert(2,
+                          static_cast<uint8_t>(verified.error == x509_verify_error::revoked
+                                                       ? tls_alert::certificate_revoked
+                                                       : (revocation_error ? tls_alert::bad_certificate_status_response
+                                                                           : tls_alert::bad_certificate)));
+        return fail(verified.error == x509_verify_error::revoked
+                            ? "server certificate has been revoked"
+                            : (revocation_error ? "server certificate revocation verification failed"
+                                                : "server certificate verification failed"));
+    }
+    return true;
+}
 
 void ssl_context::dtls13_connection::set_retransmit_timeout(const milliseconds ms) {
     retransmit_initial_ = ms.count() == 0 ? 1 : ms;
@@ -363,7 +456,7 @@ void ssl_context::dtls13_connection::set_early_data_age_tolerance(const millisec
 
 void ssl_context::dtls13_connection::set_early_data_age_offset(const milliseconds ms) { early_data_age_offset_ = ms; }
 
-bool ssl_context::dtls13_connection::fail(const char* message) {
+bool ssl_context::dtls13_connection::fail(const string_view message) {
     if (last_error_.empty()) {
         last_error_ = message;
     }
@@ -409,7 +502,8 @@ bool ssl_context::dtls13_connection::write_early_data(const void* buffer, const 
     if (established_ || early_data_sent_ || buffer == nullptr || size == 0 || size > early_data_limit_) {
         return false;
     }
-    if (session_ == nullptr || !session_->resumable() || session_->version() != tls_version::tls_1_3) {
+    if (!config_ || !config_->early_data_enabled || !cached_session_usable() ||
+        session_->version() != tls_version::tls_1_3) {
         return false;
     }
     if (!supported_dtls13_suite(session_->cipher_suite()) ||
@@ -794,6 +888,7 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                     const dtls_handshake_reassembler::feed_result result =
                             reassembler_.feed(const_byte_view(payload.data() + position, message_size));
                     if (result == dtls_handshake_reassembler::feed_result::invalid) {
+                        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
                         return fail("invalid DTLS 1.3 handshake fragment");
                     }
                     if (result == dtls_handshake_reassembler::feed_result::duplicate) {
@@ -833,8 +928,15 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                 if (record_size > rest.size()) {
                     return true;
                 }
+                if (pending_early_records_.size() >= dtls_max_pending_records ||
+                    record_size > dtls_max_pending_buffer.bytes() ||
+                    pending_early_buffer_bytes_ > dtls_max_pending_buffer.bytes() - record_size) {
+                    (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
+                    return fail("DTLS 1.3 pending early record limit exceeded");
+                }
                 pending_early_records_.push_back(
                         byte_vector(rest.begin(), rest.begin() + static_cast<ptrdiff_t>(record_size)));
+                pending_early_buffer_bytes_ += record_size;
                 offset += record_size;
                 continue;
             }
@@ -922,6 +1024,7 @@ bool ssl_context::dtls13_connection::process_datagram(const const_byte_view data
                     const dtls_handshake_reassembler::feed_result result =
                             reassembler_.feed(const_byte_view(payload.data() + position, message_size));
                     if (result == dtls_handshake_reassembler::feed_result::invalid) {
+                        (void) send_alert(2, static_cast<uint8_t>(tls_alert::decode_error));
                         return fail("invalid encrypted DTLS 1.3 fragment");
                     }
                     if (result == dtls_handshake_reassembler::feed_result::duplicate) {
@@ -1088,6 +1191,8 @@ void ssl_context::dtls13_connection::close() noexcept {
     flight_active_ = false;
     read_buffer_.clear();
     pending_acks_.clear();
+    pending_early_records_.clear();
+    pending_early_buffer_bytes_ = 0;
     reassembler_.reset();
 }
 
@@ -1096,7 +1201,16 @@ bool ssl_context::dtls13_connection::connect() {
         return fail("connection is not initialized");
     }
     is_server_ = false;
-    return handshake_client();
+    if (config_->verify_peer && peer_identity_.empty() && sni_hostname_.empty() && config_->sni.empty()) {
+        return fail("server certificate identity is required");
+    }
+    if (!handshake_client()) {
+        pending_early_records_.clear();
+        pending_early_buffer_bytes_ = 0;
+        reassembler_.reset();
+        return false;
+    }
+    return true;
 }
 
 void ssl_context::dtls13_connection::accept() {
@@ -1107,6 +1221,9 @@ void ssl_context::dtls13_connection::accept() {
     is_server_ = true;
     if (!handshake_server()) {
         (void) send_alert(2, static_cast<uint8_t>(tls_alert::handshake_failure));
+        pending_early_records_.clear();
+        pending_early_buffer_bytes_ = 0;
+        reassembler_.reset();
     }
 }
 
@@ -1381,8 +1498,8 @@ bool ssl_context::dtls13_connection::handshake_client() {
         psk_.clear();
         psk_ticket_.clear();
         session_reused_ = false;
-        if (session_ && session_->resumable() && session_->version() == tls_version::tls_1_3 &&
-            !session_->secret().empty() && !session_->ticket().empty() &&
+        if (config_->session_reuse && session_ && cached_session_usable() &&
+            session_->version() == tls_version::tls_1_3 && !session_->secret().empty() && !session_->ticket().empty() &&
             supported_dtls13_suite(session_->cipher_suite()) &&
             contains_suite(configured_suites(), session_->cipher_suite())) {
             psk_.assign(session_->secret().begin(), session_->secret().end());
@@ -1441,6 +1558,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
             early_write_ = dtls13_record_layer();
             client_early_secret_.clear();
             pending_early_records_.clear();
+            pending_early_buffer_bytes_ = 0;
             byte_reader input(body.view());
             const optional<uint16_t> legacy = input.read_be16();
             const optional<const_byte_view> random = input.read_bytes(32);
@@ -1670,12 +1788,16 @@ bool ssl_context::dtls13_connection::handshake_client() {
         return fail("incomplete DTLS 1.3 server flight");
     }
     if (config_->verify_peer && !psk_mode_) {
-        const x509_verify_result result = config_->trust_store.verify(
-                peer_chain_, sni_hostname_.empty() ? config_->sni.view() : sni_hostname_.view(), config_->verify_depth,
-                x509_purpose::server_auth);
-        if (!result) {
-            (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate));
-            return fail("server certificate verification failed");
+        if (!verify_server_certificate()) {
+            return false;
+        }
+    }
+    if (psk_mode_) {
+        vector<x509_cert> cached_chain;
+        if (session_ != nullptr && parse_peer_chain_der(session_->peer_certificates(), cached_chain)) {
+            peer_chain_ = move(cached_chain);
+        } else if (config_->verify_peer) {
+            return fail("invalid cached peer certificate chain");
         }
     }
 
@@ -1697,6 +1819,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
     begin_flight();
     if (client_certificate_requested_) {
         const bool have_certificate = !config_->certificate_chain.empty() && config_->certificate_key.is_valid();
+        client_certificate_sent_ = have_certificate;
         byte_vector certificate;
         byte_writer certificate_writer(certificate);
         certificate_writer.write_u8(static_cast<uint8_t>(client_certificate_context_.size()));
@@ -1750,6 +1873,7 @@ bool ssl_context::dtls13_connection::handshake_client() {
     peer_verified_ = true;
     established_ = true;
     flight_timed_ = false;
+    reassembler_.discard_out_of_order();
     return true;
 }
 
@@ -1790,7 +1914,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     }
     {
         const psk_offer offer = locate_psk(body.view(), first.extensions);
-        if (offer.valid) {
+        if (offer.valid && config_->session_reuse) {
             const shared_ptr<tls_session> cached = lookup_ticket(offer.ticket);
             if (cached != nullptr && supported_dtls13_suite(cached->cipher_suite()) &&
                 contains_suite(configured_suites(), cached->cipher_suite()) &&
@@ -1801,11 +1925,20 @@ bool ssl_context::dtls13_connection::handshake_server() {
                 const byte_vector partial =
                         tls_hash_digest(psk_hash, const_byte_view(body.data(), offer.binder_offset));
                 const byte_vector expected = tls_hmac(psk_hash, finished_key.view(), partial.view());
-                if (constant_time_equal(expected.view(), offer.binder)) {
+                const bool client_auth_expected = config_->require_client_certificate || config_->verify_peer;
+                const bool bound_to_client_certificate = !cached->client_certificate_fingerprint().empty();
+                const bool cached_identity_usable =
+                        !client_auth_expected ||
+                        inner::cached_client_chain_usable(*cached, config_->trust_store, config_->verify_depth,
+                                                          x509_purpose::client_auth);
+                if (client_auth_expected == bound_to_client_certificate && cached_identity_usable &&
+                    constant_time_equal(expected.view(), offer.binder)) {
                     psk_.assign(cached->secret().begin(), cached->secret().end());
                     psk_mode_ = true;
                     suite_ = cached->cipher_suite();
                     session_reused_ = true;
+                    resumed_client_cert_fingerprint_.assign(cached->client_certificate_fingerprint().begin(),
+                                                            cached->client_certificate_fingerprint().end());
                     if (has_extension(first.extensions, 0x002a)) {
                         early_candidate_ = true;
                         early_offer_age_ = offer.age;
@@ -1841,6 +1974,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
         early_ticket_session_.reset();
         client_hello_transcript_.clear();
         pending_early_records_.clear();
+        pending_early_buffer_bytes_ = 0;
         byte_vector extensions;
         byte_writer extensions_writer(extensions);
         {
@@ -1907,7 +2041,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
 
     if (!psk_mode_) {
         const psk_offer offer = locate_psk(body.view(), hello.extensions);
-        if (offer.valid) {
+        if (offer.valid && config_->session_reuse) {
             const shared_ptr<tls_session> cached = lookup_ticket(offer.ticket);
             if (cached != nullptr && supported_dtls13_suite(cached->cipher_suite()) &&
                 contains_suite(configured_suites(), cached->cipher_suite()) &&
@@ -1919,11 +2053,20 @@ bool ssl_context::dtls13_connection::handshake_server() {
                 const byte_vector partial =
                         tls_hash_digest(psk_hash, const_byte_view(body.data(), offer.binder_offset));
                 const byte_vector expected = tls_hmac(psk_hash, finished_key.view(), partial.view());
-                if (constant_time_equal(expected.view(), offer.binder)) {
+                const bool client_auth_expected = config_->require_client_certificate || config_->verify_peer;
+                const bool bound_to_client_certificate = !cached->client_certificate_fingerprint().empty();
+                const bool cached_identity_usable =
+                        !client_auth_expected ||
+                        inner::cached_client_chain_usable(*cached, config_->trust_store, config_->verify_depth,
+                                                          x509_purpose::client_auth);
+                if (client_auth_expected == bound_to_client_certificate && cached_identity_usable &&
+                    constant_time_equal(expected.view(), offer.binder)) {
                     psk_.assign(cached->secret().begin(), cached->secret().end());
                     psk_mode_ = true;
                     suite_ = cached->cipher_suite();
                     session_reused_ = true;
+                    resumed_client_cert_fingerprint_.assign(cached->client_certificate_fingerprint().begin(),
+                                                            cached->client_certificate_fingerprint().end());
                 }
             }
         }
@@ -2001,20 +2144,34 @@ bool ssl_context::dtls13_connection::handshake_server() {
         if (difference > early_data_age_tolerance_ || difference < -early_data_age_tolerance_) {
             accepted = false;
         }
+        if (!config_->early_data_enabled) {
+            accepted = false;
+        }
         const string replay_key = session_key(early_offer_ticket_.view(), sni_hostname_, alpn_);
         const system_clock::time_point now_system = system_clock::now();
         const system_clock::time_point replay_expires = early_ticket_session_->expires();
         const steady_clock::time_point now_steady = steady_clock::now();
         {
-            lock<mutex> guard(early_replay_mutex);
-            purge_expired_early_replay_locked(now_system);
-            if (early_replay_used.contains(replay_key)) {
+            lock<mutex> guard(config_->early_data_replay_mutex);
+            auto& used = config_->early_data_replay_used;
+            auto iter = used.begin();
+            while (iter != used.end()) {
+                if (iter->second.expires <= now_system) {
+                    iter = used.erase(iter);
+                } else {
+                    ++iter;
+                }
+            }
+            if (used.contains(replay_key)) {
                 accepted = false;
             }
             if (accepted) {
-                early_replay_used[replay_key] = early_replay_entry{now_steady, replay_expires};
-                while (early_replay_used.size() > early_replay_limit) {
-                    evict_oldest_early_replay_locked();
+                if (used.size() >= config_->early_data_replay_capacity) {
+                    // Never evict a still-valid replay record. Reject the new 0-RTT attempt and
+                    // let the connection continue with a normal 1-RTT PSK handshake instead.
+                    accepted = false;
+                } else {
+                    used[replay_key] = tls_context_config::early_data_replay_entry{now_steady, replay_expires};
                 }
             }
         }
@@ -2032,6 +2189,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
 
     if (!pending_early_records_.empty()) {
         vector<byte_vector> pending = move(pending_early_records_);
+        pending_early_buffer_bytes_ = 0;
         for (const byte_vector& record: pending) {
             bool duplicate = false;
             bool ack_received = false;
@@ -2061,7 +2219,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     ee_writer.write_be16(static_cast<uint16_t>(ee_extensions.size()));
     ee_writer.write_bytes(ee_extensions);
     add_handshake(handshake_encrypted_extensions, ee.view(), 2);
-    if (!psk_mode_ && (config_->require_client_certificate || config_->verify_peer)) {
+    if (config_->require_client_certificate || config_->verify_peer) {
         client_certificate_requested_ = true;
         byte_vector request;
         byte_writer request_writer(request);
@@ -2139,6 +2297,10 @@ bool ssl_context::dtls13_connection::handshake_server() {
             return false;
         }
         if (type == handshake_certificate) {
+            if (!client_certificate_requested_) {
+                (void) send_alert(2, static_cast<uint8_t>(tls_alert::unexpected_message));
+                return fail("unexpected client Certificate");
+            }
             vector<x509_cert> chain;
             if (!parse_certificate(body.view(), chain)) {
                 return false;
@@ -2148,11 +2310,30 @@ bool ssl_context::dtls13_connection::handshake_server() {
                     (void) send_alert(2, static_cast<uint8_t>(tls_alert::certificate_required));
                     return fail("client certificate is required");
                 }
-            } else {
-                if (!config_->trust_store.verify(chain, string_view(), config_->verify_depth,
-                                                 x509_purpose::client_auth)) {
+                if (psk_mode_ && !resumed_client_cert_fingerprint_.empty()) {
                     (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate));
-                    return fail("client certificate verification failed");
+                    return fail("client certificate does not match the resumed session");
+                }
+            } else {
+                const x509_verify_result verified = config_->trust_store.verify(
+                        chain, string_view(), config_->verify_depth, x509_purpose::client_auth);
+                if (!verified) {
+                    const bool revocation_error = verified.message.find("revocation") != string::npos;
+                    (void) send_alert(2,
+                                      static_cast<uint8_t>(
+                                              verified.error == x509_verify_error::revoked
+                                                      ? tls_alert::certificate_revoked
+                                                      : (revocation_error ? tls_alert::bad_certificate_status_response
+                                                                          : tls_alert::bad_certificate)));
+                    return fail(revocation_error ? "client certificate revocation verification failed"
+                                                 : "client certificate verification failed");
+                }
+                if (psk_mode_ && !resumed_client_cert_fingerprint_.empty()) {
+                    const byte_vector fingerprint = SHA256::hash(chain.front().der().view());
+                    if (!constant_time_equal(fingerprint.view(), resumed_client_cert_fingerprint_.view())) {
+                        (void) send_alert(2, static_cast<uint8_t>(tls_alert::bad_certificate));
+                        return fail("client certificate does not match the resumed session");
+                    }
                 }
                 peer_chain_ = chain;
             }
@@ -2184,6 +2365,7 @@ bool ssl_context::dtls13_connection::handshake_server() {
     resumption_master_secret_ = tls13_derive_secret(hash, master_secret_.view(), "res master", transcript_.view());
     (void) send_new_session_ticket();
     (void) send_ack();
+    reassembler_.discard_out_of_order();
     return true;
 }
 
@@ -2223,19 +2405,25 @@ shared_ptr<tls_session> ssl_context::dtls13_connection::lookup_ticket(const cons
 }
 
 void ssl_context::dtls13_connection::store_ticket(const const_byte_view ticket, const byte_vector& psk,
-                                                  const uint32_t age_add, const uint32_t lifetime) {
+                                                  const uint32_t age_add, const uint32_t lifetime,
+                                                  const_byte_view client_certificate_fingerprint,
+                                                  const vector<x509_cert>& client_chain) {
     if (!config_ || ticket.empty() || psk.empty()) {
         return;
     }
-    const optional<tls_session> session =
-            tls_session::create(tls_version::tls_1_3, suite_, const_byte_view(), psk.view(), ticket,
-                                system_clock::now(), seconds(static_cast<int64_t>(lifetime)), false, age_add);
+    const optional<tls_session> session = tls_session::create(
+            tls_version::tls_1_3, suite_, const_byte_view(), psk.view(), ticket, system_clock::now(),
+            seconds(static_cast<int64_t>(lifetime)), false, age_add, client_certificate_fingerprint);
     if (!session) {
+        return;
+    }
+    const tls_session stored = attach_peer_certificates(*session, client_chain);
+    if (!stored.is_valid()) {
         return;
     }
     const string key = session_key(ticket, sni_hostname_, alpn_);
     lock<mutex> guard(config_->session_mutex);
-    config_->session_ids[key] = make_shared<tls_session>(*session);
+    config_->session_ids[key] = make_shared<tls_session>(stored);
     const auto limit = config_->session_cache_size > 0 ? config_->session_cache_size : 4_KB;
     while (config_->session_ids.size() > limit && !config_->session_ids.empty()) {
         config_->session_ids.erase(config_->session_ids.begin());
@@ -2243,7 +2431,7 @@ void ssl_context::dtls13_connection::store_ticket(const const_byte_view ticket, 
 }
 
 bool ssl_context::dtls13_connection::send_new_session_ticket() {
-    if (resumption_master_secret_.empty() || !application_keys_ready_) {
+    if (!config_ || !config_->session_reuse || resumption_master_secret_.empty() || !application_keys_ready_) {
         return false;
     }
     byte_vector ticket;
@@ -2255,8 +2443,16 @@ bool ssl_context::dtls13_connection::send_new_session_ticket() {
     const byte_vector psk =
             tls_hkdf_expand_label(hash, resumption_master_secret_.view(), "resumption", nonce.view(), hash_length);
     const auto age_add = static_cast<uint32_t>(secret::next_uint64() & 0xFFFFFFFFULL);
-    constexpr uint32_t lifetime = 300;
-    store_ticket(ticket.view(), psk, age_add, lifetime);
+    const auto configured = config_->session_timeout;
+    const seconds lifetime_value = configured.count() <= 0
+                                           ? seconds(300)
+                                           : (configured > max_ticket_lifetime ? max_ticket_lifetime : configured);
+    const auto lifetime = static_cast<uint32_t>(lifetime_value.count());
+    byte_vector fingerprint;
+    if (!peer_chain_.empty()) {
+        fingerprint = SHA256::hash(peer_chain_.front().der().view());
+    }
+    store_ticket(ticket.view(), psk, age_add, lifetime, fingerprint.view(), peer_chain_);
     byte_vector body;
     byte_writer body_writer(body);
     body_writer.write_be32(lifetime);
@@ -2313,14 +2509,24 @@ bool ssl_context::dtls13_connection::parse_new_session_ticket(const const_byte_v
     if (lifetime == 0 || ticket->empty()) {
         return true;
     }
+    if (!config_->session_reuse) {
+        return true;
+    }
     const tls_hash hash = suite_hash();
     const byte_vector psk =
             tls_hkdf_expand_label(hash, resumption_master_secret_.view(), "resumption", *nonce, tls_hash_size(hash));
-    const optional<tls_session> session =
-            tls_session::create(tls_version::tls_1_3, suite_, const_byte_view(), psk.view(), *ticket,
-                                system_clock::now(), seconds(static_cast<int64_t>(lifetime)), false, age_add);
+    byte_vector client_fingerprint;
+    if (client_certificate_sent_) {
+        client_fingerprint = current_client_certificate_fingerprint();
+    }
+    const optional<tls_session> session = tls_session::create(
+            tls_version::tls_1_3, suite_, const_byte_view(), psk.view(), *ticket, system_clock::now(),
+            seconds(static_cast<int64_t>(lifetime)), false, age_add, client_fingerprint.view());
     if (session) {
-        session_ = make_shared<tls_session>(*session);
+        const tls_session stored = attach_peer_certificates(*session, peer_chain_);
+        if (stored.is_valid()) {
+            session_ = make_shared<tls_session>(attach_session_metadata(stored));
+        }
     }
     return true;
 }
@@ -2404,6 +2610,9 @@ bool ssl_context::dtls13_connection::update_application_keys(const bool write_si
 }
 
 void ssl_context::dtls13_connection::collect_session_ticket(const milliseconds timeout) {
+    if (config_ == nullptr || !config_->session_reuse) {
+        return;
+    }
     const milliseconds deadline = steady_clock::now_milliseconds() + timeout;
     while (session_ == nullptr && steady_clock::now_milliseconds() < deadline) {
         const milliseconds remaining = deadline - steady_clock::now_milliseconds();

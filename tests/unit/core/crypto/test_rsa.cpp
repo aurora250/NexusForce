@@ -1,3 +1,4 @@
+#include "../../../../src/core/crypto/crypto_internal.hpp"
 #include <NeForce/core/crypto/asn1.hpp>
 #include <NeForce/core/crypto/rsa.hpp>
 #include <NeForce/core/hash/sha1.hpp>
@@ -533,6 +534,16 @@ TEST(RsaKeygenTest, GeneratesUsableKey) {
     EXPECT_FALSE(public_key.verify_pss(digest_algorithm::sha256, digest.view(), pss_signature.view(), 16));
 }
 
+TEST(RsaKeygenTest, SecretPrimesDoNotEnterPublicMontgomeryCache) {
+    for (size_t i = 0; i < 16; ++i) {
+        const bigint modulus = bigint(static_cast<uint64_t>(65537 + i * 2));
+        EXPECT_EQ(bigint(3).mod_mul(bigint(5), modulus).compare(bigint(15)), 0);
+    }
+    const rsa_private_key key = rsa_private_key::generate(2048);
+    EXPECT_TRUE(key.is_valid());
+    EXPECT_FALSE(rsa_keygen_access::public_cache_contains_primes(key));
+}
+
 TEST(RsaKeygenTest, RejectsUnsupportedSizes) {
     EXPECT_THROW(static_cast<void>(rsa_private_key::generate(1024)), value_exception);
     EXPECT_THROW(static_cast<void>(rsa_private_key::generate(2047)), value_exception);
@@ -545,10 +556,12 @@ TEST(RsaKeygenTest, Generates3072And4096BitKeys) {
     EXPECT_TRUE(key3072.is_valid());
     EXPECT_EQ(key3072.bit_length(), static_cast<size_t>(3072));
     EXPECT_TRUE(key3072.public_key().is_valid());
+    EXPECT_FALSE(rsa_keygen_access::public_cache_contains_primes(key3072));
     const rsa_private_key key4096 = rsa_private_key::generate(4096);
     EXPECT_TRUE(key4096.is_valid());
     EXPECT_EQ(key4096.bit_length(), static_cast<size_t>(4096));
     EXPECT_TRUE(key4096.public_key().is_valid());
+    EXPECT_FALSE(rsa_keygen_access::public_cache_contains_primes(key4096));
 }
 
 TEST(RsaParseTest, RejectsMalformedInput) {
@@ -884,6 +897,17 @@ TEST(RsaPkcs1VerifyTest, RejectsMalformedDigestInfo) {
         parts.push_back(make_tlv(0x05, byte_vector()));
         check_rejected(make_sequence(parts));
     }
+    byte_vector trailing_zero = valid_info;
+    trailing_zero.push_back(0x00);
+    check_rejected(trailing_zero);
+    byte_vector trailing_zeros = valid_info;
+    trailing_zeros.push_back(0x00);
+    trailing_zeros.push_back(0x00);
+    check_rejected(trailing_zeros);
+    byte_vector trailing_data = valid_info;
+    trailing_data.push_back(0x05);
+    trailing_data.push_back(0x00);
+    check_rejected(trailing_data);
 }
 
 TEST(RsaPssVerifyTest, RejectsInvalidParameterCombinations) {

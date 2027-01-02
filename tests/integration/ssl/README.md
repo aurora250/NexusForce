@@ -22,6 +22,10 @@ not touched.
 Certificate fixtures come from `tests/resource/crypto/ecc-dtls`: RSA/ECDSA server
 certificates signed by `ca.crt`, and a client certificate. The runner creates runtime chain
 files (`leaf + CA`) and a wrong CA under `.tmp/ssl-interop/`; those files are not checked in.
+The probe explicitly configures the `strict` revocation policy by default because the
+fixtures do not carry CRL/OCSP evidence; `--revocation-policy required` is passed by the
+`required` cases, which assert that the production default rejects unproven revocation status
+for both TLS and mTLS peers.
 
 ## Build the probe
 
@@ -49,12 +53,9 @@ python3 tests/integration/ssl/find_peers.py --json
 ```
 
 Discovery checks, in order, explicit arguments, `NEXUSFORCE_OPENSSL`/`NEXUSFORCE_BSSL`,
-`PATH`, and known `.tmp` vcpkg build/package locations. For this workspace the BoringSSL
-tool is found at:
-
-```text
-.tmp/vcpkg-packages/boringssl_x64-linux/tools/boringssl/bssl
-```
+`PATH`, and known `.tmp` vcpkg build/package locations. When the isolated vcpkg build
+places the tool outside those locations, pass it explicitly with `--bssl` (or set
+`NEXUSFORCE_BSSL`).
 
 The two isolated manifests install into separate prefixes; they do not affect the
 NexusForce build or root manifest. For example:
@@ -89,23 +90,35 @@ Useful options:
 - `--timeout SECONDS` sets the overall per-command timeout.
 - `--fail-on-defect` makes known reproduced interop defects return a failing status. By
   default only `FAIL` makes the runner nonzero; `DEFECT` is reported explicitly.
+- `--require-boringssl` makes a missing BoringSSL `bssl` tool a hard error (return code 2).
+  Without it, BoringSSL cases are reported as `SKIP` with an explicit peer-unavailable reason.
 
 Probe output is line-oriented: `HANDSHAKE`, `SEND`, `DATA`, `ECHO`, `SESSION`, and `RESULT`
 lines are asserted by the runner. The probe also supports client and server roles,
 `--transport tcp|udp`, `--version tls1.2|tls1.3|dtls1.2|dtls1.3`, SNI/identity, ALPN,
 certificate/key/CA files, session input/output, multiple connections, and messages.
+The runner asserts the negotiated protocol, ALPN/session flags, Nexus-server echo success,
+and the SHA-256 digest of received application data for the echoed cases. Selected negative
+cases additionally assert the expected verification/alert reason string rather than only a
+generic failure.
 
 ## Verified matrix (local run)
 
-Environment used for the recorded run:
+Environment used for the local run recorded below:
 
 - OpenSSL 3.5.5
-- BoringSSL `bssl` tool 2026-08-13 from `.tmp/vcpkg-packages/boringssl_x64-linux/tools/boringssl/bssl`
-- Installed NexusForce prefix from `cmake-build-release-clang-x64`
+- BoringSSL `bssl` tool built from the isolated `peers/boringssl` manifest (the local
+  vcpkg port was `boringssl:x64-linux@2025-08-18`; the tool itself reports only its generic
+  tool identity, so the version is recorded here from the vcpkg log)
+- Installed NexusForce prefix from an independent build directory
 
-Latest local run: **47 PASS, 0 FAIL, 10 SKIP, 0 DEFECT, 57 total**.
+Latest local run with both peers: **50 PASS, 0 FAIL, 10 SKIP, 0 DEFECT, 60 total**.
+An OpenSSL-only environment (BoringSSL absent) reports 34 PASS, 0 FAIL, 26 SKIP, 0 DEFECT
+because the 16 BoringSSL cases are emitted as peer-unavailable SKIPs. The PR-filtered
+subset (`--filter openssl`) reports 27 PASS, 0 FAIL, 3 SKIP, 30 total. The runner prints the
+discovered peer JSON (version/path/capabilities) at the start of every run.
 
-Covered passing cases include:
+The matrix covers (passing in the recorded run with both peers):
 
 - TLS 1.2 and TLS 1.3 in both directions: Nexus client to OpenSSL/BoringSSL server and
   OpenSSL/BoringSSL client to Nexus server.
@@ -117,6 +130,9 @@ Covered passing cases include:
 - TLS/DTLS self-interop for TLS 1.2, TLS 1.3, DTLS 1.2, and DTLS 1.3 (the DTLS 1.3 fallback).
 - Wrong CA, wrong hostname, missing client certificate, version mismatch, and ALPN
   mismatch in both client and server directions.
+- The production default `required` revocation policy rejects unproven OCSP/CRL evidence
+  for TLS 1.2/1.3 and mTLS peers; the protocol matrix itself explicitly uses the `strict`
+  policy because the certificate fixtures carry no CRL/OCSP evidence.
 
 ## Deliberate skips
 
@@ -127,6 +143,56 @@ Covered passing cases include:
 - BoringSSL `bssl server` does not issue TLS 1.3 session tickets in this environment
   (TLS 1.3 client resumption against it is skipped; TLS 1.2 resumption works).
 - DTLS 1.3 external peers are unavailable, so `nexus-self-dtls13` is run as the fallback.
+- BoringSSL peer unavailable: all BoringSSL cases are emitted as `SKIP` with the reason
+  `BoringSSL bssl tool not found`; use `--require-boringssl` in CI jobs that must enforce
+  the full matrix.
+
+## CI integration material (for the CI owner)
+
+The workflow is provided at `.github/workflows/ssl-interop.yml` (`interop-ssl-pr` and
+`interop-ssl-full`). The commands the CI jobs run are:
+
+```bash
+cmake --install <nexusforce-build> --prefix .tmp/nf-interop-prefix
+python3 tests/integration/ssl/build_probe.py \
+  --prefix .tmp/nf-interop-prefix \
+  --vcpkg-root <vcpkg-installed-tree>
+
+# PR: fast OpenSSL-only compile + subset (and peer discovery log)
+python3 tests/integration/ssl/run_interop.py \
+  --probe .tmp/ssl-interop-cmake/bin/interop_probe --filter openssl
+
+# Scheduled/release: full matrix, missing peers are fatal
+python3 tests/integration/ssl/run_interop.py \
+  --probe .tmp/ssl-interop-cmake/bin/interop_probe \
+  --require-boringssl --fail-on-defect
+```
+
+Required check name: `interop-ssl-pr` (PR compile + OpenSSL subset). `interop-ssl-full`
+(scheduled/full matrix) keeps its log and peer versions as evidence; it is not a PR
+required check. `pull_request` triggers are intentionally unfiltered so the required
+check cannot be skipped by path filtering.
+The full job must provide the isolated OpenSSL and BoringSSL peers described above; the
+probe itself is a normal installed-package consumer and does not link either peer.
+
+### CI owner checklist
+
+- Workflow file: `.github/workflows/ssl-interop.yml`.
+- Triggers: `pull_request` / `push` with path filters at least `src/**`, `include/**`,
+  `tests/integration/ssl/**`, `tests/resource/crypto/ecc-dtls/**`,
+  `tests/resource/vectors/x509/**`, `cmake/**`, `CMakeLists.txt`, `config.json`,
+  `vcpkg.json`; plus `workflow_dispatch` and a daily/weekly `schedule`.
+- Job/check names: **`interop-ssl-pr`** (required PR check: build/install + build the probe
+  + OpenSSL subset) and **`interop-ssl-full`** (scheduled/release full matrix; if the
+  BoringSSL peer installation is reliable, make this a PR required check too).
+- The install step must include the static libraries and `NexusLift`/`NexusRsvp` install
+  targets; a minimal fuzz build did not have them and `cmake --install` failed until they
+  were built. Provide the isolated peers; BoringSSL needs NASM and network access (or a
+  cached package). If vcpkg finalization fails after `bssl` is built, pass the tool via
+  `--bssl` and record its path/version, rather than silently letting the full job pass with
+  peer-unavailable SKIPs.
+- Artifacts: logs, peer JSON (`PEER ...` lines or `find_peers.py --json`), and the full
+  matrix log; the full job must use `--require-boringssl --fail-on-defect`.
 
 ## Resolved interop defects
 

@@ -60,6 +60,8 @@ NEFORCE_INLINE17 constexpr uint16_t extension_renegotiation_info = 0xFF01;
 NEFORCE_INLINE17 constexpr size_t max_record_size = 18432;
 NEFORCE_INLINE17 constexpr auto max_handshake_buffer = 4_MB;
 NEFORCE_INLINE17 constexpr size_t dtls_datagram_buffer_size = 65535;
+NEFORCE_INLINE17 constexpr size_t dtls_max_pending_records = 64;
+NEFORCE_INLINE17 constexpr auto dtls_max_pending_buffer = 256_KB;
 
 #ifdef NEFORCE_PLATFORM_BSD_LIKE
 // FreeBSD and macOS default net.inet.udp.maxdgram is 9216; keep sealed application records below it.

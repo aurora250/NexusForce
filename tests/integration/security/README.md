@@ -4,7 +4,7 @@ These tools are standalone and are not linked into the NexusForce library:
 
 `ctgrind_crypto.cpp` + `run_ctgrind.sh`: Valgrind Memcheck taint harness for X25519, P-256 ECDH/ECDSA,
 `bigint::mod_exp` with a secret exponent, the public `bigint` modular arithmetic API with secret operands (`bigint_modular`), 
-and RSA-2048 PKCS#1/PSS signing, plus direct `ct_arith` primitive coverage 
+RSA-2048 PKCS#1/PSS signing, RSA keygen secret-modulus paths (`rsa_keygen`), and direct `ct_arith` primitive coverage
 (`ct_arith_base`, `ct_arith_mod`, `ct_arith_mont`, `ct_arith_bytes`).
 
 The harnesses rely on Valgrind client requests and Linux; they are evaluation tools, not production dependencies.
@@ -12,18 +12,41 @@ The harnesses rely on Valgrind client requests and Linux; they are evaluation to
 Run the main harness with:
 
 ```bash
-tests/integration/security/run_ctgrind.sh
-# use --strict to return 99 when Memcheck reports an uninitialized-value finding
-tests/integration/security/run_ctgrind.sh --ct-arith
-# include the M1 bigint and ct_arith modes
-tests/integration/security/run_ctgrind.sh --m1
-# run the full g++/clang O1/O3 M1 matrix using existing Release libraries
-tests/integration/security/run_ctgrind_matrix.sh
+# full suite (high-level modes plus M1) in report mode
+bash tests/integration/security/run_ctgrind.sh --full
+# strict mode without a baseline: return 99 on any Memcheck finding
+bash tests/integration/security/run_ctgrind.sh --full --strict
+# high-level modes only
+bash tests/integration/security/run_ctgrind.sh --high
+# ct_arith primitives only
+bash tests/integration/security/run_ctgrind.sh --ct-arith
+# M1 bigint/ct_arith modes (must remain at 0 findings)
+bash tests/integration/security/run_ctgrind.sh --m1 --strict
+# full suite plus the RSA keygen secret-modulus mode, using the versioned baseline
+bash tests/integration/security/run_ctgrind.sh --full --keygen --strict \
+  --baseline tests/integration/security/ct_baseline.json
+# run the g++/clang O1/O3 M1 matrix using existing Release libraries
+bash tests/integration/security/run_ctgrind_matrix.sh
 ```
 
+The harness is compiled with C++20, `-O2` and `-mavx2` by default, matching the production compiler/architecture
+closely. Override `CTGRIND_STD`, `CTGRIND_OPT`, or `CTGRIND_ARCH_FLAGS` for explicit matrix runs. Thin LTO and the
+intra-library code generation are not reproduced by the harness flags and remain a documented CT-03/CT-10 limit.
+
+Every invocation first runs two intentional positive controls (`positive_control_branch` and
+`positive_control_address`). The script requires Valgrind to report them; if taint detection stops working, it exits
+125 instead of returning a false green. The harness also refuses to run outside Valgrind.
+
 Set `NEXUSFORCE_LIB_DIR` to select the NexusForce build output directory.
-Set `CXX` to select the harness compiler and `CTGRIND_OPT` to select its optimization flag (default `-O1`);
-production-like validation should use the same compiler and optimization level as the library being evaluated.
+`CXX` selects the harness compiler; `CTGRIND_OPT` defaults to `-O2`.
+`ct_baseline.json` is the versioned finding baseline. It contains function-level signatures and explicit
+classifications for every known finding, expiry dates, and an owner/approval record. `--baseline` compares the
+actual Valgrind contexts with the baseline and fails on any new signature, count mismatch, missing log, expired
+baseline, or unparsed finding. New findings must not be hidden by excluding a mode or by editing a mode list; add
+and review an explicit entry instead. The baseline records F-04 (ECDSA validity guard) and R-07 (RSA keygen
+even-modulus inverse) as open residuals, not as accepted protocol rejections. The baseline environment is pinned
+in the JSON; a CI check using a different compiler/build type must pin the same toolchain or regenerate and review
+the baseline.
 
 The `ct_arith_*` modes use P-256 and taint secret limbs, Montgomery values, exponents, field elements and bytes
 while checking fixed known outputs.

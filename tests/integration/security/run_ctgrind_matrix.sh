@@ -27,7 +27,7 @@ for compiler in g++ clang++; do
         CXX="$compiler" CTGRIND_OPT="$opt" \
             NEXUSFORCE_LIB_DIR="$library_dir" \
             CTGRIND_OUT_DIR="$ROOT/.tmp/ctgrind-matrix/$tag" \
-            "$SCRIPT" --m1 --strict
+            bash "$SCRIPT" --m1 --strict
         rc=$?
         if [ "$rc" -ne 0 ]; then
             echo "ctgrind matrix: $tag failed with exit code $rc" >&2

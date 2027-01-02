@@ -25,22 +25,24 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @defgroup RandomGenerators 随机数生成器
- * @brief 线性同余法、梅森旋转算法、置换同余法、异或移位旋转算法、位宽适配与硬件真随机数生成器实现
+ * @brief 线性同余法、梅森旋转算法、置换同余法、异或移位旋转算法、位宽适配与操作系统随机源包装实现
  *
- * @section standards 遵循的国际标准
- * 本实现严格遵循以下密码学与随机数生成相关标准规范：
+ * @section standards 参考规范
  *
- * **伪随机数生成器 (PRNG) 标准：**
+ * 以下条目仅作为随机数/熵源规范的背景引用，不代表本模块通过 FIPS 140-3、CAVP/ACVP、
+ * CMVP 或任何随机比特生成器验证/认证：
+ *
  * - ISO/IEC 18031:2011：信息技术 — 安全技术 — 随机比特生成
  *   https://www.iso.org/standard/54945.html
- * - NIST SP 800-90A Rev. 1：确定性随机比特生成器的建议
+ * - NIST SP 800-90A Rev. 1：确定性随机比特生成器的建议（**未实现 DRBG**）
  *   https://csrc.nist.gov/pubs/sp/800/90/a/r1/final
- *
- * **真随机数生成器 (TRNG) 标准：**
  * - ISO/IEC 20543:2019：信息技术 — 安全技术 — 熵源评估与验证
  *   https://www.iso.org/standard/68338.html
- * - NIST SP 800-90B：熵源验证建议
+ * - NIST SP 800-90B：熵源验证建议（**未实现健康测试/熵验证**）
  *   https://csrc.nist.gov/pubs/sp/800/90/b/final
+ *
+ * @warning 本模块不提供 NIST SP 800-90A DRBG、SP 800-90B 健康测试或经 FIPS 140-3 验证的 RBG
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
  *
  * **算法规范参考：**
  * - 线性同余生成器 (LCG)：遵循 POSIX.1-2001 rand() 规范
@@ -67,7 +69,7 @@ NEFORCE_BEGIN_NAMESPACE__
  * | random_xoroshiro128 | 异或移位旋转 2×64 位状态 | 2^128 - 1      | 高性能模拟、并行流    |
  * | random_xoroshiro256 | 异或移位旋转 4×64 位状态 | 2^256 - 1      | 超长周期模拟          |
  * | bit_gen             | 位宽适配 (1-64 位)       | 取决于底层引擎 | 非 2 的幂次位宽随机数 |
- * | secret              | 操作系统熵源             | 不可预测       | 加密密钥、安全令牌    |
+ * | secret              | 操作系统随机源（包装）   | 取决于 OS      | 不替代 SP 800-90A DRBG |
  *
  * @section distribution_details 分布函数
  * | 分布函数     | 分布         | 说明                                   |

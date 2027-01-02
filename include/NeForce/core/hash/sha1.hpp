@@ -49,6 +49,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **IETF RFC 9155**：传输层安全 (TLS) 及 DTLS 中已废弃的 SHA-1 用法
  *   https://www.rfc-editor.org/rfc/rfc9155.html
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性              | 规范参数                                  |
  * |-------------------|-------------------------------------------|

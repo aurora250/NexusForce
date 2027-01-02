@@ -18,6 +18,19 @@ NEFORCE_BEGIN_NAMESPACE__
  */
 
 /**
+ * @struct tls_session_verification
+ * @brief 会话建立时缓存的证书校验条件
+ */
+struct tls_session_verification {
+    string identity;                                                          ///< 对端证书校验身份（DNS 名称或 IP）
+    bool verify_peer{false};                                                  ///< 建链时是否启用了对端证书校验
+    bool ocsp_stapling{false};                                                ///< 建链时是否请求 OCSP stapling
+    bool require_ocsp_stapling{false};                                        ///< 建链时是否要求 OCSP stapling
+    size_t verify_depth{0};                                                   ///< 建链时使用的链深度上限
+    ssl_revocation_policy revocation_policy{ssl_revocation_policy::required}; ///< 建链时的吊销策略
+};
+
+/**
  * @class tls_session
  * @brief 不可变 TLS 会话
  *
@@ -116,6 +129,19 @@ public:
      * @return 附带证书链的会话，证书数量或大小非法时返回空会话
      */
     NEFORCE_NODISCARD tls_session with_peer_certificates(const vector<byte_vector>& certificates) const;
+
+    /**
+     * @brief 获取建链时缓存的证书校验条件
+     * @return 未缓存校验条件时返回空
+     */
+    NEFORCE_NODISCARD optional<tls_session_verification> verification() const;
+
+    /**
+     * @brief 返回附带证书校验条件的会话副本
+     * @param value 建链时缓存的证书校验条件
+     * @return 参数非法时返回空会话
+     */
+    NEFORCE_NODISCARD tls_session with_verification(const tls_session_verification& value) const;
 
     /**
      * @brief 获取创建时间

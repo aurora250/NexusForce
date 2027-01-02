@@ -1,0 +1,315 @@
+name: "SSL Fuzz"
+
+permissions:
+  contents: read
+  actions: write
+
+on:
+  push:
+    branches: [ dev ]
+    paths:
+      - 'src/**'
+      - 'include/**'
+      - 'tests/fuzz/**'
+      - 'tests/resource/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - 'config.json'
+      - 'vcpkg.json'
+      - '.github/workflows/ssl-fuzz.yml'
+      - '.github/actions/setup-vcpkg/**'
+      - '.github/actions/save-vcpkg-cache/**'
+  pull_request:
+    branches: [ dev ]
+  workflow_dispatch:
+  schedule:
+    # Nightly short mutation run. The PR replay job is skipped for schedule events.
+    - cron: '30 3 * * *'
+
+jobs:
+  fuzz-pr:
+    name: fuzz-pr
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ASAN_OPTIONS: 'detect_leaks=1:detect_stack_use_after_return=1'
+      UBSAN_OPTIONS: 'halt_on_error=1:print_stacktrace=1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang and build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            ninja-build \
+            pkg-config \
+            libtirpc-dev \
+            liburing-dev \
+            clang-19 \
+            clang++-19 \
+            libclang-rt-19-dev \
+            curl \
+            zip \
+            unzip \
+            tar
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 100
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-19 100
+          clang++ --version
+
+      - name: Setup vcpkg
+        id: vcpkg
+        uses: ./.github/actions/setup-vcpkg
+        with:
+          triplet: x64-linux
+          image: ubuntu-24.04
+
+      - name: Configure fuzz build
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp
+          cmake -B build-fuzz -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DNEXUSFORCE_BUILD_FUZZERS=ON \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            -DNEXUSFORCE_FUZZ_SANITIZERS=fuzzer,address,undefined \
+            2>&1 | tee .tmp/fuzz-pr-configure.log
+
+      - name: Build fuzz targets
+        run: |
+          set -euo pipefail
+          cmake --build build-fuzz --parallel 2 --target \
+            fuzz_http_header fuzz_http_chunked fuzz_http_hpack fuzz_http_websocket fuzz_http_grpc \
+            fuzz_dns_message fuzz_dns_response fuzz_smtp_mime fuzz_smtp_policy fuzz_smtp_security \
+            fuzz_tls_extensions fuzz_tls_record fuzz_dtls_record fuzz_x509_parse \
+            fuzz_tls_handshake_server fuzz_tls_handshake_client fuzz_dtls_handshake fuzz_x509_store \
+            2>&1 | tee .tmp/fuzz-pr-build.log
+
+      - name: Replay seed corpora (18 targets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/fuzz-artifacts
+          rm -rf .tmp/fuzz-pr
+          : > .tmp/fuzz-pr.log
+          status=0
+          for entry in http_header:header http_chunked:chunked http_hpack:hpack \
+                       http_websocket:websocket http_grpc:grpc dns_message:dns_message \
+                       dns_response:dns_response smtp_mime:smtp_mime smtp_policy:smtp_policy \
+                       smtp_security:smtp_security tls_extensions:tls_extensions \
+                       tls_record:tls_record dtls_record:dtls_record x509_parse:x509_parse \
+                       tls_handshake_server:tls_handshake_server \
+                       tls_handshake_client:tls_handshake_client \
+                       dtls_handshake:dtls_handshake x509_store:x509_store; do
+            target=${entry%%:*}
+            corpus_name=${entry##*:}
+            work_corpus=".tmp/fuzz-pr/$corpus_name"
+            artifacts=".tmp/fuzz-artifacts/$corpus_name"
+            echo "=== fuzz_$target ($corpus_name) ===" | tee -a .tmp/fuzz-pr.log
+            if [ ! -d "tests/fuzz/corpus/$corpus_name" ]; then
+              echo "::error::missing seed corpus tests/fuzz/corpus/$corpus_name" | tee -a .tmp/fuzz-pr.log
+              status=1
+              continue
+            fi
+            rm -rf "$work_corpus" "$artifacts"
+            cp -r "tests/fuzz/corpus/$corpus_name" "$work_corpus"
+            mkdir -p "$artifacts"
+            set +e
+            "./build-fuzz/bin/Release/fuzz_$target" "$work_corpus" \
+              -runs=0 -timeout=30 -rss_limit_mb=2048 \
+              -artifact_prefix="$artifacts/" 2>&1 | tee -a .tmp/fuzz-pr.log
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -ne 0 ]; then
+              echo "::error::fuzz_$target exited with $rc" | tee -a .tmp/fuzz-pr.log
+              status=1
+            fi
+            if [ -n "$(find "$artifacts" -type f -print -quit)" ]; then
+              echo "::error::fuzz_$target produced crash artifacts in $artifacts" | tee -a .tmp/fuzz-pr.log
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Upload fuzz PR artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-pr-artifacts
+          path: |
+            .tmp/fuzz-pr-configure.log
+            .tmp/fuzz-pr-build.log
+            .tmp/fuzz-pr.log
+            .tmp/fuzz-pr/
+            .tmp/fuzz-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save vcpkg binary cache
+        if: always() && steps.vcpkg.outputs.cache-key != ''
+        uses: ./.github/actions/save-vcpkg-cache
+        with:
+          cache-key: ${{ steps.vcpkg.outputs.cache-key }}
+          archive-fingerprint: ${{ steps.vcpkg.outputs.archive-fingerprint }}
+          binary-cache: ${{ steps.vcpkg.outputs.binary-cache }}
+          tool-cache-key: ${{ steps.vcpkg.outputs.tool-cache-key }}
+          tool-cache-hit: ${{ steps.vcpkg.outputs.tool-cache-hit }}
+          vcpkg-tool-cache-path: ${{ steps.vcpkg.outputs.vcpkg-tool-cache-path }}
+
+  fuzz-nightly:
+    name: fuzz-nightly
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      ASAN_OPTIONS: 'detect_leaks=1:detect_stack_use_after_return=1'
+      UBSAN_OPTIONS: 'halt_on_error=1:print_stacktrace=1'
+      # Short bounded mutation per target; 18 targets x 120 s keeps the nightly job bounded.
+      FUZZ_MAX_TOTAL_TIME: '120'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang and build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            cmake \
+            ninja-build \
+            pkg-config \
+            libtirpc-dev \
+            liburing-dev \
+            clang-19 \
+            clang++-19 \
+            libclang-rt-19-dev \
+            curl \
+            zip \
+            unzip \
+            tar
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-19 100
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-19 100
+          clang++ --version
+
+      - name: Setup vcpkg
+        id: vcpkg
+        uses: ./.github/actions/setup-vcpkg
+        with:
+          triplet: x64-linux
+          image: ubuntu-24.04
+
+      - name: Configure fuzz build
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp
+          cmake -B build-fuzz -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DNEXUSFORCE_BUILD_FUZZERS=ON \
+            -DNEXUSFORCE_BUILD_TESTS=OFF \
+            -DNEXUSFORCE_BUILD_EXAMPLES=OFF \
+            -DNEXUSFORCE_BUILD_BENCHMARKS=OFF \
+            -DNEXUSFORCE_BUILD_DOCS=OFF \
+            -DNEXUSFORCE_CLANG_TIDY=OFF \
+            -DNEXUSFORCE_FORMAT=OFF \
+            -DNEXUSFORCE_FUZZ_SANITIZERS=fuzzer,address,undefined \
+            2>&1 | tee .tmp/fuzz-nightly-configure.log
+
+      - name: Build fuzz targets
+        run: |
+          set -euo pipefail
+          cmake --build build-fuzz --parallel 2 --target \
+            fuzz_http_header fuzz_http_chunked fuzz_http_hpack fuzz_http_websocket fuzz_http_grpc \
+            fuzz_dns_message fuzz_dns_response fuzz_smtp_mime fuzz_smtp_policy fuzz_smtp_security \
+            fuzz_tls_extensions fuzz_tls_record fuzz_dtls_record fuzz_x509_parse \
+            fuzz_tls_handshake_server fuzz_tls_handshake_client fuzz_dtls_handshake fuzz_x509_store \
+            2>&1 | tee .tmp/fuzz-nightly-build.log
+
+      - name: Short mutation run (18 targets)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/fuzz-artifacts
+          rm -rf .tmp/fuzz-nightly
+          : > .tmp/fuzz-nightly.log
+          status=0
+          for entry in http_header:header http_chunked:chunked http_hpack:hpack \
+                       http_websocket:websocket http_grpc:grpc dns_message:dns_message \
+                       dns_response:dns_response smtp_mime:smtp_mime smtp_policy:smtp_policy \
+                       smtp_security:smtp_security tls_extensions:tls_extensions \
+                       tls_record:tls_record dtls_record:dtls_record x509_parse:x509_parse \
+                       tls_handshake_server:tls_handshake_server \
+                       tls_handshake_client:tls_handshake_client \
+                       dtls_handshake:dtls_handshake x509_store:x509_store; do
+            target=${entry%%:*}
+            corpus_name=${entry##*:}
+            work_corpus=".tmp/fuzz-nightly/$corpus_name"
+            artifacts=".tmp/fuzz-artifacts/$corpus_name"
+            echo "=== fuzz_$target ($corpus_name) ===" | tee -a .tmp/fuzz-nightly.log
+            if [ ! -d "tests/fuzz/corpus/$corpus_name" ]; then
+              echo "::error::missing seed corpus tests/fuzz/corpus/$corpus_name" | tee -a .tmp/fuzz-nightly.log
+              status=1
+              continue
+            fi
+            rm -rf "$work_corpus" "$artifacts"
+            cp -r "tests/fuzz/corpus/$corpus_name" "$work_corpus"
+            mkdir -p "$artifacts"
+            set +e
+            "./build-fuzz/bin/Release/fuzz_$target" "$work_corpus" \
+              -max_total_time="$FUZZ_MAX_TOTAL_TIME" \
+              -rss_limit_mb=2048 -timeout=30 \
+              -artifact_prefix="$artifacts/" 2>&1 | tee -a .tmp/fuzz-nightly.log
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "$rc" -ne 0 ]; then
+              echo "::error::fuzz_$target exited with $rc" | tee -a .tmp/fuzz-nightly.log
+              status=1
+            fi
+            if [ -n "$(find "$artifacts" -type f -print -quit)" ]; then
+              echo "::error::fuzz_$target produced crash artifacts in $artifacts" | tee -a .tmp/fuzz-nightly.log
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Upload fuzz nightly artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-nightly-artifacts
+          path: |
+            .tmp/fuzz-nightly-configure.log
+            .tmp/fuzz-nightly-build.log
+            .tmp/fuzz-nightly.log
+            .tmp/fuzz-nightly/
+            .tmp/fuzz-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save vcpkg binary cache
+        if: always() && steps.vcpkg.outputs.cache-key != ''
+        uses: ./.github/actions/save-vcpkg-cache
+        with:
+          cache-key: ${{ steps.vcpkg.outputs.cache-key }}
+          archive-fingerprint: ${{ steps.vcpkg.outputs.archive-fingerprint }}
+          binary-cache: ${{ steps.vcpkg.outputs.binary-cache }}
+          tool-cache-key: ${{ steps.vcpkg.outputs.tool-cache-key }}
+          tool-cache-hit: ${{ steps.vcpkg.outputs.tool-cache-hit }}
+          vcpkg-tool-cache-path: ${{ steps.vcpkg.outputs.vcpkg-tool-cache-path }}

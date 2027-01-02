@@ -187,9 +187,9 @@ namespace {
     x509_verify_result evaluate_revocation(const vector<crl>& crls, const vector<ocsp_response>& responses,
                                            const vector<x509_cert>& signers,
                                            const vector<x509_cert>& trusted_responders, const x509_revocation_mode mode,
-                                           const x509_cert& certificate, const x509_cert& issuer,
-                                           const system_clock::time_point now) {
-        const bool strict = mode == x509_revocation_mode::strict;
+                                           const bool require_proof, const x509_cert& certificate,
+                                           const x509_cert& issuer, const system_clock::time_point now) {
+        const bool strict = mode == x509_revocation_mode::strict || mode == x509_revocation_mode::require;
         bool ocsp_matched = false;
         bool ocsp_good = false;
         auto ocsp_failure = x509_verify_error::ok;
@@ -269,6 +269,17 @@ namespace {
             return nullptr;
         };
 
+        auto crl_issuer_matches = [](const x509_cert& certificate, const crl& list) -> bool {
+            const vector<byte_vector>& names = x509_cert_access::crl_issuer_directory_names(certificate);
+            const const_byte_view crl_issuer = list.issuer_der();
+            for (const byte_vector& name: names) {
+                if (inner::distinguished_name_equal(name.view(), crl_issuer)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
         vector<const crl*> bases;
         vector<const crl*> deltas;
         for (const crl& list: crls) {
@@ -277,8 +288,15 @@ namespace {
             }
             const optional<crl_scope> scope = list.scope();
             if (scope.has_value() && scope->indirect_crl) {
-                // An indirect CRL can only prove revocation, never non-revocation.
-                if (!list.is_revoked(certificate)) {
+                const vector<byte_vector>& crl_issuers = x509_cert_access::crl_issuer_directory_names(certificate);
+                bool applicable = false;
+                if (crl_issuers.empty()) {
+                    applicable = list.issued_by(issuer);
+                } else {
+                    applicable = crl_issuer_matches(certificate, list);
+                }
+                const bool revoked_entry = list.is_revoked(certificate);
+                if (!applicable && !revoked_entry) {
                     continue;
                 }
                 crl_matched = true;
@@ -294,7 +312,15 @@ namespace {
                     note_crl_failure(x509_verify_error::expired, "CRL has expired");
                     continue;
                 }
-                return make_result(x509_verify_error::revoked, "certificate has been revoked by indirect CRL");
+                if (revoked_entry) {
+                    return make_result(x509_verify_error::revoked, "certificate has been revoked by indirect CRL");
+                }
+                if (!list.covers_all_revocation_reasons()) {
+                    note_crl_failure(x509_verify_error::invalid_chain, "CRL only covers some revocation reasons");
+                    continue;
+                }
+                crl_usable = true;
+                continue;
             }
             if (!list.issued_by(issuer)) {
                 continue;
@@ -304,7 +330,7 @@ namespace {
                 note_crl_failure(x509_verify_error::invalid_chain, "CRL has an unhandled critical extension");
                 continue;
             }
-            if (!list.verify_signature(issuer)) {
+            if (find_verified_signer(list) == nullptr) {
                 note_crl_failure(x509_verify_error::bad_signature, "CRL signature verification failed");
                 continue;
             }
@@ -344,18 +370,46 @@ namespace {
                 }
                 crl_usable = true;
             } else {
-                delta_unusable = true;
+                // A delta CRL whose base is older than an available complete CRL no longer supersedes that complete CRL;
+                // the complete CRL can still prove the status.
+                bool all_superseded = true;
+                for (const crl* delta: deltas) {
+                    const optional<uint64_t> base_number = delta->base_crl_number();
+                    bool superseded = false;
+                    if (base_number) {
+                        for (const crl* base: bases) {
+                            const optional<uint64_t> number = base->crl_number();
+                            if (number && *number > *base_number) {
+                                superseded = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!superseded) {
+                        all_superseded = false;
+                        break;
+                    }
+                }
+                delta_unusable = !all_superseded;
             }
         }
         if (!crl_usable) {
+            uint32_t covered_reasons = 0;
             for (const crl* base: bases) {
                 if (base->is_revoked(certificate)) {
                     return make_result(x509_verify_error::revoked, "certificate has been revoked by CRL");
                 }
                 if (!base->covers_all_revocation_reasons()) {
                     note_crl_failure(x509_verify_error::invalid_chain, "CRL only covers some revocation reasons");
+                    const optional<crl_scope> scope = base->scope();
+                    if (scope) {
+                        covered_reasons |= scope->reasons;
+                    }
                     continue;
                 }
+                crl_usable = true;
+            }
+            if (!crl_usable && (covered_reasons & 0x1FFU) == 0x1FFU) {
                 crl_usable = true;
             }
         }
@@ -379,6 +433,9 @@ namespace {
         }
         if (crl_matched && crl_failure != x509_verify_error::ok) {
             return make_result(crl_failure, crl_failure_message);
+        }
+        if (require_proof) {
+            return make_result(x509_verify_error::invalid_chain, "revocation proof is missing");
         }
         return make_result(x509_verify_error::ok, "ok");
     }
@@ -647,13 +704,24 @@ bool x509_store::load_default_paths(x509_load_statistics* statistics) {
 
 x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const string_view hostname,
                                       const size_t max_depth, const x509_purpose purpose) const {
+    return verify_at(chain, hostname, system_clock::now(), max_depth, purpose);
+}
+
+x509_verify_result x509_store::verify_at(const vector<x509_cert>& chain, const string_view hostname,
+                                         const system_clock::time_point now, const size_t max_depth,
+                                         const x509_purpose purpose) const {
     if (chain.empty() || !chain[0].is_valid()) {
         return make_result(x509_verify_error::invalid_chain, "certificate chain is empty");
     }
     if (is_distrusted(chain[0])) {
         return make_result(x509_verify_error::distrusted, "certificate is distrusted");
     }
-    const system_clock::time_point now = system_clock::now();
+    for (const x509_cert& certificate: chain) {
+        if (certificate.is_valid() && certificate.serial_number() == "00" && !is_trusted(certificates_, certificate)) {
+            return make_result(x509_verify_error::invalid_chain,
+                               "zero serial number is only allowed for trust anchors");
+        }
+    }
     vector<const x509_cert*> path;
     path.push_back(chain.data());
     const x509_cert* current = chain.data();
@@ -669,9 +737,17 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     while (!is_trusted(certificates_, *current)) {
         const x509_name issuer_name = current->issuer();
         vector<const x509_cert*> candidates;
-        const size_t next = path.size();
-        if (next < chain.size() && chain[next].is_valid() && chain[next].subject().equals(issuer_name)) {
-            candidates.push_back(&chain[next]);
+        for (const x509_cert& untrusted: chain) {
+            bool visited = false;
+            for (const x509_cert* selected: path) {
+                if (selected == &untrusted) {
+                    visited = true;
+                    break;
+                }
+            }
+            if (!visited && untrusted.is_valid() && untrusted.subject().equals(issuer_name)) {
+                candidates.push_back(&untrusted);
+            }
         }
         // A subject may map to several trust anchors (for example after a key rollover that kept the name).
         // Try every candidate until one verifies, otherwise a stale anchor would shadow
@@ -770,6 +846,9 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
         }
         if (issuer.has_name_constraints()) {
             for (size_t subordinate = 0; subordinate < depth; ++subordinate) {
+                if (subordinate != 0 && path[subordinate]->subject().equals(path[subordinate]->issuer())) {
+                    continue;
+                }
                 if (!issuer.permits_certificate(*path[subordinate])) {
                     return make_result(x509_verify_error::invalid_chain, "certificate violates name constraints");
                 }
@@ -786,6 +865,66 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
             }
         }
     }
+
+    auto is_revoked_by_loaded_crl = [&](const x509_cert& candidate) -> bool {
+        for (const x509_cert* issuer: path) {
+            if (!issuer->subject().equals(candidate.issuer())) {
+                continue;
+            }
+            for (const crl& list: crls_) {
+                if (!list.applies_to(candidate) || !list.issued_by(*issuer) || !list.verify_signature(*issuer) ||
+                    !list.is_time_valid(now) || list.has_unknown_critical_extension()) {
+                    continue;
+                }
+                if (list.is_revoked(candidate)) {
+                    return true;
+                }
+            }
+        }
+        for (const x509_cert& issuer: certificates_) {
+            if (!issuer.subject().equals(candidate.issuer())) {
+                continue;
+            }
+            for (const crl& list: crls_) {
+                if (!list.applies_to(candidate) || !list.issued_by(issuer) || !list.verify_signature(issuer) ||
+                    !list.is_time_valid(now) || list.has_unknown_critical_extension()) {
+                    continue;
+                }
+                if (list.is_revoked(candidate)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+
+    auto is_crl_signer_candidate = [&](const x509_cert& candidate) -> bool {
+        if (!candidate.is_valid() || is_distrusted(candidate) || now < candidate.not_before() ||
+            now > candidate.not_after()) {
+            return false;
+        }
+        if (is_revoked_by_loaded_crl(candidate)) {
+            return false;
+        }
+        if (candidate.has_key_usage() && !x509_cert_access::key_usage_crl_sign(candidate)) {
+            return false;
+        }
+        if (is_trusted(certificates_, candidate)) {
+            return true;
+        }
+        for (const x509_cert* issuer: path) {
+            if (issuer->subject().equals(candidate.issuer()) && candidate.verify_signature(*issuer)) {
+                return true;
+            }
+        }
+        for (const x509_cert& issuer: certificates_) {
+            if (issuer.subject().equals(candidate.issuer()) && candidate.verify_signature(issuer)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
     vector<x509_cert> revocation_signers;
     revocation_signers.reserve(path.size() + certificates_.size() + ocsp_responders_.size());
     for (const x509_cert* certificate: path) {
@@ -797,10 +936,15 @@ x509_verify_result x509_store::verify(const vector<x509_cert>& chain, const stri
     for (const x509_cert& certificate: ocsp_responders_) {
         revocation_signers.push_back(certificate);
     }
+    for (const x509_cert& certificate: chain) {
+        if (is_crl_signer_candidate(certificate)) {
+            revocation_signers.push_back(certificate);
+        }
+    }
     for (size_t depth = 0; depth + 1 < path.size(); ++depth) {
-        const x509_verify_result revocation =
-                evaluate_revocation(crls_, ocsp_responses_, revocation_signers, revocation_signers, revocation_mode_,
-                                    *path[depth], *path[depth + 1], now);
+        const x509_verify_result revocation = evaluate_revocation(
+                crls_, ocsp_responses_, revocation_signers, revocation_signers, revocation_mode_,
+                revocation_mode_ == x509_revocation_mode::require && depth == 0, *path[depth], *path[depth + 1], now);
         if (!revocation) {
             return revocation;
         }

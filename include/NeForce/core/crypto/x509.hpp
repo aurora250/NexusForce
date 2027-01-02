@@ -68,6 +68,7 @@ public:
 
 private:
     friend class x509_cert;
+    friend struct x509_cert_access;
     friend struct x509_name_access;
 
     byte_vector raw_;
@@ -88,6 +89,9 @@ public:
      * @brief 解析 DER 编码的证书
      * @param der DER 数据
      * @return 证书，结构非法时返回空
+     *
+     * 为兼容现实 trust anchor，解析阶段接受 serial=0。
+     * 证书路径验证仅允许显式 trust anchor 使用 serial=0，非 trust anchor 证书会被拒绝。
      */
     NEFORCE_NODISCARD static optional<x509_cert> parse(const_byte_view der);
 
@@ -122,6 +126,9 @@ public:
 
     /**
      * @brief 获取序列号的十六进制字符串
+     *
+     * serial=0 仅可作为现实 trust anchor 的兼容输入，
+     * 解析成功后仍需经 `x509_store` 的 trust-anchor 校验约束。
      */
     NEFORCE_NODISCARD string serial_number() const;
 

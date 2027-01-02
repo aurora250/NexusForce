@@ -735,11 +735,27 @@ TEST(X509Test, RejectsMalformedCertificateFields) {
         const byte_vector der = build(parts);
         EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
     }
-    for (const byte_vector& serial: {tlv(0x02, {0x00}), tlv(0x02, {0x80}), tlv(0x02, {})}) {
+    for (const byte_vector& serial: {tlv(0x02, {0x80}), tlv(0x02, {})}) {
         auto parts = standard_parts();
         parts[1] = serial;
         const byte_vector der = build(parts);
         EXPECT_FALSE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
+    }
+    {
+        auto parts = standard_parts();
+        parts[1] = tlv(0x02, {0x00});
+        const byte_vector der = build(parts);
+        const optional<x509_cert> zero_serial = x509_cert::parse(const_byte_view(der.data(), der.size()));
+        ASSERT_TRUE(zero_serial.has_value());
+        EXPECT_EQ(zero_serial->serial_number(), string("00"));
+        // Parsing accepts serial zero for real trust anchors; x509_store rejects it for non-anchors.
+    }
+    {
+        auto parts = standard_parts();
+        parts.push_back(tlv(0x81, {0x00, 0x20}));
+        parts.push_back(tlv(0x82, {0x00, 0x20}));
+        const byte_vector der = build(parts);
+        EXPECT_TRUE(x509_cert::parse(const_byte_view(der.data(), der.size())).has_value());
     }
     {
         auto parts = standard_parts();
@@ -1500,6 +1516,92 @@ TEST(X509Test, PermitsCertificateSmtpUtf8MailboxConstraints) {
     const x509_cert empty_cert;
     EXPECT_FALSE(permit_exact->permits_certificate(empty_cert));
     EXPECT_FALSE(empty_cert.permits_certificate(*invalid_subordinate));
+}
+
+TEST(X509Test, PermitsCertificateDnsConstraintsWithAdditionalLeftLabels) {
+    const optional<x509_cert> permit_localhost =
+            parse_test_extensions({nc_extension({nc_subtree(0x82, ascii("localhost"))}, {})});
+    ASSERT_TRUE(permit_localhost.has_value());
+    const optional<x509_cert> exact_localhost = parse_leaf_with_san_entries({tlv(0x82, ascii("localhost"))});
+    ASSERT_TRUE(exact_localhost.has_value());
+    EXPECT_TRUE(permit_localhost->permits_certificate(*exact_localhost));
+    const optional<x509_cert> child_localhost = parse_leaf_with_san_entries({tlv(0x82, ascii("test.localhost"))});
+    ASSERT_TRUE(child_localhost.has_value());
+    EXPECT_TRUE(permit_localhost->permits_certificate(*child_localhost));
+    const optional<x509_cert> non_child_localhost = parse_leaf_with_san_entries({tlv(0x82, ascii("notlocalhost"))});
+    ASSERT_TRUE(non_child_localhost.has_value());
+    EXPECT_FALSE(permit_localhost->permits_certificate(*non_child_localhost));
+
+    const optional<x509_cert> permit_example =
+            parse_test_extensions({nc_extension({nc_subtree(0x82, ascii("example.com"))}, {})});
+    ASSERT_TRUE(permit_example.has_value());
+    const optional<x509_cert> exact_example = parse_leaf_with_san_entries({tlv(0x82, ascii("example.com"))});
+    ASSERT_TRUE(exact_example.has_value());
+    EXPECT_TRUE(permit_example->permits_certificate(*exact_example));
+    const optional<x509_cert> child_example = parse_leaf_with_san_entries({tlv(0x82, ascii("www.example.com"))});
+    ASSERT_TRUE(child_example.has_value());
+    EXPECT_TRUE(permit_example->permits_certificate(*child_example));
+    const optional<x509_cert> non_child_example = parse_leaf_with_san_entries({tlv(0x82, ascii("example1.com"))});
+    ASSERT_TRUE(non_child_example.has_value());
+    EXPECT_FALSE(permit_example->permits_certificate(*non_child_example));
+
+    const optional<x509_cert> exclude_localhost =
+            parse_test_extensions({nc_extension({}, {nc_subtree(0x82, ascii("localhost"))})});
+    ASSERT_TRUE(exclude_localhost.has_value());
+    EXPECT_FALSE(exclude_localhost->permits_certificate(*exact_localhost));
+    EXPECT_FALSE(exclude_localhost->permits_certificate(*child_localhost));
+    EXPECT_TRUE(exclude_localhost->permits_certificate(*non_child_localhost));
+
+    const optional<x509_cert> permit_email =
+            parse_test_extensions({nc_extension({nc_subtree(0x81, ascii("example.com"))}, {})});
+    ASSERT_TRUE(permit_email.has_value());
+    const optional<x509_cert> exact_email = parse_leaf_with_san_entries({tlv(0x81, ascii("user@example.com"))});
+    ASSERT_TRUE(exact_email.has_value());
+    const optional<x509_cert> child_email = parse_leaf_with_san_entries({tlv(0x81, ascii("user@sub.example.com"))});
+    ASSERT_TRUE(child_email.has_value());
+    EXPECT_TRUE(permit_email->permits_certificate(*exact_email));
+    EXPECT_FALSE(permit_email->permits_certificate(*child_email));
+
+    const optional<x509_cert> permit_uri =
+            parse_test_extensions({nc_extension({nc_subtree(0x86, ascii("example.com"))}, {})});
+    ASSERT_TRUE(permit_uri.has_value());
+    const optional<x509_cert> exact_uri = parse_leaf_with_san_entries({tlv(0x86, ascii("http://example.com"))});
+    ASSERT_TRUE(exact_uri.has_value());
+    const optional<x509_cert> child_uri = parse_leaf_with_san_entries({tlv(0x86, ascii("http://sub.example.com"))});
+    ASSERT_TRUE(child_uri.has_value());
+    EXPECT_TRUE(permit_uri->permits_certificate(*exact_uri));
+    EXPECT_FALSE(permit_uri->permits_certificate(*child_uri));
+}
+
+TEST(X509Test, PermitsCertificateSanDirectoryNameAndSubjectEmailConstraints) {
+    const byte_vector org_rdn = name_rdn({name_attribute(oid_bytes("55040a"), 0x0C, ascii("Org"))});
+    const byte_vector other_rdn = name_rdn({name_attribute(oid_bytes("55040a"), 0x0C, ascii("Other"))});
+    const byte_vector org_name = sequence({org_rdn});
+    const byte_vector other_name = sequence({other_rdn});
+    const optional<x509_cert> permit_dir = parse_test_extensions({nc_extension({nc_subtree(0xA4, org_name)}, {})});
+    ASSERT_TRUE(permit_dir.has_value());
+    const optional<x509_cert> empty_subject = parse_test_extensions({});
+    ASSERT_TRUE(empty_subject.has_value());
+    EXPECT_TRUE(permit_dir->permits_certificate(*empty_subject));
+    const optional<x509_cert> san_org = parse_leaf_with_san_entries({tlv(0xA4, org_name)});
+    ASSERT_TRUE(san_org.has_value());
+    EXPECT_TRUE(permit_dir->permits_certificate(*san_org));
+    const optional<x509_cert> san_other = parse_leaf_with_san_entries({tlv(0xA4, other_name)});
+    ASSERT_TRUE(san_other.has_value());
+    EXPECT_FALSE(permit_dir->permits_certificate(*san_other));
+
+    const byte_vector email_oid = oid_bytes("2a864886f70d010901");
+    const byte_vector invalid_email_rdn = name_rdn({name_attribute(email_oid, 0x16, ascii("user@invalid.test"))});
+    const optional<x509_cert> invalid_email_leaf = parse_test_extensions({}, sequence({invalid_email_rdn}));
+    ASSERT_TRUE(invalid_email_leaf.has_value());
+    const byte_vector valid_email_rdn = name_rdn({name_attribute(email_oid, 0x16, ascii("user@example.test"))});
+    const optional<x509_cert> valid_email_leaf = parse_test_extensions({}, sequence({valid_email_rdn}));
+    ASSERT_TRUE(valid_email_leaf.has_value());
+    const optional<x509_cert> permit_email =
+            parse_test_extensions({nc_extension({nc_subtree(0x81, ascii("example.test"))}, {})});
+    ASSERT_TRUE(permit_email.has_value());
+    EXPECT_FALSE(permit_email->permits_certificate(*invalid_email_leaf));
+    EXPECT_TRUE(permit_email->permits_certificate(*valid_email_leaf));
 }
 
 TEST(X509Test, DefaultCertificateAccessorsAndInvalidSubordinate) {

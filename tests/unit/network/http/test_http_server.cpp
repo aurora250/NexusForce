@@ -552,6 +552,7 @@ TEST_F(HttpServerAlpnTest, LiveHttpsSelectsSniCertificateAndPreservesListenerAlp
         ssl_context client_context(ssl_method::tls_client);
         ASSERT_TRUE(client_context.load_verify_locations(default_cert, path{}));
         ASSERT_TRUE(client_context.load_verify_locations(fixture / "ca.crt.pem", path{}));
+        client_context.set_revocation_policy(ssl_revocation_policy::best_effort);
         client_context.set_alpn_protos({"http/1.1"});
         ssl_socket client;
         client.open();

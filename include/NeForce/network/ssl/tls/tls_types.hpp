@@ -25,6 +25,16 @@ enum class tls_version : uint16_t {
 };
 
 /**
+ * @enum ssl_revocation_policy
+ * @brief 证书吊销校验策略
+ */
+enum class ssl_revocation_policy : uint8_t {
+    best_effort, ///< 忽略无法验证或已过期的吊销信息
+    strict,      ///< 校验已提供的吊销信息，缺失吊销信息时仍允许握手
+    required     ///< 叶子证书必须具备可验证的有效吊销信息，否则握手失败或回退，显式信任锚豁免
+};
+
+/**
  * @enum tls_content_type
  * @brief TLS 记录内容类型
  */

@@ -109,7 +109,7 @@ Every supported combination is **64-bit** and supports **C++14 / 17 / 20**.
 
 ## ✨ Engineering Quality
 
-NexusForce strictly adheres to modern C++ engineering best practices, ensuring code robustness and readability through multi-layered automated checks.
+NexusForce follows modern C++ engineering best practices, ensuring code robustness and readability through multi-layered automated checks.
 
 | Metric                            | Status                | Description                                                         |
 |-----------------------------------|-----------------------|---------------------------------------------------------------------|
@@ -126,7 +126,11 @@ NexusForce strictly adheres to modern C++ engineering best practices, ensuring c
 
 ## 📡 Standards Compliance
 
-The core components of NexusForce strictly adhere to relevant international standards and industry specifications, ensuring predictable behavior, strong interoperability, and reliable security. The following table maps key components to their respective standards:
+The core components of NexusForce follow relevant international standards and industry specifications to provide predictable behavior and interoperability. The following table maps key components to their respective specifications; it is a standards mapping, not a certification statement.
+
+> NexusForce follows a **FIPS-aligned self-validation** approach.
+> 
+> NexusForce does not claim FIPS 140-3 validation, CAVP/ACVP validation, CMVP validation, FIPS mode, FIPS Inside status, FIPS TLS/SP 800-52r2 compliance, or any other FIPS certification.
 
 ### 🌐 Network Protocols & Internet Standards
 
@@ -209,7 +213,7 @@ The core components of NexusForce strictly adhere to relevant international stan
 | **RGB Color Model**                    | [W3C CSS Color Level 4](https://www.w3.org/TR/css-color-4/), [Compositing Level 1](https://www.w3.org/TR/compositing-1/)          | Straight alpha compositing, hexadecimal formats, and ANSI 256-color palette         |
 | **Grayscale Conversion**               | [ITU-R BT.709](https://www.itu.int/rec/R-REC-BT.709/) / [IEC 61966-2-1 (sRGB)](https://webstore.iec.ch/publication/6169)          | Human perception weighting (0.299R + 0.587G + 0.114B)                               |
 | **Mathematical Functions & Constants** | [IEEE 754-2019](https://standards.ieee.org/ieee/754/6210/), [ISO/IEC 10967 (LIA)](https://www.iso.org/standard/24417.html)        | Trigonometric reduction, Newton's method iterations, and machine epsilon tolerances |
-| **Random Number Generation**           | [ISO/IEC 18031:2011](https://www.iso.org/standard/54945.html), [NIST SP 800-90A](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | Mersenne Twister (MT19937) and OS entropy source true random numbers                |
+| **Random Number Generation**           | [ISO/IEC 18031:2011](https://www.iso.org/standard/54945.html), [NIST SP 800-90A](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final) | Mersenne Twister (MT19937) and OS entropy source |
 
 > All classes and functions referencing the above standards include specific standard section numbers and official links in their comments, 
 > enabling developers to trace and verify at any time.

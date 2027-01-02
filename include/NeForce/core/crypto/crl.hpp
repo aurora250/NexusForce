@@ -49,7 +49,7 @@ struct crl_scope {
  * @brief CRL 中的单个吊销条目
  */
 struct crl_revoked_certificate {
-    string serial_number;                     ///< 规范化序列号，大写十六进制、去掉多余前导零
+    string serial_number;                     ///< 规范化序列号，大写十六进制、去掉多余前导零，负整数条目以 '-' 开头
     system_clock::time_point revocation_date; ///< 吊销时间
     vector<crl_extension> extensions;         ///< 吊销条目扩展
     bool has_certificate_issuer{false};       ///< 条目是否显式携带 certificateIssuer 扩展

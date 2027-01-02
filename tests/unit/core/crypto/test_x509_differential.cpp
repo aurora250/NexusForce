@@ -201,3 +201,40 @@ TEST(X509DifferentialTest, RejectsEd25519SignatureAlgorithmParameters) {
     EXPECT_FALSE(mutated->verify_signature(*mutated));
     EXPECT_FALSE(mutated->is_self_signed());
 }
+
+TEST(X509DifferentialTest, RejectsInvalidEd25519SubjectPublicKey) {
+    byte_vector der;
+    ASSERT_TRUE(veccrypto::read_binary("tests/resource/vectors/x509/certs/root_ed25519.der", der));
+    const optional<x509_cert> original = x509_cert::parse(der.view());
+    ASSERT_TRUE(original.has_value());
+    const optional<public_key> original_spki = public_key::parse(original->subject_public_key_info().view());
+    ASSERT_TRUE(original_spki.has_value());
+    const optional<ed25519_public_key> original_key = original_spki->as_ed25519();
+    ASSERT_TRUE(original_key.has_value());
+
+    size_t key_position = der.size();
+    for (size_t i = 0; i + original_key->size() <= der.size(); ++i) {
+        bool equal = true;
+        for (size_t j = 0; j < original_key->size(); ++j) {
+            if (der[i + j] != (*original_key)[j]) {
+                equal = false;
+                break;
+            }
+        }
+        if (equal) {
+            key_position = i;
+            break;
+        }
+    }
+    ASSERT_LT(key_position, der.size());
+
+    der[key_position] = 0x01;
+    for (size_t i = 1; i < original_key->size(); ++i) {
+        der[key_position + i] = 0x00;
+    }
+    const optional<x509_cert> mutated = x509_cert::parse(der.view());
+    if (mutated.has_value()) {
+        EXPECT_FALSE(mutated->subject_public_key().is_valid());
+        EXPECT_FALSE(public_key::parse(mutated->subject_public_key_info().view()).has_value());
+    }
+}

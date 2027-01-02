@@ -1199,7 +1199,7 @@ NEFORCE_OPTIMIZE("O3") byte_vector AES256::encrypt_ecb_pkcs7(const const_byte_vi
 NEFORCE_OPTIMIZE("O3") byte_vector AES256::decrypt_ecb_pkcs7(const const_byte_view data, const const_byte_view key) {
     byte_vector decrypted = decrypt_ecb(data, key);
     if (decrypted.empty()) {
-        return decrypted;
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding"));
     }
 
     const size_t original_size = decrypted.size();
@@ -1370,7 +1370,7 @@ NEFORCE_OPTIMIZE("O3")
 byte_vector AES256::decrypt_cbc_pkcs7(const_byte_view data, const_byte_view key, const_byte_view iv) {
     byte_vector decrypted = decrypt_cbc(data, key, iv);
     if (decrypted.empty()) {
-        return decrypted;
+        NEFORCE_THROW_EXCEPTION(value_exception("Invalid PKCS7 padding"));
     }
 
     const size_t original_size = decrypted.size();

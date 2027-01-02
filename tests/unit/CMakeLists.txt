@@ -141,6 +141,12 @@ add_executable(NexusForceUnitTests
         core/crypto/test_x509_differential.cpp
         core/crypto/test_x509_store_differential.cpp
         core/crypto/test_key_differential.cpp
+        core/crypto/test_acvp_vectors.cpp
+        core/crypto/test_cavp_aes.cpp
+        core/crypto/test_cavp_sha.cpp
+        core/crypto/test_wycheproof.cpp
+        core/crypto/test_x509_limbo.cpp
+        core/crypto/test_x509_pkits.cpp
         core/encoding/test_base32.cpp
         core/encoding/test_base64.cpp
         core/encoding/test_encoding_differential.cpp
@@ -513,6 +519,7 @@ add_executable(NexusForceUnitTests
         network/ssl/test_tls_types.cpp
         network/ssl/test_dtls_record_differential.cpp
         network/ssl/test_tls_crypto_differential.cpp
+        network/ssl/test_tls_acvp_kdf.cpp
         network/ssl/test_tls_handshake_malformed.cpp
         network/ssl/test_tls_session_differential.cpp
         network/tcp/test_tcp_acceptor.cpp

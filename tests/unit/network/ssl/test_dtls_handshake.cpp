@@ -118,6 +118,7 @@ namespace {
         client.connect(*endpoint);
         ssl_stream stream(context);
         stream.set_fd(client.native_handle());
+        stream.set_peer_identity("localhost");
         result.established = stream.connect();
         result.error = stream.last_error();
         worker.join();
@@ -250,6 +251,7 @@ namespace {
         string client_trust_file{"test-server.crt"};
         vector<string> server_alpn;
         vector<string> client_alpn;
+        ssl_revocation_policy revocation_policy{ssl_revocation_policy::required};
     };
 
     struct dtls13_session {
@@ -281,6 +283,7 @@ namespace {
             }
             ssl_context server_context(ssl_method::dtls_server);
             server_context.set_max_version(tls_version::tls_1_3);
+            server_context.set_revocation_policy(options.revocation_policy);
             if (!options.server_ciphers.empty()) {
                 server_context.set_ciphersuites(options.server_ciphers);
             }
@@ -323,6 +326,7 @@ namespace {
 
             ssl_context client_context(ssl_method::dtls_client);
             client_context.set_max_version(tls_version::tls_1_3);
+            client_context.set_revocation_policy(options.revocation_policy);
             if (!options.client_ciphers.empty()) {
                 client_context.set_ciphersuites(options.client_ciphers);
             }
@@ -355,6 +359,7 @@ namespace {
                 client_stream->set_session(options.client_session);
             }
             if (options.client_write_early_data) {
+                client_context.enable_early_data();
                 client_early_data_sent = client_stream->write_early_data("early", 5);
             }
             return true;
@@ -1089,6 +1094,88 @@ namespace {
         stream.close();
         return result;
     }
+
+    struct dtls_identity_result {
+        bool client_connected{false};
+        bool server_accepted{false};
+        string client_error;
+        string server_error;
+    };
+
+    dtls_identity_result run_dtls_identity_case(const char* identity, const char* sni, const bool dtls13) {
+        dtls_identity_result result;
+        udp_socket server_socket;
+        udp_socket client_socket;
+        server_socket.open(ip_family::inet4);
+        client_socket.open(ip_family::inet4);
+        const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
+        if (!bind_address) {
+            return result;
+        }
+        server_socket.bind(*bind_address);
+        client_socket.bind(*bind_address);
+        const auto server_endpoint = server_socket.local_endpoint();
+        const auto client_endpoint = client_socket.local_endpoint();
+        if (!server_endpoint || !client_endpoint) {
+            return result;
+        }
+        server_socket.connect(*client_endpoint);
+        client_socket.connect(*server_endpoint);
+        server_socket.set_receive_timeout(milliseconds(500));
+        client_socket.set_receive_timeout(milliseconds(500));
+
+        ssl_context server_context(ssl_method::dtls_server);
+        if (dtls13) {
+            server_context.set_max_version(tls_version::tls_1_3);
+        }
+        if (!server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key"))) {
+            return result;
+        }
+        ssl_context client_context(ssl_method::dtls_client);
+        if (dtls13) {
+            client_context.set_max_version(tls_version::tls_1_3);
+        }
+        client_context.set_verify_mode(ssl_verify::peer);
+        if (!client_context.load_verify_locations(resource_path("test-server.crt"), path())) {
+            return result;
+        }
+        if ((identity == nullptr || identity[0] == '\0') && (sni == nullptr || sni[0] == '\0')) {
+            ssl_stream client_stream(client_context);
+            client_stream.set_fd(client_socket.native_handle());
+            result.client_connected = client_stream.connect();
+            result.client_error = client_stream.last_error();
+            client_stream.close();
+            server_socket.close();
+            return result;
+        }
+
+        ssl_stream server_stream(server_context);
+        server_stream.set_fd(server_socket.native_handle());
+        thread worker([&]() {
+            try {
+                server_stream.accept();
+                result.server_accepted = true;
+            } catch (...) {
+                result.server_error = server_stream.last_error();
+            }
+        });
+        ssl_stream client_stream(client_context);
+        client_stream.set_fd(client_socket.native_handle());
+        if (identity != nullptr && identity[0] != '\0') {
+            client_stream.set_peer_identity(string(identity));
+        }
+        if (sni != nullptr && sni[0] != '\0') {
+            client_stream.set_sni_hostname(string(sni));
+        }
+        result.client_connected = client_stream.connect();
+        result.client_error = client_stream.last_error();
+        client_stream.close();
+        if (worker.joinable()) {
+            worker.join();
+        }
+        server_stream.close();
+        return result;
+    }
 } // namespace
 
 
@@ -1338,6 +1425,54 @@ TEST(DtlsHandshakeTest, Dtls12ClientRejectsWrongServerIdentity) {
     EXPECT_FALSE(connected);
     EXPECT_NE(error.find("verification"), string::npos) << error.data();
     session.finish();
+}
+
+TEST(DtlsHandshakeTest, DtlsClientRequiresAndValidatesPeerIdentity) {
+    if (!resource_path("test-server.crt").exists() || !resource_path("test-server.key").exists()) {
+        GTEST_SKIP() << "tests/resource/test-server.crt is missing";
+    }
+    for (const bool dtls13: {false, true}) {
+        SCOPED_TRACE(dtls13 ? "DTLS 1.3" : "DTLS 1.2");
+        const dtls_identity_result sni_fallback = run_dtls_identity_case("", "localhost", dtls13);
+        EXPECT_TRUE(sni_fallback.client_connected) << sni_fallback.client_error.data();
+        EXPECT_TRUE(sni_fallback.server_accepted) << sni_fallback.server_error.data();
+
+        const dtls_identity_result explicit_identity = run_dtls_identity_case("localhost", "wrong.example", dtls13);
+        EXPECT_TRUE(explicit_identity.client_connected) << explicit_identity.client_error.data();
+        EXPECT_TRUE(explicit_identity.server_accepted) << explicit_identity.server_error.data();
+
+        const dtls_identity_result wrong_identity = run_dtls_identity_case("wrong.example", "localhost", dtls13);
+        EXPECT_FALSE(wrong_identity.client_connected);
+        EXPECT_NE(wrong_identity.client_error.find("verification"), string::npos) << wrong_identity.client_error.data();
+
+        const dtls_identity_result missing_identity = run_dtls_identity_case("", "", dtls13);
+        EXPECT_FALSE(missing_identity.client_connected);
+        EXPECT_NE(missing_identity.client_error.find("identity is required"), string::npos)
+                << missing_identity.client_error.data();
+
+        const dtls_identity_result loopback = run_dtls_identity_case("127.0.0.1", "", dtls13);
+        EXPECT_TRUE(loopback.client_connected) << loopback.client_error.data();
+        EXPECT_TRUE(loopback.server_accepted) << loopback.server_error.data();
+
+        const dtls_identity_result wrong_ip = run_dtls_identity_case("127.0.0.2", "", dtls13);
+        EXPECT_FALSE(wrong_ip.client_connected);
+        EXPECT_NE(wrong_ip.client_error.find("verification"), string::npos) << wrong_ip.client_error.data();
+    }
+}
+
+TEST(DtlsHandshakeTest, Dtls12PendingSecureRecordsAreBounded) {
+    const dtls_client_result result = run_dtls12_client([](udp_socket& server, const ip_address& peer) {
+        byte_vector datagram = dtls_server_hello(0, 0, 0);
+        for (size_t index = 0; index <= dtls_max_pending_records; ++index) {
+            byte_vector record = dtls_record_of(tls_content_type::handshake, index + 1, byte_vector{0x00});
+            record[3] = 0x00;
+            record[4] = 0x01;
+            datagram.insert(datagram.end(), record.begin(), record.end());
+        }
+        send_dtls(server, peer, datagram);
+    });
+    EXPECT_FALSE(result.established);
+    EXPECT_NE(result.error.find("pending record limit exceeded"), string::npos) << result.error.data();
 }
 
 TEST(DtlsHandshakeTest, ClientRejectsMalformedServerHelloVariants) {
@@ -1987,7 +2122,7 @@ TEST(DtlsHandshakeTest, Dtls13ClientHelloAfterHelloRetryRequestOmitsEarlyData) {
     bool second_parsed = false;
     bool early_offered = false;
     const dtls_client_result result = run_dtls13_client_with(
-            function<void(ssl_context&)>(),
+            [](ssl_context& context) { context.enable_early_data(); },
             [&](ssl_stream& stream) {
                 stream.set_session(session);
                 early_offered = stream.write_early_data("early", 5);
@@ -2077,6 +2212,7 @@ TEST(DtlsHandshakeTest, Dtls13SessionSuiteMustBeConfiguredForResumption) {
     context.set_max_version(tls_version::tls_1_3);
     context.set_verify_mode(ssl_verify::none);
     context.set_ciphersuites("TLS_AES_128_GCM_SHA256");
+    context.enable_early_data();
     udp_socket socket;
     socket.open(ip_family::inet4);
     const auto bind_address = ip_address::parse("127.0.0.1", ports(0));
@@ -2109,6 +2245,7 @@ TEST(DtlsHandshakeTest, Dtls13ServerRejectsEarlyDataAfterHelloRetryRequest) {
     client_socket.set_receive_timeout(milliseconds(2000));
     ssl_context server_context(ssl_method::dtls_server);
     server_context.set_max_version(tls_version::tls_1_3);
+    server_context.enable_early_data();
     ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
     ssl_stream server_stream(server_context);
     server_stream.set_fd(server_socket.native_handle());
@@ -3589,6 +3726,7 @@ TEST(DtlsHandshakeTest, Dtls12StreamClosedDescriptorErrors) {
     }
     {
         ssl_context client_context(ssl_method::dtls_client);
+        client_context.set_verify_mode(ssl_verify::none);
         udp_socket socket;
         socket.open(ip_family::inet4);
         ssl_stream stream(client_context);
@@ -3878,10 +4016,12 @@ TEST(DtlsHandshakeTest, Dtls13EarlyDataAcceptedOnResumedSession) {
 
     ssl_context server_context(ssl_method::dtls_server);
     server_context.set_max_version(tls_version::tls_1_3);
+    server_context.enable_early_data();
     ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
     ssl_context client_context(ssl_method::dtls_client);
     client_context.set_max_version(tls_version::tls_1_3);
     client_context.set_verify_mode(ssl_verify::none);
+    client_context.enable_early_data();
 
     bool first_server_ok = false;
     bool second_server_ok = false;
@@ -4041,6 +4181,7 @@ TEST(DtlsHandshakeTest, Dtls13MutualAuthenticationWithEcdsaClientCertificate) {
     options.client_certificate_file = "crypto/ecc-dtls/client-ec.crt";
     options.client_key_file = "crypto/ecc-dtls/client-ec.key";
     options.client_trust_file = "crypto/ecc-dtls/ca.crt";
+    options.revocation_policy = ssl_revocation_policy::strict;
     dtls13_session session;
     ASSERT_TRUE(session.start(false, options));
     const bool connected = session.handshake();
@@ -4612,6 +4753,7 @@ TEST(DtlsHandshakeTest, Dtls13ClientClearsEarlyPskWhenConfiguredSuitesChange) {
     context.set_max_version(tls_version::tls_1_3);
     context.set_verify_mode(ssl_verify::none);
     context.set_ciphersuites("TLS_AES_128_GCM_SHA256");
+    context.enable_early_data();
     ssl_stream stream(context);
     stream.set_fd(client.native_handle());
     stream.set_session(make_shared<tls_session>(*created));

@@ -21,6 +21,7 @@ public:
 
     void reset(shared_ptr<tls_context_config> config, native_fd_type fd);
     void set_sni_hostname(const string& hostname) override;
+    void set_peer_identity(const string& identity) override;
 
     void accept() override;
     NEFORCE_NODISCARD bool connect() override;
@@ -104,6 +105,7 @@ private:
     tls_version version_{tls_version::tls_1_2};
     tls_cipher_suite suite_{tls_cipher_suite::tls_ecdhe_rsa_aes_128_gcm_sha256};
     string sni_hostname_;
+    string peer_identity_;
     string alpn_;
     string last_error_;
     vector<x509_cert> peer_chain_;
@@ -125,6 +127,7 @@ private:
     bool write_keys_ready_{false};
     bool peer_ccs_received_{false};
     vector<byte_vector> pending_secure_records_;
+    size_t pending_secure_buffer_bytes_{0};
 
     dtls_handshake_reassembler reassembler_;
     uint16_t next_send_sequence_{0};

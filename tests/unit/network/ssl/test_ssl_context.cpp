@@ -2,6 +2,8 @@
 #include <NeForce/network/ssl/ssl_stream.hpp>
 #include <NeForce/network/ssl/ssl_session_cache.hpp>
 #include <NeForce/network/ssl/tls/tls_session.hpp>
+#include <NeForce/core/crypto/crl.hpp>
+#include <NeForce/core/crypto/pem.hpp>
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <helper/async.hpp>
@@ -858,4 +860,43 @@ TEST_F(SslContextTest, Tls12AccelerationRequiresSessionReuse) {
     ctx.enable_session_reuse(false);
     EXPECT_NO_THROW(ctx.enable_tls12_short_connection_acceleration(false));
     EXPECT_THROW(ctx.enable_tls12_short_connection_acceleration(true), value_exception);
+}
+
+TEST_F(SslContextTest, RevocationAndEarlyDataConfiguration) {
+    ssl_context context(ssl_method::tls_client);
+    EXPECT_EQ(context.revocation_policy(), ssl_revocation_policy::required);
+    context.set_revocation_policy(ssl_revocation_policy::required);
+    EXPECT_EQ(context.revocation_policy(), ssl_revocation_policy::required);
+    EXPECT_THROW(context.set_revocation_policy(static_cast<ssl_revocation_policy>(99)), value_exception);
+    context.set_revocation_policy(ssl_revocation_policy::best_effort);
+    EXPECT_EQ(context.revocation_policy(), ssl_revocation_policy::best_effort);
+
+    EXPECT_TRUE(context.load_crl_file(resource_path("crypto/revocation_root.crl")));
+    EXPECT_EQ(context.crl_count(), 1u);
+    EXPECT_TRUE(context.load_ocsp_response_file(resource_path("crypto/ocsp_good_sha256.der")));
+    EXPECT_EQ(context.ocsp_response_count(), 1u);
+    EXPECT_FALSE(context.load_crl_data(const_byte_view()));
+    EXPECT_FALSE(context.load_ocsp_response_data(const_byte_view()));
+    ssl_context data_context(ssl_method::tls_client);
+    file crl_input;
+    ASSERT_TRUE(crl_input.open(resource_path("crypto/revocation_root.crl"), false, file_access::read));
+    const string crl_pem = crl_input.read_binary();
+    const optional<crl> parsed_crl = crl::parse_pem(crl_pem.view());
+    ASSERT_TRUE(parsed_crl.has_value());
+    EXPECT_TRUE(data_context.load_crl_data(parsed_crl->der().view()));
+    const byte_vector ocsp = read_ocsp_fixture();
+    ASSERT_FALSE(ocsp.empty());
+    EXPECT_TRUE(data_context.load_ocsp_response_data(ocsp.view()));
+
+    ssl_context dtls(ssl_method::dtls_client);
+    EXPECT_THROW(dtls.require_ocsp_stapling(), value_exception);
+
+    EXPECT_FALSE(context.early_data_enabled());
+    context.enable_early_data();
+    EXPECT_TRUE(context.early_data_enabled());
+    context.enable_early_data(false);
+    EXPECT_FALSE(context.early_data_enabled());
+    EXPECT_EQ(context.early_data_replay_capacity(), 4096u);
+    context.set_early_data_replay_capacity(0);
+    EXPECT_EQ(context.early_data_replay_capacity(), 0u);
 }

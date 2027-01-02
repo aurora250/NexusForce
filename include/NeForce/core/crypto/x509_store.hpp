@@ -54,7 +54,8 @@ struct x509_verify_result {
  */
 enum class x509_revocation_mode : uint8_t {
     best_effort, ///< 忽略无法验证或已过期的 CRL/OCSP 响应
-    strict ///< 存在适用于该证书的吊销信息但已过期、签名无效、携带不支持的扩展、delta CRL缺少匹配的 base、或 CRL 仅覆盖部分吊销原因时校验失败
+    strict, ///< 存在适用于该证书的吊销信息但已过期、签名无效、携带不支持的扩展、delta CRL缺少匹配的 base 且无更新完整 CRL 可覆盖、或 CRL 仅覆盖部分吊销原因时校验失败
+    require ///< 在 strict 基础上要求目标叶子证书存在可验证且适用的 CRL 或 OCSP 非吊销证明，无可验证证明时校验失败
 };
 
 /**
@@ -227,9 +228,26 @@ public:
      * 但其 pathLenConstraint、nameConstraints 与 extendedKeyUsage 仍作用于其下的证书。
      * 主机名校验只匹配 subjectAltName 的 dNSName，不回退 commonName。
      * 链中出现 distrust 列表内的证书时返回 x509_verify_error::distrusted，且 distrust 优先于 trust。
+     * 为兼容现实 trust anchor，解析阶段接受 serial=0，但路径验证只允许显式 trust anchor 使用 serial=0，
+     * 非 trust anchor 叶子或中间 CA 的 serial=0 返回 invalid_chain。
      */
     NEFORCE_NODISCARD x509_verify_result verify(const vector<x509_cert>& chain, string_view hostname,
                                                 size_t max_depth = 8, x509_purpose purpose = x509_purpose::any) const;
+
+    /**
+     * @brief 使用指定时间点校验证书链
+     * @param chain 叶证书在前，根证书可缺省
+     * @param hostname 期望主机名，为空表示不做名称校验
+     * @param now 校验使用的当前时间
+     * @param max_depth 最大中间证书数量，0 表示只接受信任锚直接签发的叶证书
+     * @param purpose 期望的证书用途，默认 x509_purpose::any
+     * @return 校验结果
+     *
+     * 语义与 verify 相同，但证书有效期与吊销信息的时间判断使用调用方给定的时间点。
+     */
+    NEFORCE_NODISCARD x509_verify_result verify_at(const vector<x509_cert>& chain, string_view hostname,
+                                                   system_clock::time_point now, size_t max_depth = 8,
+                                                   x509_purpose purpose = x509_purpose::any) const;
 
 private:
     vector<x509_cert> certificates_;

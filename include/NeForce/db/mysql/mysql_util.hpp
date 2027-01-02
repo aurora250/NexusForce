@@ -59,7 +59,7 @@ enum class mysql_option : int32_t {
     get_server_public_key,        // 是否请求获取服务器公钥
     retry_count,                  // 连接重试次数
     optional_resultset_metadata,  // 是否请求可选的结果集元数据
-    ssl_fips_mode,                // SSL FIPS 模式设置
+    ssl_fips_mode,                // MySQL 客户端 SSL FIPS 模式设置
     tls_ciphersuites,             // TLS 密码套件列表
     compression_algorithms,       // 允许使用的压缩算法
     zstd_compression_level,       // Zstandard 压缩级别

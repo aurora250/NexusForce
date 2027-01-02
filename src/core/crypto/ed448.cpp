@@ -180,6 +180,16 @@ namespace {
         return true;
     }
 
+    bool point_is_identity(const ed448_point& value) { return value.x_.is_zero() && value.y_.compare(value.z_) == 0; }
+
+    bool point_is_in_prime_order_subgroup(const ed448_point& value) {
+        return point_is_identity(point_scalar_multiply(value, group_order()));
+    }
+
+    bool point_is_valid_public_point(const ed448_point& value) {
+        return !point_is_identity(value) && point_is_in_prime_order_subgroup(value);
+    }
+
     bigint hash_to_scalar(const byte_vector& input) {
         const byte_vector digest = SHAKE256::hash(input.view(), ED448_HASH_SIZE);
         return bigint::from_bytes(digest.view(), false).mod(group_order());
@@ -190,7 +200,6 @@ namespace {
         scalar[56] = 0x00;
         scalar[55] |= 0x80;
     }
-
 } // namespace
 
 
@@ -286,6 +295,9 @@ bool ed448::verify(const ed448_public_key& public_key, const_byte_view message, 
     if (!point_decode({public_key.data(), ED448_POINT_SIZE}, public_point)) {
         return false;
     }
+    if (!point_is_valid_public_point(public_point)) {
+        return false;
+    }
 
     byte_vector challenge_input;
     challenge_input.reserve(10 + 57 + 57 + message.size());
@@ -299,6 +311,11 @@ bool ed448::verify(const ed448_public_key& public_key, const_byte_view message, 
             point_multiply_sum(base_point(), signature_scalar, point_negate(public_point), challenge);
     const byte_vector encoded = point_encode(result);
     return constant_time_equal(encoded.data(), signature.data(), ED448_POINT_SIZE);
+}
+
+bool ed448::is_valid_public_key(const ed448_public_key& public_key) {
+    ed448_point point;
+    return point_decode({public_key.data(), ED448_POINT_SIZE}, point) && point_is_valid_public_point(point);
 }
 
 NEFORCE_END_NAMESPACE__

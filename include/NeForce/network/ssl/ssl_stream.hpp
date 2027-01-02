@@ -121,6 +121,7 @@ public:
      * @brief 执行客户端 TLS 握手
      * @return 握手成功返回 true
      * @throws ssl_exception 握手失败时抛出
+     * @warning TLS 1.3 客户端握手成功可能先于服务器验证客户端证书并拒绝，mTLS 调用方必须继续读写观察服务器告警/关闭
      */
     bool connect();
 
@@ -228,6 +229,11 @@ public:
     /**
      * @brief 设置待恢复的 TLS 会话
      * @param session 会话
+     *
+     * 当对端证书校验身份、校验深度、OCSP/吊销策略或信任库与建链时不一致时，客户端将不恢复该会话并自动回退到完整握手。
+     * mTLS 会话会比较当前配置的客户端证书与会话绑定的客户端证书指纹，变化时客户端不提供 PSK 并回退完整握手。
+     * 服务端在接受 PSK 前重新校验缓存的客户端证书链和当前策略，不满足时拒绝 PSK 并回退完整握手。
+     * 若已接受 PSK 后才发现客户端出示了不同证书，协议无法在同一连接内回退，服务端必须按 fail-closed 断开，客户端应清除该会话后重新发起完整握手。
      */
     void set_session(shared_ptr<tls_session> session);
 
@@ -291,7 +297,11 @@ public:
      * @param buffer 数据缓冲区
      * @param size 数据大小
      * @return 已接受发送返回 true
-     * @note 调用方必须保证数据幂等
+     *
+     * 仅当客户端 SSL 上下文通过 enable_early_data() 明确授权应用 profile 后可用，
+     * 服务端必须启用 0-RTT，否则客户端会回退到 1-RTT 握。
+     * 
+     * 调用方必须保证数据幂等，并在握手完成后通过 early_data_accepted() 检查是否被接受，未被接受时应在握手完成后重新发送数据。
      */
     bool write_early_data(const void* buffer, size_t size);
 
@@ -336,6 +346,7 @@ public:
      * @brief 异步 TLS 握手
      * @param slot 取消槽
      * @return 握手成功返回空，失败返回错误码
+     * @warning TLS 1.3 客户端握手成功可能先于服务器验证客户端证书并拒绝，mTLS 调用方必须继续读写观察服务器告警/关闭
      */
     task<result<void>> async_handshake(cancellation_slot slot = {});
 

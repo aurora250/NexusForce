@@ -117,6 +117,7 @@ public:
      * @param session 可复用会话
      * @throws ssl_exception SSL 握手失败时抛出
      * @throws value_exception socket 未打开时抛出
+     * @warning TLS 1.3 客户端握手成功可能先于服务器验证客户端证书并拒绝，mTLS 调用方必须继续读写观察服务器告警/关闭
      */
     void init_client_ssl(const ssl_context& ctx, const string& hostname = "",
                          shared_ptr<tls_session> session = nullptr);
@@ -129,6 +130,7 @@ public:
      * @param timeout 握手时限
      * @param sni_override 可选 SNI 覆盖，不改变证书校验身份
      * @throws ssl_exception 握手失败或超时，连接将被关闭
+     * @warning TLS 1.3 客户端握手成功可能先于服务器验证客户端证书并拒绝，mTLS 调用方必须继续读写观察服务器告警/关闭
      */
     void init_client_ssl(const ssl_context& ctx, const string& hostname, shared_ptr<tls_session> session,
                          milliseconds timeout, const string& sni_override = {});

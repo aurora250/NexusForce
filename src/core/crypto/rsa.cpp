@@ -319,9 +319,12 @@ namespace {
             return false;
         }
         asn1_element digest_octets;
-        return reader.next(digest_octets) && digest_octets.tag == asn1_tag::octet_string &&
-               digest_octets.value.size() == expected_digest.size() &&
-               constant_time_equal(digest_octets.value, expected_digest) && reader.empty();
+        if (!reader.next(digest_octets) || digest_octets.tag != asn1_tag::octet_string ||
+            digest_octets.value.size() != expected_digest.size() ||
+            !constant_time_equal(digest_octets.value, expected_digest) || !reader.empty()) {
+            return false;
+        }
+        return reader.leave() && reader.empty();
     }
 
     byte_vector mgf1(const digest_algorithm algorithm, const const_byte_view seed, const size_t length) {
@@ -444,48 +447,6 @@ namespace {
         return false;
     }
 
-    bool is_probable_prime(const bigint& candidate, const size_t rounds) {
-        if (candidate.compare(bigint(3)) < 0 || !candidate.is_odd()) {
-            return false;
-        }
-        const bigint one(1);
-        const bigint two(2);
-        const bigint three(3);
-        if (candidate.compare(three) == 0) {
-            return true;
-        }
-        const bigint candidate_minus_one = candidate.sub(one);
-        bigint odd_part = candidate_minus_one;
-        size_t power = 0;
-        while (!odd_part.is_odd()) {
-            odd_part = odd_part.shr(1);
-            ++power;
-        }
-        const bigint upper = candidate_minus_one.sub(two);
-        for (size_t round = 0; round < rounds; ++round) {
-            const bigint base = random_below(upper).add(two);
-            bigint value = base.mod_exp(odd_part, candidate);
-            if (value.compare(one) == 0 || value.compare(candidate_minus_one) == 0) {
-                continue;
-            }
-            bool composite = true;
-            for (size_t i = 1; i < power; ++i) {
-                value = value.mod_mul(value, candidate);
-                if (value.compare(candidate_minus_one) == 0) {
-                    composite = false;
-                    break;
-                }
-                if (value.compare(one) == 0) {
-                    break;
-                }
-            }
-            if (composite) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     bigint generate_prime(const size_t bits, const bigint& public_exponent) {
         const size_t bytes = (bits + 7) / 8;
         const size_t significant = bits - (bytes - 1) * 8;
@@ -511,7 +472,7 @@ namespace {
             if (value.sub(one).mod(public_exponent).is_zero()) {
                 continue;
             }
-            if (!is_probable_prime(value, primality_rounds)) {
+            if (!rsa_keygen_access::is_probable_prime(value, primality_rounds)) {
                 continue;
             }
             return value;
@@ -519,6 +480,56 @@ namespace {
     }
 } // namespace
 
+
+bool rsa_keygen_access::is_probable_prime(const bigint& candidate, const size_t rounds) {
+    if (candidate.compare(bigint(3)) < 0 || !candidate.is_odd()) {
+        return false;
+    }
+    const bigint one(1);
+    const bigint two(2);
+    const bigint three(3);
+    if (candidate.compare(three) == 0) {
+        return true;
+    }
+    const bigint candidate_minus_one = candidate.sub(one);
+    bigint odd_part = candidate_minus_one;
+    size_t power = 0;
+    while (!odd_part.is_odd()) {
+        odd_part = odd_part.shr(1);
+        ++power;
+    }
+    const bigint upper = candidate_minus_one.sub(two);
+    const bigint::secret_modulus_context context = bigint::secret_modulus_prepare(candidate);
+    for (size_t round = 0; round < rounds; ++round) {
+        const bigint base = random_below(upper).add(two);
+        bigint value = base.mod_exp_secret(odd_part, context);
+        if (value.compare(one) == 0 || value.compare(candidate_minus_one) == 0) {
+            continue;
+        }
+        bool composite = true;
+        for (size_t i = 1; i < power; ++i) {
+            value = value.mod_mul_secret(value, context);
+            if (value.compare(candidate_minus_one) == 0) {
+                composite = false;
+                break;
+            }
+            if (value.compare(one) == 0) {
+                break;
+            }
+        }
+        if (composite) {
+            return false;
+        }
+    }
+    return true;
+}
+
+optional<bigint> rsa_keygen_access::mod_inverse_secret(const bigint& value, const bigint& modulus,
+                                                       const bool modulus_is_odd) {
+    return value.mod_inverse_secret(modulus, modulus_is_odd);
+}
+
+bigint rsa_keygen_access::mod_secret(const bigint& value, const bigint& modulus) { return value.mod_secret(modulus); }
 
 rsa_public_key::rsa_public_key() noexcept :
 bit_length_(0),
@@ -803,16 +814,17 @@ rsa_private_key rsa_private_key::generate(const size_t bits) {
         }
         const bigint prime1_minus_one = prime1.sub(bigint(1));
         const bigint prime2_minus_one = prime2.sub(bigint(1));
-        const optional<bigint> private_exponent = public_exponent.mod_inverse(prime1_minus_one.mul(prime2_minus_one));
+        const optional<bigint> private_exponent =
+                rsa_keygen_access::mod_inverse_secret(public_exponent, prime1_minus_one.mul(prime2_minus_one), false);
         if (!private_exponent.has_value()) {
             continue;
         }
-        const optional<bigint> coefficient = prime2.mod_inverse(prime1);
+        const optional<bigint> coefficient = rsa_keygen_access::mod_inverse_secret(prime2, prime1, true);
         if (!coefficient.has_value()) {
             continue;
         }
-        const bigint exponent1 = private_exponent->mod(prime1_minus_one);
-        const bigint exponent2 = private_exponent->mod(prime2_minus_one);
+        const bigint exponent1 = rsa_keygen_access::mod_secret(*private_exponent, prime1_minus_one);
+        const bigint exponent2 = rsa_keygen_access::mod_secret(*private_exponent, prime2_minus_one);
         return rsa_private_key(modulus, public_exponent, *private_exponent, prime1, prime2, exponent1, exponent2,
                                *coefficient, true);
     }

@@ -246,6 +246,7 @@ public:
 
 private:
     friend class rsa_private_key;
+    friend struct rsa_keygen_access;
 
     static constexpr size_t secret_modulus_capacity = 512;
 
@@ -274,6 +275,8 @@ private:
     NEFORCE_NODISCARD bigint mod_exp_secret(const bigint& exponent, const secret_modulus_context& context) const;
     NEFORCE_NODISCARD bigint mod_mul_secret(const bigint& other, const secret_modulus_context& context) const;
     NEFORCE_NODISCARD bigint mod_sub_secret(const bigint& other, const secret_modulus_context& context) const;
+    NEFORCE_NODISCARD optional<bigint> mod_inverse_secret(const bigint& modulus, bool modulus_is_odd) const;
+    NEFORCE_NODISCARD bigint mod_secret(const bigint& modulus) const;
 
     NEFORCE_NODISCARD static bool montgomery_cache_contains(const bigint& modulus) noexcept;
 };

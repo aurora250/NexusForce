@@ -177,6 +177,44 @@ namespace {
         return is_valid_domain_name(value.substr(at + 1));
     }
 
+    bool collect_subject_email_addresses(const const_byte_view subject_der, vector<string>& emails) {
+        der_reader reader(subject_der);
+        asn1_element top;
+        if (!reader.next(top) || top.tag != asn1_tag::sequence || !reader.enter(top)) {
+            return false;
+        }
+        asn1_element set;
+        while (reader.next(set)) {
+            if (set.tag != asn1_tag::set || !reader.enter(set)) {
+                return false;
+            }
+            asn1_element attribute;
+            while (reader.next(attribute)) {
+                if (attribute.tag != asn1_tag::sequence || !reader.enter(attribute)) {
+                    return false;
+                }
+                asn1_element attribute_oid;
+                asn1_element attribute_value;
+                if (!reader.next(attribute_oid) || attribute_oid.tag != asn1_tag::oid ||
+                    !reader.next(attribute_value) || !reader.empty() || !reader.leave()) {
+                    return false;
+                }
+                if (inner::oid_to_text(attribute_oid.value) == "1.2.840.113549.1.9.1") {
+                    string decoded;
+                    string canonical_value;
+                    if (!inner::decode_name_value(attribute_value, decoded, canonical_value)) {
+                        return false;
+                    }
+                    emails.push_back(move(decoded));
+                }
+            }
+            if (!reader.leave()) {
+                return false;
+            }
+        }
+        return reader.leave() && reader.empty();
+    }
+
     bool domain_constraint_matches(const string_view host_value, const string_view constraint_value) {
         if (!is_valid_domain_name(host_value) || !is_valid_domain_constraint(constraint_value)) {
             return false;
@@ -194,6 +232,32 @@ namespace {
             return tail.compare_ignore_case(constraint) == 0;
         }
         return host.compare_ignore_case(constraint) == 0;
+    }
+
+    bool dns_constraint_matches(const string_view host_value, const string_view constraint_value) {
+        if (!is_valid_domain_name(host_value) || !is_valid_domain_constraint(constraint_value)) {
+            return false;
+        }
+        const string_view host = inner::trim_trailing_dot(host_value);
+        const string_view constraint = inner::trim_trailing_dot(constraint_value);
+        if (host.empty() || constraint.empty()) {
+            return false;
+        }
+        if (constraint[0] == '.') {
+            if (host.size() <= constraint.size()) {
+                return false;
+            }
+            const string_view tail = host.substr(host.size() - constraint.size());
+            return tail.compare_ignore_case(constraint) == 0;
+        }
+        if (host.compare_ignore_case(constraint) == 0) {
+            return true;
+        }
+        if (host.size() <= constraint.size()) {
+            return false;
+        }
+        return host[host.size() - constraint.size() - 1] == '.' &&
+               host.substr(host.size() - constraint.size()).compare_ignore_case(constraint) == 0;
     }
 
     string_view host_of_email(const string_view address) {
@@ -393,11 +457,20 @@ namespace {
     }
 
     bool parse_general_name(const asn1_element& name, vector<string>& dns, vector<string>& ips, vector<string>& emails,
-                            vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails) {
+                            vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails,
+                            vector<byte_vector>& directory_names) {
         if (name.tag_class != asn1_class::context) {
             return true;
         }
         if (name.constructed) {
+            if (name.tag_number == GENERAL_NAME_DIRECTORY) {
+                x509_name directory_name;
+                if (!parse_name(name.value, directory_name)) {
+                    return false;
+                }
+                directory_names.emplace_back(name.value.begin(), name.value.end());
+                return true;
+            }
             if (name.tag_number != GENERAL_NAME_OTHER_NAME) {
                 return true;
             }
@@ -459,7 +532,8 @@ namespace {
     }
 
     bool parse_subject_alt_name(const_byte_view value, vector<string>& dns, vector<string>& ips, vector<string>& emails,
-                                vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails) {
+                                vector<string>& uris, vector<byte_vector>& raw_ips, vector<string>& eai_emails,
+                                vector<byte_vector>& directory_names) {
         der_reader reader(value);
         asn1_element sequence;
         if (!reader.next(sequence) || sequence.tag != asn1_tag::sequence || !reader.enter(sequence)) {
@@ -467,7 +541,7 @@ namespace {
         }
         asn1_element name;
         while (reader.next(name)) {
-            if (!parse_general_name(name, dns, ips, emails, uris, raw_ips, eai_emails)) {
+            if (!parse_general_name(name, dns, ips, emails, uris, raw_ips, eai_emails, directory_names)) {
                 return false;
             }
         }
@@ -638,10 +712,13 @@ struct x509_cert::impl {
     vector<string> eai_emails;
     vector<string> uris;
     vector<byte_vector> raw_ips;
+    vector<string> subject_emails;
+    vector<byte_vector> san_directory_names;
     bool is_ca{false};
     bool has_basic_constraints{false};
     bool has_key_usage{false};
     bool key_cert_sign{false};
+    bool crl_sign{false};
     bool has_san{false};
     bool has_path_len{false};
     uint32_t path_len{0};
@@ -651,6 +728,7 @@ struct x509_cert::impl {
     bool crl_dp_duplicate{false};
     bool crl_dp_unsupported{false};
     vector<distribution_point_name> crl_dp_names;
+    vector<byte_vector> crl_issuer_directory_names;
     bool has_eku{false};
     bool eku_server_auth{false};
     bool eku_client_auth{false};
@@ -735,12 +813,13 @@ bool x509_cert::parse_extension(const asn1_element& extension, x509_cert::impl* 
             return false;
         }
         data->key_cert_sign = (bits.value[1] & 0x04) != 0;
+        data->crl_sign = (bits.value[1] & 0x02) != 0;
         return true;
     }
     if (inner::view_equals(extension_oid.value, inner::OID_SAN, sizeof(inner::OID_SAN))) {
         data->has_san = true;
         return parse_subject_alt_name(value, data->dns, data->ips, data->emails, data->uris, data->raw_ips,
-                                      data->eai_emails);
+                                      data->eai_emails, data->san_directory_names);
     }
     if (inner::view_equals(extension_oid.value, inner::OID_NAME_CONSTRAINTS, sizeof(inner::OID_NAME_CONSTRAINTS))) {
         data->has_name_constraints = true;
@@ -759,7 +838,8 @@ bool x509_cert::parse_extension(const asn1_element& extension, x509_cert::impl* 
         }
         data->has_crl_distribution_points = true;
         return inner::parse_crl_distribution_points(value, data->crl_dp_names, data->crl_dp_missing_name,
-                                                    data->crl_dp_duplicate, data->crl_dp_unsupported);
+                                                    data->crl_dp_duplicate, data->crl_dp_unsupported,
+                                                    &data->crl_issuer_directory_names);
     }
     if (critical) {
         data->has_unknown_critical = true;
@@ -856,13 +936,11 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
     if ((element.value[0] & 0x80U) != 0) {
         return {};
     }
-    bool serial_nonzero = false;
-    for (size_t i = 0; i < element.value.size(); ++i) {
-        serial_nonzero = serial_nonzero || element.value[i] != 0;
-    }
-    if (!serial_nonzero) {
-        return {};
-    }
+
+    // RFC 5280 recommends a positive serial number,
+    // but real trust anchors such as Starfield Root G2 use zero.
+    // Parsing accepts zero so those anchors can be represented;
+    // certificate path validation allows zero serials only for explicit trust anchors.
     data.serial = inner::serial_to_hex(element.value);
 
     asn1_element tbs_signature;
@@ -875,6 +953,9 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
         issuer.tag != asn1_tag::sequence || !parse_name(issuer.raw, data.issuer_name) || !tbs_reader.next(validity) ||
         validity.tag != asn1_tag::sequence || !tbs_reader.next(subject) || subject.tag != asn1_tag::sequence ||
         !parse_name(subject.raw, data.subject_name) || !tbs_reader.next(spki) || spki.tag != asn1_tag::sequence) {
+        return {};
+    }
+    if (!collect_subject_email_addresses(subject.raw, data.subject_emails)) {
         return {};
     }
     data.spki_der.assign(spki.raw.begin(), spki.raw.end());
@@ -900,10 +981,32 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
     data.not_before_time = *before;
     data.not_after_time = *after;
 
-    asn1_element trailing;
+    // RFC 5280 4.1.2.8: optional issuerUniqueID [1], subjectUniqueID [2], then extensions [3].
+    bool issuer_unique_id_seen = false;
+    bool subject_unique_id_seen = false;
     bool extensions_seen = false;
+    asn1_element trailing;
     while (tbs_reader.next(trailing)) {
-        if (trailing.tag_class != asn1_class::context || trailing.tag_number != 3 || extensions_seen) {
+        if (trailing.tag_class != asn1_class::context) {
+            return {};
+        }
+        if (trailing.tag_number == 1) {
+            if (!issuer_unique_id_seen && !subject_unique_id_seen && !extensions_seen && !trailing.constructed &&
+                !trailing.value.empty() && trailing.value[0] <= 7) {
+                issuer_unique_id_seen = true;
+                continue;
+            }
+            return {};
+        }
+        if (trailing.tag_number == 2) {
+            if (!subject_unique_id_seen && !extensions_seen && !trailing.constructed && !trailing.value.empty() &&
+                trailing.value[0] <= 7) {
+                subject_unique_id_seen = true;
+                continue;
+            }
+            return {};
+        }
+        if (trailing.tag_number != 3 || extensions_seen) {
             return {};
         }
         extensions_seen = true;
@@ -916,6 +1019,19 @@ unique_ptr<x509_cert::impl> x509_cert::parse_certificate(const_byte_view der) {
 
 bool x509_cert_access::has_crl_distribution_points(const x509_cert& certificate) noexcept {
     return certificate.impl_ && certificate.impl_->has_crl_distribution_points;
+}
+
+bool x509_cert_access::key_usage_crl_sign(const x509_cert& certificate) noexcept {
+    return certificate.impl_ && certificate.impl_->crl_sign;
+}
+
+const_byte_view x509_cert_access::issuer_der(const x509_cert& certificate) noexcept {
+    return certificate.impl_ ? certificate.impl_->issuer_name.raw_.view() : const_byte_view();
+}
+
+const vector<byte_vector>& x509_cert_access::crl_issuer_directory_names(const x509_cert& certificate) {
+    static const vector<byte_vector> empty;
+    return certificate.impl_ ? certificate.impl_->crl_issuer_directory_names : empty;
 }
 
 bool x509_cert_access::crl_distribution_points_missing(const x509_cert& certificate) noexcept {
@@ -1077,7 +1193,7 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
     auto matches = [](const general_subtree& entry, const string_view name) -> bool {
         switch (entry.type) {
             case GENERAL_NAME_DNS:
-                return domain_constraint_matches(name, entry.text.view());
+                return dns_constraint_matches(name, entry.text.view());
             case GENERAL_NAME_EMAIL:
                 return email_constraint_matches(name, entry.text.view());
             case GENERAL_NAME_URI:
@@ -1111,6 +1227,11 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
     }
     for (const string& name: leaf.emails) {
         if (!permitted_matches(GENERAL_NAME_EMAIL, name.view())) {
+            return false;
+        }
+    }
+    for (const string& name: leaf.subject_emails) {
+        if (!is_valid_email_address(name.view()) || !permitted_matches(GENERAL_NAME_EMAIL, name.view())) {
             return false;
         }
     }
@@ -1163,23 +1284,33 @@ bool x509_cert::permits_certificate(const x509_cert& subordinate) const {
             return false;
         }
     }
-    const const_byte_view subject_der(leaf.subject_name.raw_.data(), leaf.subject_name.raw_.size());
-    for (const general_subtree& entry: constraints.excluded_subtrees) {
-        if (entry.type == GENERAL_NAME_DIRECTORY && name_der_prefix_matches(subject_der, entry.value.view())) {
+    auto directory_name_permitted = [&](const const_byte_view name_der) -> bool {
+        for (const general_subtree& entry: constraints.excluded_subtrees) {
+            if (entry.type == GENERAL_NAME_DIRECTORY && name_der_prefix_matches(name_der, entry.value.view())) {
+                return false;
+            }
+        }
+        bool has_permitted_directory = false;
+        bool matched_directory = false;
+        for (const general_subtree& entry: constraints.permitted_subtrees) {
+            if (entry.type != GENERAL_NAME_DIRECTORY) {
+                continue;
+            }
+            has_permitted_directory = true;
+            matched_directory = matched_directory || name_der_prefix_matches(name_der, entry.value.view());
+        }
+        return !has_permitted_directory || matched_directory;
+    };
+    if (!leaf.subject_name.canonical_rdns_.empty()) {
+        const const_byte_view subject_der(leaf.subject_name.raw_.data(), leaf.subject_name.raw_.size());
+        if (!directory_name_permitted(subject_der)) {
             return false;
         }
     }
-    bool has_permitted_directory = false;
-    bool matched_directory = false;
-    for (const general_subtree& entry: constraints.permitted_subtrees) {
-        if (entry.type != GENERAL_NAME_DIRECTORY) {
-            continue;
+    for (const byte_vector& directory_name: leaf.san_directory_names) {
+        if (!directory_name_permitted(const_byte_view(directory_name.data(), directory_name.size()))) {
+            return false;
         }
-        has_permitted_directory = true;
-        matched_directory = matched_directory || name_der_prefix_matches(subject_der, entry.value.view());
-    }
-    if (has_permitted_directory && !matched_directory) {
-        return false;
     }
     for (const byte_vector& address: leaf.raw_ips) {
         const const_byte_view address_view(address.data(), address.size());

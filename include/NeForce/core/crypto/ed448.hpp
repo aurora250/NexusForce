@@ -74,6 +74,15 @@ public:
     NEFORCE_NODISCARD static ed448_public_key public_from_private(const ed448_private_key& private_key);
 
     /**
+     * @brief 判断公钥是否合法
+     * @param public_key 57 字节压缩公钥
+     * @return 规范编码、非 identity 且属于素数阶子群时返回 true
+     *
+     * edwards448 群阶为 4L。校验要求 [L]A 为单位元，以拒绝 identity 及所有带小阶分量的点。
+     */
+    NEFORCE_NODISCARD static bool is_valid_public_key(const ed448_public_key& public_key);
+
+    /**
      * @brief 对消息签名
      * @param private_key 57 字节私钥种子
      * @param message 待签名消息

@@ -6,6 +6,7 @@
 #include <NeForce/core/file/filesystem.hpp>
 #include <NeForce/core/file/path.hpp>
 #include <NeForce/core/string/to_string.hpp>
+#include <NeForce/core/time/datetime.hpp>
 #include <NeForce/core/utility/hexadecimal.hpp>
 #include <helper/utils.hpp>
 #include <helper/vec_crypto_util.hpp>
@@ -13,6 +14,11 @@
 using namespace neforce;
 
 namespace {
+    system_clock::time_point fixed_validation_time() {
+        const datetime value = datetime::parse_ISO8601("2027-01-01T00:00:00");
+        return system_clock::from_seconds(timestamp(value).second());
+    }
+
     optional<x509_cert> read_fixture(const string_view name) {
         string relative = "tests/resource/crypto/";
         relative += name;
@@ -946,6 +952,70 @@ TEST(X509StoreTest, HandlesCrlFailurePrecedenceAndDeltaFallback) {
               x509_verify_error::ok);
 }
 
+TEST(X509StoreTest, RequireRevocationModeNeedsLeafProof) {
+    const optional<x509_cert> root = veccrypto::load_cert("root_rsa");
+    const optional<x509_cert> intermediate = veccrypto::load_cert("inter_a");
+    const optional<x509_cert> leaf = veccrypto::load_cert("leaf_ok");
+    const optional<crl> clean = load_vector_crl("crl_leaf_clean");
+    ASSERT_TRUE(root && intermediate && leaf && clean);
+    const vector<x509_cert> chain{*leaf, *intermediate};
+
+    EXPECT_EQ(verify_store_case(*root, chain, {}, {}, x509_revocation_mode::strict), x509_verify_error::ok);
+    EXPECT_EQ(verify_store_case(*root, chain, {}, {}, x509_revocation_mode::require), x509_verify_error::invalid_chain);
+    EXPECT_EQ(verify_store_case(*root, chain, {*clean}, {}, x509_revocation_mode::require), x509_verify_error::ok);
+}
+
+TEST(X509StoreTest, ZeroSerialIsAllowedOnlyForTrustAnchors) {
+    const byte_vector bundle = read_file("tests/resource/cacert.pem");
+    ASSERT_FALSE(bundle.empty());
+    string_view cursor(reinterpret_cast<const char*>(bundle.data()), bundle.size());
+    optional<x509_cert> zero_root;
+    while (!cursor.empty()) {
+        const optional<pem_block> block = pem_decode_next(cursor);
+        if (!block) {
+            break;
+        }
+        if (block->label != "CERTIFICATE") {
+            continue;
+        }
+        const optional<x509_cert> parsed = x509_cert::parse(const_byte_view(block->der.data(), block->der.size()));
+        if (parsed && parsed->serial_number() == "00" && parsed->is_self_signed()) {
+            zero_root = *parsed;
+            break;
+        }
+    }
+    ASSERT_TRUE(zero_root.has_value());
+    x509_store anchor_store;
+    anchor_store.add_certificate(*zero_root);
+    EXPECT_TRUE(anchor_store.verify_at(vector<x509_cert>{*zero_root}, string_view(), fixed_validation_time(), 8,
+                                       x509_purpose::any));
+
+    const optional<x509_cert> test_root =
+            x509_cert::parse(store_certificate_with_subject(store_sequence({}), 0x01).view());
+    ASSERT_TRUE(test_root.has_value());
+    x509_store store;
+    store.add_certificate(*test_root);
+    const optional<x509_cert> zero_ee =
+            x509_cert::parse(store_certificate_with_subject(store_sequence({}), 0x00).view());
+    ASSERT_TRUE(zero_ee.has_value());
+    EXPECT_EQ(store.verify_at(vector<x509_cert>{*zero_ee}, string_view(), fixed_validation_time(), 8, x509_purpose::any)
+                      .error,
+              x509_verify_error::invalid_chain);
+
+    const byte_vector ca_extension =
+            store_crl_extension(store_hex("551d13"), store_sequence({store_tlv(0x01, {0xFF})}), true);
+    const optional<x509_cert> zero_ca =
+            x509_cert::parse(store_certificate_with_subject(store_sequence({}), 0x00, {ca_extension}).view());
+    ASSERT_TRUE(zero_ca.has_value());
+    const optional<x509_cert> normal_leaf =
+            x509_cert::parse(store_certificate_with_subject(store_sequence({}), 0x01).view());
+    ASSERT_TRUE(normal_leaf.has_value());
+    EXPECT_EQ(store.verify_at(vector<x509_cert>{*normal_leaf, *zero_ca}, string_view(), fixed_validation_time(), 8,
+                              x509_purpose::any)
+                      .error,
+              x509_verify_error::invalid_chain);
+}
+
 TEST(X509StoreTest, VerifiesChainBuildingEdgeCases) {
     const optional<x509_cert> root = read_fixture("root_nc2.crt");
     const optional<x509_cert> intermediate = read_fixture("nc_intermediate.crt");
@@ -1053,7 +1123,7 @@ TEST(X509StoreTest, FiltersIndirectCrlForNonRevokedCertificate) {
     store.add_crl(*unrelated);
     store.set_revocation_mode(x509_revocation_mode::strict);
     const vector<x509_cert> chain{*leaf};
-    EXPECT_EQ(store.verify(chain, string_view(), 8, x509_purpose::any).error, x509_verify_error::ok);
+    EXPECT_EQ(store.verify(chain, string_view(), 8, x509_purpose::any).error, x509_verify_error::bad_signature);
 }
 
 TEST(X509StoreTest, HandlesMultipleCrlsAndDuplicateDeltaEntries) {

@@ -5,6 +5,7 @@
 #include <NeForce/core/crypto/x509_store.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/numeric/random/secret.hpp>
+#include "ssl_revocation.hpp"
 #include "tls_connection.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -29,6 +30,94 @@ namespace {
             return loaded;
         }();
         return store;
+    }
+
+    bool load_crl_file_into(const path& crl_file, vector<crl>& crls, x509_store& trust_store) {
+        file input;
+        if (!input.open(crl_file, false, file_access::read)) {
+            return false;
+        }
+        const string content = input.read_binary();
+        if (content.empty()) {
+            return false;
+        }
+        size_t loaded = 0;
+        const string_view text(content.view());
+        if (text.contains("-----BEGIN ")) {
+            string_view cursor = text;
+            while (!cursor.empty()) {
+                const size_t previous = cursor.size();
+                const optional<pem_block> block = pem_decode_next(cursor);
+                if (block) {
+                    if (block->label == "X509 CRL" || block->label == "CRL") {
+                        const optional<crl> list = crl::parse(block->der.view());
+                        if (list) {
+                            trust_store.add_crl(*list);
+                            crls.push_back(*list);
+                            ++loaded;
+                        }
+                    }
+                    continue;
+                }
+                if (cursor.size() >= previous) {
+                    break;
+                }
+            }
+        } else {
+            const optional<crl> list =
+                    crl::parse(const_byte_view(reinterpret_cast<const byte_t*>(content.data()), content.size()));
+            if (list) {
+                trust_store.add_crl(*list);
+                crls.push_back(*list);
+                ++loaded;
+            }
+        }
+        return loaded != 0;
+    }
+
+    bool load_ocsp_response_file_into(const path& response_file, vector<ocsp_response>& responses,
+                                      x509_store& trust_store) {
+        file input;
+        if (!input.open(response_file, false, file_access::read)) {
+            return false;
+        }
+        const string content = input.read_binary();
+        if (content.empty()) {
+            return false;
+        }
+        size_t loaded = 0;
+        const string_view text(content.view());
+        const auto add = [&trust_store, &responses, &loaded](const ocsp_response& response) {
+            trust_store.add_ocsp_response(response);
+            responses.push_back(response);
+            ++loaded;
+        };
+        if (text.contains("-----BEGIN ")) {
+            string_view cursor = text;
+            while (!cursor.empty()) {
+                const size_t previous = cursor.size();
+                const optional<pem_block> block = pem_decode_next(cursor);
+                if (block) {
+                    if (block->label == "OCSP RESPONSE") {
+                        const optional<ocsp_response> response = ocsp_response::parse(block->der.view());
+                        if (response) {
+                            add(*response);
+                        }
+                    }
+                    continue;
+                }
+                if (cursor.size() >= previous) {
+                    break;
+                }
+            }
+        } else {
+            const optional<ocsp_response> response = ocsp_response::parse(
+                    const_byte_view(reinterpret_cast<const byte_t*>(content.data()), content.size()));
+            if (response) {
+                add(*response);
+            }
+        }
+        return loaded != 0;
     }
 
     optional<tls_cipher_suite> suite_from_legacy_name(string name) {
@@ -116,6 +205,7 @@ method_(method) {
     if (config_->verify_peer) {
         config_->trust_store = system_trust_store();
     }
+    config_->trust_store.set_revocation_mode(x509_revocation_mode::require);
     config_->ticket_key.resize(32);
     for (size_t index = 0; index < config_->ticket_key.size(); ++index) {
         config_->ticket_key[index] = static_cast<byte_t>(secret::next_uint64() & 0xFFU);
@@ -325,7 +415,8 @@ void ssl_context::set_ocsp_stapling_responses(const vector<byte_vector>& respons
     }
     vector<byte_vector> validated;
     validated.reserve(responses.size());
-    for (const byte_vector& response: responses) {
+    for (size_t index = 0; index < responses.size(); ++index) {
+        const byte_vector& response = responses[index];
         if (response.empty()) {
             validated.push_back(byte_vector());
             continue;
@@ -333,8 +424,21 @@ void ssl_context::set_ocsp_stapling_responses(const vector<byte_vector>& respons
         if (response.size() > max_ocsp_stapling_response_size) {
             NEFORCE_THROW_EXCEPTION(value_exception("OCSP stapling response is too large"));
         }
-        if (!ocsp_response::parse(const_byte_view(response.data(), response.size()))) {
+        const optional<ocsp_response> parsed = ocsp_response::parse(const_byte_view(response.data(), response.size()));
+        if (!parsed) {
             NEFORCE_THROW_EXCEPTION(value_exception("Invalid OCSP stapling response"));
+        }
+        if (!config_->certificate_chain.empty()) {
+            if (index >= config_->certificate_chain.size()) {
+                NEFORCE_THROW_EXCEPTION(value_exception("OCSP stapling response does not match the certificate chain"));
+            }
+            bool revoked = false;
+            if (!inner::validate_ocsp_response_for_certificate(*parsed, config_->certificate_chain[index],
+                                                               config_->certificate_chain, config_->trust_store,
+                                                               system_clock::now(), revoked)) {
+                NEFORCE_THROW_EXCEPTION(value_exception(
+                        "OCSP stapling response does not match the configured certificate or is not currently valid"));
+            }
         }
         validated.push_back(response);
     }
@@ -354,6 +458,90 @@ void ssl_context::enable_ocsp_stapling(const bool enable) {
         NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
     }
     config_->ocsp_stapling = enable;
+    if (!enable) {
+        config_->require_ocsp_stapling = false;
+    }
+}
+
+void ssl_context::require_ocsp_stapling(const bool require) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    if (is_dtls(method_)) {
+        NEFORCE_THROW_EXCEPTION(value_exception("OCSP stapling is not supported for DTLS"));
+    }
+    if (require) {
+        config_->ocsp_stapling = true;
+    }
+    config_->require_ocsp_stapling = require;
+}
+
+void ssl_context::set_revocation_policy(const ssl_revocation_policy policy) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    if (policy != ssl_revocation_policy::best_effort && policy != ssl_revocation_policy::strict &&
+        policy != ssl_revocation_policy::required) {
+        NEFORCE_THROW_EXCEPTION(value_exception("Unsupported revocation policy"));
+    }
+    config_->revocation_policy = policy;
+    if (policy == ssl_revocation_policy::best_effort) {
+        config_->trust_store.set_revocation_mode(x509_revocation_mode::best_effort);
+    } else if (policy == ssl_revocation_policy::strict) {
+        config_->trust_store.set_revocation_mode(x509_revocation_mode::strict);
+    } else {
+        config_->trust_store.set_revocation_mode(x509_revocation_mode::require);
+    }
+}
+
+ssl_revocation_policy ssl_context::revocation_policy() const noexcept {
+    return config_ ? config_->revocation_policy : ssl_revocation_policy::required;
+}
+
+bool ssl_context::load_crl_file(const path& crl_file) {
+    if (!config_) {
+        return false;
+    }
+    return load_crl_file_into(crl_file, config_->crls, config_->trust_store);
+}
+
+bool ssl_context::load_ocsp_response_file(const path& response_file) {
+    if (!config_) {
+        return false;
+    }
+    return load_ocsp_response_file_into(response_file, config_->trust_store_ocsp_responses, config_->trust_store);
+}
+
+bool ssl_context::load_crl_data(const const_byte_view der) {
+    if (!config_ || der.empty()) {
+        return false;
+    }
+    const optional<crl> list = crl::parse(der);
+    if (!list) {
+        return false;
+    }
+    config_->trust_store.add_crl(*list);
+    config_->crls.push_back(*list);
+    return true;
+}
+
+bool ssl_context::load_ocsp_response_data(const const_byte_view der) {
+    if (!config_ || der.empty()) {
+        return false;
+    }
+    const optional<ocsp_response> response = ocsp_response::parse(der);
+    if (!response) {
+        return false;
+    }
+    config_->trust_store.add_ocsp_response(*response);
+    config_->trust_store_ocsp_responses.push_back(*response);
+    return true;
+}
+
+size_t ssl_context::crl_count() const noexcept { return config_ ? config_->crls.size() : 0; }
+
+size_t ssl_context::ocsp_response_count() const noexcept {
+    return config_ ? config_->trust_store_ocsp_responses.size() : 0;
 }
 
 void ssl_context::set_groups(const vector<string>& groups) {
@@ -397,6 +585,26 @@ void ssl_context::set_session_cache_size(byte_size size) {
     }
     config_->session_cache_size = size > 0 ? size : byte_size{1};
 }
+
+void ssl_context::set_early_data_replay_capacity(const size_t capacity) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    config_->early_data_replay_capacity = capacity;
+}
+
+size_t ssl_context::early_data_replay_capacity() const noexcept {
+    return config_ ? config_->early_data_replay_capacity : 0;
+}
+
+void ssl_context::enable_early_data(const bool enable) {
+    if (!config_) {
+        NEFORCE_THROW_EXCEPTION(ssl_exception("SSL context is not initialized"));
+    }
+    config_->early_data_enabled = enable;
+}
+
+bool ssl_context::early_data_enabled() const noexcept { return config_ ? config_->early_data_enabled : false; }
 
 void ssl_context::enable_session_reuse(bool enable) {
     if (!config_) {

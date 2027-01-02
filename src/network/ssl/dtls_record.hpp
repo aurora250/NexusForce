@@ -10,6 +10,8 @@ NEFORCE_INLINE17 constexpr auto dtls_max_record_size = 16_KB;
 NEFORCE_INLINE17 constexpr auto dtls_max_ciphertext_size = dtls_max_record_size + 24;
 NEFORCE_INLINE17 constexpr auto dtls_cookie_length = 32_B;
 NEFORCE_INLINE17 constexpr auto dtls_replay_window_size = 256_B;
+NEFORCE_INLINE17 constexpr size_t dtls_max_reassembly_messages = 32;
+NEFORCE_INLINE17 constexpr auto dtls_max_reassembly_buffer = 1_MB;
 
 struct dtls_record_header {
     tls_content_type type{tls_content_type::application_data};
@@ -87,7 +89,9 @@ public:
     void reset() noexcept;
     NEFORCE_NODISCARD feed_result feed(const_byte_view message);
     NEFORCE_NODISCARD optional<dtls_handshake_message> next();
+    void discard_out_of_order() noexcept;
     NEFORCE_NODISCARD uint16_t next_sequence() const noexcept;
+    NEFORCE_NODISCARD size_t buffered_bytes() const noexcept;
 
 private:
     struct reassembly_entry {
@@ -101,6 +105,7 @@ private:
 
     vector<reassembly_entry> entries_;
     uint16_t next_sequence_{0};
+    size_t buffered_bytes_{0};
 };
 
 NEFORCE_END_NAMESPACE__

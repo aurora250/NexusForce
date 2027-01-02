@@ -137,6 +137,47 @@ TEST(Ed25519Test, RejectsNonCanonicalSmallOrderPublicKeyEncoding) {
                                  const_byte_view(signature.data(), signature.size())));
 }
 
+TEST(Ed25519Test, RejectsIdentitySmallOrderAndMixedOrderPublicKeys) {
+    const ed25519_public_key identity =
+            make_key<32>("0100000000000000000000000000000000000000000000000000000000000000");
+    const ed25519_public_key order_two =
+            make_key<32>("ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f");
+    const ed25519_public_key order_four{};
+    const ed25519_public_key order_four_negative =
+            make_key<32>("0000000000000000000000000000000000000000000000000000000000000080");
+    const ed25519_public_key order_eight_a =
+            make_key<32>("26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05");
+    const ed25519_public_key order_eight_b =
+            make_key<32>("26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85");
+    const ed25519_public_key order_eight_c =
+            make_key<32>("c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a");
+    const ed25519_public_key order_eight_d =
+            make_key<32>("c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa");
+    const ed25519_public_key mixed_order =
+            make_key<32>("9599999999999999999999999999999999999999999999999999999999999999");
+    const ed25519_public_key valid = make_key<32>("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a");
+    array<byte_t, 64> forged_signature{};
+    forged_signature[0] = 1;
+    const byte_t message[] = {'f', 'o', 'r', 'g', 'e', 'd'};
+    const const_byte_view message_view(message, sizeof(message));
+
+    EXPECT_FALSE(ed25519::verify(identity, message_view, const_byte_view(forged_signature.data(), 64)));
+    EXPECT_FALSE(ed25519::verify(order_two, message_view, const_byte_view(forged_signature.data(), 64)));
+    EXPECT_FALSE(ed25519::verify(order_four, message_view, const_byte_view(forged_signature.data(), 64)));
+    EXPECT_FALSE(ed25519::verify(order_eight_a, message_view, const_byte_view(forged_signature.data(), 64)));
+    EXPECT_FALSE(ed25519::verify(mixed_order, message_view, const_byte_view(forged_signature.data(), 64)));
+    EXPECT_FALSE(ed25519::is_valid_public_key(identity));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_two));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_four));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_four_negative));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_eight_a));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_eight_b));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_eight_c));
+    EXPECT_FALSE(ed25519::is_valid_public_key(order_eight_d));
+    EXPECT_FALSE(ed25519::is_valid_public_key(mixed_order));
+    EXPECT_TRUE(ed25519::is_valid_public_key(valid));
+}
+
 TEST(Ed25519Test, RejectsTamperedSignatureAndMessage) {
     const ed25519_private_key seed = ed25519::generate_private();
     const ed25519_public_key public_key = ed25519::public_from_private(seed);

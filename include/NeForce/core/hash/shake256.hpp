@@ -27,6 +27,8 @@ NEFORCE_BEGIN_NAMESPACE__
  * - **NIST FIPS PUB 202:2015**：SHA-3 标准：基于置换的哈希与可扩展输出函数
  *   https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf
  *
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
+ *
  * @section implementation_details 实现细节
  * | 特性     | 规范参数                                  |
  * |----------|-------------------------------------------|

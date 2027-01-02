@@ -1,0 +1,124 @@
+{
+  "kind": "offline-acvp-server-sample-adapter",
+  "acvts_server_interaction": false,
+  "certification_claim": false,
+  "source_repository": "https://github.com/usnistgov/ACVP-Server",
+  "source_commit": "3adf0837732eab0f801b387692b2db2166687208",
+  "runners": [
+    "tests/unit/core/crypto/test_acvp_vectors.cpp",
+    "tests/unit/network/ssl/test_tls_acvp_kdf.cpp"
+  ],
+  "capabilities": {
+    "ACVP-AES-ECB-1.0": {
+      "test_types": ["AFT"],
+      "key_bits": [128, 256],
+      "directions": ["encrypt", "decrypt"],
+      "included_tests": 1418,
+      "excluded": ["AES-192", "MCT", "LDT", "VAL"]
+    },
+    "ACVP-AES-CBC-1.0": {
+      "test_types": ["AFT"],
+      "key_bits": [256],
+      "directions": ["encrypt", "decrypt"],
+      "included_tests": 834,
+      "excluded": ["AES-192", "AES-128-CBC (no public API)", "MCT", "LDT", "VAL"]
+    },
+    "ACVP-AES-GCM-1.0": {
+      "test_types": ["AFT"],
+      "key_bits": [128],
+      "iv_bits": [96, 120],
+      "tag_bits": [32, 128],
+      "directions": ["encrypt", "decrypt"],
+      "includes_failure_cases": true,
+      "included_tests": 60,
+      "excluded": ["key sizes not present in the selected sample"]
+    },
+    "SHA2-256-1.0": {
+      "test_types": ["AFT"],
+      "included_tests": 512,
+      "excluded": ["MCT", "LDT", "non-byte-aligned lengths"]
+    },
+    "SHA2-384-1.0": {
+      "test_types": ["AFT"],
+      "included_tests": 132,
+      "excluded": ["MCT", "LDT", "non-byte-aligned lengths"]
+    },
+    "SHA2-512-1.0": {
+      "test_types": ["AFT"],
+      "included_tests": 1024,
+      "excluded": ["MCT", "LDT", "non-byte-aligned lengths"]
+    },
+    "SHAKE-256-1.0": {
+      "test_types": ["AFT", "VOT"],
+      "included_tests": 210,
+      "excluded": ["MCT", "non-byte-aligned input/output lengths"]
+    },
+    "HMAC-SHA-1-1.0": {"test_types": ["AFT"], "included_tests": 975, "excluded": ["MCT"]},
+    "HMAC-SHA2-256-1.0": {"test_types": ["AFT"], "included_tests": 975, "excluded": ["MCT"]},
+    "HMAC-SHA2-384-1.0": {"test_types": ["AFT"], "included_tests": 975, "excluded": ["MCT"]},
+    "HMAC-SHA2-512-1.0": {"test_types": ["AFT"], "included_tests": 975, "excluded": ["MCT"]},
+    "KDA-HKDF-Sp800-56Cr2": {
+      "test_types": ["AFT"],
+      "hashes": ["SHA2-256", "SHA2-384", "SHA2-512"],
+      "fixed_info": "uPartyInfo||vPartyInfo||l",
+      "included_tests": 150,
+      "excluded": ["multi-expansion", "other fixedInfo patterns", "other hashes"]
+    },
+    "ECDSA-SigVer-FIPS186-5": {
+      "curves": ["P-256", "P-384", "P-521"],
+      "hashes": ["SHA2-256", "SHA2-512"],
+      "included_tests": 42,
+      "excluded": ["P-224", "SHA2-384 in selected sample", "SHA2-224", "SHA3", "SHAKE"]
+    },
+    "ECDSA-SigGen-FIPS186-5": {
+      "curves": ["P-256", "P-384", "P-521"],
+      "hashes": ["SHA2-256", "SHA2-384", "SHA2-512"],
+      "included_tests": 90,
+      "excluded": ["SP800-106 randomized hashing", "P-224", "SHA2-224", "SHA3", "SHAKE"],
+      "mapping": "sign with supplied d; verify own signature and the official r/s (RFC6979 vs upstream random k)"
+    },
+    "RSA-SigVer-FIPS186-5": {
+      "sig_types": ["pkcs1v1.5"],
+      "hashes": ["SHA2-256"],
+      "moduli_bits": [2048, 3072],
+      "included_tests": 12,
+      "excluded": ["public exponents wider than 33 bits", "RSA-PSS groups with unsupported parameters", "other hashes/moduli not present in the selected sample"]
+    },
+    "EDDSA-SigVer-1.0": {
+      "curves": ["ED-25519", "ED-448"],
+      "included_tests": 10,
+      "excluded": ["prehash", "non-empty context"]
+    },
+    "EDDSA-SigGen-1.0": {
+      "curves": ["ED-25519"],
+      "included_tests": 42,
+      "excluded": ["ED-448 in selected sample", "prehash", "non-empty context"]
+    },
+    "TLS-v1.2-KDF-RFC7627": {
+      "hashes": ["SHA2-256", "SHA2-384"],
+      "included_tests": 80,
+      "excluded": ["other hashes"]
+    },
+    "TLS-v1.3-KDF-RFC8446": {
+      "hashes": ["SHA2-256", "SHA2-384"],
+      "modes": ["DHE", "PSK", "PSK-DHE"],
+      "included_tests": 250,
+      "excluded": ["other hash/mode combinations not present in the selected sample"]
+    }
+  },
+  "not_implemented_in_this_adapter": [
+    "ACVTS /testSession protocol and capability negotiation",
+    "server-side request/response exchange",
+    "validation certificate or laboratory evidence",
+    "RSA-SigGen (sample prompt exposes no private exponent)",
+    "ACVP MCT/LDT/VAL and multi-expansion test types",
+    "EdDSA prehash or non-empty context",
+    "SP800-106 randomized-hashing ECDSA groups"
+  ],
+  "provider_route": {
+    "certificate": "CMVP #5586 / CAVP A9077",
+    "current_listed_version": "OpenSSL FIPS Provider 3.5.9 (HOLD; 3.5.11 update pending)",
+    "evidence_claim": false,
+    "mapping_reference": "docs/VEC-03_FIPS_PROVIDER_MAPPING.md"
+  }
+}

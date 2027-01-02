@@ -228,3 +228,37 @@ TEST(Ed448Test, RejectsIdentityPointEncoding) {
     const ed448_signature signature{};
     EXPECT_FALSE(ed448::verify(identity, const_byte_view(), {signature.data(), 114}));
 }
+
+TEST(Ed448Test, RejectsIdentitySmallOrderAndMixedOrderPublicKeys) {
+    const ed448_public_key identity = make_bytes<57>("01000000000000000000000000000000000000000000000000000000000000000"
+                                                     "0000000000000000000000000000000000000000000000000");
+    const ed448_public_key order_two = make_bytes<57>(
+            "fefffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffff"
+            "ffffffffff00");
+    const ed448_public_key order_four = make_bytes<57>("000000000000000000000000000000000000000000000000000000000000000"
+                                                       "000000000000000000000000000000000000000000000000000");
+    const ed448_public_key order_four_negative =
+            make_bytes<57>("0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                           "00000000000000000000080");
+    const ed448_public_key mixed_order = make_bytes<57>(
+            "eb05cf0da486f767523728b1d3ec42023bc68319e3002cc5283d5ffae0638778bf675c938c8c15b49d3836a9c8df8977db"
+            "4349918eb9c09680");
+    const ed448_public_key valid = make_bytes<57>(
+            "5fd7449b59b461fd2ce787ec616ad46a1da1342485a70e1f8a0ea75d80e96778edf124769b46c7061bd6783df1e50f6cd1"
+            "fa1abeafe8256180");
+    ed448_signature forged_signature{};
+    forged_signature[0] = 0x01;
+    const byte_t message[] = {'f', 'o', 'r', 'g', 'e', 'd'};
+    const const_byte_view message_view(message, sizeof(message));
+
+    EXPECT_FALSE(ed448::verify(identity, message_view, {forged_signature.data(), 114}));
+    EXPECT_FALSE(ed448::verify(order_two, message_view, {forged_signature.data(), 114}));
+    EXPECT_FALSE(ed448::verify(order_four, message_view, {forged_signature.data(), 114}));
+    EXPECT_FALSE(ed448::verify(mixed_order, message_view, {forged_signature.data(), 114}));
+    EXPECT_FALSE(ed448::is_valid_public_key(identity));
+    EXPECT_FALSE(ed448::is_valid_public_key(order_two));
+    EXPECT_FALSE(ed448::is_valid_public_key(order_four));
+    EXPECT_FALSE(ed448::is_valid_public_key(order_four_negative));
+    EXPECT_FALSE(ed448::is_valid_public_key(mixed_order));
+    EXPECT_TRUE(ed448::is_valid_public_key(valid));
+}

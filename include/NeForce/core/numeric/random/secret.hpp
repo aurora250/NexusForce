@@ -3,7 +3,7 @@
 
 /**
  * @file secret.hpp
- * @brief 真随机数生成器
+ * @brief 操作系统随机源包装
  */
 
 #include "NeForce/core/numeric/random/engine.hpp"
@@ -16,20 +16,22 @@ NEFORCE_BEGIN_NAMESPACE__
 
 /**
  * @class secret
- * @brief 真随机数生成器
+ * @brief 操作系统随机源包装
  *
- * 使用系统提供的硬件随机源生成真随机数，适用于加密等安全场景。
+ * 使用操作系统提供的密码学随机源生成随机字节，适用于一般加密随机性。
  * 所有取值接口都是静态的，不需要实例化。
  *
  * @note 该生成器无状态，不提供引擎语义的 set_seed() 与 discard()
+ * @warning 该生成器不是 NIST SP 800-90A DRBG，不提供 SP 800-90B 健康测试/熵验证
+ * @note 本实现不构成 FIPS 140-3、CAVP/ACVP 或 CMVP 验证/认证声明
  */
 class NEFORCE_API secret {
 public:
     using result_type = uint32_t; ///< 结果类型
 
     /**
-     * @brief 产生一个真随机数
-     * @return [0, 2^32) 范围内的真随机数
+     * @brief 产生一个操作系统随机数
+     * @return [0, 2^32) 范围内的操作系统随机数
      */
     NEFORCE_NODISCARD result_type operator()() const { return generate_32bit(); }
 
@@ -151,8 +153,8 @@ public:
     }
 
     /**
-     * @brief 检查系统是否支持真随机数生成
-     * @return 如果系统支持真随机数生成则返回true，否则返回false
+     * @brief 检查系统随机源是否可用
+     * @return 如果系统随机源可用则返回true，否则返回false
      */
     NEFORCE_NODISCARD static bool system_supported();
 

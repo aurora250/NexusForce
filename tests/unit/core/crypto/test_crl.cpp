@@ -541,13 +541,15 @@ TEST(CRLTest, StoreAppliesDeltaCrl) {
     EXPECT_EQ(base_only.verify(single(*direct_revoked), string_view()).error, x509_verify_error::revoked);
     EXPECT_TRUE(base_only.verify(single(*direct), string_view()));
     base_only.set_revocation_mode(x509_revocation_mode::strict);
-    EXPECT_EQ(base_only.verify(single(*direct), string_view()).error, x509_verify_error::invalid_chain);
+    // A delta CRL that references an older base does not supersede the complete base CRL.
+    EXPECT_TRUE(base_only.verify(single(*direct), string_view()));
 
     x509_store delta_only;
     delta_only.add_certificate(*root);
     delta_only.add_crl(*delta);
     EXPECT_TRUE(delta_only.verify(single(*direct), string_view()));
     delta_only.set_revocation_mode(x509_revocation_mode::strict);
+    // A delta-only CRL cannot prove the status without a matching complete base.
     EXPECT_EQ(delta_only.verify(single(*direct), string_view()).error, x509_verify_error::invalid_chain);
 }
 
@@ -833,10 +835,10 @@ TEST(CRLTest, ParsesMinimalCrlAndRejectsMalformedFields) {
     const byte_vector bad_entry = seq({v2, alg, issuer, this_update, seq({tlv(0x04, {0x01})})});
     EXPECT_FALSE(crl::parse(build(bad_entry, alg, alg, signature).view()).has_value());
     const byte_vector zero_serial = seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x00}), this_update})})});
-    EXPECT_FALSE(crl::parse(build(zero_serial, alg, alg, signature).view()).has_value());
+    EXPECT_TRUE(crl::parse(build(zero_serial, alg, alg, signature).view()).has_value());
     const byte_vector negative_serial =
             seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x80}), this_update})})});
-    EXPECT_FALSE(crl::parse(build(negative_serial, alg, alg, signature).view()).has_value());
+    EXPECT_TRUE(crl::parse(build(negative_serial, alg, alg, signature).view()).has_value());
     const byte_vector bad_date =
             seq({v2, alg, issuer, this_update, seq({seq({tlv(0x02, {0x01}), tlv(0x17, {0x32})})})});
     EXPECT_FALSE(crl::parse(build(bad_date, alg, alg, signature).view()).has_value());
@@ -1166,8 +1168,8 @@ TEST(CRLTest, RejectsMalformedCrlEnvelopeAndFields) {
     EXPECT_FALSE(crl::parse(with_entries({crl_seq({})}).view()).has_value());
     EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x04, {})})}).view()).has_value());
     EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {}), crl_this_update()})}).view()).has_value());
-    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x80}), crl_this_update()})}).view()).has_value());
-    EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x00}), crl_this_update()})}).view()).has_value());
+    EXPECT_TRUE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x80}), crl_this_update()})}).view()).has_value());
+    EXPECT_TRUE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x00}), crl_this_update()})}).view()).has_value());
     EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01})})}).view()).has_value());
     EXPECT_FALSE(crl::parse(with_entries({crl_seq({crl_tlv(0x02, {0x01}), crl_tlv(0x04, {})})}).view()).has_value());
     const byte_vector entry_with_ext = crl_seq({crl_tlv(0x02, {0x01}), crl_this_update(), crl_seq({})});

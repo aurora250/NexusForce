@@ -10,6 +10,7 @@
 #include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/hash/sha384.hpp>
 #include <NeForce/core/hash/sha512.hpp>
+#include <NeForce/core/numeric/numeric_traits.hpp>
 #include <NeForce/core/string/to_numerics.hpp>
 #include <NeForce/core/time/clocks.hpp>
 #include <NeForce/core/time/datetime.hpp>
@@ -27,6 +28,7 @@ struct distribution_point_name {
     distribution_point_name_kind kind{distribution_point_name_kind::none}; ///< 名称形式
     vector<string> uris;                                                   ///< fullName 中的 URI
     vector<byte_vector> directory_names;                                   ///< fullName 中的 directoryName DER
+    byte_vector relative_name;                                             ///< relativeName 的 RDN 内容 DER
     byte_vector encoded;                                                   ///< 原始 DistributionPointName DER
     bool duplicate{false};                                                 ///< fullName 或名称列表中出现重复项
     bool unsupported{false};                                               ///< 含不支持的 GeneralName
@@ -34,11 +36,29 @@ struct distribution_point_name {
 
 struct x509_cert_access {
     NEFORCE_NODISCARD static bool has_crl_distribution_points(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static bool key_usage_crl_sign(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static const_byte_view issuer_der(const x509_cert& certificate) noexcept;
+    NEFORCE_NODISCARD static const vector<byte_vector>& crl_issuer_directory_names(const x509_cert& certificate);
     NEFORCE_NODISCARD static bool crl_distribution_points_missing(const x509_cert& certificate) noexcept;
     NEFORCE_NODISCARD static bool crl_distribution_points_duplicate(const x509_cert& certificate) noexcept;
     NEFORCE_NODISCARD static bool crl_distribution_points_unsupported(const x509_cert& certificate) noexcept;
     NEFORCE_NODISCARD static const vector<distribution_point_name>&
     crl_distribution_points(const x509_cert& certificate);
+};
+
+struct rsa_keygen_access {
+    NEFORCE_NODISCARD static bool is_probable_prime(const bigint& candidate, size_t rounds);
+    NEFORCE_NODISCARD static optional<bigint> mod_inverse_secret(const bigint& value, const bigint& modulus,
+                                                                 bool modulus_is_odd);
+    NEFORCE_NODISCARD static bigint mod_secret(const bigint& value, const bigint& modulus);
+
+    NEFORCE_NODISCARD static bool public_cache_contains(const bigint& modulus) noexcept {
+        return bigint::montgomery_cache_contains(modulus);
+    }
+
+    NEFORCE_NODISCARD static bool public_cache_contains_primes(const rsa_private_key& key) noexcept {
+        return public_cache_contains(key.prime1_) || public_cache_contains(key.prime2_);
+    }
 };
 
 NEFORCE_BEGIN_INNER__
@@ -770,6 +790,7 @@ inline bool parse_distribution_point_name(const asn1_element& wrapper, distribut
             return false;
         }
         out.kind = distribution_point_name_kind::relative_name;
+        out.relative_name.assign(choice.value.begin(), choice.value.end());
         return true;
     }
     out.kind = distribution_point_name_kind::unsupported;
@@ -778,11 +799,15 @@ inline bool parse_distribution_point_name(const asn1_element& wrapper, distribut
 }
 
 inline bool parse_crl_distribution_points(const const_byte_view value, vector<distribution_point_name>& out,
-                                          bool& missing, bool& duplicate, bool& unsupported) {
+                                          bool& missing, bool& duplicate, bool& unsupported,
+                                          vector<byte_vector>* crl_issuers = nullptr) {
     out.clear();
     missing = false;
     duplicate = false;
     unsupported = false;
+    if (crl_issuers != nullptr) {
+        crl_issuers->clear();
+    }
     der_reader reader(value);
     asn1_element top;
     if (!reader.next(top) || top.tag != asn1_tag::sequence || !reader.enter(top)) {
@@ -822,6 +847,16 @@ inline bool parse_crl_distribution_points(const const_byte_view value, vector<di
                     return false;
                 }
                 has_issuer = true;
+                if (crl_issuers != nullptr) {
+                    distribution_point_name issuer_names;
+                    issuer_names.kind = distribution_point_name_kind::full_name;
+                    if (!parse_distribution_full_name(field.value, issuer_names)) {
+                        return false;
+                    }
+                    for (byte_vector& issuer: issuer_names.directory_names) {
+                        crl_issuers->push_back(move(issuer));
+                    }
+                }
             } else {
                 return false;
             }
@@ -830,8 +865,7 @@ inline bool parse_crl_distribution_points(const const_byte_view value, vector<di
             name.kind = distribution_point_name_kind::none;
             missing = true;
         }
-        if (name.kind == distribution_point_name_kind::relative_name ||
-            name.kind == distribution_point_name_kind::unsupported || name.unsupported) {
+        if (name.kind == distribution_point_name_kind::unsupported || name.unsupported) {
             unsupported = true;
         }
         for (const distribution_point_name& existing: out) {
@@ -845,11 +879,82 @@ inline bool parse_crl_distribution_points(const const_byte_view value, vector<di
     return reader.leave() && reader.empty() && count != 0;
 }
 
+inline void append_der_length_bytes(byte_vector& out, const size_t length) {
+    if (length < 0x80) {
+        out.push_back(static_cast<byte_t>(length));
+        return;
+    }
+    byte_t reversed[sizeof(size_t)] = {};
+    size_t count = 0;
+    size_t remaining = length;
+    while (remaining != 0) {
+        reversed[count++] = static_cast<byte_t>(remaining & 0xFFU);
+        remaining >>= 8;
+    }
+    out.push_back(static_cast<byte_t>(0x80U | count));
+    for (size_t index = count; index > 0; --index) {
+        out.push_back(reversed[index - 1]);
+    }
+}
+
+inline byte_vector relative_rdn_name_der(const const_byte_view content) {
+    byte_vector set;
+    set.push_back(0x31);
+    append_der_length_bytes(set, content.size());
+    for (size_t index = 0; index < content.size(); ++index) {
+        set.push_back(content[index]);
+    }
+    byte_vector name;
+    name.push_back(0x30);
+    append_der_length_bytes(name, set.size());
+    for (size_t index = 0; index < set.size(); ++index) {
+        name.push_back(set[index]);
+    }
+    return name;
+}
+
+inline bool effective_directory_names(const distribution_point_name& name, const const_byte_view base,
+                                      vector<vector<vector<string>>>& out) {
+    if (name.kind == distribution_point_name_kind::full_name) {
+        for (const byte_vector& directory: name.directory_names) {
+            vector<vector<string>> rdns;
+            string text;
+            if (!format_distinguished_name(directory.view(), text, nullptr, &rdns)) {
+                return false;
+            }
+            out.push_back(move(rdns));
+        }
+        return true;
+    }
+    if (name.kind != distribution_point_name_kind::relative_name || base.empty() || name.relative_name.empty()) {
+        return false;
+    }
+    vector<vector<string>> base_rdns;
+    string text;
+    if (!format_distinguished_name(base, text, nullptr, &base_rdns)) {
+        return false;
+    }
+    const byte_vector relative_name = relative_rdn_name_der(name.relative_name.view());
+    vector<vector<string>> relative_rdns;
+    if (!format_distinguished_name(relative_name.view(), text, nullptr, &relative_rdns)) {
+        return false;
+    }
+    for (vector<string>& rdn: relative_rdns) {
+        base_rdns.push_back(move(rdn));
+    }
+    out.push_back(move(base_rdns));
+    return true;
+}
+
 inline bool distribution_point_names_match(const distribution_point_name& idp,
-                                           const distribution_point_name& certificate) {
-    if (idp.kind != distribution_point_name_kind::full_name ||
-        certificate.kind != distribution_point_name_kind::full_name || idp.unsupported || certificate.unsupported ||
-        idp.duplicate || certificate.duplicate) {
+                                           const distribution_point_name& certificate,
+                                           const const_byte_view idp_base = const_byte_view(),
+                                           const const_byte_view cert_base = const_byte_view()) {
+    if ((idp.kind != distribution_point_name_kind::full_name &&
+         idp.kind != distribution_point_name_kind::relative_name) ||
+        (certificate.kind != distribution_point_name_kind::full_name &&
+         certificate.kind != distribution_point_name_kind::relative_name) ||
+        idp.unsupported || certificate.unsupported || idp.duplicate || certificate.duplicate) {
         return false;
     }
     for (const string& idp_uri: idp.uris) {
@@ -859,9 +964,16 @@ inline bool distribution_point_names_match(const distribution_point_name& idp,
             }
         }
     }
-    for (const byte_vector& idp_name: idp.directory_names) {
-        for (const byte_vector& cert_name: certificate.directory_names) {
-            if (distinguished_name_equal(idp_name.view(), cert_name.view())) {
+
+    vector<vector<vector<string>>> idp_names;
+    vector<vector<vector<string>>> cert_names;
+    if (!effective_directory_names(idp, idp_base, idp_names) ||
+        !effective_directory_names(certificate, cert_base, cert_names)) {
+        return false;
+    }
+    for (const vector<vector<string>>& idp_name: idp_names) {
+        for (const vector<vector<string>>& cert_name: cert_names) {
+            if (canonical_rdns_equal(idp_name, cert_name)) {
                 return true;
             }
         }
@@ -924,6 +1036,12 @@ inline optional<system_clock::time_point> parse_time(const asn1_element& element
     const times parsed_time(hour, minute, second);
     constexpr days epoch_julian_day = 2440588;
     const seconds epoch = (parsed_date.to_julian_day() - epoch_julian_day) + parsed_time.to_seconds();
+    constexpr int64_t nanoseconds_per_second = 1000000000;
+    constexpr seconds min_representable_seconds = numeric_traits<int64_t>::min() / nanoseconds_per_second;
+    constexpr seconds max_representable_seconds = numeric_traits<int64_t>::max() / nanoseconds_per_second;
+    if (epoch < min_representable_seconds || epoch > max_representable_seconds) {
+        return none;
+    }
     return system_clock::from_seconds(epoch);
 }
 

@@ -99,6 +99,13 @@ NEFORCE_INLINE17 constexpr seconds tls12_short_connection_session_lifetime_cap{3
  * - 密码套件和协议版本设置
  * - ALPN 支持
  * - 会话缓存和超时配置
+ *
+ * TLS 1.3 PSK 恢复不会重新发送或重新验证轮换后的服务器证书。
+ *
+ * 在同一 ssl_context 上重新加载服务端证书不会使已签发的会话票据失效，
+ * 需要换证后强制完整握手时必须重建 ssl_context 生成新的票据密钥。
+ *
+ * 本版本不提供在线轮换 ticket key 或清空旧票据的公开 API。
  */
 class NEFORCE_API ssl_context {
 private:
@@ -277,8 +284,11 @@ public:
      * @brief 设置服务端 OCSP stapling 响应列表
      * @param responses 按证书链索引排列的 DER 编码 OCSPResponse，索引 0 为叶子证书，空的 byte_vector 表示该索引不发送 stapling
      * @throws ssl_exception SSL 上下文为空时抛出
-     * @throws value_exception 非空响应无法通过严格解析或超出可编码长度时抛出
+     * @throws value_exception 非空响应无法通过严格解析、超出可编码长度、与已加载证书不匹配或当前无效时抛出
      * @note 仅 TLS 1.2/1.3 握手使用
+     *
+     * 加载证书后设置响应会校验其匹配证书链索引与有效期，握手时还会再次校验。
+     * 证书带 must-staple 时必须提供叶子有效响应。
      */
     void set_ocsp_stapling_responses(const vector<byte_vector>& responses);
 
@@ -286,7 +296,7 @@ public:
      * @brief 设置叶子证书的 OCSP stapling 响应
      * @param der DER 编码的 OCSPResponse，为空表示清除所有 stapling 响应
      * @throws ssl_exception SSL 上下文为空时抛出
-     * @throws value_exception 响应无法通过严格解析或超出可编码长度时抛出
+     * @throws value_exception 响应无法通过严格解析、超出可编码长度、与已加载证书不匹配或当前无效时抛出
      */
     void set_ocsp_response(const_byte_view der);
 
@@ -295,8 +305,70 @@ public:
      * @param enable 是否启用，默认启用
      * @throws ssl_exception SSL 上下文为空时抛出
      * @note 默认关闭，开启后在 TLS 1.2/1.3 ClientHello 中携带 status_request 扩展
+     * @warning 服务端证书带 must-staple 时客户端必须启用 OCSP stapling 请求并收到有效响应，否则握手失败
      */
     void enable_ocsp_stapling(bool enable = true);
+
+    /**
+     * @brief 要求客户端必须收到有效的 OCSP stapling 响应
+     * @param require 是否强制要求，默认启用
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @throws value_exception DTLS 上下文不支持 OCSP stapling 时抛出
+     * @note 启用时会同时开启 OCSP stapling 请求，恢复会话无法提供新的 stapled 响应时回退完整握手
+     */
+    void require_ocsp_stapling(bool require = true);
+
+    /**
+     * @brief 设置证书吊销校验策略
+     * @param policy 吊销校验策略
+     * @throws ssl_exception SSL 上下文为空时抛出
+     *
+     * 非信任锚叶子证书必须具备有效的吊销信息，显式加入验证信任库的自签名信任锚按标准信任锚语义豁免叶子吊销证明要求。可显式降级。
+     */
+    void set_revocation_policy(ssl_revocation_policy policy);
+
+    /**
+     * @brief 获取当前证书吊销校验策略
+     */
+    NEFORCE_NODISCARD ssl_revocation_policy revocation_policy() const noexcept;
+
+    /**
+     * @brief 加载 CRL 文件到验证信任库
+     * @param crl_file CRL 文件路径，支持 PEM 与 DER
+     * @return 至少加载一个 CRL 时返回 true
+     */
+    bool load_crl_file(const path& crl_file);
+
+    /**
+     * @brief 加载 OCSP 响应文件到验证信任库
+     * @param response_file OCSP 响应文件路径，支持 PEM 与 DER
+     * @return 成功解析至少一个响应时返回 true
+     */
+    bool load_ocsp_response_file(const path& response_file);
+
+    /**
+     * @brief 加载 DER 编码的 CRL 到验证信任库
+     * @param der CRL DER 字节
+     * @return 成功解析并加载时返回 true
+     */
+    bool load_crl_data(const_byte_view der);
+
+    /**
+     * @brief 加载 DER 编码的 OCSP 响应到验证信任库
+     * @param der OCSP 响应 DER 字节
+     * @return 成功解析并加载时返回 true
+     */
+    bool load_ocsp_response_data(const_byte_view der);
+
+    /**
+     * @brief 获取已加载的 CRL 数量
+     */
+    NEFORCE_NODISCARD size_t crl_count() const noexcept;
+
+    /**
+     * @brief 获取已加载到验证信任库的 OCSP 响应数量
+     */
+    NEFORCE_NODISCARD size_t ocsp_response_count() const noexcept;
 
     /**
      * @brief 设置安全的默认选项
@@ -319,9 +391,42 @@ public:
     void set_session_cache_size(byte_size size);
 
     /**
+     * @brief 设置 0-RTT 重放保护的容量
+     * @param capacity 可同时跟踪的 0-RTT 票据数量，0 表示拒绝新的 0-RTT
+     * @throws ssl_exception SSL 上下文为空时抛出
+     *
+     * 容量满时拒绝新的 0-RTT 并回退到 1-RTT，不会淘汰仍然有效的重放记录。
+     *
+     * 重放表与票据密钥属于底层共享配置，clone()/share() 之间共享，不同上下文、重启后的进程及其他节点之间不共享。
+     * 票据密钥默认随机生成，因此进程重启后旧票据不能恢复。
+     * 多节点部署只能由接受该票据的节点处理 0-RTT，否则客户端回退到 1-RTT。
+     * 重放记录按票据有效期清理，不会因会话缓存淘汰而提前删除。
+     */
+    void set_early_data_replay_capacity(size_t capacity);
+
+    /**
+     * @brief 获取 0-RTT 重放保护容量
+     */
+    NEFORCE_NODISCARD size_t early_data_replay_capacity() const noexcept;
+
+    /**
+     * @brief 启用 DTLS 1.3 0-RTT early data
+     * @param enable 是否启用，默认禁用
+     * @throws ssl_exception SSL 上下文为空时抛出
+     * @note 0-RTT 只能用于应用层已明确授权且可安全重放的幂等协议 profile，服务端未启用时拒绝 0-RTT 并回退到 1-RTT 握手
+     */
+    void enable_early_data(bool enable = true);
+
+    /**
+     * @brief 查询是否启用 DTLS 1.3 0-RTT early data
+     */
+    NEFORCE_NODISCARD bool early_data_enabled() const noexcept;
+
+    /**
      * @brief 启用会话缓存/票据复用
      * @param enable 是否启用
      * @throws ssl_exception SSL 上下文为空时抛出
+     * @note 关闭后不再接受或签发可复用票据，也不会提供 PSK/0-RTT，已建立的连接不受影响
      */
     void enable_session_reuse(bool enable);
 

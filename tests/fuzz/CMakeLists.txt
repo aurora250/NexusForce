@@ -112,11 +112,63 @@ add_executable(${target} "fuzz_x509_parse.cpp"
         ${PROJECT_SOURCE_DIR}/src/core/crypto/x509.cpp
         ${PROJECT_SOURCE_DIR}/src/core/crypto/key.cpp
         ${PROJECT_SOURCE_DIR}/src/core/crypto/asn1.cpp
-        ${PROJECT_SOURCE_DIR}/src/core/crypto/pem.cpp)
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/pem.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/curve25519.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/ed448.cpp)
 target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
 target_compile_features(${target} PRIVATE cxx_std_20)
 target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
 target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+if(WIN32)
+    set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
+endif()
+set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+
+# The handshake state-machine targets drive the real TLS/DTLS connection code through a
+# socketpair instead of a live network peer. Compile the SSL implementation into the target
+# so coverage and sanitizers apply to the parser/state-machine translation units.
+if(NOT WIN32)
+    set(_nexusforce_fuzz_ssl_sources
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/ssl_stream.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/tls_connection.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls_connection.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls13_connection.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/tls_crypto.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls_record.cpp
+            ${PROJECT_SOURCE_DIR}/src/network/ssl/dtls13_record.cpp)
+    foreach(name tls_handshake_server tls_handshake_client dtls_handshake)
+        set(target "fuzz_${name}")
+        add_executable(${target} "fuzz_${name}.cpp" ${_nexusforce_fuzz_ssl_sources})
+        target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+        target_compile_features(${target} PRIVATE cxx_std_20)
+        target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+        target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+        target_compile_definitions(${target} PRIVATE
+                NEFORCE_TEST_RESOURCE_DIR="${PROJECT_SOURCE_DIR}/tests/resource")
+        set_target_properties(${target} PROPERTIES FOLDER "tests/fuzz")
+    endforeach()
+    unset(_nexusforce_fuzz_ssl_sources)
+else()
+    message(STATUS "Skipping TLS/DTLS handshake fuzzers on Windows: they require POSIX socketpair")
+endif()
+
+set(target "fuzz_x509_store")
+add_executable(${target} "fuzz_x509_store.cpp"
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/x509.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/x509_store.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/crl.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/ocsp.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/key.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/asn1.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/pem.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/curve25519.cpp
+        ${PROJECT_SOURCE_DIR}/src/core/crypto/ed448.cpp)
+target_link_libraries(${target} PRIVATE NexusForce::NexusForce)
+target_compile_features(${target} PRIVATE cxx_std_20)
+target_compile_options(${target} PRIVATE ${_nexusforce_fuzz_flags})
+target_link_options(${target} PRIVATE "-fsanitize=${NEXUSFORCE_FUZZ_SANITIZERS}")
+target_compile_definitions(${target} PRIVATE
+        NEFORCE_TEST_RESOURCE_DIR="${PROJECT_SOURCE_DIR}/tests/resource")
 if(WIN32)
     set_target_properties(${target} PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded")
 endif()

@@ -420,6 +420,28 @@ TEST(DtlsReassemblerTest, RejectsShortConflictingAndOversizedFragments) {
     EXPECT_FALSE(reassembler.next().has_value());
 }
 
+TEST(DtlsReassemblerTest, BoundsEntryCountAndBufferedBytes) {
+    const byte_vector body = text_bytes("reassembly body");
+    dtls_handshake_reassembler entries;
+    entries.reset();
+    for (uint16_t sequence = 1; sequence <= dtls_max_reassembly_messages; ++sequence) {
+        const byte_vector message = dtls_serialize_handshake(11, sequence, body.view());
+        EXPECT_EQ(entries.feed(message.view()), dtls_handshake_reassembler::feed_result::accepted);
+    }
+    const byte_vector overflow = dtls_serialize_handshake(11, dtls_max_reassembly_messages + 1, body.view());
+    EXPECT_EQ(entries.feed(overflow.view()), dtls_handshake_reassembler::feed_result::invalid);
+    EXPECT_GT(entries.buffered_bytes(), 0u);
+    entries.discard_out_of_order();
+    EXPECT_EQ(entries.buffered_bytes(), 0u);
+    EXPECT_EQ(entries.feed(overflow.view()), dtls_handshake_reassembler::feed_result::accepted);
+
+    dtls_handshake_reassembler bytes;
+    bytes.reset();
+    const byte_vector huge = dtls_serialize_handshake(11, 1, byte_vector(600000, 0x41).view());
+    EXPECT_EQ(bytes.feed(huge.view()), dtls_handshake_reassembler::feed_result::invalid);
+    EXPECT_EQ(bytes.buffered_bytes(), 0u);
+}
+
 TEST(DtlsReassemblerTest, AcceptsKeyUpdateHandshakeTypeAtUpperBoundary) {
     dtls_handshake_reassembler reassembler;
     reassembler.reset();

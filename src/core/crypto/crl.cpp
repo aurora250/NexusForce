@@ -522,14 +522,7 @@ unique_ptr<crl::impl> crl::parse_certificate_list(const_byte_view der) {
                 }
                 asn1_element serial_element;
                 if (!entry_reader.next(serial_element) || serial_element.tag != asn1_tag::integer ||
-                    serial_element.value.empty() || (serial_element.value[0] & 0x80U) != 0) {
-                    return {};
-                }
-                bool serial_nonzero = false;
-                for (size_t i = 0; i < serial_element.value.size(); ++i) {
-                    serial_nonzero = serial_nonzero || serial_element.value[i] != 0;
-                }
-                if (!serial_nonzero) {
+                    serial_element.value.empty()) {
                     return {};
                 }
                 asn1_element date_element;
@@ -541,7 +534,12 @@ unique_ptr<crl::impl> crl::parse_certificate_list(const_byte_view der) {
                     return {};
                 }
                 crl_revoked_certificate revoked;
-                revoked.serial_number = to_hex(serial_element.value, hex_case::upper);
+                if ((serial_element.value[0] & 0x80U) != 0) {
+                    // Negative CRL entry serials cannot match the non-negative serials accepted on certificates.
+                    revoked.serial_number = string("-") + to_hex(serial_element.value, hex_case::upper);
+                } else {
+                    revoked.serial_number = inner::serial_to_hex(serial_element.value);
+                }
                 revoked.revocation_date = *date;
                 asn1_element trailing;
                 if (entry_reader.next(trailing)) {
@@ -747,8 +745,9 @@ bool crl::applies_to(const x509_cert& certificate) const {
     if (impl_->idp_name.kind == distribution_point_name_kind::none) {
         return true;
     }
-    if (impl_->idp_name.kind != distribution_point_name_kind::full_name || impl_->idp_name.unsupported ||
-        impl_->idp_name.duplicate) {
+    if ((impl_->idp_name.kind != distribution_point_name_kind::full_name &&
+         impl_->idp_name.kind != distribution_point_name_kind::relative_name) ||
+        impl_->idp_name.unsupported || impl_->idp_name.duplicate) {
         return false;
     }
     if (!x509_cert_access::has_crl_distribution_points(certificate) ||
@@ -757,14 +756,27 @@ bool crl::applies_to(const x509_cert& certificate) const {
         x509_cert_access::crl_distribution_points_unsupported(certificate)) {
         return false;
     }
+    const vector<byte_vector>& crl_issuers = x509_cert_access::crl_issuer_directory_names(certificate);
+    const const_byte_view idp_base = issuer_der();
     bool matched = false;
     const vector<distribution_point_name>& names = x509_cert_access::crl_distribution_points(certificate);
     for (const distribution_point_name& name: names) {
-        if (name.kind != distribution_point_name_kind::full_name || name.unsupported || name.duplicate) {
+        if ((name.kind != distribution_point_name_kind::full_name &&
+             name.kind != distribution_point_name_kind::relative_name) ||
+            name.unsupported || name.duplicate) {
             return false;
         }
-        if (inner::distribution_point_names_match(impl_->idp_name, name)) {
-            matched = true;
+        if (crl_issuers.empty()) {
+            if (inner::distribution_point_names_match(impl_->idp_name, name, idp_base,
+                                                      x509_cert_access::issuer_der(certificate))) {
+                matched = true;
+            }
+        } else {
+            for (const byte_vector& crl_issuer: crl_issuers) {
+                if (inner::distribution_point_names_match(impl_->idp_name, name, idp_base, crl_issuer.view())) {
+                    matched = true;
+                }
+            }
         }
     }
     return matched;

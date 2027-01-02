@@ -1182,7 +1182,9 @@ namespace {
                                                   const shared_ptr<tls_session>& client_session, const bool early_data,
                                                   const string& client_ciphers = string(),
                                                   const function<void(ssl_stream&, ssl_stream&)>& after = {},
-                                                  const size_t early_payload_size = 0) {
+                                                  const size_t early_payload_size = 0,
+                                                  const function<void(ssl_context&)>& configure_client = {},
+                                                  const function<void(ssl_stream&)>& prepare_client = {}) {
         dtls13_two_sided_outcome outcome;
         udp_socket server_socket;
         udp_socket client_socket;
@@ -1219,10 +1221,19 @@ namespace {
         if (!client_ciphers.empty()) {
             client_context.set_ciphersuites(client_ciphers);
         }
+        if (configure_client) {
+            configure_client(client_context);
+        }
+        if (early_data) {
+            client_context.enable_early_data();
+        }
         ssl_stream client_stream(client_context);
         client_stream.set_fd(client_socket.native_handle());
         if (client_session != nullptr) {
             client_stream.set_session(client_session);
+        }
+        if (prepare_client) {
+            prepare_client(client_stream);
         }
         if (early_data) {
             if (early_payload_size == 0) {
@@ -2068,7 +2079,8 @@ TEST(Dtls13ClientResidualTest, RejectsMalformedCertificateRequestFinishedAndInco
     }
     {
         const dtls_client_result result = run_dtls13_client_with(
-                [](ssl_context& context) { context.set_verify_mode(ssl_verify::peer); }, function<void(ssl_stream&)>(),
+                [](ssl_context& context) { context.set_verify_mode(ssl_verify::peer); },
+                [](ssl_stream& stream) { stream.set_peer_identity("localhost"); },
                 [&](udp_socket& server, const ip_address& peer, const byte_vector& first) {
                     dtls13_client_hello_info hello;
                     if (!extract_dtls13_client_hello(first, hello)) {
@@ -2346,6 +2358,44 @@ TEST(Dtls13ClientResidualTest, RejectsMalformedHelloRetryRequestCookiesAndDuplic
     }
 }
 
+TEST(Dtls13ClientResidualTest, WriteEarlyDataRequiresExplicitProfileOptIn) {
+    const shared_ptr<tls_session> session =
+            dtls13_make_session(tls_cipher_suite::tls_aes_128_gcm_sha256, tls_version::tls_1_3, seconds(300));
+    ASSERT_TRUE(session != nullptr);
+    const auto try_write = [&](const bool enable) {
+        ssl_context context(ssl_method::dtls_client);
+        context.set_max_version(tls_version::tls_1_3);
+        context.set_verify_mode(ssl_verify::none);
+        context.set_ciphersuites("TLS_AES_128_GCM_SHA256");
+        if (enable) {
+            context.enable_early_data();
+        }
+        udp_socket server;
+        server.open(ip_family::inet4);
+        const auto bind = ip_address::parse("127.0.0.1", ports(0));
+        if (!bind) {
+            return false;
+        }
+        server.bind(*bind);
+        const auto server_endpoint = server.local_endpoint();
+        if (!server_endpoint) {
+            return false;
+        }
+        udp_socket socket;
+        socket.open(ip_family::inet4);
+        socket.bind(*bind);
+        socket.connect(*server_endpoint);
+        ssl_stream stream(context);
+        stream.set_fd(socket.native_handle());
+        stream.set_session(session);
+        const bool result = stream.write_early_data("early", 5);
+        stream.close();
+        return result;
+    };
+    EXPECT_FALSE(try_write(false));
+    EXPECT_TRUE(try_write(true));
+}
+
 TEST(Dtls13ClientResidualTest, SendsEarlyDataWithFakeServer) {
     const shared_ptr<tls_session> session =
             dtls13_make_session(tls_cipher_suite::tls_aes_128_gcm_sha256, tls_version::tls_1_3, seconds(300));
@@ -2356,7 +2406,7 @@ TEST(Dtls13ClientResidualTest, SendsEarlyDataWithFakeServer) {
     bool early_accepted = false;
     bool peer_certificate_valid = true;
     const dtls_client_result result = run_dtls13_client_full(
-            function<void(ssl_context&)>(),
+            [](ssl_context& context) { context.enable_early_data(); },
             [&](ssl_stream& stream) {
                 stream.set_session(session);
                 early_sent = stream.write_early_data("early", 5);
@@ -3626,7 +3676,7 @@ TEST(Dtls13ServerResidualTest, HandlesClientAuthenticationAndFlightErrors) {
     {
         ssl_context context(ssl_method::dtls_server);
         context.set_max_version(tls_version::tls_1_3);
-        context.set_verify_mode(ssl_verify::none);
+        context.set_verify_mode(ssl_verify::peer);
         ASSERT_TRUE(context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
         bool client_done = false;
         const dtls_server_result result = run_dtls13_server_connection(context, [&](udp_socket& client_socket) {
@@ -3634,7 +3684,7 @@ TEST(Dtls13ServerResidualTest, HandlesClientAuthenticationAndFlightErrors) {
             if (!dtls13_fake_client_begin_with_hrr(client, client_socket, random, suites)) {
                 return;
             }
-            if (!dtls13_fake_client_receive_server_flight(client, client_socket, false)) {
+            if (!dtls13_fake_client_receive_server_flight(client, client_socket, true)) {
                 return;
             }
             dtls13_fake_client_send_encrypted(client, client_socket, handshake_certificate,
@@ -3735,6 +3785,7 @@ TEST(Dtls13ServerResidualTest, ReceivesClientKeyUpdateAndRejectsClientTicket) {
 TEST(Dtls13ResumptionResidualTest, ResumptionAndEarlyDataWithPersistentContext) {
     ssl_context server_context(ssl_method::dtls_server);
     server_context.set_max_version(tls_version::tls_1_3);
+    server_context.enable_early_data();
     server_context.set_verify_mode(ssl_verify::none);
     ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
     const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
@@ -4299,6 +4350,38 @@ TEST(Dtls13ResumptionResidualTest, ServerBuffersCraftedEarlyRecordsWhenEarlyData
     EXPECT_NE(result.error.find("fatal DTLS 1.3 alert"), string::npos) << result.error.data();
 }
 
+TEST(Dtls13ResumptionResidualTest, ServerRejectsExcessivePendingEarlyRecords) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    const shared_ptr<tls_session> session = initial.session;
+    const byte_vector secret(session->secret().begin(), session->secret().end());
+    const byte_vector ticket(session->ticket().begin(), session->ticket().end());
+    const byte_vector random(32, 0x7C);
+    const byte_vector suites{0x13, 0x01, 0x13, 0x02};
+    const dtls_server_result result = run_dtls13_server_connection(server_context, [&](udp_socket& client_socket) {
+        dtls13_fake_client client;
+        dtls13_fake_client_generate_keys(client);
+        client.suite = session->cipher_suite();
+        client.psk = secret;
+        const byte_vector body =
+                dtls13_build_psk_client_hello(client, random, byte_vector(), suites, ticket, false, true, 0xFFFFFFFFU);
+        dtls13_fake_client_send_plain(client, client_socket, handshake_client_hello, body);
+        for (size_t index = 0; index <= dtls_max_pending_records; ++index) {
+            const byte_vector early_record{0x31, 0xAA, 0xBB};
+            client_socket.send(
+                    memory_view<const char>(reinterpret_cast<const char*>(early_record.data()), early_record.size()));
+        }
+    });
+    EXPECT_FALSE(result.accepted);
+    EXPECT_NE(result.error.find("pending early record limit exceeded"), string::npos) << result.error.data();
+}
+
 TEST(Dtls13ServerResidualTest, RejectsHandshakeWhenServerCertificateIsMissing) {
     ssl_context context(ssl_method::dtls_server);
     context.set_max_version(tls_version::tls_1_3);
@@ -4506,6 +4589,7 @@ TEST(Dtls13ResumptionResidualTest, SessionCacheSizeOneKeepsStoredTicket) {
 TEST(Dtls13ResumptionResidualTest, AcceptsEarlyDataAtExactLimit) {
     ssl_context server_context(ssl_method::dtls_server);
     server_context.set_max_version(tls_version::tls_1_3);
+    server_context.enable_early_data();
     server_context.set_verify_mode(ssl_verify::none);
     ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
     const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
@@ -4519,6 +4603,312 @@ TEST(Dtls13ResumptionResidualTest, AcceptsEarlyDataAtExactLimit) {
     EXPECT_TRUE(early.server_ok) << early.server_error.data();
     EXPECT_TRUE(early.client_early_accepted);
     EXPECT_TRUE(early.server_early_accepted);
+}
+
+TEST(Dtls13ResumptionResidualTest, EarlyDataRequiresServerOptIn) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    const dtls13_two_sided_outcome early = dtls13_run_two_sided(server_context, initial.session, true);
+    EXPECT_TRUE(early.early_sent);
+    EXPECT_TRUE(early.client_ok) << early.client_error.data();
+    EXPECT_TRUE(early.server_ok) << early.server_error.data();
+    EXPECT_TRUE(early.client_session_reused);
+    EXPECT_FALSE(early.client_early_accepted);
+    EXPECT_FALSE(early.server_early_accepted);
+}
+
+TEST(Dtls13ResumptionResidualTest, ReplayCapacityRejectsNewEarlyDataWithoutEviction) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    server_context.enable_early_data();
+    server_context.set_early_data_replay_capacity(1);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome first = dtls13_run_two_sided(server_context, nullptr, false);
+    const dtls13_two_sided_outcome second = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(first.client_ok) << first.client_error.data();
+    EXPECT_TRUE(first.server_ok) << first.server_error.data();
+    EXPECT_TRUE(second.client_ok) << second.client_error.data();
+    EXPECT_TRUE(second.server_ok) << second.server_error.data();
+    ASSERT_TRUE(first.session != nullptr);
+    ASSERT_TRUE(second.session != nullptr);
+
+    const dtls13_two_sided_outcome accepted = dtls13_run_two_sided(server_context, first.session, true);
+    EXPECT_TRUE(accepted.client_ok) << accepted.client_error.data();
+    EXPECT_TRUE(accepted.server_ok) << accepted.server_error.data();
+    EXPECT_TRUE(accepted.client_session_reused);
+    EXPECT_TRUE(accepted.client_early_accepted);
+    EXPECT_TRUE(accepted.server_early_accepted);
+
+    const dtls13_two_sided_outcome capacity_rejected = dtls13_run_two_sided(server_context, second.session, true);
+    EXPECT_TRUE(capacity_rejected.client_ok) << capacity_rejected.client_error.data();
+    EXPECT_TRUE(capacity_rejected.server_ok) << capacity_rejected.server_error.data();
+    EXPECT_TRUE(capacity_rejected.client_session_reused);
+    EXPECT_FALSE(capacity_rejected.client_early_accepted);
+    EXPECT_FALSE(capacity_rejected.server_early_accepted);
+
+    server_context.set_early_data_replay_capacity(2);
+    const dtls13_two_sided_outcome replay = dtls13_run_two_sided(server_context, first.session, true);
+    EXPECT_TRUE(replay.client_ok) << replay.client_error.data();
+    EXPECT_TRUE(replay.server_ok) << replay.server_error.data();
+    EXPECT_TRUE(replay.client_session_reused);
+    EXPECT_FALSE(replay.client_early_accepted);
+    EXPECT_FALSE(replay.server_early_accepted);
+}
+
+TEST(Dtls13ResumptionResidualTest, DistinctServerContextsDoNotShareTickets) {
+    ssl_context first_context(ssl_method::dtls_server);
+    first_context.set_max_version(tls_version::tls_1_3);
+    first_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(first_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(first_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+
+    ssl_context second_context(ssl_method::dtls_server);
+    second_context.set_max_version(tls_version::tls_1_3);
+    second_context.set_verify_mode(ssl_verify::none);
+    second_context.enable_early_data();
+    ASSERT_TRUE(second_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome fallback = dtls13_run_two_sided(second_context, initial.session, true);
+    EXPECT_TRUE(fallback.client_ok) << fallback.client_error.data();
+    EXPECT_TRUE(fallback.server_ok) << fallback.server_error.data();
+    EXPECT_FALSE(fallback.client_session_reused);
+    EXPECT_FALSE(fallback.client_early_accepted);
+    EXPECT_FALSE(fallback.server_early_accepted);
+}
+
+TEST(Dtls13ResumptionResidualTest, SessionReuseFlagControlsTicketsAndPsk) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+
+    server_context.enable_session_reuse(false);
+    const dtls13_two_sided_outcome blocked = dtls13_run_two_sided(server_context, initial.session, false);
+    EXPECT_TRUE(blocked.client_ok) << blocked.client_error.data();
+    EXPECT_TRUE(blocked.server_ok) << blocked.server_error.data();
+    EXPECT_FALSE(blocked.client_session_reused);
+    EXPECT_FALSE(blocked.server_session_reused);
+
+    ssl_context disabled_context(ssl_method::dtls_server);
+    disabled_context.set_max_version(tls_version::tls_1_3);
+    disabled_context.set_verify_mode(ssl_verify::none);
+    disabled_context.enable_session_reuse(false);
+    ASSERT_TRUE(disabled_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome fresh = dtls13_run_two_sided(disabled_context, nullptr, false);
+    EXPECT_TRUE(fresh.client_ok) << fresh.client_error.data();
+    EXPECT_TRUE(fresh.server_ok) << fresh.server_error.data();
+    EXPECT_TRUE(fresh.session == nullptr);
+
+    ssl_context issuing_context(ssl_method::dtls_server);
+    issuing_context.set_max_version(tls_version::tls_1_3);
+    issuing_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(issuing_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome ignored_ticket =
+            dtls13_run_two_sided(issuing_context, nullptr, false, string(), function<void(ssl_stream&, ssl_stream&)>(),
+                                 0, [](ssl_context& context) { context.enable_session_reuse(false); });
+    EXPECT_TRUE(ignored_ticket.client_ok) << ignored_ticket.client_error.data();
+    EXPECT_TRUE(ignored_ticket.server_ok) << ignored_ticket.server_error.data();
+    EXPECT_TRUE(ignored_ticket.session == nullptr);
+}
+
+TEST(Dtls13ResumptionResidualTest, ClientSessionReuseFlagStopsPskOffer) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+
+    const dtls13_two_sided_outcome no_offer = dtls13_run_two_sided(
+            server_context, initial.session, false, string(), function<void(ssl_stream&, ssl_stream&)>(), 0,
+            [](ssl_context& context) { context.enable_session_reuse(false); });
+    EXPECT_TRUE(no_offer.client_ok) << no_offer.client_error.data();
+    EXPECT_TRUE(no_offer.server_ok) << no_offer.server_error.data();
+    EXPECT_FALSE(no_offer.client_session_reused);
+    EXPECT_FALSE(no_offer.server_session_reused);
+}
+
+TEST(Dtls13ResumptionResidualTest, SetTimeoutBoundsTicketLifetime) {
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    server_context.set_timeout(seconds(1));
+    ASSERT_TRUE(server_context.load_certificate(resource_path("test-server.crt"), resource_path("test-server.key")));
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    EXPECT_EQ(initial.session->lifetime().count(), 1);
+    this_thread::sleep_for(milliseconds(1100));
+    const dtls13_two_sided_outcome expired = dtls13_run_two_sided(server_context, initial.session, false);
+    EXPECT_TRUE(expired.client_ok) << expired.client_error.data();
+    EXPECT_TRUE(expired.server_ok) << expired.server_error.data();
+    EXPECT_FALSE(expired.client_session_reused);
+    EXPECT_FALSE(expired.server_session_reused);
+}
+
+TEST(Dtls13ResumptionResidualTest, PskResumptionFallsBackWhenClientCertificateChanges) {
+    const path server_cert_path = resource_path("test-server.crt");
+    const path server_key_path = resource_path("test-server.key");
+    const path ca_path = resource_path("crypto/ecc-dtls/ca.crt");
+    const path rsa_cert_path = resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path rsa_key_path = resource_path("crypto/ecc-dtls/client-rsa.key");
+    const path ec_cert_path = resource_path("crypto/ecc-dtls/client-ec.crt");
+    const path ec_key_path = resource_path("crypto/ecc-dtls/client-ec.key");
+    if (!ca_path.exists() || !rsa_cert_path.exists() || !rsa_key_path.exists() || !ec_cert_path.exists() ||
+        !ec_key_path.exists()) {
+        GTEST_SKIP() << "client certificate fixtures are missing";
+    }
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    server_context.require_client_certificate();
+    server_context.set_revocation_policy(ssl_revocation_policy::strict);
+    ASSERT_TRUE(server_context.load_certificate(server_cert_path, server_key_path));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
+    const auto load_rsa_client = [&](ssl_context& context) {
+        ASSERT_TRUE(context.load_certificate(rsa_cert_path, rsa_key_path));
+    };
+    const auto load_ec_client = [&](ssl_context& context) {
+        ASSERT_TRUE(context.load_certificate(ec_cert_path, ec_key_path));
+    };
+    const function<void(ssl_stream&, ssl_stream&)> no_after;
+
+    const dtls13_two_sided_outcome initial =
+            dtls13_run_two_sided(server_context, nullptr, false, string(), no_after, 0, load_rsa_client);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    EXPECT_EQ(initial.session->client_certificate_fingerprint().size(), 32u);
+
+    const dtls13_two_sided_outcome resumed =
+            dtls13_run_two_sided(server_context, initial.session, false, string(), no_after, 0, load_rsa_client);
+    EXPECT_TRUE(resumed.client_ok) << resumed.client_error.data();
+    EXPECT_TRUE(resumed.server_ok) << resumed.server_error.data();
+    EXPECT_TRUE(resumed.client_session_reused);
+    EXPECT_TRUE(resumed.server_session_reused);
+
+    const dtls13_two_sided_outcome wrong_certificate =
+            dtls13_run_two_sided(server_context, initial.session, false, string(), no_after, 0, load_ec_client);
+    EXPECT_TRUE(wrong_certificate.client_ok) << wrong_certificate.client_error.data();
+    EXPECT_TRUE(wrong_certificate.server_ok) << wrong_certificate.server_error.data();
+    EXPECT_FALSE(wrong_certificate.client_session_reused);
+    EXPECT_FALSE(wrong_certificate.server_session_reused);
+
+    const dtls13_two_sided_outcome missing_certificate = dtls13_run_two_sided(server_context, initial.session, false);
+    EXPECT_FALSE(missing_certificate.server_ok);
+    EXPECT_NE(missing_certificate.server_error.find("certificate"), string::npos)
+            << missing_certificate.server_error.data();
+}
+
+TEST(Dtls13ResumptionResidualTest, ResumptionRequiresMatchingCachedVerificationContext) {
+    const path trust_path = resource_path("test-server.crt");
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    ASSERT_TRUE(server_context.load_certificate(trust_path, resource_path("test-server.key")));
+    const function<void(ssl_stream&, ssl_stream&)> no_after;
+    const auto verify_localhost = [&](ssl_context& context) {
+        context.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(context.load_verify_locations(trust_path, path()));
+        context.set_revocation_policy(ssl_revocation_policy::strict);
+    };
+    const auto prepare_localhost = [](ssl_stream& stream) { stream.set_peer_identity("localhost"); };
+    const dtls13_two_sided_outcome initial = dtls13_run_two_sided(server_context, nullptr, false, string(), no_after, 0,
+                                                                  verify_localhost, prepare_localhost);
+    EXPECT_TRUE(initial.client_ok) << initial.client_error.data();
+    EXPECT_TRUE(initial.server_ok) << initial.server_error.data();
+    ASSERT_TRUE(initial.session != nullptr);
+    ASSERT_TRUE(initial.session->verification().has_value());
+
+    const byte_vector secret(dtls13_session_psk(initial.session));
+    const byte_vector ticket(initial.session->ticket().begin(), initial.session->ticket().end());
+    const optional<tls_session> stripped =
+            tls_session::create(initial.session->version(), initial.session->cipher_suite(), initial.session->id(),
+                                secret.view(), ticket.view(), initial.session->created(), initial.session->lifetime(),
+                                initial.session->extended_master_secret(), initial.session->age_add());
+    ASSERT_TRUE(stripped.has_value());
+    const dtls13_two_sided_outcome no_metadata =
+            dtls13_run_two_sided(server_context, make_shared<tls_session>(*stripped), false, string(), no_after, 0,
+                                 verify_localhost, prepare_localhost);
+    EXPECT_TRUE(no_metadata.client_ok) << no_metadata.client_error.data();
+    EXPECT_TRUE(no_metadata.server_ok) << no_metadata.server_error.data();
+    EXPECT_FALSE(no_metadata.client_session_reused);
+
+    const auto prepare_ip = [](ssl_stream& stream) { stream.set_peer_identity("127.0.0.1"); };
+    const dtls13_two_sided_outcome changed_identity = dtls13_run_two_sided(
+            server_context, initial.session, false, string(), no_after, 0, verify_localhost, prepare_ip);
+    EXPECT_TRUE(changed_identity.client_ok) << changed_identity.client_error.data();
+    EXPECT_TRUE(changed_identity.server_ok) << changed_identity.server_error.data();
+    EXPECT_FALSE(changed_identity.client_session_reused);
+
+    const auto verify_required = [&](ssl_context& context) {
+        context.set_verify_mode(ssl_verify::peer);
+        ASSERT_TRUE(context.load_verify_locations(trust_path, path()));
+        context.set_revocation_policy(ssl_revocation_policy::required);
+    };
+    const dtls13_two_sided_outcome changed_policy = dtls13_run_two_sided(
+            server_context, initial.session, false, string(), no_after, 0, verify_required, prepare_localhost);
+    EXPECT_TRUE(changed_policy.client_ok) << changed_policy.client_error.data();
+    EXPECT_TRUE(changed_policy.server_ok) << changed_policy.server_error.data();
+    EXPECT_FALSE(changed_policy.client_session_reused);
+}
+
+TEST(Dtls13ResumptionResidualTest, ServerEnforcesClientCertificateRevocation) {
+    const path server_cert = resource_path("test-server.crt");
+    const path server_key = resource_path("test-server.key");
+    const path ca_path = resource_path("crypto/ecc-dtls/ca.crt");
+    const path client_cert = resource_path("crypto/ecc-dtls/client-rsa.crt");
+    const path client_key = resource_path("crypto/ecc-dtls/client-rsa.key");
+    if (!ca_path.exists() || !client_cert.exists() || !client_key.exists()) {
+        GTEST_SKIP() << "client certificate fixtures are missing";
+    }
+    const auto load_client = [&](ssl_context& context) {
+        ASSERT_TRUE(context.load_certificate(client_cert, client_key));
+    };
+    ssl_context server_context(ssl_method::dtls_server);
+    server_context.set_max_version(tls_version::tls_1_3);
+    server_context.set_verify_mode(ssl_verify::none);
+    server_context.require_client_certificate();
+    server_context.set_revocation_policy(ssl_revocation_policy::required);
+    ASSERT_TRUE(server_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(server_context.load_verify_locations(ca_path, path()));
+    const dtls13_two_sided_outcome missing_revocation = dtls13_run_two_sided(
+            server_context, nullptr, false, string(), function<void(ssl_stream&, ssl_stream&)>(), 0, load_client);
+    EXPECT_FALSE(missing_revocation.server_ok);
+    EXPECT_NE(missing_revocation.server_error.find("revocation"), string::npos)
+            << missing_revocation.server_error.data();
+
+    const auto load_self_signed_client = [&](ssl_context& context) {
+        ASSERT_TRUE(context.load_certificate(server_cert, server_key));
+    };
+    ssl_context trust_anchor_context(ssl_method::dtls_server);
+    trust_anchor_context.set_max_version(tls_version::tls_1_3);
+    trust_anchor_context.set_verify_mode(ssl_verify::none);
+    trust_anchor_context.require_client_certificate();
+    trust_anchor_context.set_revocation_policy(ssl_revocation_policy::required);
+    ASSERT_TRUE(trust_anchor_context.load_certificate(server_cert, server_key));
+    ASSERT_TRUE(trust_anchor_context.load_verify_locations(server_cert, path()));
+    const dtls13_two_sided_outcome trust_anchor =
+            dtls13_run_two_sided(trust_anchor_context, nullptr, false, string(),
+                                 function<void(ssl_stream&, ssl_stream&)>(), 0, load_self_signed_client);
+    EXPECT_TRUE(trust_anchor.client_ok) << trust_anchor.client_error.data();
+    EXPECT_TRUE(trust_anchor.server_ok) << trust_anchor.server_error.data();
 }
 
 TEST(Dtls13RetransmissionResidualTest, BackoffDoublesAfterFirstRetransmission) {

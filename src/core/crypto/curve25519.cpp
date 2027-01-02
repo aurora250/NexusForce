@@ -220,6 +220,35 @@ namespace {
         out[31] ^= static_cast<byte_t>(point_parity(tx) << 7);
     }
 
+    bool point_is_identity(const gf p[4]) {
+        byte_t x[32];
+        byte_t y[32];
+        byte_t z[32];
+        pack25519(x, p[0]);
+        pack25519(y, p[1]);
+        pack25519(z, p[2]);
+        byte_t nonzero = 0;
+        for (int i = 0; i < 32; ++i) {
+            nonzero |= x[i];
+            nonzero |= static_cast<byte_t>(y[i] ^ z[i]);
+        }
+        return nonzero == 0;
+    }
+
+    bool point_is_in_prime_order_subgroup(const gf p[4]) {
+        gf candidate[4];
+        for (int i = 0; i < 4; ++i) {
+            set25519(candidate[i], p[i]);
+        }
+        gf result[4];
+        point_scalarmult(result, candidate, ORDER_L_BYTES);
+        return point_is_identity(result);
+    }
+
+    bool point_is_valid_public_point(const gf p[4]) {
+        return !point_is_identity(p) && point_is_in_prime_order_subgroup(p);
+    }
+
     bool point_decompress(const byte_t* in, gf p[4]) {
         byte_t y_bytes[32];
         for (int i = 0; i < 32; ++i) {
@@ -262,6 +291,10 @@ namespace {
         return true;
     }
 
+    bool point_decompress_valid(const byte_t* in, gf p[4]) {
+        return point_decompress(in, p) && point_is_valid_public_point(p);
+    }
+
     void scalar_reduce(byte_t out[32], const byte_t in[64]) {
         const bigint scalar = bigint::from_bytes({in, 64}, false);
         const bigint reduced = scalar.mod(group_order());
@@ -276,6 +309,49 @@ namespace {
         for (size_t i = 0; i < 64; ++i) {
             out[i] = digest[i];
         }
+    }
+
+    bool verify_ed25519(const ed25519_public_key& public_key, const_byte_view message, const_byte_view signature,
+                        const bool validate_public_key) {
+        if (signature.size() != 64) {
+            return false;
+        }
+        const bigint& order = group_order();
+        const bigint s = bigint::from_bytes({signature.data() + 32, 32}, false);
+        if (s.compare(order) >= 0) {
+            return false;
+        }
+
+        gf public_point[4];
+        if (!point_decompress(public_key.data(), public_point)) {
+            return false;
+        }
+        if (validate_public_key && !point_is_valid_public_point(public_point)) {
+            return false;
+        }
+
+        byte_vector challenge_input;
+        challenge_input.reserve(64 + 32 + message.size());
+        challenge_input.insert(challenge_input.end(), const_byte_view{signature.data(), 32});
+        challenge_input.insert(challenge_input.end(), const_byte_view{public_key.data(), 32});
+        challenge_input.insert(challenge_input.end(), message);
+        byte_t challenge_hash[64];
+        hash_sha512(challenge_hash, challenge_input.view());
+        byte_t challenge[32];
+        scalar_reduce(challenge, challenge_hash);
+
+        for (int i = 0; i < 16; ++i) {
+            public_point[0].v[i] = -public_point[0].v[i];
+        }
+        gf result[4];
+        point_scalarbase(result, signature.data() + 32);
+        gf negated[4];
+        point_scalarmult(negated, public_point, challenge);
+        point_add(result, negated);
+
+        byte_t encoded[32];
+        point_pack(encoded, result);
+        return constant_time_equal(encoded, signature.data(), 32);
     }
 } // namespace
 
@@ -477,42 +553,17 @@ array<byte_t, 64> ed25519::sign(const ed25519_private_key& private_key, const_by
 }
 
 bool ed25519::verify(const ed25519_public_key& public_key, const_byte_view message, const_byte_view signature) {
-    if (signature.size() != 64) {
-        return false;
-    }
-    const bigint& order = group_order();
-    const bigint s = bigint::from_bytes({signature.data() + 32, 32}, false);
-    if (s.compare(order) >= 0) {
-        return false;
-    }
+    return verify_ed25519(public_key, message, signature, true);
+}
 
-    gf public_point[4];
-    if (!point_decompress(public_key.data(), public_point)) {
-        return false;
-    }
+bool ed25519::verify_validated(const ed25519_public_key& public_key, const_byte_view message,
+                               const_byte_view signature) {
+    return verify_ed25519(public_key, message, signature, false);
+}
 
-    byte_vector challenge_input;
-    challenge_input.reserve(64 + 32 + message.size());
-    challenge_input.insert(challenge_input.end(), const_byte_view{signature.data(), 32});
-    challenge_input.insert(challenge_input.end(), const_byte_view{public_key.data(), 32});
-    challenge_input.insert(challenge_input.end(), message);
-    byte_t challenge_hash[64];
-    hash_sha512(challenge_hash, challenge_input.view());
-    byte_t challenge[32];
-    scalar_reduce(challenge, challenge_hash);
-
-    for (int i = 0; i < 16; ++i) {
-        public_point[0].v[i] = -public_point[0].v[i];
-    }
-    gf result[4];
-    point_scalarbase(result, signature.data() + 32);
-    gf negated[4];
-    point_scalarmult(negated, public_point, challenge);
-    point_add(result, negated);
-
-    byte_t encoded[32];
-    point_pack(encoded, result);
-    return constant_time_equal(encoded, signature.data(), 32);
+bool ed25519::is_valid_public_key(const ed25519_public_key& public_key) {
+    gf point[4];
+    return point_decompress_valid(public_key.data(), point);
 }
 
 NEFORCE_END_NAMESPACE__

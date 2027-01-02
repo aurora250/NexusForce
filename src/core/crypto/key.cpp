@@ -1,5 +1,6 @@
 #include <NeForce/core/crypto/key.hpp>
 #include <NeForce/core/crypto/pem.hpp>
+#include <NeForce/core/utility/byte_size.hpp>
 #include "crypto_internal.hpp"
 NEFORCE_BEGIN_NAMESPACE__
 
@@ -102,10 +103,19 @@ namespace {
         if (element.tag != asn1_tag::integer || element.value.empty()) {
             return false;
         }
-        if ((element.value[0] & 0x80) != 0) {
+        const const_byte_view content = element.value;
+        if ((content[0] & 0x80U) != 0) {
             return false;
         }
-        value = bigint::from_bytes(element.value);
+        // Enforce the minimal positive DER INTEGER encoding and the bigint input limit before decoding.
+        if (content.size() > 1 && content[0] == 0x00 && (content[1] & 0x80U) == 0) {
+            return false;
+        }
+        constexpr auto max_integer_bytes = 2_KB;
+        if (content.size() > max_integer_bytes) {
+            return false;
+        }
+        value = bigint::from_bytes(content);
         return true;
     }
 
@@ -284,6 +294,9 @@ optional<public_key> public_key::from_ec(const ec_public_key& key) {
 }
 
 optional<public_key> public_key::from_ed25519(const ed25519_public_key& key) {
+    if (!ed25519::is_valid_public_key(key)) {
+        return none;
+    }
     public_key result;
     result.type_ = algorithm::ed25519;
     result.ed_ = key;
@@ -332,7 +345,7 @@ bool public_key::verify(const signature_algorithm algorithm, const_byte_view mes
     }
     if (type_ == algorithm::ed25519) {
         return algorithm == signature_algorithm::ed25519 && ed_.has_value() &&
-               ed25519::verify(*ed_, message, signature);
+               ed25519::verify_validated(*ed_, message, signature);
     }
     const byte_vector digest = inner::hash_digest(traits.digest, message);
     if (type_ == algorithm::rsa) {

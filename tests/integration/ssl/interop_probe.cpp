@@ -1,6 +1,7 @@
 #include <NeForce/core/container/vector.hpp>
 #include <NeForce/core/file/file.hpp>
 #include <NeForce/core/file/path.hpp>
+#include <NeForce/core/hash/sha256.hpp>
 #include <NeForce/core/string/string.hpp>
 #include <NeForce/core/string/string_view.hpp>
 #include <NeForce/core/system/console.hpp>
@@ -43,6 +44,7 @@ namespace {
         bool require_client_cert{false};
         bool verify_peer{false};
         bool verify_none{false};
+        string revocation_policy{"strict"};
     };
 
     void usage() {
@@ -52,6 +54,7 @@ namespace {
         println("  --sni NAME --identity NAME --alpn h2,http/1.1 --cert FILE --key FILE --ca FILE");
         println("  --session-in FILE --session-out FILE --connections N --message TEXT");
         println("  --timeout-ms N --read-timeout-ms N --require-client-cert --verify-peer --verify-none");
+        println("  --revocation-policy strict|required|best_effort (default: strict for protocol interop)");
     }
 
     bool parse_u16(const string& text, uint16_t& value) {
@@ -118,17 +121,23 @@ namespace {
             } else if (argument == "--peer-host") {
                 result.peer_host = value;
             } else if (argument == "--port") {
-                if (!parse_u16(value, result.port.value())) {
+                uint16_t parsed_port = 0;
+                if (!parse_u16(value, parsed_port)) {
                     return false;
                 }
+                result.port = ports(parsed_port);
             } else if (argument == "--local-port") {
-                if (!parse_u16(value, result.local_port.value())) {
+                uint16_t parsed_local_port = 0;
+                if (!parse_u16(value, parsed_local_port)) {
                     return false;
                 }
+                result.local_port = ports(parsed_local_port);
             } else if (argument == "--peer-port") {
-                if (!parse_u16(value, result.peer_port.value())) {
+                uint16_t parsed_peer_port = 0;
+                if (!parse_u16(value, parsed_peer_port)) {
                     return false;
                 }
+                result.peer_port = ports(parsed_peer_port);
             } else if (argument == "--sni") {
                 result.sni = value;
             } else if (argument == "--identity") {
@@ -152,13 +161,19 @@ namespace {
                     return false;
                 }
             } else if (argument == "--timeout-ms") {
-                if (!parse_u32(value, result.timeout.count())) {
+                uint32_t parsed_timeout = 0;
+                if (!parse_u32(value, parsed_timeout)) {
                     return false;
                 }
+                result.timeout = milliseconds(static_cast<milliseconds::rep>(parsed_timeout));
             } else if (argument == "--read-timeout-ms") {
-                if (!parse_u32(value, result.read_timeout.count())) {
+                uint32_t parsed_read_timeout = 0;
+                if (!parse_u32(value, parsed_read_timeout)) {
                     return false;
                 }
+                result.read_timeout = milliseconds(static_cast<milliseconds::rep>(parsed_read_timeout));
+            } else if (argument == "--revocation-policy") {
+                result.revocation_policy = value;
             } else {
                 return false;
             }
@@ -268,6 +283,15 @@ namespace {
         } else {
             context.set_verify_mode(ssl_verify::none);
         }
+        if (args.revocation_policy == "strict") {
+            context.set_revocation_policy(ssl_revocation_policy::strict);
+        } else if (args.revocation_policy == "required") {
+            context.set_revocation_policy(ssl_revocation_policy::required);
+        } else if (args.revocation_policy == "best_effort") {
+            context.set_revocation_policy(ssl_revocation_policy::best_effort);
+        } else {
+            throw ssl_exception("invalid revocation policy");
+        }
         if (!args.alpn.empty()) {
             vector<string> protocols;
             for (const string& item: args.alpn.split(',', true)) {
@@ -318,6 +342,10 @@ namespace {
 
     string tail_text(const char* data, const size_t size) { return escape(string_view(data, size > 512 ? 512 : size)); }
 
+    string data_digest(const char* data, const size_t size) {
+        return SHA256::hash_hex(const_byte_view(reinterpret_cast<const byte_t*>(data), size));
+    }
+
     int run_tcp_client(const options& args, ssl_context& context) {
         shared_ptr<tls_session> next_session;
         if (!load_session_file(args.session_in, next_session)) {
@@ -352,7 +380,8 @@ namespace {
                 const ssize_t received = client.receive({buffer, sizeof(buffer)});
                 if (received > 0) {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=" + to_string(received) +
-                            " text=" + tail_text(buffer, static_cast<size_t>(received)));
+                            " text=" + tail_text(buffer, static_cast<size_t>(received)) +
+                            " sha256=" + data_digest(buffer, static_cast<size_t>(received)));
                 } else {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=0");
                 }
@@ -403,7 +432,8 @@ namespace {
                 const ssize_t received = socket.receive({buffer, sizeof(buffer)});
                 if (received > 0) {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=" + to_string(received) +
-                            " text=" + tail_text(buffer, static_cast<size_t>(received)));
+                            " text=" + tail_text(buffer, static_cast<size_t>(received)) +
+                            " sha256=" + data_digest(buffer, static_cast<size_t>(received)));
                     const ssize_t written = socket.send({buffer, static_cast<size_t>(received)});
                     println("ECHO conn=" + to_string(connection + 1) + " ok=" + bool_text(written == received) +
                             " bytes=" + to_string(written >= 0 ? written : 0));
@@ -469,7 +499,8 @@ namespace {
                 const ssize_t received = stream.read(buffer, sizeof(buffer));
                 if (received > 0) {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=" + to_string(received) +
-                            " text=" + tail_text(buffer, static_cast<size_t>(received)));
+                            " text=" + tail_text(buffer, static_cast<size_t>(received)) +
+                            " sha256=" + data_digest(buffer, static_cast<size_t>(received)));
                 } else {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=0");
                 }
@@ -526,7 +557,8 @@ namespace {
                 const ssize_t received = stream.read(buffer, sizeof(buffer));
                 if (received > 0) {
                     println("DATA conn=" + to_string(connection + 1) + " bytes=" + to_string(received) +
-                            " text=" + tail_text(buffer, static_cast<size_t>(received)));
+                            " text=" + tail_text(buffer, static_cast<size_t>(received)) +
+                            " sha256=" + data_digest(buffer, static_cast<size_t>(received)));
                     const ssize_t written = stream.write(buffer, static_cast<size_t>(received));
                     println("ECHO conn=" + to_string(connection + 1) + " ok=" + bool_text(written == received) +
                             " bytes=" + to_string(written >= 0 ? written : 0));
